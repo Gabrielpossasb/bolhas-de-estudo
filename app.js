@@ -248,8 +248,9 @@ function sequencia(s) {
   const n = s.atores.length, x = i => (i + .5) / n * 100;
   return `<div class="seq"><h3>${esc(s.titulo)}</h3><div class="atores">${s.atores.map(a => `<span>${esc(a)}</span>`).join("")}</div><div class="corpo">${s.atores.map((_, i) => `<i class="vida" style="left:${x(i)}%"></i>`).join("")}${s.msgs.map(([a, b, t], i) => `<div class="msg ${b > a ? "d" : "e"}" style="margin-left:${x(Math.min(a, b))}%;width:${Math.abs(b - a) / n * 100}%"><span>${i + 1}. ${esc(t)}</span></div>`).join("")}</div></div>`;
 }
-/* Bloco de exercícios de um tópico, com seu resultado. */
-const blocoTeste = (n, k, intro) => `<div data-bloco="${k}">${intro}<div class="ultimo">${ultimo(n, k)}</div>${listaDe(n, k).map(htmlQuestao).join("")}${listaDe(n, k).length ? `<div class="navq"><button type="button" class="pri1" data-finalizar="${k}">Finalizar teste</button><button type="button" data-refazer="${k}">Limpar e refazer</button></div>` : ""}<div class="resultado" role="status"></div></div>`;
+/* Os exercícios do tópico em uma lista só. Cada questão traz a etiqueta "Da banca" ou "Criada". */
+const blocoTeste = n => `<div id="teste">${n.aviso ? `<p class="obs">${esc(n.aviso)}</p>` : ""}<div class="ultimo">${ultimo(n)}</div>${doTopico(n).map(htmlQuestao).join("")}<div class="navq"><button type="button" class="pri1" id="finalizar">Finalizar teste</button><button type="button" id="refazer">Limpar e refazer</button></div><div class="resultado" role="status"></div></div>`;
+const etiqueta = t => `<span class="et${t.criada ? " cri" : ""}">${t.criada ? "Criada" : "Da banca"}</span>`;
 /* Encaixa cada diagrama logo depois do parágrafo que ele ilustra. */
 function explicacao(n) {
   const pecas = { seq: n.sequencia ? sequencia(n.sequencia) : "", tab: n.tabela ? tabela(n.tabela) : "" };
@@ -264,7 +265,7 @@ const botoesEstado = n => `<div class="estado" role="group" aria-label="Seu prog
 
 const bin = s => s.replace(/(?<![\d.,>])[01]{4,}(?![\d.,]\d)/g, m => `<span class="bin">${m}</span>`);
 function htmlQuestao(t, i) {
-  return `<div class="q" data-q="${i}"><div class="fonte">${t.criada ? "Exercício criado, não caiu em prova" : `${esc(t.origem)}, questão ${t.numero}`}${t.resumida ? ", enunciado resumido" : ""}${t.cega ? ", teste cego" : ""}${t.vizinha ? `, ligada ao ${t.vizinha}` : ""}</div><div class="enun">${bin(t.pergunta)}</div>${t.opcoes.map((o, k) => `<button type="button" class="op" data-op="${k}"><b>${"ABCDE"[k]}</b><span>${bin(esc(o))}</span></button>`).join("")}<div class="res"></div></div>`;
+  return `<div class="q" data-q="${i}"><div class="fonte">${etiqueta(t)} ${t.criada ? "não caiu em prova" : `${esc(t.origem)}, questão ${t.numero}`}${t.resumida ? ", enunciado resumido" : ""}${t.cega ? ", teste cego" : ""}${t.vizinha ? `, ligada ao ${t.vizinha}` : ""}</div><div class="enun">${bin(t.pergunta)}</div>${t.opcoes.map((o, k) => `<button type="button" class="op" data-op="${k}"><b>${"ABCDE"[k]}</b><span>${bin(esc(o))}</span></button>`).join("")}<div class="res"></div></div>`;
 }
 function responder(div, t, k) {
   div.querySelectorAll(".op").forEach((b, i) => { b.disabled = true; if (i === t.resposta) b.classList.add("ok"); else if (i === k) b.classList.add("no"); });
@@ -278,9 +279,9 @@ function responder(div, t, k) {
 let sessao = {}; // respostas do teste que está aberto agora
 const data = d => new Date(d).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
 const acertos = r => r.filter(q => q[2]).length;
-const nomeQ = t => t.criada ? `Exercício criado ${t.numero}, não é de prova` : `${t.origem}, questão ${t.numero}`;
-/* Exercícios de banca: as questões da FAPEC e parecidas. Sem elas, as reais de outras bancas. Os criados ficam em lista própria. */
-const deBanca = n => n.teste?.length ? n.teste : n.reforco || [], listaDe = (n, k) => k === "criados" ? n.criados || [] : deBanca(n), todasDe = n => [...deBanca(n), ...doReforco(n), ...(n.criados || [])];
+const nomeQ = t => t.criada ? `Questão criada ${t.numero}` : `${t.origem}, questão ${t.numero}`;
+/* deBanca: as questões da FAPEC e parecidas ou, sem elas, as reais de outras bancas. doTopico: essas e as criadas. */
+const deBanca = n => n.teste?.length ? n.teste : n.reforco || [], doTopico = n => [...deBanca(n), ...(n.criados || [])], todasDe = n => [...doTopico(n), ...doReforco(n)];
 const doReforco = n => { const v = new Set(deBanca(n).map(t => t.id)); return [...(n.reforco || []), ...(n.reforcoDe || []).map(([o, k]) => { const t = questoes[idQ(o, k)]; if (!t) console.error("reforço não encontrado", o, k); return t; }).filter(Boolean)].filter(t => !v.has(t.id)); };
 /* Lista: primeiro as questões que ainda não foram respondidas, depois as erradas. */
 function montarReforco(n) {
@@ -292,18 +293,18 @@ function botoesReforco(n) {
   return (fila.length ? `<button type="button" class="pri1" data-reforco="${n.id}">Lista de reforço, ${plural(fila.length)}</button>` : "");
 }
 const textoReforco = n => { const { novas, erradas } = montarReforco(n); const e = erradas.length ? `${plural(erradas.length)} que você errou, para refazer` : ""; return novas.length ? `A lista tem ${plural(novas.length)} de prova que você ainda não fez${e ? ` e ${e}` : ""}.` : `Você já fez os exercícios novos da lista.${e ? ` A lista tem ${e}.` : ""} ${(n.criados || []).some(t => !(t.id in dados.respostas)) ? "Você ainda tem exercícios para fazer neste tópico." : "Para uma revisão maior, faça o teste geral do tema."}`; };
-const linhasTeste = r => `<ul class="gab">${r.map(([id, k, ok]) => { const t = questoes[id]; return `<li class="${ok ? "certa" : "errada"}"><b>${ok ? "Certa" : k < 0 ? "Em branco" : "Errada"}</b><span>${esc(t.resumo)}<small>${esc(nomeQ(t))}. ${k < 0 ? "" : `Você marcou ${"ABCDE"[k]}. `}Gabarito: ${"ABCDE"[t.resposta]}.</small></span></li>`; }).join("")}</ul>`;
-function ultimo(n, k) {
-  const x = dados.testes.filter(x => x.n === n.id && (x.tipo === "criados") === (k === "criados")).at(-1); if (!x) return "";
+const linhasTeste = r => `<ul class="gab">${r.map(([id, k, ok]) => { const t = questoes[id]; return `<li class="${ok ? "certa" : "errada"}"><b>${ok ? "Certa" : k < 0 ? "Em branco" : "Errada"}</b><span>${esc(t.resumo)}<small>${etiqueta(t)} ${esc(nomeQ(t))}. ${k < 0 ? "" : `Você marcou ${"ABCDE"[k]}. `}Gabarito: ${"ABCDE"[t.resposta]}.</small></span></li>`; }).join("")}</ul>`;
+function ultimo(n) {
+  const x = dados.testes.filter(x => x.n === n.id).at(-1); if (!x) return "";
   return `<p class="obs">Último resultado: ${acertos(x.r)} de ${x.r.length}, em ${data(x.d)}. <button type="button" class="link" data-relatorio="${n.id}">Ver relatório</button></p>`;
 }
 function guardarTeste(n, tipo, r) { dados.testes.push({ d: new Date().toISOString(), n: n.id, tipo, r }); dados.testes = dados.testes.slice(-300); salvar(); }
-function finalizar(k) {
-  const bloco = $(`[data-bloco="${k}"]`), r = listaDe(atual, k).map(t => [t.id, ...(sessao[t.id] || [-1, false])]), feitas = r.filter(q => q[1] >= 0).length;
+function finalizar() {
+  const bloco = $("#teste"), r = doTopico(atual).map(t => [t.id, ...(sessao[t.id] || [-1, false])]), feitas = r.filter(q => q[1] >= 0).length;
   if (!feitas) { avisar("Responda pelo menos uma questão antes de finalizar."); return; }
-  guardarTeste(atual, k === "criados" ? k : "teste", r); bloco.querySelector(".ultimo").innerHTML = ultimo(atual, k);
-  bloco.querySelectorAll(".q .op").forEach(b => b.disabled = true); bloco.querySelector("[data-finalizar]").disabled = true;
-  const caixa = bloco.querySelector(".resultado"); caixa.innerHTML = `<h3>Você acertou ${acertos(r)} de ${r.length}</h3><p>Salvo em Resultados.</p>${linhasTeste(r)}${acertos(r) < r.length || montarReforco(atual).novas.length ? `<p>${textoReforco(atual)}</p>` : ""}<div class="navq">${estudado(atual) ? "" : `<button type="button" id="marcarFeito">Marcar como já estudado</button>`}${botoesReforco(atual)}</div>`;
+  guardarTeste(atual, "teste", r); bloco.querySelector(".ultimo").innerHTML = ultimo(atual);
+  bloco.querySelectorAll(".q .op").forEach(b => b.disabled = true); $("#finalizar").disabled = true;
+  const caixa = bloco.querySelector(".resultado"); caixa.innerHTML = `<h3>Você acertou ${acertos(r)} de ${r.length}</h3><p>${divisao(r)}. Salvo em Resultados.</p>${linhasTeste(r)}${acertos(r) < r.length || montarReforco(atual).novas.length ? `<p>${textoReforco(atual)}</p>` : ""}<div class="navq">${estudado(atual) ? "" : `<button type="button" id="marcarFeito">Marcar como já estudado</button>`}${botoesReforco(atual)}</div>`;
   surgir(caixa); caixa.scrollIntoView({ block: "start", behavior: semMov.matches ? "auto" : "smooth" });
 }
 /* Situação atual de cada tópico: vale a última resposta de cada questão. */
@@ -311,26 +312,29 @@ function resumoTopicos() {
   return folhas(raiz).map(n => { const ts = questoesDe(n).filter(t => t.id in dados.respostas); return { n, ts, ok: ts.filter(t => dados.respostas[t.id]).length }; }).filter(x => x.ts.length).sort((a, b) => a.ok / a.ts.length - b.ok / b.ts.length || b.ts.length - a.ts.length);
 }
 /* "De banca: 3 de 4. Criados: 1 de 2." */
-const separado = ts => [["De banca", ts.filter(t => !t.criada)], ["Criados", ts.filter(t => t.criada)]].filter(x => x[1].length).map(([r, l]) => `${r}: ${l.filter(t => dados.respostas[t.id]).length} de ${l.length}`).join(". ");
-const NOME_TESTE = { reforco: "reforço", criados: "exercícios criados", teste: "exercícios de banca", geral: "teste geral" };
+const separado = ts => [["Da banca", ts.filter(t => !t.criada)], ["Criadas", ts.filter(t => t.criada)]].filter(x => x[1].length).map(([r, l]) => `${r}: ${l.filter(t => dados.respostas[t.id]).length} de ${l.length}`).join(". ");
+/* A mesma divisão para um teste salvo: r é a lista [id, opção, acertou]. */
+const divisao = r => [["Da banca", r.filter(q => !questoes[q[0]].criada)], ["Criadas", r.filter(q => questoes[q[0]].criada)]].filter(x => x[1].length).map(([nome, l]) => `${nome}: ${acertos(l)} de ${l.length}`).join(". ");
+const corpoTeste = r => `<p class="obs">${divisao(r)}</p>${linhasTeste(r)}`;
+const NOME_TESTE = { reforco: "reforço", criados: "exercícios criados", teste: "exercícios", geral: "teste geral" };
 function mostrarResultados(id) {
   fecharBateria(); modoRevisao = true; fila = []; abrirPainel(); leitor.trocou(null);
   const c = $("#conteudo"), sair = `<button type="button" id="sairRev">Voltar</button>`; $("#abrirTudo").hidden = true; c.style.setProperty("--cor", "#5a4b85");
   if (id) {
     const n = porId[id], hist = dados.testes.filter(x => x.n === id).reverse(), errou = todasDe(n).filter(t => dados.respostas[t.id] === false);
     c.innerHTML = `<h1>${esc(n.nome)}</h1><p class="meta">Relatório deste tópico</p>${errou.length ? `<h2>Para reforçar</h2><ul class="gab">${errou.map(t => `<li class="errada"><b>Errada</b><span>${esc(t.resumo)}<small>${esc(nomeQ(t))}</small></span></li>`).join("")}</ul>` : `<p class="frase">Nenhum erro pendente neste tópico.</p>`}<p>${textoReforco(n)}</p><div class="navq">${botoesReforco(n)}</div>
-    <h2>Testes feitos</h2>${hist.length ? hist.map((x, i) => secao(`${data(x.d)}, ${NOME_TESTE[x.tipo]}`, linhasTeste(x.r), i === 0, `${acertos(x.r)} de ${x.r.length}`)).join("") : "<p>Nenhum teste finalizado ainda.</p>"}<div class="navq"><button type="button" id="verResultados">Todos os resultados</button><button type="button" data-ir="${n.id}">Ir para a explicação</button></div>`;
+    <h2>Testes feitos</h2>${hist.length ? hist.map((x, i) => secao(`${data(x.d)}, ${NOME_TESTE[x.tipo]}`, corpoTeste(x.r), i === 0, `${acertos(x.r)} de ${x.r.length}`)).join("") : "<p>Nenhum teste finalizado ainda.</p>"}<div class="navq"><button type="button" id="verResultados">Todos os resultados</button><button type="button" data-ir="${n.id}">Ir para a explicação</button></div>`;
   } else {
     const l = resumoTopicos(), tot = l.reduce((s, x) => s + x.ts.length, 0), ok = l.reduce((s, x) => s + x.ok, 0), baterias = dados.testes.filter(x => x.tipo === "bateria" || x.tipo === "geral").reverse();
     c.innerHTML = `<h1>Meus resultados</h1>${!l.length ? `<p>Você ainda não respondeu nenhuma questão. Abra um tópico e faça os exercícios.</p><div class="navq">${sair}</div>` : `<p class="frase">${ok} certas de ${tot} respondidas, ${Math.round(ok / tot * 100)}%.</p><p class="meta">${separado(l.flatMap(x => x.ts))}. Vale a última resposta de cada questão. Os tópicos com mais erros vêm primeiro.</p>
     <ul class="lista placar">${l.map(({ n, ts, ok }) => `<li><button type="button" data-relatorio="${n.id}"><b>${esc(n.nome)}</b><em>${ok} de ${ts.length}</em><small>${ok === ts.length ? "Sem erros pendentes" : `${plural(ts.length - ok)} para reforçar`}. ${separado(ts)}</small><i class="barra"><i style="width:${ok / ts.length * 100}%"></i></i></button></li>`).join("")}</ul>
-    ${baterias.length ? `<h2>Baterias e testes gerais</h2>${baterias.map(x => secao(data(x.d) + (x.tipo === "geral" ? `, teste geral de ${esc(porId[x.n].nomeCurto)}` : ", bateria"), linhasTeste(x.r), false, `${acertos(x.r)} de ${x.r.length}`)).join("")}` : ""}<div class="navq"><button type="button" class="pri1" id="copiarRelatorio">Copiar relatório</button>${sair}</div>`}`;
+    ${baterias.length ? `<h2>Baterias e testes gerais</h2>${baterias.map(x => secao(data(x.d) + (x.tipo === "geral" ? `, teste geral de ${esc(porId[x.n].nomeCurto)}` : ", bateria"), corpoTeste(x.r), false, `${acertos(x.r)} de ${x.r.length}`)).join("")}` : ""}<div class="navq"><button type="button" class="pri1" id="copiarRelatorio">Copiar relatório</button>${sair}</div>`}`;
   }
   surgir(c);
 }
 const copiarTexto = (t, msg) => leitor.copiarTexto(t).then(ok => avisar(ok ? msg : "Não consegui copiar. Verifique a permissão do navegador."));
 function relatorioTexto() {
-  return "Meus resultados no mapa mental, " + data(new Date()) + `\n\nProgresso: ${Math.round(progresso(raiz) * 100)}% do conteúdo\nJá estudei:\n` + (folhas(raiz).filter(estudado).map(f => `- ${f.nome} (${f.id})${dados.quando[f.id] ? ", " + data(dados.quando[f.id]) : ""}${estado(f) === "sei" ? ", já domino" : ""}`).join("\n") || "nada marcado") + "\n\nQuestões:\n" + resumoTopicos().map(({ n, ts, ok }) => `${n.nome} (${n.id}): ${ok} de ${ts.length} (${separado(ts)})` + ts.filter(t => !dados.respostas[t.id]).map(t => `\n  - Errei: ${nomeQ(t)}, ${t.resumo}`).join("")).join("\n") + "\n\nTestes feitos:\n" + (dados.testes.map(x => `${data(x.d)}, ${x.tipo === "bateria" ? "Bateria" : porId[x.n].nomeCurto + ", " + NOME_TESTE[x.tipo]}: ${acertos(x.r)} de ${x.r.length}`).join("\n") || "nenhum finalizado");
+  return "Meus resultados no mapa mental, " + data(new Date()) + `\n\nProgresso: ${Math.round(progresso(raiz) * 100)}% do conteúdo\nJá estudei:\n` + (folhas(raiz).filter(estudado).map(f => `- ${f.nome} (${f.id})${dados.quando[f.id] ? ", " + data(dados.quando[f.id]) : ""}${estado(f) === "sei" ? ", já domino" : ""}`).join("\n") || "nada marcado") + "\n\nQuestões:\n" + resumoTopicos().map(({ n, ts, ok }) => `${n.nome} (${n.id}): ${ok} de ${ts.length} (${separado(ts)})` + ts.filter(t => !dados.respostas[t.id]).map(t => `\n  - Errei: ${nomeQ(t)}, ${t.resumo}`).join("")).join("\n") + "\n\nTestes feitos:\n" + (dados.testes.map(x => `${data(x.d)}, ${x.tipo === "bateria" ? "Bateria" : porId[x.n].nomeCurto + ", " + NOME_TESTE[x.tipo]}: ${acertos(x.r)} de ${x.r.length} (${divisao(x.r)})`).join("\n") || "nenhum finalizado");
 }
 const leitor = window.criarLeitor({ avisar });
 const ligacao = window.criarLigacao({ avisar, chave: CHAVE, ler: () => dados, resumo: () => relatorioTexto(),
@@ -361,13 +365,13 @@ function desenharPainel() {
     <h2>O que o edital pede</h2><p>${esc(n.edital)}</p>${n.mat.id === "leg" ? "<p>Confira a versão atual da norma antes de estudar.</p>" : ""}
     <h2>Como já caiu</h2>${n.q ? `<table><thead><tr><th>Prova</th><th>Questões</th></tr></thead><tbody>${listaCaiu(n.caiu)}</tbody></table>` : "<p>Não apareceu nas 5 provas da FAPEC analisadas, mas está no edital e pode cair.</p>"}${comum(n)}`;
   } else {
-    const fap = (n.jaCaiu || []).filter(t => t.fapec), out = (n.jaCaiu || []).filter(t => !t.fapec);
+    const fap = (n.jaCaiu || []).filter(t => t.fapec), out = (n.jaCaiu || []).filter(t => !t.fapec), mais = doReforco(n).length;
     const li = t => `<li>${esc(t.origem)}, questão ${t.numero}: ${esc(t.resumo)}${t.vizinha ? ` (ligada ao ${t.vizinha})` : ""}</li>`;
     h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${plural(n.q)} da FAPEC</p>${botoesEstado(n)}
     <p class="frase">${esc(n.frase)}</p>${n.video ? `<figure class="video"><video controls preload="metadata" playsinline poster="${n.video.capa}" src="${n.video.arquivo}"></video><figcaption>Vídeo da explicação, ${n.video.tempo}</figcaption></figure>` : ""}${secao("Explicação", explicacao(n), true)}
     ${secao("Exemplo", n.exemplo)}${secao("O que decorar", `<ul>${n.decorar.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}${secao("Pegadinhas", `<ul>${n.pegadinhas.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}
     ${secao("Como já caiu", (fap.length ? `<p><b>FAPEC</b></p><ul>${fap.map(li).join("")}</ul>` : "<p>Não apareceu nas 5 provas da FAPEC analisadas.</p>") + (out.length ? `<p><b>Outras bancas</b></p><ul>${out.map(li).join("")}</ul>` : ""))}
-    ${n.criados ? secao("Exercícios", blocoTeste(n, "criados", "<p>Feitos com ajuda de IA no estilo das bancas, para fixar a explicação. Não caíram em prova.</p>"), false, plural(n.criados.length)) : ""}
+    ${secao("Exercícios", blocoTeste(n), false, `${plural(doTopico(n).length)}${mais ? `, mais ${mais} no reforço` : ""}`)}
     ${comum(n)}<p class="rodape">A explicação, o exemplo, as dicas e os exercícios criados foram escritos para este mapa, não são texto do edital.</p>`;
   }
   sessao = {}; c.innerHTML = h; if ($("[data-geral]")) contarGeral(n); $("#painel").scrollTop = 0; rotuloSecoes(); leitor.trocou(n); surgir(c);
@@ -378,7 +382,7 @@ let fila = [], iq = 0, placar = 0, reforcoDe = null, geralDe = null, feitas = []
 function iniciarReforco(n) { modoRevisao = true; reforcoDe = n; geralDe = null; fila = montarReforco(n).fila.map(t => ({ t, f: n })); iq = placar = 0; feitas = []; abrirPainel(); mostrarRevisao(); }
 const misturar = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 /* Bateria: sorteia por igual entre os tópicos. Em cada um, primeiro as não respondidas, depois as erradas, por fim as certas. */
-function iniciarBateria(topicos, quantas, questoes = daBateria, geral = null) {
+function iniciarBateria(topicos, quantas, questoes = questoesDe, geral = null) {
   const vistas = new Set(), nota = t => !(t.id in dados.respostas) ? 0 : dados.respostas[t.id] ? 2 : 1;
   const pilhas = misturar(topicos.map(f => ({ f, l: misturar(questoes(f)).sort((a, b) => nota(a) - nota(b)) })));
   modoRevisao = true; reforcoDe = null; geralDe = geral; feitas = []; iq = placar = 0; fila = [];
@@ -391,11 +395,10 @@ function iniciarBateria(topicos, quantas, questoes = daBateria, geral = null) {
 /* Fecha a bateria: guarda o que foi respondido, mesmo que ela pare no meio. */
 function fecharBateria() { if (!reforcoDe && feitas.length) guardarTeste(geralDe || raiz, geralDe ? "geral" : "bateria", feitas); feitas = []; }
 /* Teste geral: revisão de um tema inteiro. Pega a mesma quantidade de cada tópico, para nenhum ficar de fora. */
-let porTopico = 1, tipoGeral = "todos";
-const doGeral = f => questoesDe(f).filter(t => tipoGeral === "todos" || !!t.criada === (tipoGeral === "criados"));
+let porTopico = 1;
 function filaGeral(n) {
   const vistas = new Set(), nota = t => !(t.id in dados.respostas) ? 0 : dados.respostas[t.id] ? 2 : 1;
-  return folhas(n).map(f => { const l = misturar(doGeral(f)).sort((a, b) => nota(a) - nota(b)).filter(t => !vistas.has(t.id)).slice(0, porTopico); l.forEach(t => vistas.add(t.id)); return { f, l }; }).filter(x => x.l.length);
+  return folhas(n).map(f => { const l = misturar(questoesDe(f)).sort((a, b) => nota(a) - nota(b)).filter(t => !vistas.has(t.id)).slice(0, porTopico); l.forEach(t => vistas.add(t.id)); return { f, l }; }).filter(x => x.l.length);
 }
 function iniciarGeral(n) { const g = new Map(filaGeral(n).map(x => [x.f, x.l])); iniciarBateria([...g.keys()], 999, f => g.get(f), n); }
 /* Acertos por tópico, dos piores para os melhores. */
@@ -404,18 +407,16 @@ const placarTopicos = l => `<ul class="lista placar">${l.map(([f, [ok, q]]) => `
 function contarGeral(n) {
   const l = filaGeral(n), q = l.reduce((s, x) => s + x.l.length, 0), fora = folhas(n).length - l.length, b = $("[data-geral]");
   b.textContent = q ? `Começar, ${plural(q)}` : "Sem questões"; b.disabled = !q;
-  $("#notaGeral").textContent = fora ? `${fora === 1 ? "1 tópico não tem" : `${fora} tópicos não têm`} questão desse tipo e fica${fora === 1 ? "" : "m"} de fora.` : "Todos os tópicos do tema entram.";
+  $("#notaGeral").textContent = fora ? `${fora === 1 ? "1 tópico não tem" : `${fora} tópicos não têm`} questão e fica${fora === 1 ? "" : "m"} de fora.` : "Todos os tópicos do tema entram.";
 }
 function blocoGeral(n) {
   const op = (v, l) => l.map(([k, r]) => `<option value="${k}"${k == v ? " selected" : ""}>${r}</option>`).join(""), feitos = dados.testes.filter(x => x.tipo === "geral" && x.n === n.id).reverse(), donos = new Map(folhas(n).flatMap(f => questoesDe(f).map(t => [t.id, f])).reverse());
   return `<h2>Teste geral</h2><p>Revisão completa: mistura questões de todos os tópicos deste tema.</p><div class="navq"><select id="porTopico" aria-label="Tamanho do teste">${op(porTopico, [[1, "1 por tópico"], [2, "2 por tópico"], [3, "3 por tópico"], [999, "Todas"]])}</select><button type="button" class="pri1" data-geral="${n.id}"></button></div><p class="obs" id="notaGeral"></p>
-    ${feitos.map((x, i) => secao(`Teste de ${data(x.d)}`, placarTopicos(porTopicoDe(x.r.filter(q => donos.has(q[0])).map(q => [donos.get(q[0]), q[2]]))) + linhasTeste(x.r), false, `${acertos(x.r)} de ${x.r.length}`)).join("")}`;
+    ${feitos.map((x, i) => secao(`Teste de ${data(x.d)}`, placarTopicos(porTopicoDe(x.r.filter(q => donos.has(q[0])).map(q => [donos.get(q[0]), q[2]]))) + corpoTeste(x.r), false, `${acertos(x.r)} de ${x.r.length}`)).join("")}`;
 }
 
 /* ---------- meus estudos ---------- */
 const estudado = n => estado(n) !== "novo", questoesDe = n => [...(n.teste || []), ...(n.reforco || []), ...(n.criados || [])];
-let tipoBateria = "todos";
-const daBateria = n => questoesDe(n).filter(t => tipoBateria === "todos" || !!t.criada === (tipoBateria === "criados"));
 function marcarEstado(n, v) { if (v === "novo") { delete dados.estado[n.id]; delete dados.quando[n.id]; } else { dados.estado[n.id] = v; if (!dados.quando[n.id]) dados.quando[n.id] = new Date().toISOString(); } }
 const contaTemas = l => l.filter(t => folhas(t).every(estudado)).length;
 let foraDaBateria = new Set(), tamanho = 10;
@@ -438,19 +439,19 @@ function mostrarEstudos(manter) {
   if ($("#tamanho")) { $("#tamanho").value = tamanho; contarBateria(); }
   if (manter) { $("#painel").scrollTop = topo; if (foco) c.querySelector(`[data-marca="${foco}"]`)?.focus({ preventScroll: true }); } else surgir(c);
 }
-const escolhidos = () => folhas(raiz).filter(f => estudado(f) && daBateria(f).length && !foraDaBateria.has(f.id));
-function contarBateria() { const q = Math.min(tamanho, new Set(escolhidos().flatMap(daBateria).map(t => t.id)).size), b = $("#comecarBateria"); b.textContent = q ? `Começar, ${plural(q)}` : "Escolha um tópico"; b.disabled = !q; }
+const escolhidos = () => folhas(raiz).filter(f => estudado(f) && questoesDe(f).length && !foraDaBateria.has(f.id));
+function contarBateria() { const q = Math.min(tamanho, new Set(escolhidos().flatMap(questoesDe).map(t => t.id)).size), b = $("#comecarBateria"); b.textContent = q ? `Começar, ${plural(q)}` : "Escolha um tópico"; b.disabled = !q; }
 function mostrarRevisao() {
   leitor.trocou(null);
   const c = $("#conteudo"); $("#painel").scrollTop = 0; $("#abrirTudo").hidden = true; c.style.setProperty("--cor", "#5a4b85");
   const sair = `<button type="button" id="sairRev">${reforcoDe ? "Sair da lista" : geralDe ? "Parar o teste" : "Parar a bateria"}</button>`;
   if (reforcoDe && iq >= fila.length) {
     const n = reforcoDe; guardarTeste(n, "reforco", feitas);
-    c.innerHTML = `<h1>Reforço concluído</h1><p class="frase">Você acertou ${placar} de ${fila.length}.</p>${linhasTeste(feitas)}<p>${textoReforco(n)}</p><div class="navq">${botoesReforco(n)}<button type="button" data-relatorio="${n.id}">Ver relatório</button>${sair}</div>`; surgir(c); return;
+    c.innerHTML = `<h1>Reforço concluído</h1><p class="frase">Você acertou ${placar} de ${fila.length}.</p>${corpoTeste(feitas)}<p>${textoReforco(n)}</p><div class="navq">${botoesReforco(n)}<button type="button" data-relatorio="${n.id}">Ver relatório</button>${sair}</div>`; surgir(c); return;
   }
   if (iq >= fila.length) {
     const r = feitas, por = porTopicoDe(fila.map(({ f }, i) => [f, r[i][2]])); fecharBateria();
-    c.innerHTML = `<h1>${geralDe ? "Teste geral concluído" : "Bateria concluída"}</h1>${geralDe ? `<p class="meta">${esc(geralDe.nome)}</p>` : ""}<p class="frase">Você acertou ${placar} de ${r.length}, ${Math.round(placar / r.length * 100)}%.</p><h2>Por tópico</h2>${placarTopicos(por)}<h2>Questões</h2>${linhasTeste(r)}<div class="navq">${geralDe ? `<button type="button" class="pri1" data-geral="${geralDe.id}">Outro teste geral</button>` : `<button type="button" class="pri1" id="irEstudos">Nova bateria</button>`}<button type="button" id="sairRev">Sair</button></div>`; surgir(c); return;
+    c.innerHTML = `<h1>${geralDe ? "Teste geral concluído" : "Bateria concluída"}</h1>${geralDe ? `<p class="meta">${esc(geralDe.nome)}</p>` : ""}<p class="frase">Você acertou ${placar} de ${r.length}, ${Math.round(placar / r.length * 100)}%.</p><h2>Por tópico</h2>${placarTopicos(por)}<h2>Questões</h2>${corpoTeste(r)}<div class="navq">${geralDe ? `<button type="button" class="pri1" data-geral="${geralDe.id}">Outro teste geral</button>` : `<button type="button" class="pri1" id="irEstudos">Nova bateria</button>`}<button type="button" id="sairRev">Sair</button></div>`; surgir(c); return;
   }
   const { t, f } = fila[iq];
   c.innerHTML = `<h1>${reforcoDe ? "Lista de reforço" : geralDe ? `Teste geral, ${esc(geralDe.nomeCurto)}` : "Bateria de exercícios"}</h1><p class="meta">Questão ${iq + 1} de ${fila.length}, tópico ${esc(f.nomeCurto)}. Acertos: ${placar}${reforcoDe ? (t.id in dados.respostas ? ". Você errou esta antes" : ". Questão nova") : ""}</p>${htmlQuestao(t, 0)}<div class="navq">${sair}</div>`; surgir(c);
@@ -472,16 +473,16 @@ document.addEventListener("click", e => {
     desenharMapa(false); return;
   }
   if (alvo.dataset.op != null) {
-    const div = alvo.closest(".q"), k = div.closest("[data-bloco]")?.dataset.bloco, t = modoRevisao ? fila[iq].t : listaDe(atual, k)[+div.dataset.q];
+    const div = alvo.closest(".q"), t = modoRevisao ? fila[iq].t : doTopico(atual)[+div.dataset.q];
     const certo = responder(div, t, +alvo.dataset.op);
-    if (!modoRevisao && listaDe(atual, k).every(t => sessao[t.id])) finalizar(k);
+    if (!modoRevisao && doTopico(atual).every(t => sessao[t.id])) finalizar();
     if (modoRevisao) $("#conteudo .navq").insertAdjacentHTML("afterbegin", certo ? `<button type="button" class="pri1" data-rev="1">Acertei</button><button type="button" data-rev="0">Chutei, contar como erro</button>` : `<button type="button" class="pri1" data-rev="0">Entendi, próxima</button>`);
     return;
   }
-  if (alvo.dataset.finalizar) { finalizar(alvo.dataset.finalizar); return; }
-  if (alvo.dataset.refazer) {
-    const k = alvo.dataset.refazer, bloco = alvo.closest("[data-bloco]"), l = listaDe(atual, k); l.forEach(t => delete sessao[t.id]);
-    bloco.querySelector(".resultado").innerHTML = ""; bloco.querySelector("[data-finalizar]").disabled = false; bloco.querySelectorAll(".q").forEach((d, i) => d.outerHTML = htmlQuestao(l[i], i)); bloco.querySelector(".q").scrollIntoView({ block: "center" }); return;
+  if (alvo.id === "finalizar") { finalizar(); return; }
+  if (alvo.id === "refazer") {
+    const bloco = $("#teste"), l = doTopico(atual); sessao = {};
+    bloco.querySelector(".resultado").innerHTML = ""; $("#finalizar").disabled = false; bloco.querySelectorAll(".q").forEach((d, i) => d.outerHTML = htmlQuestao(l[i], i)); bloco.querySelector(".q").scrollIntoView({ block: "center" }); return;
   }
   if (alvo.dataset.rev) { const v = alvo.dataset.rev === "1"; if (v) placar++; const q = fila[iq].t; feitas.push([q.id, sessao[q.id][0], v]); dados.respostas[q.id] = v; salvar(); iq++; mostrarRevisao(); return; }
   if (alvo.dataset.f) { filtro = alvo.dataset.f; marcarFiltro(); desenharMapa(true); return; }
@@ -522,8 +523,7 @@ $("#arquivo").onchange = async e => {
 };
 $("#conteudo").addEventListener("toggle", rotuloSecoes, true);
 $("#conteudo").addEventListener("change", e => {
-  if (e.target.id === "porTopico" || e.target.id === "tipoGeral") { if (e.target.id === "porTopico") porTopico = +e.target.value; else tipoGeral = e.target.value; contarGeral(atual); return; }
-  if (e.target.id === "tipoBateria") { tipoBateria = e.target.value; contarBateria(); return; }
+  if (e.target.id === "porTopico") { porTopico = +e.target.value; contarGeral(atual); return; }
   if (e.target.id === "tamanho") { tamanho = +e.target.value; contarBateria(); return; }
   if (!e.target.dataset.marca) return;
   const sim = e.target.checked; folhas(porId[e.target.dataset.marca]).forEach(f => { if (sim !== estudado(f)) marcarEstado(f, sim ? "revendo" : "novo"); });

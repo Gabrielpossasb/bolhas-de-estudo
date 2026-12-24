@@ -361,3 +361,4 @@ button,summary,a{transition:background-color .25s ease,color .25s ease,border-co
 }
 @media (prefers-reduced-motion:reduce){*,::before,::after,::details-content,::view-transition-group(*){animation:none!important;transition:none!important}}
 .enun .cod{background:var(--card);border-radius:8px;padding:10px 12px;margin:8px 0}
+.et{display:inline-block;background:var(--card);color:var(--texto);border-radius:5px;padding:1px 8px;margin-right:4px;font-size:13px}.et.cri{background:#5a4b85;color:#fff}

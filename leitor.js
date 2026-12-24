@@ -132,7 +132,7 @@ window.criarLeitor = ({ avisar }) => {
       n.sequencia && "SEQUÊNCIA: " + n.sequencia.titulo + "\n" + n.sequencia.msgs.map(([a, b, t], i) => `${i + 1}. ${n.sequencia.atores[a]} para ${n.sequencia.atores[b]}: ${t}`).join("\n"),
       figs.length && "DIAGRAMAS (texto de cada um)\n" + figs.join("\n"),
       "EXEMPLO\n" + pars(n.exemplo), "O QUE DECORAR\n" + itens(n.decorar), "PEGADINHAS\n" + itens(n.pegadinhas),
-      ...[["EXERCÍCIOS DE BANCA", n.teste.length ? n.teste : n.reforco || []], ["EXERCÍCIOS CRIADOS, não caíram em prova", n.criados || []]].map(([r, qs]) => qs.length && r + " (só mostre o gabarito depois que eu responder)\n" + qs.map(t => `${t.criada ? "Exercício criado " + t.numero : `${t.origem}, questão ${t.numero}`}\n${textoDe(html(t.pergunta))}\n${t.opcoes.map((o, i) => "ABCDE"[i] + ") " + o).join("\n")}\nGabarito${t.criada ? "" : " oficial"}: ${"ABCDE"[t.resposta]}. ${t.porque}`).join("\n\n"))
+      ...[["QUESTÕES DA BANCA", n.teste.length ? n.teste : n.reforco || []], ["QUESTÕES CRIADAS, não caíram em prova", n.criados || []]].map(([r, qs]) => qs.length && r + " (só mostre o gabarito depois que eu responder)\n" + qs.map(t => `${t.criada ? "Questão criada " + t.numero : `${t.origem}, questão ${t.numero}`}\n${textoDe(html(t.pergunta))}\n${t.opcoes.map((o, i) => "ABCDE"[i] + ") " + o).join("\n")}\nGabarito${t.criada ? "" : " oficial"}: ${"ABCDE"[t.resposta]}. ${t.porque}`).join("\n\n"))
     ].filter(Boolean).join("\n\n");
   }
   async function copiarTexto(t) {
