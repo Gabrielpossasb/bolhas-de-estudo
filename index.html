@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolhas de Estudo, concurso de Técnico em TI</title>
+<meta name="description" content="Mapa mental interativo para estudar para o concurso de Técnico em TI: explicações com diagramas, exercícios e acompanhamento de progresso.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <div class="linha1">
+    <button id="voltar" type="button">‹ Voltar</button>
+    <nav id="trilha" aria-label="Onde você está"></nav>
+    <button id="abrirPainel" type="button">Ver resumo</button>
+  </div>
+  <div class="linha2">
+    <div class="busca">
+      <input id="busca" type="search" placeholder="Buscar: porta 443, MX, DORA..." aria-label="Buscar tópico" autocomplete="off">
+      <div id="resultados" hidden></div>
+    </div>
+    <div id="filtros" role="group" aria-label="Filtros">
+      <button type="button" data-f="tudo">Tudo</button>
+      <button type="button" data-f="importantes">Mais importantes</button>
+      <button type="button" data-f="falta">Falta estudar</button>
+    </div>
+    <button id="estudosBt" type="button">Estudos</button>
+    <button id="resultadosBt" type="button">Resultados</button>
+  </div>
+</header>
+<main>
+  <section id="mapa" aria-label="Mapa de tópicos"><div id="palco"></div></section>
+  <div id="divisor" role="separator" aria-orientation="vertical" aria-label="Ajustar o tamanho do mapa e do conteúdo" tabindex="0" title="Arraste para ajustar. Dois cliques voltam ao padrão."></div>
+  <aside id="painel" aria-label="Conteúdo"><div id="barra"><button id="expandir" type="button" aria-pressed="false">⤢ Expandir</button><button id="abrirTudo" type="button" title="Abrir ou fechar todas as seções">Abrir tudo</button><button id="ouvir" type="button">▶ Ouvir</button><button id="copiar" type="button" title="Copia o texto deste tópico para você colar em um chat do Claude">Copiar<span class="so-pc"> para o Claude</span></button><button id="fechar" type="button" aria-label="Fechar painel">✕ Fechar</button></div><div id="conteudo"></div>
+  <div id="leitor" role="group" aria-label="Leitura em voz alta" hidden>
+    <button id="lerAntes" type="button" aria-label="Voltar um parágrafo" title="Voltar um parágrafo">⏮</button>
+    <button id="lerPausa" type="button">Pausar</button>
+    <button id="lerDepois" type="button" aria-label="Avançar um parágrafo" title="Avançar um parágrafo">⏭</button>
+    <select id="lerVel" aria-label="Velocidade"><option value="0.8">0,8x</option><option value="1">1x</option><option value="1.15">1,15x</option><option value="1.3">1,3x</option><option value="1.5">1,5x</option><option value="1.8">1,8x</option></select>
+    <select id="lerVoz" aria-label="Voz"></select>
+    <button id="lerFim" type="button" aria-label="Fechar a leitura" title="Fechar a leitura">✕</button>
+    <p id="lerDica"></p>
+  </div></aside>
+</main>
+<div id="aviso" role="status" hidden></div>
+<input id="arquivo" type="file" accept="application/json,.json" hidden>
+<script src="conteudo/estrutura.js"></script>
+<script src="conteudo/t01.js"></script>
+<script src="conteudo/t02.js"></script>
+<script src="conteudo/t03.js"></script>
+<script src="conteudo/t04.js"></script>
+<script src="conteudo/t05.js"></script>
+<script src="conteudo/t06.js"></script>
+<script src="conteudo/t07.js"></script>
+<script src="conteudo/t08.js"></script>
+<script src="conteudo/t09.js"></script>
+<script src="conteudo/t10.js"></script>
+<script src="conteudo/t11.js"></script>
+<script src="conteudo/t12.js"></script>
+<script src="conteudo/t26.js"></script>
+<script src="conteudo/montar.js"></script>
+<script src="leitor.js"></script>
+<script src="ligacao.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
