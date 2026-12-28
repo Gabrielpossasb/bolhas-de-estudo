@@ -1074,7 +1074,47 @@ window.CONTEUDO = [
       35,
       36
      ]
-    }
+    },
+    "resumo": "Este tema é a base de Raciocínio Lógico: negação, equivalências e argumentos usam tudo daqui. Na FAPEC, a UFMS 2022 trouxe 3 questões: quantificadores, tabela-verdade e valor de proposições compostas. Se o tempo for curto, comece pelo condicional e por montar a tabela.",
+    "cobertura": [
+     [
+      "Proposições e valores lógicos",
+      "t20-prop"
+     ],
+     [
+      "Sentenças abertas",
+      "t20-aberta"
+     ],
+     [
+      "Conectivos lógicos, símbolos e tradução",
+      "t20-simples"
+     ],
+     [
+      "Negação, conjunção e disjunções",
+      "t20-eou"
+     ],
+     [
+      "Condicional",
+      "t20-cond"
+     ],
+     [
+      "Bicondicional",
+      "t20-bic"
+     ],
+     [
+      "Tabelas-verdade",
+      "t20-tabela"
+     ],
+     [
+      "Valor lógico de proposições compostas",
+      "t20-valor"
+     ],
+     [
+      "Tautologia, contradição e contingência",
+      "t20-tauto"
+     ]
+    ],
+    "filhos": "t20"
    },
    {
     "id": "t21",

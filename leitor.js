@@ -20,7 +20,9 @@ window.criarLeitor = ({ avisar }) => {
     .replace(/(?<![\d.,])(\d{1,3})\/(\d{1,3})(?![\d/])/g, "$1 sobre $2")
     .replace(/cm²/g, "centímetros quadrados").replace(/m²/g, "metros quadrados").replace(/cm³/g, "centímetros cúbicos").replace(/m³/g, "metros cúbicos").replace(/²/g, " ao quadrado").replace(/³/g, " ao cubo")
     .replace(/½/g, "um meio").replace(/⅓/g, "um terço").replace(/¼/g, "um quarto").replace(/⅙/g, "um sexto")
-    .replace(/×/g, " vezes ").replace(/÷/g, " dividido por ").replace(/=/g, " igual a ").replace(/→/g, ", depois ")
+    .replace(/×/g, " vezes ").replace(/÷/g, " dividido por ").replace(/=/g, " igual a ")
+    .replace(/~(?=[~(]*[pqrsVFA]\b|\()|¬/g, " não ").replace(/↔/g, " se, e somente se, ").replace(/∧/g, " e ").replace(/∨/g, " ou ").replace(/[⊻⊕]/g, " ou exclusivo ").replace(/∀/g, " para todo ").replace(/∃!/g, " existe um único ").replace(/∃/g, " existe ").replace(/ⁿ/g, " elevado a n ")
+    .replace(/((?:^|[\s(])[pqrsVF]|\))\s*→\s*(?=(?:[~(]|\s|não)*[pqrsVF](?![\wà-ú]))/g, "$1 implica ").replace(/→/g, ", depois ")
     .replace(/(\d) - (?=\d)/g, "$1 menos ").replace(/ \+ /g, " mais ")
     .replace(/(?<![\d.,])(?!10+(?!\d))[01]{4,}(?![\d.,]\d)/g, m => [...m].join(" ")));
   const frases = s => { // pedaços curtos, porque alguns navegadores cortam falas longas
