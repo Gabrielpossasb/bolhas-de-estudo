@@ -166,6 +166,42 @@ window.TOPICOS.t09 = [
      "Oracle, tutorial de Java, construtores",
      "https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html"
     ]
+   },
+   {
+    "resumo": "Contador da classe",
+    "pergunta": "Em Java, depois de criar três objetos com new Aluno(), o valor de Aluno.total é:<pre class=\"cod\">class Aluno {\n  static int total = 0;\n  Aluno() { total++; }\n}</pre>",
+    "opcoes": [
+     "0",
+     "3",
+     "1",
+     "2",
+     "indefinido, porque cada objeto tem o seu"
+    ],
+    "resposta": 1,
+    "porque": "O atributo static é um só, da classe, e não um por objeto. Cada construção soma 1 nele.",
+    "fonte": [
+     "oficial",
+     "Oracle, tutorial de Java, membros estáticos",
+     "https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html"
+    ]
+   },
+   {
+    "resumo": "Classe e objeto",
+    "pergunta": "A classe Carro define placa e cor. O carro de placa ABC1D23, na cor branca, é, em relação a ela:",
+    "opcoes": [
+     "um método",
+     "uma superclasse",
+     "uma interface",
+     "um atributo estático",
+     "um objeto, ou instância"
+    ],
+    "resposta": 4,
+    "porque": "A classe é o modelo e o objeto é um exemplar com valores próprios.",
+    "fonte": [
+     "oficial",
+     "Oracle, tutorial de Java, conceitos de orientação a objetos",
+     "https://docs.oracle.com/javase/tutorial/java/concepts/index.html"
+    ]
    }
   ]
  },
@@ -326,6 +362,60 @@ window.TOPICOS.t09 = [
      "oficial",
      "Oracle, tutorial de Java, super",
      "https://docs.oracle.com/javase/tutorial/java/IandI/super.html"
+    ]
+   },
+   {
+    "resumo": "Qual método executa",
+    "pergunta": "O que o trecho em Java imprime?<pre class=\"cod\">class Animal { void som() { System.out.print(\"...\"); } }\nclass Cao extends Animal {\n  @Override void som() { System.out.print(\"Au\"); }\n}\n// no main:\nAnimal a = new Cao();\na.som();</pre>",
+    "opcoes": [
+     "...",
+     "...Au",
+     "Au",
+     "Au...",
+     "nada, pois ocorre erro de compilação"
+    ],
+    "resposta": 2,
+    "porque": "A variável é do tipo Animal, mas o objeto é um Cao. No polimorfismo, vale o método do objeto real.",
+    "fonte": [
+     "oficial",
+     "Oracle, tutorial de Java, polimorfismo",
+     "https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html"
+    ]
+   },
+   {
+    "resumo": "Saldo protegido",
+    "pergunta": "Uma classe Conta deixa o atributo saldo como private e só permite alterá-lo pelos métodos depositar e sacar, que conferem os valores. Essa prática é o:",
+    "opcoes": [
+     "encapsulamento",
+     "polimorfismo",
+     "acoplamento",
+     "sobrecarga",
+     "herança múltipla"
+    ],
+    "resposta": 0,
+    "porque": "O dado fica protegido e só muda pelas regras da própria classe.",
+    "fonte": [
+     "oficial",
+     "Oracle, tutorial de Java, encapsulamento e acesso",
+     "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html"
+    ]
+   },
+   {
+    "resumo": "Atributo privado da mãe",
+    "pergunta": "Em Java, a classe Pessoa tem o atributo private cpf, e a classe Aluno, em outro arquivo, estende Pessoa. Se um método de Aluno usar this.cpf:",
+    "opcoes": [
+     "o acesso será permitido, por causa da herança",
+     "o valor lido será sempre null",
+     "o atributo passará a ser público",
+     "haverá erro de compilação",
+     "o acesso só funcionará no mesmo pacote"
+    ],
+    "resposta": 3,
+    "porque": "private limita o acesso à própria classe. Para as subclasses, usa-se protected ou um método de acesso.",
+    "fonte": [
+     "oficial",
+     "Oracle, tutorial de Java, encapsulamento e acesso",
+     "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html"
     ]
    }
   ]
@@ -508,6 +598,24 @@ window.TOPICOS.t09 = [
      "oficial",
      "Oracle, tutorial de Java, interfaces",
      "https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html"
+    ]
+   },
+   {
+    "resumo": "Criar objeto de classe abstrata",
+    "pergunta": "Em Java, Forma é uma classe abstrata. O comando Forma f = new Forma(); provoca:",
+    "opcoes": [
+     "a criação de um objeto vazio",
+     "erro de compilação, porque classe abstrata não é instanciada",
+     "a criação de um objeto com métodos nulos",
+     "a conversão de Forma em interface",
+     "um aviso, mas o objeto é criado"
+    ],
+    "resposta": 1,
+    "porque": "É preciso criar uma subclasse concreta, como Circulo, e então usar new Circulo().",
+    "fonte": [
+     "oficial",
+     "Oracle, tutorial de Java, classes abstratas",
+     "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html"
     ]
    }
   ]
@@ -840,6 +948,59 @@ window.TOPICOS.t09 = [
      "GNU, manual do Bash",
      "https://www.gnu.org/software/bash/manual/bash.html"
     ]
+   },
+   {
+    "resumo": "Laço for no Bash",
+    "pergunta": "O que o script imprime, uma saída por linha?<pre class=\"cod\">for i in 1 2 3; do\n  echo $((i * 2))\ndone</pre>",
+    "opcoes": [
+     "1, 2 e 3",
+     "1, 4 e 9",
+     "i * 2, três vezes",
+     "12, 22 e 32",
+     "2, 4 e 6"
+    ],
+    "resposta": 4,
+    "porque": "$(( )) faz a conta com inteiros. A variável i vale 1, depois 2, depois 3.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Testar uma pasta",
+    "pergunta": "Em Bash, a condição que verifica se /backup existe E é um diretório é:",
+    "opcoes": [
+     "[ -f /backup ]",
+     "[ -z /backup ]",
+     "[ -d /backup ]",
+     "[ -x /backup ]",
+     "[ -gt /backup ]"
+    ],
+    "resposta": 2,
+    "porque": "O -d testa diretório. O -f testa arquivo comum, o -z testa texto vazio e o -x testa permissão de execução.",
+    "fonte": [
+     "oficial",
+     "GNU, manual do Bash",
+     "https://www.gnu.org/software/bash/manual/bash.html"
+    ]
+   },
+   {
+    "resumo": "Resultado do comando",
+    "pergunta": "Em Bash, logo após um comando terminar com sucesso, o valor da variável $? é:",
+    "opcoes": [
+     "0",
+     "1",
+     "-1",
+     "true",
+     "o número do processo"
+    ],
+    "resposta": 0,
+    "porque": "$? guarda o código de saída do último comando. Zero é sucesso e qualquer outro valor indica falha.",
+    "fonte": [
+     "oficial",
+     "GNU, manual do Bash",
+     "https://www.gnu.org/software/bash/manual/bash.html"
+    ]
    }
   ]
  },
@@ -1043,6 +1204,42 @@ window.TOPICOS.t09 = [
      "oficial",
      "Microsoft Learn, políticas de execução",
      "https://learn.microsoft.com/pt-br/powershell/module/microsoft.powershell.core/about/about_execution_policies"
+    ]
+   },
+   {
+    "resumo": "Filtrar por valor",
+    "pergunta": "No PowerShell, o comando que mostra só os processos com valor da propriedade CPU maior que 100 é:",
+    "opcoes": [
+     "Get-Process | Where-Object { $_.CPU > 100 }",
+     "Get-Process | Where-Object { $_.CPU -lt 100 }",
+     "Get-Process | Select-Object { CPU >= 100 }",
+     "Get-Process | Where-Object { $_.CPU -gt 100 }",
+     "Get-Process -gt 100"
+    ],
+    "resposta": 3,
+    "porque": "A comparação usa -gt (maior que). O sinal > redireciona a saída para um arquivo.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, operadores de comparação",
+     "https://learn.microsoft.com/pt-br/powershell/module/microsoft.powershell.core/about/about_comparison_operators"
+    ]
+   },
+   {
+    "resumo": "O que passa no pipe",
+    "pergunta": "Uma diferença entre o pipeline do PowerShell e o do Bash é que, no PowerShell, o que passa de um comando para o outro são:",
+    "opcoes": [
+     "apenas textos",
+     "objetos, com propriedades e métodos",
+     "apenas números inteiros",
+     "arquivos temporários obrigatórios",
+     "páginas HTML"
+    ],
+    "resposta": 1,
+    "porque": "Por isso é possível filtrar por uma propriedade sem recortar texto. No Bash, passa um fluxo de texto.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, pipeline",
+     "https://learn.microsoft.com/pt-br/powershell/scripting/learn/ps101/04-pipelines"
     ]
    }
   ]

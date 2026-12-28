@@ -379,6 +379,24 @@ window.TOPICOS.t10 = [
      "PostgreSQL, chaves e restrições",
      "https://www.postgresql.org/docs/current/ddl-constraints.html"
     ]
+   },
+   {
+    "resumo": "Valores da chave estrangeira",
+    "pergunta": "Na tabela servidor, a coluna cod_setor é chave estrangeira para setor, sem outras restrições. Sobre os valores dessa coluna, é correto afirmar que:",
+    "opcoes": [
+     "não podem se repetir",
+     "não podem ser nulos",
+     "precisam ser diferentes de todos os códigos de setor",
+     "precisam ser números em sequência",
+     "podem se repetir e podem ser nulos"
+    ],
+    "resposta": 4,
+    "porque": "Vários servidores podem ser do mesmo setor. Só NOT NULL ou UNIQUE mudariam isso.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, chaves e restrições",
+     "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    ]
    }
   ]
  },
@@ -550,6 +568,24 @@ window.TOPICOS.t10 = [
      "Wikipédia, notação de Chen",
      "https://pt.wikipedia.org/wiki/Modelo_entidade_relacionamento"
     ]
+   },
+   {
+    "resumo": "Chave no relacionamento 1:N",
+    "pergunta": "Um setor tem vários servidores, e cada servidor pertence a um setor. Na passagem para tabelas, a chave estrangeira deve ficar:",
+    "opcoes": [
+     "na tabela setor",
+     "nas duas tabelas",
+     "na tabela servidor",
+     "em uma terceira tabela obrigatória",
+     "em nenhuma tabela"
+    ],
+    "resposta": 2,
+    "porque": "Em 1:N, a chave vai para o lado N. No setor, seriam precisos vários valores em uma só coluna.",
+    "fonte": [
+     "educação",
+     "USP, passagem do modelo ER para tabelas",
+     "https://www.ime.usp.br/~jef/bd03"
+    ]
    }
   ]
  },
@@ -716,6 +752,24 @@ window.TOPICOS.t10 = [
     ],
     "resposta": 3,
     "porque": "É uma dependência transitiva: matricula leva a cod_setor, que leva a nome_setor. A 3FN pede uma tabela SETOR separada.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, normalização",
+     "https://learn.microsoft.com/pt-br/troubleshoot/microsoft-365-apps/access/database-normalization-description"
+    ]
+   },
+   {
+    "resumo": "Dois telefones no campo",
+    "pergunta": "A tabela contato guarda, em uma única coluna, valores como \"9999-1111, 9999-2222\". Essa tabela viola:",
+    "opcoes": [
+     "a primeira forma normal",
+     "apenas a segunda forma normal",
+     "apenas a terceira forma normal",
+     "apenas a forma normal de Boyce-Codd",
+     "nenhuma forma normal"
+    ],
+    "resposta": 0,
+    "porque": "A 1FN exige um valor por campo. A solução é uma tabela de telefones ligada ao contato.",
     "fonte": [
      "oficial",
      "Microsoft Learn, normalização",
@@ -911,6 +965,24 @@ window.TOPICOS.t10 = [
      "PostgreSQL, UPDATE",
      "https://www.postgresql.org/docs/current/sql-update.html"
     ]
+   },
+   {
+    "resumo": "CHAR e VARCHAR",
+    "pergunta": "No PostgreSQL, ao gravar o texto 'TI' em uma coluna CHAR(10) e em outra VARCHAR(10), a diferença é que:",
+    "opcoes": [
+     "a VARCHAR completa com zeros até 10",
+     "a CHAR recusa textos com menos de 10 letras",
+     "a VARCHAR aceita mais de 10 letras",
+     "a CHAR completa com espaços até 10, e a VARCHAR guarda só o texto",
+     "as duas guardam sempre 10 letras diferentes de espaço"
+    ],
+    "resposta": 3,
+    "porque": "O 10 é tamanho fixo na CHAR e limite máximo na VARCHAR.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, tipos de texto",
+     "https://www.postgresql.org/docs/current/datatype-character.html"
+    ]
    }
   ]
  },
@@ -1068,6 +1140,59 @@ window.TOPICOS.t10 = [
      "conta",
      "resultado conferido por cálculo"
     ]
+   },
+   {
+    "resumo": "Segunda letra",
+    "pergunta": "A tabela aluno tem os nomes Carlos, Maria, Ana, Paulo e Bruno. O número de linhas devolvidas é:<pre class=\"cod\">SELECT nome FROM aluno WHERE nome LIKE '_a%';</pre>",
+    "opcoes": [
+     "1",
+     "3",
+     "2",
+     "4",
+     "5"
+    ],
+    "resposta": 1,
+    "porque": "O _ vale exatamente um caractere, então a segunda letra deve ser a: Carlos, Maria e Paulo.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, LIKE",
+     "https://www.postgresql.org/docs/current/functions-matching.html"
+    ]
+   },
+   {
+    "resumo": "Pontas do BETWEEN",
+    "pergunta": "A coluna nota tem os valores 5, 6, 7, 8 e 9. A condição WHERE nota BETWEEN 6 AND 8 seleciona:",
+    "opcoes": [
+     "somente 7",
+     "6 e 7",
+     "7 e 8",
+     "5, 6, 7, 8 e 9",
+     "6, 7 e 8"
+    ],
+    "resposta": 4,
+    "porque": "O BETWEEN inclui as duas pontas. É igual a nota >= 6 AND nota <= 8.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, BETWEEN e NULL",
+     "https://www.postgresql.org/docs/current/functions-comparison.html"
+    ]
+   },
+   {
+    "resumo": "AND antes de OR",
+    "pergunta": "A consulta abaixo devolve:<pre class=\"cod\">SELECT nome FROM pessoa\nWHERE cidade = 'Dourados' OR cidade = 'Corumbá' AND idade &gt; 30;</pre>",
+    "opcoes": [
+     "só os maiores de 30 anos das duas cidades",
+     "todos das duas cidades",
+     "todos de Dourados e, de Corumbá, só os maiores de 30 anos",
+     "todos de Corumbá e, de Dourados, só os maiores de 30 anos",
+     "nenhuma linha, por erro de sintaxe"
+    ],
+    "resposta": 2,
+    "porque": "O AND é avaliado antes do OR. Para filtrar a idade nas duas cidades, é preciso usar parênteses.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -1221,6 +1346,41 @@ window.TOPICOS.t10 = [
      "oficial",
      "PostgreSQL, agregação, WHERE e HAVING",
      "https://www.postgresql.org/docs/current/tutorial-agg.html"
+    ]
+   },
+   {
+    "resumo": "Média com nulo",
+    "pergunta": "A coluna nota tem três linhas, com os valores 8, NULL e 4. O resultado de SELECT AVG(nota) é:",
+    "opcoes": [
+     "6",
+     "3",
+     "4",
+     "12",
+     "NULL"
+    ],
+    "resposta": 0,
+    "porque": "As funções de agregação ignoram o nulo: (8 + 4) / 2 = 6. Dividir por 3 daria 4, que é o erro comum.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, agregação, WHERE e HAVING",
+     "https://www.postgresql.org/docs/current/tutorial-agg.html"
+    ]
+   },
+   {
+    "resumo": "Contar diferentes",
+    "pergunta": "A coluna curso tem cinco linhas: TI, ADM, TI, NULL e ADM. O comando SELECT COUNT(DISTINCT curso) devolve:",
+    "opcoes": [
+     "1",
+     "3",
+     "4",
+     "2",
+     "5"
+    ],
+    "resposta": 3,
+    "porque": "São contados os valores diferentes e não nulos: TI e ADM. O COUNT(*) devolveria 5.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
     ]
    }
   ]
@@ -1403,6 +1563,23 @@ window.TOPICOS.t10 = [
      "PostgreSQL, junções",
      "https://www.postgresql.org/docs/current/queries-table-expressions.html"
     ]
+   },
+   {
+    "resumo": "Linhas do LEFT JOIN",
+    "pergunta": "A tabela cliente tem os códigos 1, 2 e 3. A tabela pedido tem três pedidos: dois do cliente 1 e um do cliente 3. Ligando cliente LEFT JOIN pedido pelo código do cliente, o resultado tem:",
+    "opcoes": [
+     "2 linhas",
+     "4 linhas",
+     "3 linhas",
+     "6 linhas",
+     "9 linhas"
+    ],
+    "resposta": 1,
+    "porque": "O cliente 1 aparece duas vezes, o 3 uma vez e o 2 uma vez, com os campos do pedido nulos. O INNER JOIN daria 3.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -1566,6 +1743,42 @@ window.TOPICOS.t10 = [
      "oficial",
      "PostgreSQL, níveis de isolamento",
      "https://www.postgresql.org/docs/current/transaction-iso.html"
+    ]
+   },
+   {
+    "resumo": "Queda no meio da transferência",
+    "pergunta": "Em uma transferência bancária, o débito foi feito e o sistema caiu antes do crédito e do COMMIT. Ao voltar, o banco desfez o débito. A propriedade que garante isso é a:",
+    "opcoes": [
+     "durabilidade",
+     "disponibilidade",
+     "cardinalidade",
+     "redundância",
+     "atomicidade"
+    ],
+    "resposta": 4,
+    "porque": "A transação é tudo ou nada. A durabilidade só vale depois do COMMIT.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, transações",
+     "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+    ]
+   },
+   {
+    "resumo": "Efeito do ROLLBACK",
+    "pergunta": "O saldo de uma conta é 100. Depois dos comandos abaixo, o saldo é:<pre class=\"cod\">BEGIN;\nUPDATE conta SET saldo = 50 WHERE id = 1;\nROLLBACK;</pre>",
+    "opcoes": [
+     "0",
+     "50",
+     "100",
+     "150",
+     "NULL"
+    ],
+    "resposta": 2,
+    "porque": "O ROLLBACK desfaz tudo desde o BEGIN. Com COMMIT no lugar, o saldo seria 50.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, transações",
+     "https://www.postgresql.org/docs/current/tutorial-transactions.html"
     ]
    }
   ]

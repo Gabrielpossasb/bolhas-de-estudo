@@ -230,6 +230,42 @@ window.TOPICOS.t07 = [
      "RFC 6335, faixas de portas",
      "https://www.rfc-editor.org/rfc/rfc6335"
     ]
+   },
+   {
+    "resumo": "Área de trabalho remota",
+    "pergunta": "Para permitir o acesso por Área de Trabalho Remota (RDP), na porta padrão, o firewall deve liberar a porta:",
+    "opcoes": [
+     "22",
+     "3389",
+     "443",
+     "1433",
+     "5432"
+    ],
+    "resposta": 1,
+    "porque": "3389 é do RDP. 22 é do SSH, 443 do HTTPS, 1433 do SQL Server e 5432 do PostgreSQL.",
+    "fonte": [
+     "oficial",
+     "IANA, registro de portas e serviços",
+     "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+    ]
+   },
+   {
+    "resumo": "Três portas",
+    "pergunta": "As portas padrão 22, 53 e 443 correspondem, respectivamente, aos serviços:",
+    "opcoes": [
+     "FTP, DHCP e HTTP",
+     "SSH, HTTP e HTTPS",
+     "Telnet, DNS e HTTPS",
+     "SMTP, DNS e HTTP",
+     "SSH, DNS e HTTPS"
+    ],
+    "resposta": 4,
+    "porque": "FTP usa 21, Telnet 23, SMTP 25, DHCP 67 e 68, e HTTP 80.",
+    "fonte": [
+     "oficial",
+     "IANA, registro de portas e serviços",
+     "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+    ]
    }
   ]
  },
@@ -492,6 +528,60 @@ window.TOPICOS.t07 = [
      "RFC 1995, transferência de zona incremental",
      "https://www.rfc-editor.org/rfc/rfc1995"
     ]
+   },
+   {
+    "resumo": "Apelido de um nome",
+    "pergunta": "O administrador quer que www.exemplo.br seja um apelido de servidor1.exemplo.br, sem repetir o endereço IP. O registro adequado é o:",
+    "opcoes": [
+     "A",
+     "MX",
+     "CNAME",
+     "NS",
+     "PTR"
+    ],
+    "resposta": 2,
+    "porque": "O CNAME aponta um nome para outro nome. Se o IP mudar, basta alterar o registro A de servidor1.",
+    "fonte": [
+     "oficial",
+     "RFC 1035, registros e porta 53",
+     "https://www.rfc-editor.org/rfc/rfc1035"
+    ]
+   },
+   {
+    "resumo": "Consulta reversa",
+    "pergunta": "Para descobrir o nome associado a um endereço IP, a consulta reversa do DNS usa o registro:",
+    "opcoes": [
+     "PTR",
+     "AAAA",
+     "CNAME",
+     "SOA",
+     "TXT"
+    ],
+    "resposta": 0,
+    "porque": "O PTR faz o caminho de IP para nome. O A e o AAAA fazem de nome para IP.",
+    "fonte": [
+     "oficial",
+     "RFC 1035, registros e porta 53",
+     "https://www.rfc-editor.org/rfc/rfc1035"
+    ]
+   },
+   {
+    "resumo": "Endereço antigo no cache",
+    "pergunta": "O IP de um site foi alterado no DNS, mas por algumas horas parte dos usuários continuou indo para o servidor antigo. A explicação é que:",
+    "opcoes": [
+     "o DNS só é atualizado uma vez por ano",
+     "o navegador escolhe o IP ao acaso",
+     "o DHCP bloqueia o endereço novo",
+     "os servidores recursivos guardam a resposta em cache até o TTL acabar",
+     "o registro MX tem prioridade"
+    ],
+    "resposta": 3,
+    "porque": "O TTL do registro diz por quanto tempo ele pode ficar guardado. Antes de uma mudança, costuma-se reduzir esse tempo.",
+    "fonte": [
+     "oficial",
+     "RFC 1034, conceitos do DNS",
+     "https://www.rfc-editor.org/rfc/rfc1034"
+    ]
    }
   ]
  },
@@ -665,6 +755,60 @@ window.TOPICOS.t07 = [
      "oficial",
      "RFC 7513, DHCP snooping",
      "https://www.rfc-editor.org/rfc/rfc7513"
+    ]
+   },
+   {
+    "resumo": "Porta do servidor",
+    "pergunta": "No IPv4, o servidor DHCP recebe os pedidos dos clientes na porta:",
+    "opcoes": [
+     "53/UDP",
+     "67/UDP",
+     "67/TCP",
+     "68/UDP",
+     "547/UDP"
+    ],
+    "resposta": 1,
+    "porque": "O servidor usa a 67 e o cliente a 68, ambas em UDP. A 547 é do servidor DHCPv6.",
+    "fonte": [
+     "oficial",
+     "RFC 2131, DHCP",
+     "https://www.rfc-editor.org/rfc/rfc2131"
+    ]
+   },
+   {
+    "resumo": "Sempre o mesmo IP",
+    "pergunta": "Uma impressora deve receber sempre o mesmo IP, mas a configuração precisa continuar centralizada no servidor DHCP. O recurso adequado é:",
+    "opcoes": [
+     "o IP fixo digitado na impressora",
+     "o APIPA",
+     "a exclusão do escopo inteiro",
+     "a redução do tempo de concessão",
+     "a reserva, ligada ao endereço MAC da impressora"
+    ],
+    "resposta": 4,
+    "porque": "Na reserva, o servidor reconhece o MAC e entrega sempre aquele endereço.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, DHCP no Windows Server",
+     "https://learn.microsoft.com/pt-br/windows-server/networking/technologies/dhcp/dhcp-top"
+    ]
+   },
+   {
+    "resumo": "Servidor em outra rede",
+    "pergunta": "Os computadores estão em uma sub-rede e o servidor DHCP em outra. Como o pedido inicial é enviado em broadcast, é preciso configurar no roteador:",
+    "opcoes": [
+     "uma zona reversa",
+     "um proxy reverso",
+     "um agente de retransmissão (relay)",
+     "uma porta de tronco",
+     "um servidor NTP"
+    ],
+    "resposta": 2,
+    "porque": "O roteador não passa broadcast adiante. O agente recebe o pedido e o encaminha ao servidor.",
+    "fonte": [
+     "oficial",
+     "RFC 2131, DHCP",
+     "https://www.rfc-editor.org/rfc/rfc2131"
     ]
    }
   ]
@@ -928,6 +1072,60 @@ window.TOPICOS.t07 = [
      "RFC 9110, métodos e códigos do HTTP",
      "https://www.rfc-editor.org/rfc/rfc9110"
     ]
+   },
+   {
+    "resumo": "Entrou, mas não pode",
+    "pergunta": "Um usuário já autenticado tenta abrir uma página para a qual não tem permissão. O código HTTP adequado é:",
+    "opcoes": [
+     "403",
+     "200",
+     "301",
+     "404",
+     "500"
+    ],
+    "resposta": 0,
+    "porque": "403 é acesso recusado. O 401 seria para quem ainda precisa se autenticar.",
+    "fonte": [
+     "oficial",
+     "RFC 9110, métodos e códigos do HTTP",
+     "https://www.rfc-editor.org/rfc/rfc9110"
+    ]
+   },
+   {
+    "resumo": "Mudança definitiva",
+    "pergunta": "Um site mudou de endereço para sempre, e o servidor deve indicar o novo endereço ao navegador. O código HTTP adequado é:",
+    "opcoes": [
+     "204",
+     "302",
+     "400",
+     "301",
+     "503"
+    ],
+    "resposta": 3,
+    "porque": "301 é mudança permanente. O 302 indica mudança temporária.",
+    "fonte": [
+     "educação",
+     "MDN, códigos de status",
+     "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Status"
+    ]
+   },
+   {
+    "resumo": "Transporte do HTTP/3",
+    "pergunta": "O HTTP/3 se diferencia das versões anteriores porque funciona sobre:",
+    "opcoes": [
+     "TCP, sem criptografia",
+     "QUIC, que usa UDP",
+     "ICMP",
+     "SMTP",
+     "IPX"
+    ],
+    "resposta": 1,
+    "porque": "O QUIC cuida da entrega e já inclui o TLS 1.3. O HTTP/1.1 e o HTTP/2 usam TCP.",
+    "fonte": [
+     "oficial",
+     "RFC 9114, HTTP/3",
+     "https://www.rfc-editor.org/rfc/rfc9114"
+    ]
    }
   ]
  },
@@ -1154,6 +1352,60 @@ window.TOPICOS.t07 = [
      "RFC 5321, SMTP",
      "https://www.rfc-editor.org/rfc/rfc5321"
     ]
+   },
+   {
+    "resumo": "Celular e computador",
+    "pergunta": "Uma pessoa lê o mesmo e-mail no celular e no computador e quer que as pastas e as mensagens lidas fiquem iguais nos dois. O protocolo adequado para receber é o:",
+    "opcoes": [
+     "POP3",
+     "SMTP",
+     "SNMP",
+     "FTP",
+     "IMAP"
+    ],
+    "resposta": 4,
+    "porque": "O IMAP mantém tudo no servidor e sincroniza. O POP3 foi feito para baixar as mensagens em um aparelho.",
+    "fonte": [
+     "oficial",
+     "RFC 9051, IMAP",
+     "https://www.rfc-editor.org/rfc/rfc9051"
+    ]
+   },
+   {
+    "resumo": "IMAP com TLS",
+    "pergunta": "A porta padrão do IMAP com TLS desde o início da conexão (IMAPS) é a:",
+    "opcoes": [
+     "110",
+     "143",
+     "993",
+     "465",
+     "995"
+    ],
+    "resposta": 2,
+    "porque": "143 é o IMAP sem TLS implícito, 995 é o POP3S, 110 é o POP3 e 465 é o envio com TLS.",
+    "fonte": [
+     "oficial",
+     "RFC 8314, portas com TLS",
+     "https://www.rfc-editor.org/rfc/rfc8314"
+    ]
+   },
+   {
+    "resumo": "Servidores autorizados",
+    "pergunta": "O mecanismo que publica no DNS quais servidores podem enviar e-mail em nome de um domínio é o:",
+    "opcoes": [
+     "SPF",
+     "DHCP",
+     "IMAP",
+     "NAT",
+     "STARTTLS"
+    ],
+    "resposta": 0,
+    "porque": "O servidor que recebe compara o IP de quem enviou com a lista publicada em um registro TXT.",
+    "fonte": [
+     "oficial",
+     "Antispam.br (NIC.br e CERT.br), greylisting, SPF e DKIM",
+     "https://www.antispam.br/admin/"
+    ]
    }
   ]
  },
@@ -1339,6 +1591,24 @@ window.TOPICOS.t07 = [
      "oficial",
      "OpenSSH, manual do ssh",
      "https://man.openbsd.org/ssh"
+    ]
+   },
+   {
+    "resumo": "Bloquear o root",
+    "pergunta": "Para impedir que o usuário root entre diretamente por SSH, o administrador deve, no arquivo sshd_config, usar:",
+    "opcoes": [
+     "PasswordAuthentication yes",
+     "Port 23",
+     "PermitRootLogin yes",
+     "PermitRootLogin no",
+     "AllowUsers root"
+    ],
+    "resposta": 3,
+    "porque": "O administrador entra com sua conta e usa sudo quando precisar. Depois da mudança, o serviço deve ser recarregado.",
+    "fonte": [
+     "oficial",
+     "OpenSSH, manual do sshd_config",
+     "https://man.openbsd.org/sshd_config"
     ]
    }
   ]
@@ -1576,6 +1846,24 @@ window.TOPICOS.t07 = [
      "RFC 1350, TFTP",
      "https://www.rfc-editor.org/rfc/rfc1350"
     ]
+   },
+   {
+    "resumo": "Só a porta 22",
+    "pergunta": "O firewall libera apenas a porta 22 até um servidor. Para transferir arquivos com criptografia nessa condição, usa-se o:",
+    "opcoes": [
+     "FTP ativo",
+     "SFTP",
+     "FTPS implícito",
+     "TFTP",
+     "HTTP"
+    ],
+    "resposta": 1,
+    "porque": "O SFTP funciona dentro do SSH, então basta a porta 22. O FTPS é o FTP com TLS e usa outras portas.",
+    "fonte": [
+     "oficial",
+     "OpenSSH, manual do scp",
+     "https://man.openbsd.org/scp"
+    ]
    }
   ]
  },
@@ -1758,6 +2046,60 @@ window.TOPICOS.t07 = [
      "Debian, manual do fstab",
      "https://manpages.debian.org/bookworm/mount/fstab.5.en.html"
     ]
+   },
+   {
+    "resumo": "Duas permissões",
+    "pergunta": "No Windows, uma pasta tem permissão de compartilhamento Leitura e permissão NTFS Controle total para o mesmo grupo. Pela rede, esse grupo poderá:",
+    "opcoes": [
+     "ler e alterar",
+     "ter controle total",
+     "apagar, mas não ler",
+     "nem ler nem alterar",
+     "apenas ler"
+    ],
+    "resposta": 4,
+    "porque": "No acesso pela rede, vale a mais restritiva das duas, que é Leitura.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, permissões de compartilhamento e NTFS",
+     "https://learn.microsoft.com/pt-br/previous-versions/windows/it-pro/windows-server-2003/cc780823(v=ws.10)"
+    ]
+   },
+   {
+    "resumo": "Porta do SMB na internet",
+    "pergunta": "Depois de ataques como o WannaCry, uma medida recomendada é bloquear, na borda da rede com a internet, a porta usada pelo SMB, que é a:",
+    "opcoes": [
+     "22/TCP",
+     "53/UDP",
+     "445/TCP",
+     "443/TCP",
+     "993/TCP"
+    ],
+    "resposta": 2,
+    "porque": "O WannaCry se espalhava por uma falha do SMB. Compartilhamento de arquivos não deve ficar exposto à internet.",
+    "fonte": [
+     "oficial",
+     "CISA, alerta sobre o WannaCry",
+     "https://www.cisa.gov/news-events/alerts/2017/05/12/indicators-associated-wannacry-ransomware"
+    ]
+   },
+   {
+    "resumo": "Pastas oferecidas por NFS",
+    "pergunta": "Em um servidor Linux, as pastas oferecidas por NFS e os computadores que podem acessá-las são definidos em:",
+    "opcoes": [
+     "/etc/exports",
+     "/etc/fstab",
+     "/etc/samba/smb.conf",
+     "/etc/passwd",
+     "/etc/resolv.conf"
+    ],
+    "resposta": 0,
+    "porque": "O exports fica no servidor. O fstab é usado no cliente, para montar a pasta ao ligar.",
+    "fonte": [
+     "educação",
+     "Manual do Administrador Debian, NFS",
+     "https://debian-handbook.info/browse/pt-BR/stable/sect.nfs-file-server.html"
+    ]
    }
   ]
  },
@@ -1935,6 +2277,60 @@ window.TOPICOS.t07 = [
      "oficial",
      "RFC 3580, 802.1X com RADIUS",
      "https://www.rfc-editor.org/rfc/rfc3580"
+    ]
+   },
+   {
+    "resumo": "Quem fez o quê",
+    "pergunta": "Registrar quais usuários acessaram um sistema, em que horário e o que fizeram corresponde à:",
+    "opcoes": [
+     "autenticação",
+     "autorização",
+     "criptografia",
+     "auditoria",
+     "identificação"
+    ],
+    "resposta": 3,
+    "porque": "Autenticação confirma quem é, autorização define o que pode, e a auditoria registra o que foi feito.",
+    "fonte": [
+     "concurso",
+     "Gran Concursos, autenticação e autorização",
+     "https://blog.grancursosonline.com.br/autenticacao-e-autorizacao-qual-e-a-diferenca/"
+    ]
+   },
+   {
+    "resumo": "Acesso pelo cargo",
+    "pergunta": "Em um sistema, as permissões são dadas aos papéis Secretaria e Coordenação, e cada pessoa recebe o papel do seu cargo. Esse modelo é o:",
+    "opcoes": [
+     "DAC",
+     "RBAC",
+     "MAC",
+     "PSK",
+     "ACL de broadcast"
+    ],
+    "resposta": 1,
+    "porque": "No controle por papéis, quando a pessoa troca de função, basta trocar o papel dela.",
+    "fonte": [
+     "oficial",
+     "NIST, controle por papéis (RBAC)",
+     "https://csrc.nist.gov/glossary/term/role_based_access_control"
+    ]
+   },
+   {
+    "resumo": "O dono decide",
+    "pergunta": "O modelo de controle de acesso em que o dono do arquivo escolhe quem pode lê-lo ou alterá-lo é o:",
+    "opcoes": [
+     "obrigatório (MAC)",
+     "por papéis (RBAC)",
+     "por endereço físico",
+     "por rótulos do sistema",
+     "discricionário (DAC)"
+    ],
+    "resposta": 4,
+    "porque": "As permissões comuns do Linux seguem essa ideia. No modelo obrigatório, quem decide é a política do sistema.",
+    "fonte": [
+     "oficial",
+     "NIST, controle discricionário (DAC)",
+     "https://csrc.nist.gov/glossary/term/discretionary_access_control"
     ]
    }
   ]
@@ -2117,6 +2513,60 @@ window.TOPICOS.t07 = [
     "fonte": [
      "conta",
      "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Vantagem do SNMPv3",
+    "pergunta": "A principal melhoria do SNMPv3 em relação às versões 1 e 2c é:",
+    "opcoes": [
+     "o envio de e-mails de alerta",
+     "a troca do UDP pelo ICMP",
+     "a autenticação e a criptografia das mensagens",
+     "o fim do uso de agentes",
+     "a distribuição de endereços IP"
+    ],
+    "resposta": 2,
+    "porque": "Nas versões antigas, a comunidade, que funciona como senha, passa em texto claro.",
+    "fonte": [
+     "oficial",
+     "RFC 3414, segurança do SNMPv3",
+     "https://www.rfc-editor.org/rfc/rfc3414"
+    ]
+   },
+   {
+    "resumo": "Catálogo do SNMP",
+    "pergunta": "No SNMP, a base que descreve os objetos que podem ser consultados em um equipamento é a:",
+    "opcoes": [
+     "MIB",
+     "ACL",
+     "NTP",
+     "PDU",
+     "VLAN"
+    ],
+    "resposta": 0,
+    "porque": "A MIB é o catálogo, e cada item dela tem um código, o OID.",
+    "fonte": [
+     "oficial",
+     "RFC 3411, arquitetura do SNMP",
+     "https://www.rfc-editor.org/rfc/rfc3411"
+    ]
+   },
+   {
+    "resumo": "Portas em escuta",
+    "pergunta": "Em um servidor Linux, o comando que lista as portas TCP e UDP em escuta, em formato numérico, é:",
+    "opcoes": [
+     "ip neigh",
+     "df -h",
+     "ps aux",
+     "ss -tuln",
+     "dig -x"
+    ],
+    "resposta": 3,
+    "porque": "O t é TCP, u é UDP, l é em escuta e n mostra números em vez de nomes.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do ss",
+     "https://manpages.debian.org/bookworm/iproute2/ss.8.en.html"
     ]
    }
   ]

@@ -97,6 +97,11 @@ window.TOPICOS.t02 = [
     "oficial",
     "Intel, montagem de um computador",
     "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, pasta térmica",
+    "https://en.wikipedia.org/wiki/Thermal_paste"
    ]
   ],
   "conferido": "27/12/2026",
@@ -149,6 +154,60 @@ window.TOPICOS.t02 = [
      "educação",
      "Wikipédia em inglês, atualização da BIOS e microcódigo",
      "https://en.wikipedia.org/wiki/BIOS"
+    ]
+   },
+   {
+    "resumo": "Tensão da DDR5",
+    "pergunta": "A cada geração, a memória DDR trabalha com tensão menor. A tensão padrão da DDR4 é de 1,2 V, e a da DDR5 é de:",
+    "opcoes": [
+     "1,35 V",
+     "1,5 V",
+     "1,1 V",
+     "1,8 V",
+     "2,5 V"
+    ],
+    "resposta": 2,
+    "porque": "A DDR5 baixou para 1,1 V. A DDR3 usa 1,5 V e a DDR2 usa 1,8 V.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, memória DDR5",
+     "https://en.wikipedia.org/wiki/DDR5_SDRAM"
+    ]
+   },
+   {
+    "resumo": "Eficiência da fonte",
+    "pergunta": "As peças de um computador consomem 400 W, e a fonte trabalha com 80% de eficiência nessa carga. A potência retirada da tomada é de:",
+    "opcoes": [
+     "500 W",
+     "320 W",
+     "400 W",
+     "480 W",
+     "720 W"
+    ],
+    "resposta": 0,
+    "porque": "400 / 0,8 = 500 W. Os 100 W de diferença viram calor na fonte.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, eficiência de fontes 80 Plus",
+     "https://en.wikipedia.org/wiki/80_Plus"
+    ]
+   },
+   {
+    "resumo": "Pasta térmica",
+    "pergunta": "Na montagem de um computador, a pasta térmica é aplicada entre o processador e o dissipador para:",
+    "opcoes": [
+     "colar o processador no soquete",
+     "isolar o processador do dissipador",
+     "conduzir energia da fonte para a CPU",
+     "melhorar a passagem de calor entre as duas peças",
+     "aumentar a frequência do processador"
+    ],
+    "resposta": 3,
+    "porque": "Ela preenche as pequenas falhas entre as superfícies, onde ficaria ar, que conduz mal o calor.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, pasta térmica",
+     "https://en.wikipedia.org/wiki/Thermal_paste"
     ]
    }
   ]
@@ -712,6 +771,24 @@ window.TOPICOS.t02 = [
      "Wikipédia, USB",
      "https://pt.wikipedia.org/wiki/USB"
     ]
+   },
+   {
+    "resumo": "USB 3.0 e USB 2.0",
+    "pergunta": "O USB 3.0 tem taxa máxima de 5 Gb/s, e o USB 2.0, de 480 Mb/s. Em valores nominais, o USB 3.0 é cerca de:",
+    "opcoes": [
+     "2 vezes mais rápido",
+     "10 vezes mais rápido",
+     "5 vezes mais rápido",
+     "50 vezes mais rápido",
+     "100 vezes mais rápido"
+    ],
+    "resposta": 1,
+    "porque": "5 Gb/s são 5.000 Mb/s. 5.000 / 480 dá cerca de 10,4.",
+    "fonte": [
+     "educação",
+     "Wikipédia, USB",
+     "https://pt.wikipedia.org/wiki/USB"
+    ]
    }
   ]
  },
@@ -812,6 +889,11 @@ window.TOPICOS.t02 = [
     "educação",
     "Wikipédia em inglês, BIOS",
     "https://en.wikipedia.org/wiki/BIOS"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, partição de sistema EFI",
+    "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions"
    ]
   ],
   "conferido": "27/12/2026",
@@ -882,6 +964,42 @@ window.TOPICOS.t02 = [
      "oficial",
      "Microsoft Learn, GPT e MBR",
      "https://learn.microsoft.com/pt-br/windows-server/storage/disk-management/initialize-new-disks"
+    ]
+   },
+   {
+    "resumo": "Bateria da placa-mãe",
+    "pergunta": "Um computador de mesa antigo perde a data, a hora e as configurações do setup sempre que fica fora da tomada. A providência adequada é:",
+    "opcoes": [
+     "trocar a memória RAM",
+     "reinstalar o sistema operacional",
+     "formatar o disco em GPT",
+     "atualizar o driver de vídeo",
+     "trocar a bateria da placa-mãe"
+    ],
+    "resposta": 4,
+    "porque": "A bateria, em geral uma CR2032, mantém o relógio e a memória CMOS quando não há energia.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, BIOS",
+     "https://en.wikipedia.org/wiki/BIOS"
+    ]
+   },
+   {
+    "resumo": "Partição EFI",
+    "pergunta": "Em um computador que inicia o Windows no modo UEFI, os arquivos de inicialização ficam:",
+    "opcoes": [
+     "no primeiro setor de um disco MBR",
+     "na memória RAM",
+     "na partição de sistema EFI, formatada em FAT32",
+     "em uma partição de swap",
+     "na bateria CMOS"
+    ],
+    "resposta": 2,
+    "porque": "A partição EFI (ESP) usa FAT32. O primeiro setor do disco é o lugar do carregador no modo BIOS.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, partição de sistema EFI",
+     "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/configure-uefigpt-based-hard-drive-partitions"
     ]
    }
   ]
@@ -1040,6 +1158,24 @@ window.TOPICOS.t02 = [
      "oficial",
      "Debian, manual do modprobe",
      "https://manpages.debian.org/bookworm/kmod/modprobe.8.en.html"
+    ]
+   },
+   {
+    "resumo": "Voltar o driver",
+    "pergunta": "Logo após a atualização do driver de vídeo no Windows, a tela passou a piscar. Antes da atualização tudo funcionava. A primeira medida indicada é:",
+    "opcoes": [
+     "usar Reverter Driver no Gerenciador de Dispositivos",
+     "trocar a placa-mãe",
+     "formatar o computador",
+     "atualizar o firmware do disco",
+     "desativar o firewall"
+    ],
+    "resposta": 0,
+    "porque": "A opção volta ao driver anterior, que funcionava. É a medida mais simples e ligada à causa provável.",
+    "fonte": [
+     "oficial",
+     "Microsoft, atualizar e reverter drivers",
+     "https://support.microsoft.com/pt-br/windows/atualizar-drivers-pelo-gerenciador-de-dispositivos-no-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6"
     ]
    }
   ]

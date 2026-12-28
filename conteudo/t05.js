@@ -250,6 +250,11 @@ window.TOPICOS.t05 = [
     "concurso",
     "Estratégia Concursos, conceitos básicos de redes",
     "https://www.estrategiaconcursos.com.br/blog/conceitos-basicos-redes-cnu/"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, topologia física e lógica",
+    "https://en.wikipedia.org/wiki/Network_topology"
    ]
   ],
   "conferido": "27/12/2026",
@@ -308,6 +313,59 @@ window.TOPICOS.t05 = [
      "educação",
      "Wikipédia, Token Ring",
      "https://pt.wikipedia.org/wiki/Token_ring"
+    ]
+   },
+   {
+    "resumo": "Hub: física e lógica",
+    "pergunta": "Vários computadores estão ligados por cabos a um hub central. As topologias física e lógica dessa rede são, respectivamente:",
+    "opcoes": [
+     "barramento e estrela",
+     "estrela e barramento",
+     "anel e estrela",
+     "estrela e malha",
+     "malha e barramento"
+    ],
+    "resposta": 1,
+    "porque": "Os cabos formam uma estrela. Como o hub repete tudo para todas as portas, o sinal se comporta como em um barramento.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, topologia física e lógica",
+     "https://en.wikipedia.org/wiki/Network_topology"
+    ]
+   },
+   {
+    "resumo": "Rede em níveis",
+    "pergunta": "Em um prédio, um switch principal se liga ao switch de cada andar, e cada um deles atende os computadores do seu andar. Essa topologia é chamada de:",
+    "opcoes": [
+     "anel",
+     "barramento",
+     "malha completa",
+     "ponto a ponto",
+     "árvore, ou hierárquica"
+    ],
+    "resposta": 4,
+    "porque": "São estrelas ligadas em níveis. Se um switch de andar falha, só aquele ramo para.",
+    "fonte": [
+     "concurso",
+     "Estratégia Concursos, conceitos básicos de redes",
+     "https://www.estrategiaconcursos.com.br/blog/conceitos-basicos-redes-cnu/"
+    ]
+   },
+   {
+    "resumo": "Portas na malha completa",
+    "pergunta": "Seis roteadores serão ligados em malha completa, com um cabo direto para cada par. Cada roteador precisará, para isso, de:",
+    "opcoes": [
+     "2 interfaces",
+     "3 interfaces",
+     "5 interfaces",
+     "6 interfaces",
+     "15 interfaces"
+    ],
+    "resposta": 2,
+    "porque": "Cada um se liga aos outros 5. O 15 é o total de cabos da rede: 6 x 5 / 2.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
     ]
    }
   ]
@@ -484,6 +542,42 @@ window.TOPICOS.t05 = [
      "Wikipédia em inglês, Cat 6 e Cat 6A",
      "https://en.wikipedia.org/wiki/Category_6_cable"
     ]
+   },
+   {
+    "resumo": "Sala distante",
+    "pergunta": "Uma sala fica a 130 metros do switch, e o cabo previsto é par trançado Cat 6. A solução adequada é:",
+    "opcoes": [
+     "instalar um switch no meio do caminho ou usar fibra",
+     "usar o mesmo cabo, só com conectores RJ-11",
+     "trocar o cabo por Cat 5e, que vai mais longe",
+     "fazer um cabo cruzado",
+     "reduzir a quantidade de computadores da sala"
+    ],
+    "resposta": 0,
+    "porque": "O limite do par trançado em Ethernet é de 100 metros. Um equipamento ativo no caminho recomeça a contagem.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, norma TIA-568, T568A e T568B",
+     "https://en.wikipedia.org/wiki/ANSI/TIA-568"
+    ]
+   },
+   {
+    "resumo": "Pontas diferentes",
+    "pergunta": "Um cabo de par trançado foi montado com o padrão T568A em uma ponta e o T568B na outra. Ele é um cabo:",
+    "opcoes": [
+     "direto",
+     "coaxial",
+     "blindado",
+     "cruzado (crossover)",
+     "óptico"
+    ],
+    "resposta": 3,
+    "porque": "Padrões diferentes nas pontas trocam os pares de transmissão e recepção. Com o mesmo padrão nas duas, o cabo é direto.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, norma TIA-568, T568A e T568B",
+     "https://en.wikipedia.org/wiki/ANSI/TIA-568"
+    ]
    }
   ]
  },
@@ -543,6 +637,11 @@ window.TOPICOS.t05 = [
     "educação",
     "Wikipédia em inglês, SFP e SFP+",
     "https://en.wikipedia.org/wiki/Small_Form-factor_Pluggable"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, fibra óptica",
+    "https://en.wikipedia.org/wiki/Optical_fiber"
    ]
   ],
   "conferido": "27/12/2026",
@@ -625,6 +724,24 @@ window.TOPICOS.t05 = [
      "educação",
      "Wikipédia em inglês, SFP e SFP+",
      "https://en.wikipedia.org/wiki/Small_Form-factor_Pluggable"
+    ]
+   },
+   {
+    "resumo": "Perto de motores",
+    "pergunta": "Um cabo de rede passará ao lado de motores elétricos potentes, em uma fábrica. A fibra óptica é indicada porque:",
+    "opcoes": [
+     "conduz melhor a energia dos motores",
+     "transmite luz, que não sofre interferência eletromagnética",
+     "tem malha de cobre como blindagem",
+     "dispensa conectores nas pontas",
+     "leva sinal de rádio"
+    ],
+    "resposta": 1,
+    "porque": "Motores geram campo eletromagnético, que atrapalha sinais elétricos em cabos de cobre, mas não a luz da fibra.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, fibra óptica",
+     "https://en.wikipedia.org/wiki/Optical_fiber"
     ]
    }
   ]
@@ -731,6 +848,11 @@ window.TOPICOS.t05 = [
     "concurso",
     "Gran Concursos, modelo OSI",
     "https://blog.grancursosonline.com.br/modelo-osi/"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, domínios de broadcast e de colisão",
+    "https://en.wikipedia.org/wiki/Broadcast_domain"
    ]
   ],
   "conferido": "27/12/2026",
@@ -801,6 +923,60 @@ window.TOPICOS.t05 = [
      "educação",
      "Wikipédia em inglês, store-and-forward",
      "https://en.wikipedia.org/wiki/Store_and_forward"
+    ]
+   },
+   {
+    "resumo": "Domínios em um switch",
+    "pergunta": "Um switch de 24 portas, sem VLANs configuradas, tem um computador em cada porta. O número de domínios de colisão e de broadcast é, respectivamente:",
+    "opcoes": [
+     "1 e 1",
+     "1 e 24",
+     "24 e 24",
+     "12 e 2",
+     "24 e 1"
+    ],
+    "resposta": 4,
+    "porque": "Cada porta do switch é um domínio de colisão. O broadcast chega a todas as portas, então há um só domínio de broadcast.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, domínios de broadcast e de colisão",
+     "https://en.wikipedia.org/wiki/Broadcast_domain"
+    ]
+   },
+   {
+    "resumo": "MAC desconhecido",
+    "pergunta": "Um switch recebe um quadro cujo endereço MAC de destino ainda não está em sua tabela. Ele deve:",
+    "opcoes": [
+     "descartar o quadro e avisar a origem",
+     "devolver o quadro pela porta de entrada",
+     "enviar o quadro por todas as portas, menos a de entrada",
+     "consultar o servidor DNS",
+     "enviar o quadro só para o roteador"
+    ],
+    "resposta": 2,
+    "porque": "Quando o destino responde, o switch aprende em que porta ele está e passa a enviar só por ela.",
+    "fonte": [
+     "oficial",
+     "Cloudflare, switch de rede",
+     "https://www.cloudflare.com/pt-br/learning/network-layer/what-is-a-network-switch/"
+    ]
+   },
+   {
+    "resumo": "Domínios em um roteador",
+    "pergunta": "Um roteador tem 3 interfaces em uso, cada uma ligada a um switch diferente, sem VLANs. O número de domínios de broadcast é:",
+    "opcoes": [
+     "3",
+     "1",
+     "2",
+     "4",
+     "6"
+    ],
+    "resposta": 0,
+    "porque": "O roteador não repassa broadcast, então cada interface separa um domínio.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, domínios de broadcast e de colisão",
+     "https://en.wikipedia.org/wiki/Broadcast_domain"
     ]
    }
   ]
@@ -908,6 +1084,60 @@ window.TOPICOS.t05 = [
      "oficial",
      "RFC 5681, controle de congestionamento",
      "https://www.rfc-editor.org/rfc/rfc5681"
+    ]
+   },
+   {
+    "resumo": "Nome dos dados em cada camada",
+    "pergunta": "No modelo OSI, os dados recebem, nas camadas de transporte, rede e enlace, respectivamente, os nomes de:",
+    "opcoes": [
+     "pacote, segmento e quadro",
+     "quadro, pacote e segmento",
+     "segmento, quadro e pacote",
+     "segmento, pacote e quadro",
+     "bit, quadro e pacote"
+    ],
+    "resposta": 3,
+    "porque": "De cima para baixo: segmento na 4, pacote na 3, quadro na 2 e bit na 1.",
+    "fonte": [
+     "concurso",
+     "Gran Concursos, modelo OSI",
+     "https://blog.grancursosonline.com.br/modelo-osi/"
+    ]
+   },
+   {
+    "resumo": "Criptografia e compressão",
+    "pergunta": "No modelo OSI, traduzir formatos de dados, comprimir e criptografar são funções da camada de:",
+    "opcoes": [
+     "sessão",
+     "apresentação",
+     "transporte",
+     "rede",
+     "enlace"
+    ],
+    "resposta": 1,
+    "porque": "A apresentação cuida da forma dos dados. A sessão cuida do diálogo entre os programas.",
+    "fonte": [
+     "oficial",
+     "Cloudflare, modelo OSI",
+     "https://www.cloudflare.com/pt-br/learning/ddos/glossary/open-systems-interconnection-model-osi/"
+    ]
+   },
+   {
+    "resumo": "Cabo rompido",
+    "pergunta": "Um computador perdeu a rede porque o cabo foi cortado. No modelo OSI, essa falha está na camada:",
+    "opcoes": [
+     "de enlace",
+     "de rede",
+     "de transporte",
+     "de aplicação",
+     "física"
+    ],
+    "resposta": 4,
+    "porque": "Cabos, conectores e sinais são da camada 1. O endereço MAC já é da camada de enlace.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, modelo OSI",
+     "https://learn.microsoft.com/pt-br/windows-hardware/drivers/network/windows-network-architecture-and-the-osi-model"
     ]
    }
   ]
@@ -1061,6 +1291,24 @@ window.TOPICOS.t05 = [
      "oficial",
      "RFC 826, ARP",
      "https://www.rfc-editor.org/rfc/rfc826"
+    ]
+   },
+   {
+    "resumo": "Camadas reunidas",
+    "pergunta": "A camada de aplicação do modelo TCP/IP reúne as funções das seguintes camadas do modelo OSI:",
+    "opcoes": [
+     "rede, transporte e sessão",
+     "física e enlace",
+     "sessão, apresentação e aplicação",
+     "transporte, sessão e aplicação",
+     "enlace, rede e apresentação"
+    ],
+    "resposta": 2,
+    "porque": "As camadas 5, 6 e 7 do OSI viram uma só no TCP/IP. Física e enlace também ficam juntas, na camada de acesso à rede.",
+    "fonte": [
+     "concurso",
+     "Estratégia Concursos, modelo TCP/IP",
+     "https://concursos.estrategia.com/portal/modelo-tcp-ip-pf/"
     ]
    }
   ]
@@ -1247,6 +1495,60 @@ window.TOPICOS.t05 = [
      "RFC 4987, SYN flood",
      "https://www.rfc-editor.org/rfc/rfc4987"
     ]
+   },
+   {
+    "resumo": "Tamanho dos cabeçalhos",
+    "pergunta": "O cabeçalho do UDP e o cabeçalho MÍNIMO do TCP têm, respectivamente:",
+    "opcoes": [
+     "8 e 20 bytes",
+     "8 e 60 bytes",
+     "16 e 32 bytes",
+     "20 e 8 bytes",
+     "20 e 60 bytes"
+    ],
+    "resposta": 0,
+    "porque": "O UDP é enxuto, com 8 bytes. O TCP vai de 20 a 60 bytes, conforme as opções.",
+    "fonte": [
+     "educação",
+     "UFPE, camada de transporte (livro Kurose e Ross)",
+     "https://www.cin.ufpe.br/~kld/slides/cap3-br.pdf"
+    ]
+   },
+   {
+    "resumo": "Fim da conexão",
+    "pergunta": "No TCP, a bandeira usada para encerrar uma conexão de forma normal, depois de enviados todos os dados, é a:",
+    "opcoes": [
+     "SYN",
+     "PSH",
+     "RST",
+     "FIN",
+     "URG"
+    ],
+    "resposta": 3,
+    "porque": "FIN indica que não há mais dados a enviar. RST derruba a conexão de forma abrupta e SYN serve para abrir.",
+    "fonte": [
+     "oficial",
+     "RFC 9293, TCP",
+     "https://www.rfc-editor.org/rfc/rfc9293"
+    ]
+   },
+   {
+    "resumo": "Número de confirmação",
+    "pergunta": "Um receptor TCP recebeu, em ordem, os bytes de número 1 a 1.000. O número de confirmação (ACK) que ele envia é:",
+    "opcoes": [
+     "1",
+     "1.001",
+     "999",
+     "1.000",
+     "2.000"
+    ],
+    "resposta": 1,
+    "porque": "O ACK indica o próximo byte esperado, e não o último recebido.",
+    "fonte": [
+     "oficial",
+     "RFC 9293, TCP",
+     "https://www.rfc-editor.org/rfc/rfc9293"
+    ]
    }
   ]
  },
@@ -1405,6 +1707,60 @@ window.TOPICOS.t05 = [
      "oficial",
      "RFC 3580, 802.1X",
      "https://www.rfc-editor.org/rfc/rfc3580"
+    ]
+   },
+   {
+    "resumo": "Partes do MAC",
+    "pergunta": "Em um endereço MAC de 48 bits atribuído de fábrica, os primeiros 24 bits identificam:",
+    "opcoes": [
+     "a rede IP do computador",
+     "o país de uso",
+     "a porta do switch",
+     "o sistema operacional",
+     "o fabricante da placa"
+    ],
+    "resposta": 4,
+    "porque": "São os 3 primeiros bytes, o OUI, distribuído pelo IEEE. Os outros 3 identificam a placa.",
+    "fonte": [
+     "oficial",
+     "IEEE, registro de fabricantes (OUI)",
+     "https://standards.ieee.org/products-programs/regauth/"
+    ]
+   },
+   {
+    "resumo": "Pergunta e resposta do ARP",
+    "pergunta": "Em uma rede Ethernet comum, a pergunta e a resposta do ARP são enviadas, respectivamente, em:",
+    "opcoes": [
+     "unicast e broadcast",
+     "broadcast e broadcast",
+     "broadcast e unicast",
+     "multicast e broadcast",
+     "unicast e unicast"
+    ],
+    "resposta": 2,
+    "porque": "Quem pergunta não sabe o MAC, então fala com todos. Quem responde já sabe com quem falar.",
+    "fonte": [
+     "oficial",
+     "RFC 826, ARP",
+     "https://www.rfc-editor.org/rfc/rfc826"
+    ]
+   },
+   {
+    "resumo": "MAC de broadcast",
+    "pergunta": "Um quadro Ethernet que deve ser recebido por todos os equipamentos da rede local leva, como destino, o endereço:",
+    "opcoes": [
+     "FF:FF:FF:FF:FF:FF",
+     "00:00:00:00:00:00",
+     "255.255.255.255",
+     "127.0.0.1",
+     "FE80::1"
+    ],
+    "resposta": 0,
+    "porque": "No MAC de broadcast, os 48 bits valem 1. O 255.255.255.255 é broadcast de IP, da camada de rede.",
+    "fonte": [
+     "oficial",
+     "RFC 826, ARP",
+     "https://www.rfc-editor.org/rfc/rfc826"
     ]
    }
   ]

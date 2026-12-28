@@ -170,6 +170,60 @@ window.TOPICOS.t06 = [
      "IANA, números de protocolo",
      "https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml"
     ]
+   },
+   {
+    "resumo": "Endereço 169.254",
+    "pergunta": "Um computador configurado para obter IP automaticamente aparece com o endereço 169.254.10.3. Isso indica que ele:",
+    "opcoes": [
+     "recebeu um IP público da operadora",
+     "está na mesma rede do servidor DNS",
+     "está usando o endereço de loopback",
+     "não recebeu resposta do DHCP e escolheu um endereço local",
+     "recebeu um IP fixo do administrador"
+    ],
+    "resposta": 3,
+    "porque": "A faixa 169.254.0.0/16 é usada na autoconfiguração (APIPA). Ela não passa por roteadores.",
+    "fonte": [
+     "oficial",
+     "RFC 6890, endereços especiais",
+     "https://www.rfc-editor.org/rfc/rfc6890"
+    ]
+   },
+   {
+    "resumo": "Endereço inválido",
+    "pergunta": "Assinale a alternativa com um endereço IPv4 INVÁLIDO.",
+    "opcoes": [
+     "10.0.0.200",
+     "192.168.256.4",
+     "172.16.255.1",
+     "192.0.2.45",
+     "203.0.113.254"
+    ],
+    "resposta": 1,
+    "porque": "Cada octeto tem 8 bits e vai de 0 a 255. O valor 256 não existe.",
+    "fonte": [
+     "oficial",
+     "RFC 791, protocolo IP",
+     "https://www.rfc-editor.org/rfc/rfc791"
+    ]
+   },
+   {
+    "resumo": "Classe do endereço",
+    "pergunta": "No sistema de classes, o endereço 150.164.1.10 e sua máscara padrão são, respectivamente:",
+    "opcoes": [
+     "classe A e 255.0.0.0",
+     "classe B e 255.255.255.0",
+     "classe C e 255.255.255.0",
+     "classe C e 255.255.0.0",
+     "classe B e 255.255.0.0"
+    ],
+    "resposta": 4,
+    "porque": "A classe B vai de 128 a 191 no primeiro octeto e usa máscara /16.",
+    "fonte": [
+     "oficial",
+     "RFC 1812, classes e broadcast",
+     "https://www.rfc-editor.org/rfc/rfc1812"
+    ]
    }
   ]
  },
@@ -341,6 +395,60 @@ window.TOPICOS.t06 = [
      "RFC 1878, tabela de máscaras e prefixos",
      "https://www.rfc-editor.org/rfc/rfc1878"
     ]
+   },
+   {
+    "resumo": "Máscara para prefixo",
+    "pergunta": "A máscara 255.255.255.240 equivale ao prefixo:",
+    "opcoes": [
+     "/26",
+     "/27",
+     "/28",
+     "/29",
+     "/30"
+    ],
+    "resposta": 2,
+    "porque": "São 24 bits dos três primeiros octetos, mais 4 bits do 240 (11110000), total de 28.",
+    "fonte": [
+     "oficial",
+     "RFC 1878, tabela de máscaras e prefixos",
+     "https://www.rfc-editor.org/rfc/rfc1878"
+    ]
+   },
+   {
+    "resumo": "Hosts em um /29",
+    "pergunta": "O número de endereços que podem ser dados a equipamentos em uma sub-rede /29 é:",
+    "opcoes": [
+     "6",
+     "2",
+     "8",
+     "14",
+     "30"
+    ],
+    "resposta": 0,
+    "porque": "Restam 3 bits: 2 elevado a 3 são 8, menos o endereço de rede e o de broadcast.",
+    "fonte": [
+     "oficial",
+     "RFC 1878, tabela de máscaras e prefixos",
+     "https://www.rfc-editor.org/rfc/rfc1878"
+    ]
+   },
+   {
+    "resumo": "Máscara que não existe",
+    "pergunta": "Assinale a alternativa com uma máscara de sub-rede INVÁLIDA.",
+    "opcoes": [
+     "255.254.0.0",
+     "255.255.240.0",
+     "255.255.252.0",
+     "255.255.253.0",
+     "255.255.255.128"
+    ],
+    "resposta": 3,
+    "porque": "Os bits 1 precisam ficar seguidos. 253 é 11111101, com um zero no meio.",
+    "fonte": [
+     "oficial",
+     "RFC 1878, tabela de máscaras e prefixos",
+     "https://www.rfc-editor.org/rfc/rfc1878"
+    ]
    }
   ]
  },
@@ -438,6 +546,57 @@ window.TOPICOS.t06 = [
     ],
     "resposta": 1,
     "porque": "Blocos de 64: 0, 64, 128, 192. O 200 está em 192 a 255. Rede 192, broadcast 255.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Endereço de broadcast",
+    "pergunta": "O endereço de broadcast da sub-rede em que está o computador 192.168.10.70/27 é:",
+    "opcoes": [
+     "192.168.10.64",
+     "192.168.10.95",
+     "192.168.10.94",
+     "192.168.10.127",
+     "192.168.10.255"
+    ],
+    "resposta": 1,
+    "porque": "O /27 pula de 32 em 32. A rede é 192.168.10.64, a próxima é a .96, então o broadcast é .95.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Rede de um /20",
+    "pergunta": "O endereço de rede do computador 10.0.37.9/20 é:",
+    "opcoes": [
+     "10.0.0.0",
+     "10.0.16.0",
+     "10.0.36.0",
+     "10.0.37.0",
+     "10.0.32.0"
+    ],
+    "resposta": 4,
+    "porque": "A máscara é 255.255.240.0, com pulo de 16 no terceiro octeto: 0, 16, 32, 48. O 37 está entre 32 e 47.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Mesmo início, redes diferentes",
+    "pergunta": "O computador A usa 192.168.1.100/25 e o computador B usa 192.168.1.200/25. Sobre eles, é correto afirmar que:",
+    "opcoes": [
+     "estão na mesma sub-rede, porque os três primeiros octetos são iguais",
+     "estão na mesma sub-rede, porque a máscara é igual",
+     "estão em sub-redes diferentes e precisam de um roteador para se falar",
+     "B usa um endereço de broadcast",
+     "A usa um endereço de rede"
+    ],
+    "resposta": 2,
+    "porque": "O /25 divide a faixa em 0 a 127 e 128 a 255. A está na primeira metade e B na segunda.",
     "fonte": [
      "conta",
      "resultado conferido por cálculo"
@@ -659,6 +818,24 @@ window.TOPICOS.t06 = [
      "NIC.br, transição para o IPv6",
      "https://ipv6.br/post/transicao/"
     ]
+   },
+   {
+    "resumo": "Endereço fe80",
+    "pergunta": "Uma placa de rede com IPv6 ativo mostra o endereço fe80::1a2b:3c4d:5e6f:7a8b, mesmo sem roteador. Esse endereço é:",
+    "opcoes": [
+     "link-local, válido só no trecho de rede em que a placa está",
+     "global, acessível pela internet",
+     "de multicast",
+     "de loopback",
+     "de broadcast"
+    ],
+    "resposta": 0,
+    "porque": "A faixa fe80::/10 é criada em toda interface com IPv6 e não é encaminhada por roteadores.",
+    "fonte": [
+     "oficial",
+     "RFC 4291, endereçamento IPv6",
+     "https://www.rfc-editor.org/rfc/rfc4291"
+    ]
    }
   ]
  },
@@ -820,6 +997,59 @@ window.TOPICOS.t06 = [
      "RFC 9568, VRRP",
      "https://www.rfc-editor.org/rfc/rfc9568"
     ]
+   },
+   {
+    "resumo": "Rota mais específica",
+    "pergunta": "Um roteador tem as rotas 0.0.0.0/0 por D, 10.0.0.0/8 por A, 10.1.0.0/16 por B e 10.1.2.0/24 por C. Um pacote para 10.1.3.7 sairá por:",
+    "opcoes": [
+     "A",
+     "C",
+     "D",
+     "B",
+     "A e B, alternadamente"
+    ],
+    "resposta": 3,
+    "porque": "O destino combina com /0, /8 e /16, mas não com 10.1.2.0/24. Vence o prefixo mais longo, o /16.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Limite do RIP",
+    "pergunta": "No protocolo RIP, uma rede com métrica 16 é considerada:",
+    "opcoes": [
+     "a rota preferida",
+     "inalcançável",
+     "a rota padrão",
+     "uma rota estática",
+     "uma rota externa"
+    ],
+    "resposta": 1,
+    "porque": "O RIP conta saltos e aceita no máximo 15. O valor 16 representa infinito.",
+    "fonte": [
+     "oficial",
+     "RFC 2453, RIP",
+     "https://www.rfc-editor.org/rfc/rfc2453"
+    ]
+   },
+   {
+    "resumo": "Entre operadoras",
+    "pergunta": "O protocolo de roteamento usado na internet para trocar rotas entre sistemas autônomos, como duas operadoras, é o:",
+    "opcoes": [
+     "RIP",
+     "OSPF",
+     "EIGRP",
+     "VRRP",
+     "BGP"
+    ],
+    "resposta": 4,
+    "porque": "O BGP é o protocolo externo. RIP, OSPF e EIGRP são usados dentro de um mesmo sistema autônomo.",
+    "fonte": [
+     "oficial",
+     "RFC 4271, BGP",
+     "https://www.rfc-editor.org/rfc/rfc4271"
+    ]
    }
   ]
  },
@@ -950,6 +1180,42 @@ window.TOPICOS.t06 = [
      "oficial",
      "Fortinet, roteamento entre VLANs",
      "https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/402940/vlans"
+    ]
+   },
+   {
+    "resumo": "Alcance do broadcast",
+    "pergunta": "Um switch tem as VLANs 10, 20 e 30. Um computador da VLAN 10 envia um quadro de broadcast. Ele será entregue:",
+    "opcoes": [
+     "a todas as portas do switch",
+     "às portas das VLANs 20 e 30",
+     "às portas da VLAN 10 e às portas de tronco que a transportam",
+     "somente à porta do servidor",
+     "a nenhuma porta, porque VLAN bloqueia broadcast"
+    ],
+    "resposta": 2,
+    "porque": "Cada VLAN é um domínio de broadcast separado, mesmo dentro do mesmo switch.",
+    "fonte": [
+     "oficial",
+     "Juniper, VLANs, portas de acesso e tronco",
+     "https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html"
+    ]
+   },
+   {
+    "resumo": "Ligação entre switches",
+    "pergunta": "Dois switches têm, cada um, computadores das VLANs 10, 20 e 30. Para levar as três VLANs por um único cabo entre eles, as portas devem ser configuradas como:",
+    "opcoes": [
+     "tronco",
+     "acesso",
+     "espelhamento",
+     "console",
+     "loopback"
+    ],
+    "resposta": 0,
+    "porque": "A porta de tronco leva várias VLANs, marcando os quadros com a etiqueta. A porta de acesso pertence a uma VLAN de dados.",
+    "fonte": [
+     "oficial",
+     "Juniper, VLANs, portas de acesso e tronco",
+     "https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html"
     ]
    }
   ]
@@ -1114,6 +1380,60 @@ window.TOPICOS.t06 = [
      "oficial",
      "Debian, manual do iptables, DNAT e SNAT",
      "https://manpages.debian.org/bookworm/iptables/iptables-extensions.8.en.html"
+    ]
+   },
+   {
+    "resumo": "Um IP para muitos",
+    "pergunta": "Em uma empresa, 200 computadores com IP privado acessam a internet ao mesmo tempo por um único IP público. O roteador distingue as conexões de cada um pelo uso de:",
+    "opcoes": [
+     "endereços MAC públicos",
+     "máscaras diferentes",
+     "nomes de domínio diferentes",
+     "números de porta diferentes",
+     "canais de Wi-Fi diferentes"
+    ],
+    "resposta": 3,
+    "porque": "É a tradução de endereço e porta (NAPT ou PAT): o roteador anota qual porta corresponde a cada computador interno.",
+    "fonte": [
+     "oficial",
+     "RFC 2663, tipos de NAT",
+     "https://www.rfc-editor.org/rfc/rfc2663"
+    ]
+   },
+   {
+    "resumo": "Sigilo no IPsec",
+    "pergunta": "Uma VPN IPsec precisa garantir que ninguém no caminho leia os dados. O protocolo do IPsec que oferece essa confidencialidade é o:",
+    "opcoes": [
+     "AH",
+     "ESP",
+     "NAT",
+     "ARP",
+     "ICMP"
+    ],
+    "resposta": 1,
+    "porque": "O ESP criptografa e também pode autenticar. O AH só garante origem e integridade.",
+    "fonte": [
+     "oficial",
+     "RFC 4303, ESP",
+     "https://www.rfc-editor.org/rfc/rfc4303"
+    ]
+   },
+   {
+    "resumo": "Trabalho em casa",
+    "pergunta": "Uma servidora em casa usa um programa no notebook para entrar na rede da universidade com criptografia. Esse tipo de VPN é o de:",
+    "opcoes": [
+     "site a site",
+     "rede local virtual (VLAN)",
+     "NAT estático",
+     "agregação de link",
+     "acesso remoto"
+    ],
+    "resposta": 4,
+    "porque": "O acesso remoto liga uma pessoa à rede. O site a site liga duas redes inteiras, como matriz e filial.",
+    "fonte": [
+     "concurso",
+     "Estratégia Concursos, VPN",
+     "https://www.estrategiaconcursos.com.br/blog/acesso-remoto-vpn-rdp-concurso-pf/"
     ]
    }
   ]
@@ -1284,6 +1604,60 @@ window.TOPICOS.t06 = [
      "NetSpot, intensidade do sinal em dBm",
      "https://www.netspotapp.com/wifi-signal-strength/what-is-rssi-level.html"
     ]
+   },
+   {
+    "resumo": "Três pontos de acesso",
+    "pergunta": "Três pontos de acesso próximos usarão a faixa de 2,4 GHz com canais de 20 MHz. Para não haver sobreposição entre eles, os canais devem ser:",
+    "opcoes": [
+     "1, 2 e 3",
+     "1, 4 e 8",
+     "1, 6 e 11",
+     "3, 5 e 7",
+     "9, 10 e 11"
+    ],
+    "resposta": 2,
+    "porque": "Nessa faixa, os canais vizinhos se sobrepõem. O 1, o 6 e o 11 ficam afastados o suficiente.",
+    "fonte": [
+     "educação",
+     "Computerworld, canais 1, 6 e 11",
+     "https://www.computerworld.com/article/1336539/wi-fi-channel-planning-in-2-4-ghz.html"
+    ]
+   },
+   {
+    "resumo": "Nome comercial",
+    "pergunta": "O nome comercial Wi-Fi 6 corresponde ao padrão IEEE:",
+    "opcoes": [
+     "802.11ax",
+     "802.11ac",
+     "802.11be",
+     "802.11g",
+     "802.11n"
+    ],
+    "resposta": 0,
+    "porque": "Wi-Fi 4 é o n, Wi-Fi 5 é o ac, Wi-Fi 6 é o ax e Wi-Fi 7 é o be.",
+    "fonte": [
+     "educação",
+     "Wikipédia, padrões e velocidades 802.11",
+     "https://en.wikipedia.org/wiki/IEEE_802.11"
+    ]
+   },
+   {
+    "resumo": "Rede que não aparece",
+    "pergunta": "Um roteador emite uma rede só em 5 GHz, no padrão 802.11ac. Um notebook antigo, com placa 802.11g, não a encontra. O motivo é que o 802.11g:",
+    "opcoes": [
+     "funciona apenas em 6 GHz",
+     "exige cabo de par trançado",
+     "não aceita rede com senha",
+     "funciona apenas em 2,4 GHz",
+     "usa somente o canal 36"
+    ],
+    "resposta": 3,
+    "porque": "O b e o g trabalham em 2,4 GHz. O ac trabalha em 5 GHz, então um não enxerga o outro.",
+    "fonte": [
+     "educação",
+     "Wikipédia, padrões e velocidades 802.11",
+     "https://en.wikipedia.org/wiki/IEEE_802.11"
+    ]
    }
   ]
  },
@@ -1399,6 +1773,11 @@ window.TOPICOS.t06 = [
     "concurso",
     "Gran Concursos, WEP, WPA e WPA2",
     "https://blog.grancursosonline.com.br/seguranca-de-redes-sem-fio-eap-wep-wpa-wpa2/"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, WPA, WPA2 e WPA3",
+    "https://en.wikipedia.org/wiki/Wi-Fi_Protected_Access"
    ]
   ],
   "conferido": "27/12/2026",
@@ -1463,6 +1842,42 @@ window.TOPICOS.t06 = [
      "oficial",
      "NIST SP 800-97, segurança 802.11 e 802.1X",
      "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-97.pdf"
+    ]
+   },
+   {
+    "resumo": "Novidade do WPA3",
+    "pergunta": "No modo pessoal, o WPA3 troca a autenticação por chave pré-compartilhada (PSK) do WPA2 por um método que dificulta testar senhas fora da rede. Esse método é o:",
+    "opcoes": [
+     "TKIP",
+     "SAE",
+     "WEP",
+     "WPS",
+     "RC4"
+    ],
+    "resposta": 1,
+    "porque": "No SAE, capturar a conexão não basta para testar senhas em casa: cada tentativa exige falar com a rede.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, WPA, WPA2 e WPA3",
+     "https://en.wikipedia.org/wiki/Wi-Fi_Protected_Access"
+    ]
+   },
+   {
+    "resumo": "Botão e PIN do roteador",
+    "pergunta": "Recomenda-se desligar o WPS do roteador doméstico, principalmente porque:",
+    "opcoes": [
+     "ele obriga o uso do WEP",
+     "ele deixa a internet mais lenta",
+     "ele esconde o nome da rede",
+     "ele impede o uso do WPA2",
+     "o PIN pode ser descoberto por tentativas"
+    ],
+    "resposta": 4,
+    "porque": "O PIN de 8 dígitos é conferido em partes, o que reduz muito as combinações a testar.",
+    "fonte": [
+     "oficial",
+     "CERT/CC, falha do PIN do WPS",
+     "https://www.kb.cert.org/vuls/id/723755"
     ]
    }
   ]
@@ -1686,6 +2101,60 @@ window.TOPICOS.t06 = [
      "oficial",
      "Ubuntu, configuração temporária e permanente de rede",
      "https://documentation.ubuntu.com/server/explanation/networking/configuring-networks/"
+    ]
+   },
+   {
+    "resumo": "IP responde, nome não",
+    "pergunta": "Um computador recebe resposta de ping 8.8.8.8, mas nenhum site abre pelo nome. O próximo teste mais indicado é:",
+    "opcoes": [
+     "trocar o cabo de rede",
+     "trocar a placa de rede",
+     "consultar um nome com nslookup",
+     "medir o sinal da fibra",
+     "testar o ping 127.0.0.1"
+    ],
+    "resposta": 2,
+    "porque": "Se o IP da internet responde, cabo, placa e gateway funcionam. O suspeito é o DNS.",
+    "fonte": [
+     "educação",
+     "Manual do Administrador Debian, diagnóstico de rede",
+     "https://debian-handbook.info/browse/pt-BR/stable/sect.network-diagnosis-tools.html"
+    ]
+   },
+   {
+    "resumo": "Pedir novo IP",
+    "pergunta": "No Windows, depois de corrigido o servidor DHCP, o comando que pede um novo endereço para o computador é:",
+    "opcoes": [
+     "ipconfig /renew",
+     "ipconfig /flushdns",
+     "ipconfig /displaydns",
+     "netstat -ano",
+     "tracert -d"
+    ],
+    "resposta": 0,
+    "porque": "O /release devolve o endereço e o /renew pede outro. O /flushdns só limpa o cache de nomes.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, ipconfig",
+     "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/ipconfig"
+    ]
+   },
+   {
+    "resumo": "Caminho com perdas",
+    "pergunta": "No Windows, o comando que mostra o caminho até o destino e calcula a perda de pacotes em cada salto é o:",
+    "opcoes": [
+     "arp",
+     "hostname",
+     "nslookup",
+     "pathping",
+     "route"
+    ],
+    "resposta": 3,
+    "porque": "O pathping junta a ideia do tracert com a do ping, e demora mais porque coleta estatísticas.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, pathping",
+     "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/pathping"
     ]
    }
   ]

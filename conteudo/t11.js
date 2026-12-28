@@ -145,6 +145,60 @@ window.TOPICOS.t11 = [
      "Wikipédia em inglês, ISO 27001",
      "https://en.wikipedia.org/wiki/ISO/IEC_27001"
     ]
+   },
+   {
+    "resumo": "Site fora do ar",
+    "pergunta": "Um ataque sobrecarregou o site da universidade e ninguém conseguiu fazer matrícula, mas nenhum dado foi lido nem alterado. O pilar atingido foi a:",
+    "opcoes": [
+     "disponibilidade",
+     "autenticidade",
+     "confidencialidade",
+     "integridade",
+     "irretratabilidade"
+    ],
+    "resposta": 0,
+    "porque": "A informação continua certa e em sigilo, só não está acessível quando se precisa dela.",
+    "fonte": [
+     "oficial",
+     "NIST, confidencialidade, integridade e disponibilidade",
+     "https://csrc.nist.gov/glossary/term/cia"
+    ]
+   },
+   {
+    "resumo": "Planilha para a pessoa errada",
+    "pergunta": "Uma planilha com salários foi enviada por engano a uma lista de e-mail externa. O conteúdo não foi alterado. O pilar violado foi a:",
+    "opcoes": [
+     "autenticidade",
+     "disponibilidade",
+     "integridade",
+     "confidencialidade",
+     "redundância"
+    ],
+    "resposta": 3,
+    "porque": "Pessoas sem autorização viram os dados. Mesmo sem ataque, é um incidente de segurança.",
+    "fonte": [
+     "oficial",
+     "NIST, confidencialidade, integridade e disponibilidade",
+     "https://csrc.nist.gov/glossary/term/cia"
+    ]
+   },
+   {
+    "resumo": "Fraqueza e perigo",
+    "pergunta": "Um servidor está sem atualizações há dois anos, e um grupo criminoso procura servidores assim na internet. A falta de atualização e o grupo são, respectivamente:",
+    "opcoes": [
+     "ameaça e vulnerabilidade",
+     "vulnerabilidade e ameaça",
+     "risco e impacto",
+     "impacto e ameaça",
+     "ameaça e risco"
+    ],
+    "resposta": 1,
+    "porque": "Vulnerabilidade é a fraqueza, ameaça é quem ou o que pode explorá-la. O risco junta a chance e o impacto.",
+    "fonte": [
+     "oficial",
+     "NIST, risco",
+     "https://csrc.nist.gov/glossary/term/risk"
+    ]
    }
   ]
  },
@@ -337,6 +391,42 @@ window.TOPICOS.t11 = [
      "CERT.br, cartilha de códigos maliciosos",
      "https://cartilha.cert.br/fasciculos/codigos-maliciosos/fasciculo-codigos-maliciosos.pdf"
     ]
+   },
+   {
+    "resumo": "Gravar a tela",
+    "pergunta": "Um banco trocou o teclado físico pelo teclado virtual na tela. O programa espião que registra a posição do mouse e a imagem da tela a cada clique, para contornar essa proteção, é o:",
+    "opcoes": [
+     "adware",
+     "keylogger",
+     "ransomware",
+     "worm",
+     "screenlogger"
+    ],
+    "resposta": 4,
+    "porque": "O keylogger grava as teclas do teclado físico. O screenlogger captura a tela nos cliques.",
+    "fonte": [
+     "oficial",
+     "CERT.br, cartilha de códigos maliciosos",
+     "https://cartilha.cert.br/fasciculos/codigos-maliciosos/fasciculo-codigos-maliciosos.pdf"
+    ]
+   },
+   {
+    "resumo": "Esconder o invasor",
+    "pergunta": "Depois de invadir um computador, o atacante instalou um conjunto de programas que oculta arquivos e processos, para não ser notado. Esse conjunto é um:",
+    "opcoes": [
+     "adware",
+     "phishing",
+     "rootkit",
+     "ransomware",
+     "spam"
+    ],
+    "resposta": 2,
+    "porque": "O nome não indica como ele entrou, e sim o que faz: esconder a presença e manter o acesso.",
+    "fonte": [
+     "oficial",
+     "CERT.br, cartilha de códigos maliciosos",
+     "https://cartilha.cert.br/fasciculos/codigos-maliciosos/fasciculo-codigos-maliciosos.pdf"
+    ]
    }
   ]
  },
@@ -446,6 +536,11 @@ window.TOPICOS.t11 = [
     "oficial",
     "CISA, phishing e engenharia social",
     "https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, tipos de phishing",
+    "https://en.wikipedia.org/wiki/Phishing"
    ]
   ],
   "conferido": "27/12/2026",
@@ -516,6 +611,60 @@ window.TOPICOS.t11 = [
      "oficial",
      "NIST, ataque de dia zero",
      "https://csrc.nist.gov/glossary/term/zero_day_attack"
+    ]
+   },
+   {
+    "resumo": "Golpe por telefone",
+    "pergunta": "Uma pessoa liga dizendo ser do suporte do banco e pede o código que chegou por SMS. Esse phishing feito por voz é chamado de:",
+    "opcoes": [
+     "vishing",
+     "pharming",
+     "quishing",
+     "smishing",
+     "tailgating"
+    ],
+    "resposta": 0,
+    "porque": "O v é de voice, voz. Por mensagem de texto, seria smishing.",
+    "fonte": [
+     "oficial",
+     "CISA, phishing e engenharia social",
+     "https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks"
+    ]
+   },
+   {
+    "resumo": "Mensagem sob medida",
+    "pergunta": "Um servidor do setor de pagamentos recebeu um e-mail falso que citava seu nome, o do chefe e um processo real. Esse ataque dirigido é o:",
+    "opcoes": [
+     "adware",
+     "pharming",
+     "spam",
+     "spear phishing",
+     "worm"
+    ],
+    "resposta": 3,
+    "porque": "O phishing comum vai em massa. O spear é preparado para uma pessoa ou um setor.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, tipos de phishing",
+     "https://en.wikipedia.org/wiki/Phishing"
+    ]
+   },
+   {
+    "resumo": "Senha repetida",
+    "pergunta": "Criminosos testam em um sistema os e-mails e senhas vazados de outro site. A medida que MAIS reduz o sucesso desse ataque, mesmo com a senha certa, é:",
+    "opcoes": [
+     "esconder o nome do sistema",
+     "exigir autenticação multifator",
+     "aumentar a velocidade do servidor",
+     "trocar o HTTPS por HTTP",
+     "mostrar a última senha usada"
+    ],
+    "resposta": 1,
+    "porque": "Com um segundo fator, a senha vazada sozinha não basta. Não repetir senhas também ajuda.",
+    "fonte": [
+     "educação",
+     "OWASP, credential stuffing",
+     "https://owasp.org/www-community/attacks/Credential_stuffing"
     ]
    }
   ]
@@ -684,6 +833,60 @@ window.TOPICOS.t11 = [
      "NIST, honeypot",
      "https://csrc.nist.gov/glossary/term/honeypot"
     ]
+   },
+   {
+    "resumo": "Alarme sem ataque",
+    "pergunta": "Um IDS gerou um alerta de invasão, mas a análise mostrou que era uma cópia de segurança autorizada. Esse alerta é um:",
+    "opcoes": [
+     "falso negativo",
+     "verdadeiro positivo",
+     "ataque de dia zero",
+     "acesso privilegiado",
+     "falso positivo"
+    ],
+    "resposta": 4,
+    "porque": "Houve alarme sem ataque. O falso negativo é pior: há ataque e nenhum alarme.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-94, IDS e IPS",
+     "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf"
+    ]
+   },
+   {
+    "resumo": "Lugar do servidor público",
+    "pergunta": "Um servidor web precisa ser acessado pela internet sem deixar a rede interna exposta. O lugar indicado para ele é:",
+    "opcoes": [
+     "a rede interna, junto do banco de dados",
+     "o computador do administrador",
+     "a DMZ",
+     "a VLAN dos visitantes do Wi-Fi",
+     "fora do alcance de qualquer firewall"
+    ],
+    "resposta": 2,
+    "porque": "A DMZ fica separada da rede interna. Se o servidor for invadido, ainda há um firewall no caminho.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-41, firewalls",
+     "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"
+    ]
+   },
+   {
+    "resumo": "Regra padrão",
+    "pergunta": "Seguindo a política recomendada de negar por padrão, um pacote que não combina com nenhuma regra do firewall deve ser:",
+    "opcoes": [
+     "bloqueado",
+     "liberado",
+     "liberado e registrado",
+     "enviado ao antivírus",
+     "devolvido com senha"
+    ],
+    "resposta": 0,
+    "porque": "Só passa o que foi autorizado de forma expressa. Assim, um serviço esquecido não fica exposto.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-41, firewalls",
+     "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"
+    ]
    }
   ]
  },
@@ -826,6 +1029,60 @@ window.TOPICOS.t11 = [
      "NIST, login único (SSO)",
      "https://csrc.nist.gov/glossary/term/single_sign_on"
     ]
+   },
+   {
+    "resumo": "Dois fatores de verdade",
+    "pergunta": "Assinale a alternativa que apresenta autenticação multifator.",
+    "opcoes": [
+     "Senha e PIN",
+     "Senha e pergunta secreta",
+     "Impressão digital e reconhecimento facial",
+     "Senha e código gerado em um aplicativo no celular",
+     "Dois códigos de cartões diferentes"
+    ],
+    "resposta": 3,
+    "porque": "É preciso juntar tipos diferentes: algo que se sabe e algo que se tem. As outras repetem o mesmo tipo.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-63B, senhas e autenticação",
+     "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    ]
+   },
+   {
+    "resumo": "Para que serve o salt",
+    "pergunta": "Ao guardar o hash de uma senha, o sistema acrescenta antes um valor aleatório, diferente para cada usuário. Esse valor, o salt, faz com que:",
+    "opcoes": [
+     "a senha possa ser recuperada pelo administrador",
+     "senhas iguais gerem hashes diferentes",
+     "o usuário não precise decorar a senha",
+     "o hash fique mais curto",
+     "a senha trafegue sem criptografia"
+    ],
+    "resposta": 1,
+    "porque": "Sem o salt, uma tabela pronta de hashes serviria para atacar todas as contas de uma vez.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-63B, senhas e autenticação",
+     "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    ]
+   },
+   {
+    "resumo": "Troca de senha",
+    "pergunta": "Segundo o NIST, no guia SP 800-63B, o sistema deve obrigar o usuário a trocar a senha:",
+    "opcoes": [
+     "a cada 15 dias",
+     "todo mês, sem exceção",
+     "sempre que o usuário fizer login",
+     "somente quando o usuário completar um ano de conta",
+     "quando houver indício de que ela foi comprometida"
+    ],
+    "resposta": 4,
+    "porque": "Trocas periódicas sem motivo levam a senhas fracas e previsíveis, então o guia não as recomenda.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-63B, senhas e autenticação",
+     "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    ]
    }
   ]
  },
@@ -927,6 +1184,16 @@ window.TOPICOS.t11 = [
     "oficial",
     "ITI, certificado digital",
     "https://www.gov.br/iti/pt-br/assuntos/certificado-digital"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, criptografia de chave pública",
+    "https://en.wikipedia.org/wiki/Public-key_cryptography"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, assinatura digital",
+    "https://en.wikipedia.org/wiki/Digital_signature"
    ]
   ],
   "conferido": "27/12/2026",
@@ -972,6 +1239,60 @@ window.TOPICOS.t11 = [
      "oficial",
      "RFC 6960, OCSP",
      "https://www.rfc-editor.org/rfc/rfc6960"
+    ]
+   },
+   {
+    "resumo": "Mensagem secreta",
+    "pergunta": "Ana quer enviar a Beto uma mensagem que só ele consiga ler, usando criptografia assimétrica. Ela deve cifrar com:",
+    "opcoes": [
+     "a chave privada de Beto",
+     "a chave pública de Ana",
+     "a chave pública de Beto",
+     "a chave privada de Ana",
+     "o hash da mensagem"
+    ],
+    "resposta": 2,
+    "porque": "O que se cifra com a pública de Beto só abre com a privada dele. A privada de Ana serviria para assinar.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, criptografia de chave pública",
+     "https://en.wikipedia.org/wiki/Public-key_cryptography"
+    ]
+   },
+   {
+    "resumo": "Uma letra alterada",
+    "pergunta": "Uma única letra de um documento foi trocada. Comparado ao anterior, o novo hash SHA-256 terá:",
+    "opcoes": [
+     "o mesmo tamanho e valor diferente",
+     "o mesmo tamanho e o mesmo valor",
+     "um bit a mais",
+     "tamanho maior e valor parecido",
+     "metade do tamanho"
+    ],
+    "resposta": 0,
+    "porque": "O resultado tem sempre 256 bits, e uma pequena mudança altera o hash por completo. Assim se percebe a alteração.",
+    "fonte": [
+     "oficial",
+     "NIST FIPS 180-4, funções SHA",
+     "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf"
+    ]
+   },
+   {
+    "resumo": "O que a assinatura não garante",
+    "pergunta": "Um documento em texto claro recebeu apenas assinatura digital. Essa assinatura NÃO garante:",
+    "opcoes": [
+     "a autoria",
+     "a integridade",
+     "o não repúdio",
+     "o sigilo do conteúdo",
+     "a detecção de alterações"
+    ],
+    "resposta": 3,
+    "porque": "Quem recebe o arquivo consegue ler. Para manter sigilo, é preciso também criptografar.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, assinatura digital",
+     "https://en.wikipedia.org/wiki/Digital_signature"
     ]
    }
   ]
@@ -1159,6 +1480,42 @@ window.TOPICOS.t11 = [
      "Wikipédia em inglês, backup incremental",
      "https://en.wikipedia.org/wiki/Incremental_backup"
     ]
+   },
+   {
+    "resumo": "Restaurar o diferencial",
+    "pergunta": "O backup completo é feito no domingo e o DIFERENCIAL de segunda a sábado, à noite. O disco falhou na quinta de manhã. Para restaurar, são necessários:",
+    "opcoes": [
+     "somente o de quarta",
+     "o completo e o de quarta",
+     "o completo e os de segunda, terça e quarta",
+     "os de segunda, terça e quarta",
+     "o completo e o de segunda"
+    ],
+    "resposta": 1,
+    "porque": "Cada diferencial traz tudo que mudou desde o completo, então basta o último. No incremental, seriam precisos todos.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, backup diferencial",
+     "https://en.wikipedia.org/wiki/Differential_backup"
+    ]
+   },
+   {
+    "resumo": "Regra 3-2-1",
+    "pergunta": "Assinale a alternativa que atende à regra 3-2-1 de backup.",
+    "opcoes": [
+     "Dados no servidor e uma cópia no mesmo disco",
+     "Três cópias no mesmo servidor",
+     "Dados no servidor e um RAID 1",
+     "Dados no servidor e duas cópias em discos na mesma sala",
+     "Dados no servidor, uma cópia em disco externo e outra na nuvem"
+    ],
+    "resposta": 4,
+    "porque": "São três cópias, em dois tipos de mídia, com uma fora do local.",
+    "fonte": [
+     "oficial",
+     "CISA, regra 3-2-1",
+     "https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf"
+    ]
    }
   ]
  },
@@ -1329,6 +1686,60 @@ window.TOPICOS.t11 = [
      "oficial",
      "Planalto, Lei 12.965/2014, Marco Civil da Internet",
      "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm"
+    ]
+   },
+   {
+    "resumo": "Primeira contenção",
+    "pergunta": "Confirmou-se que um computador está sendo criptografado por ransomware. Na fase de contenção, a primeira medida adequada é:",
+    "opcoes": [
+     "formatar o disco de imediato",
+     "pagar o resgate",
+     "isolar o computador da rede",
+     "restaurar o backup no mesmo computador ainda infectado",
+     "escrever o relatório final"
+    ],
+    "resposta": 2,
+    "porque": "Isolar evita que o ataque chegue a outras máquinas. Erradicar e recuperar vêm depois.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-61, resposta a incidentes",
+     "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf"
+    ]
+   },
+   {
+    "resumo": "Invasão de dispositivo",
+    "pergunta": "A Lei nº 12.737/2012, conhecida como Lei Carolina Dieckmann, incluiu no Código Penal o crime de:",
+    "opcoes": [
+     "invasão de dispositivo informático",
+     "tratamento de dados sem encarregado",
+     "envio de spam",
+     "quebra de contrato de internet",
+     "uso de software livre"
+    ],
+    "resposta": 0,
+    "porque": "Os dados pessoais são tratados pela LGPD, e o uso da internet pelo Marco Civil.",
+    "fonte": [
+     "oficial",
+     "Planalto, Lei 12.737/2012",
+     "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12737.htm"
+    ]
+   },
+   {
+    "resumo": "Depois de resolver",
+    "pergunta": "Após a recuperação dos sistemas, a equipe se reúne para avaliar o que falhou, o que funcionou e o que mudar. Essa atividade é chamada de:",
+    "opcoes": [
+     "contenção",
+     "detecção",
+     "erradicação",
+     "lições aprendidas",
+     "triagem"
+    ],
+    "resposta": 3,
+    "porque": "É o passo que melhora a preparação para o próximo incidente.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-61, resposta a incidentes",
+     "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf"
     ]
    }
   ]
@@ -1509,6 +1920,42 @@ window.TOPICOS.t11 = [
     ],
     "resposta": 2,
     "porque": "O artigo 5º lista, entre outros, saúde, religião, opinião política, filiação a sindicato, dado genético e biométrico. CPF e endereço são pessoais, mas não sensíveis.",
+    "fonte": [
+     "oficial",
+     "Planalto, Lei 13.709/2018, LGPD",
+     "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    ]
+   },
+   {
+    "resumo": "Dados demais no formulário",
+    "pergunta": "O formulário de inscrição em uma palestra gratuita exige religião e renda familiar, sem relação com o evento. O princípio da LGPD mais diretamente violado é o da:",
+    "opcoes": [
+     "livre acesso",
+     "necessidade",
+     "prevenção",
+     "qualidade dos dados",
+     "segurança"
+    ],
+    "resposta": 1,
+    "porque": "A necessidade limita o tratamento ao mínimo para a finalidade. Religião ainda é dado sensível.",
+    "fonte": [
+     "oficial",
+     "Planalto, Lei 13.709/2018, LGPD",
+     "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    ]
+   },
+   {
+    "resumo": "Mudar de ideia",
+    "pergunta": "Um titular consentiu com o uso de seus dados e depois mudou de ideia. Segundo a LGPD, o consentimento:",
+    "opcoes": [
+     "não pode ser revogado",
+     "só pode ser revogado após um ano",
+     "só pode ser revogado por decisão judicial",
+     "pode ser revogado mediante pagamento de taxa",
+     "pode ser revogado a qualquer momento, por procedimento gratuito e facilitado"
+    ],
+    "resposta": 4,
+    "porque": "A revogação depende de manifestação expressa do titular. O que foi tratado antes continua válido.",
     "fonte": [
      "oficial",
      "Planalto, Lei 13.709/2018, LGPD",
@@ -1702,6 +2149,24 @@ window.TOPICOS.t11 = [
     ],
     "resposta": 0,
     "porque": "É o artigo 52. Há outras sanções, como advertência, multa diária e bloqueio dos dados.",
+    "fonte": [
+     "oficial",
+     "Planalto, Lei 13.709/2018, LGPD",
+     "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    ]
+   },
+   {
+    "resumo": "Canal com o titular",
+    "pergunta": "Segundo a LGPD, quem recebe reclamações dos titulares, presta esclarecimentos e recebe as comunicações da autoridade nacional é o:",
+    "opcoes": [
+     "controlador adjunto",
+     "operador",
+     "encarregado",
+     "relator",
+     "titular"
+    ],
+    "resposta": 2,
+    "porque": "O controlador indica o encarregado, também chamado de DPO. O operador trata dados em nome do controlador.",
     "fonte": [
      "oficial",
      "Planalto, Lei 13.709/2018, LGPD",

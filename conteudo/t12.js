@@ -139,6 +139,60 @@ window.TOPICOS.t12 = [
      "Zendesk, CSAT",
      "https://www.zendesk.com.br/blog/csat/"
     ]
+   },
+   {
+    "resumo": "Conta do CSAT",
+    "pergunta": "Em uma pesquisa com 50 respostas, 42 usuários se disseram satisfeitos ou muito satisfeitos. O CSAT, em porcentagem de satisfeitos, é de:",
+    "opcoes": [
+     "84%",
+     "8%",
+     "42%",
+     "80%",
+     "92%"
+    ],
+    "resposta": 0,
+    "porque": "42 / 50 = 0,84. O CSAT divide as respostas positivas pelo total de respostas.",
+    "fonte": [
+     "educação",
+     "Zendesk, CSAT",
+     "https://www.zendesk.com.br/blog/csat/"
+    ]
+   },
+   {
+    "resumo": "Demora sem motivo",
+    "pergunta": "Um setor leva semanas para tarefas de poucos minutos, sem justificativa, por falta de organização. O princípio do art. 37 da Constituição mais diretamente ferido é o da:",
+    "opcoes": [
+     "impessoalidade",
+     "legalidade",
+     "moralidade",
+     "eficiência",
+     "publicidade"
+    ],
+    "resposta": 3,
+    "porque": "A eficiência pede bom resultado com bom uso do tempo e dos recursos.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal, art. 37",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   },
+   {
+    "resumo": "Pedidos que se repetem",
+    "pergunta": "Um setor recebe todo dia dezenas de pedidos simples e já autorizados, como acesso a uma pasta. Para atender melhor, o mais indicado é:",
+    "opcoes": [
+     "tratar cada pedido como incidente grave",
+     "padronizar o pedido em um formulário e automatizar o que for possível",
+     "exigir a presença do usuário em todos os casos",
+     "parar de registrar esses pedidos",
+     "enviar todos ao fornecedor externo"
+    ],
+    "resposta": 1,
+    "porque": "Requisições comuns têm baixo risco e se repetem, por isso ganham com padrão, autoatendimento e automação.",
+    "fonte": [
+     "oficial",
+     "Atlassian, requisições de serviço",
+     "https://www.atlassian.com/br/itsm/service-request-management"
+    ]
    }
   ]
  },
@@ -336,6 +390,24 @@ window.TOPICOS.t12 = [
      "Atlassian, tipos de escalonamento",
      "https://www.atlassian.com/br/incident-management/on-call/escalation-policies"
     ]
+   },
+   {
+    "resumo": "Falha que volta",
+    "pergunta": "A mesma impressora para toda semana. O técnico a religa e ela volta a funcionar, mas a equipe decidiu investigar por que isso ocorre, para eliminar a causa. Essa investigação é do gerenciamento de:",
+    "opcoes": [
+     "incidentes",
+     "requisições",
+     "mudanças",
+     "níveis de serviço",
+     "problemas"
+    ],
+    "resposta": 4,
+    "porque": "Religar a impressora trata o incidente. Buscar a causa para que não volte é tratar o problema.",
+    "fonte": [
+     "oficial",
+     "IBM, ITIL",
+     "https://www.ibm.com/br-pt/think/topics/it-infrastructure-library"
+    ]
    }
   ]
  },
@@ -512,6 +584,24 @@ window.TOPICOS.t12 = [
     "fonte": [
      "conta",
      "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "O que atender primeiro",
+    "pergunta": "Entre os chamados abaixo, abertos ao mesmo tempo, o de MAIOR prioridade é:",
+    "opcoes": [
+     "a troca do papel de parede de um computador",
+     "a dúvida de um usuário sobre uma planilha",
+     "o sistema de matrículas fora do ar no último dia do prazo",
+     "o mouse com defeito em uma sala que tem outro de reserva",
+     "o pedido de instalação de um programa para o próximo mês"
+    ],
+    "resposta": 2,
+    "porque": "Atinge muita gente (impacto) e não pode esperar (urgência). A prioridade junta os dois.",
+    "fonte": [
+     "oficial",
+     "Atlassian, gravidade e prioridade",
+     "https://www.atlassian.com/br/incident-management/kpis/severity-levels"
     ]
    }
   ]
@@ -1116,6 +1206,24 @@ window.TOPICOS.t12 = [
      "Atlassian, base de conhecimento",
      "https://www.atlassian.com/br/itsm/knowledge-management/what-is-a-knowledge-base"
     ]
+   },
+   {
+    "resumo": "Artigo desatualizado",
+    "pergunta": "Um técnico segue um artigo da base de conhecimento e percebe que uma tela do sistema mudou. A atitude adequada é:",
+    "opcoes": [
+     "corrigir o artigo ou avisar o responsável por ele",
+     "ignorar, porque resolveu mesmo assim",
+     "apagar toda a base de conhecimento",
+     "anotar a mudança só em um papel próprio",
+     "proibir o uso da base pelos colegas"
+    ],
+    "resposta": 0,
+    "porque": "A base só ajuda se estiver atualizada. Revisar os artigos durante o uso faz parte do atendimento.",
+    "fonte": [
+     "oficial",
+     "Atlassian, base de conhecimento",
+     "https://www.atlassian.com/br/itsm/knowledge-management/what-is-a-knowledge-base"
+    ]
    }
   ]
  },
@@ -1478,6 +1586,24 @@ window.TOPICOS.t12 = [
     "fonte": [
      "conta",
      "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Tempo entre falhas",
+    "pergunta": "Em um mês de 720 horas, um servidor falhou 3 vezes e ficou parado 6 horas no total. O MTBF, tempo médio entre falhas, foi de:",
+    "opcoes": [
+     "2 horas",
+     "180 horas",
+     "240 horas",
+     "238 horas",
+     "714 horas"
+    ],
+    "resposta": 3,
+    "porque": "Tempo funcionando: 720 - 6 = 714 horas. 714 / 3 = 238. O MTTR seria 6 / 3 = 2 horas.",
+    "fonte": [
+     "oficial",
+     "Atlassian, MTTR e MTBF",
+     "https://www.atlassian.com/br/incident-management/kpis/common-metrics"
     ]
    }
   ]

@@ -158,6 +158,42 @@ window.TOPICOS.t03 = [
      "Universidade de Wisconsin, livro OSTEP, modo usuário, modo kernel e traps",
      "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf"
     ]
+   },
+   {
+    "resumo": "Função do kernel",
+    "pergunta": "Em um sistema operacional, é função do kernel:",
+    "opcoes": [
+     "editar textos e planilhas",
+     "navegar na internet",
+     "desenhar os ícones de cada aplicativo",
+     "controlar o hardware e dar aos programas uma forma comum de usá-lo",
+     "fornecer energia ao processador"
+    ],
+    "resposta": 3,
+    "porque": "O kernel é o núcleo: cuida do hardware, dos processos e dos arquivos, e atende os programas.",
+    "fonte": [
+     "educação",
+     "Manual do Administrador Debian, papel do kernel",
+     "https://debian-handbook.info/browse/pt-BR/stable/sect.computer-layers.html"
+    ]
+   },
+   {
+    "resumo": "Modo usuário",
+    "pergunta": "Um programa comum, em modo usuário, tenta executar uma instrução privilegiada, que mexe direto no hardware. O que ocorre é que:",
+    "opcoes": [
+     "a instrução é executada normalmente",
+     "o processador gera uma exceção e o sistema operacional assume",
+     "o programa passa a fazer parte do kernel",
+     "o hardware é desligado",
+     "a instrução é enviada à memória cache"
+    ],
+    "resposta": 1,
+    "porque": "Só o modo kernel executa instruções privilegiadas. É essa separação que protege o sistema de programas com defeito.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, modo usuário, modo kernel e traps",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf"
+    ]
    }
   ]
  },
@@ -354,6 +390,24 @@ window.TOPICOS.t03 = [
      "oficial",
      "Debian, manual do sinais",
      "https://manpages.debian.org/bookworm/manpages/signal.7.en.html"
+    ]
+   },
+   {
+    "resumo": "O que as threads dividem",
+    "pergunta": "As threads de um mesmo processo:",
+    "opcoes": [
+     "têm memória totalmente separada umas das outras",
+     "compartilham a mesma pilha e os mesmos registradores",
+     "só podem ser executadas em computadores diferentes",
+     "precisam ter o mesmo contador de programa",
+     "compartilham o código e o heap, mas cada uma tem sua pilha"
+    ],
+    "resposta": 4,
+    "porque": "Dividir a memória torna a comunicação entre elas rápida. Pilha, registradores e contador de programa são de cada thread.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, threads",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf"
     ]
    }
   ]
@@ -691,6 +745,58 @@ window.TOPICOS.t03 = [
      "conta",
      "resultado conferido por cálculo"
     ]
+   },
+   {
+    "resumo": "Endereço físico",
+    "pergunta": "Em um sistema com páginas de 4.096 bytes, a página virtual 2 está na moldura física 5. O endereço virtual 8.200 corresponde ao endereço físico:",
+    "opcoes": [
+     "5.008",
+     "8.200",
+     "20.488",
+     "20.480",
+     "28.680"
+    ],
+    "resposta": 2,
+    "porque": "8.200 = 2 x 4.096 + 8, ou seja, página 2 e deslocamento 8. O físico é 5 x 4.096 + 8 = 20.488.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Faltas com FIFO",
+    "pergunta": "Uma memória com 3 molduras, vazia no início, recebe pedidos às páginas 1, 2, 3, 1, 4, 2, nessa ordem. Com o algoritmo FIFO, o número de faltas de página é:",
+    "opcoes": [
+     "4",
+     "2",
+     "3",
+     "5",
+     "6"
+    ],
+    "resposta": 0,
+    "porque": "Faltam 1, 2 e 3. O segundo pedido da 1 é acerto. A 4 falta e tira a 1, a mais antiga. O último pedido, da 2, é acerto.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Página fora da RAM",
+    "pergunta": "Um programa acessa uma página válida que está no disco, e não na RAM. O sistema operacional deve:",
+    "opcoes": [
+     "encerrar o programa por erro grave",
+     "reiniciar o computador",
+     "apagar a página do disco",
+     "carregar a página na RAM e repetir a instrução",
+     "trocar a página pela TLB"
+    ],
+    "resposta": 3,
+    "porque": "É a falta de página (page fault), um evento normal da memória virtual, que o sistema resolve sozinho.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, swap e page fault",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf"
+    ]
    }
   ]
  },
@@ -858,6 +964,24 @@ window.TOPICOS.t03 = [
      "oficial",
      "Debian, manual do udev",
      "https://manpages.debian.org/bookworm/udev/udev.7.en.html"
+    ]
+   },
+   {
+    "resumo": "Dispositivo /dev/null",
+    "pergunta": "No Linux, os dados gravados em /dev/null são:",
+    "opcoes": [
+     "enviados à impressora",
+     "descartados",
+     "guardados na área de swap",
+     "gravados no log do sistema",
+     "copiados para o diretório /tmp"
+    ],
+    "resposta": 1,
+    "porque": "Tudo que se escreve em /dev/null some, e a leitura dele retorna fim de arquivo. Serve para jogar fora uma saída.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do /dev/null",
+     "https://manpages.debian.org/bookworm/manpages/null.4.en.html"
     ]
    }
   ]
@@ -1037,6 +1161,60 @@ window.TOPICOS.t03 = [
      "oficial",
      "Debian, manual do file",
      "https://manpages.debian.org/bookworm/file/file.1.en.html"
+    ]
+   },
+   {
+    "resumo": "Arquivo grande no pendrive",
+    "pergunta": "Um pendrive de 64 GB vazio, em FAT32, recusa a cópia de um vídeo de 6 GB. Para resolver e continuar usando o pendrive em vários sistemas, o mais indicado é:",
+    "opcoes": [
+     "formatar de novo em FAT32",
+     "apagar arquivos para liberar espaço",
+     "ativar o journaling do FAT32",
+     "renomear o vídeo com até 8 letras",
+     "formatar em exFAT"
+    ],
+    "resposta": 4,
+    "porque": "O FAT32 aceita arquivos de até 4 GB, mesmo que sobre espaço. O exFAT não tem esse limite.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, comparação de sistemas de arquivos",
+     "https://learn.microsoft.com/pt-br/windows/win32/fileio/filesystem-functionality-comparison"
+    ]
+   },
+   {
+    "resumo": "Apagar o nome original",
+    "pergunta": "No Linux, criou-se um link físico com ln dados.txt copia.txt e depois dados.txt foi apagado. Ao abrir copia.txt, o usuário:",
+    "opcoes": [
+     "receberá erro de arquivo inexistente",
+     "verá um arquivo vazio",
+     "verá o conteúdo normalmente",
+     "abrirá a lixeira do sistema",
+     "verá apenas o caminho do arquivo original"
+    ],
+    "resposta": 2,
+    "porque": "No link físico, os dois nomes apontam para o mesmo inode. Os dados só são liberados quando o último nome some.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do ln",
+     "https://manpages.debian.org/bookworm/coreutils/ln.1.en.html"
+    ]
+   },
+   {
+    "resumo": "Conteúdo do inode",
+    "pergunta": "No Linux, o inode de um arquivo guarda dono, permissões, tamanho e datas. A informação que NÃO fica no inode é:",
+    "opcoes": [
+     "o nome do arquivo",
+     "o número de links físicos",
+     "o grupo do arquivo",
+     "a data da última modificação",
+     "o tipo do arquivo"
+    ],
+    "resposta": 0,
+    "porque": "O nome fica no diretório, que o associa ao número do inode. Por isso um arquivo pode ter vários nomes.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do inode",
+     "https://manpages.debian.org/bookworm/manpages/inode.7.en.html"
     ]
    }
   ]

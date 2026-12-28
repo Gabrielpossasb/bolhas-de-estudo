@@ -253,6 +253,57 @@ window.TOPICOS.t01 = [
      "conta",
      "resultado conferido por cálculo"
     ]
+   },
+   {
+    "resumo": "Hexadecimal para decimal",
+    "pergunta": "O número hexadecimal 3C equivale, em decimal, a:",
+    "opcoes": [
+     "48",
+     "60",
+     "63",
+     "72",
+     "312"
+    ],
+    "resposta": 1,
+    "porque": "3 x 16 = 48, e C vale 12. Somando, 48 + 12 = 60.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Decimal para binário",
+    "pergunta": "O número decimal 45 é representado, em binário, por:",
+    "opcoes": [
+     "100101",
+     "101011",
+     "101110",
+     "110101",
+     "101101"
+    ],
+    "resposta": 4,
+    "porque": "45 = 32 + 8 + 4 + 1. Ligam-se os pesos 32, 8, 4 e 1, o que dá 101101.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Binário para octal",
+    "pergunta": "O número binário 110101 equivale, em octal, a:",
+    "opcoes": [
+     "35",
+     "53",
+     "65",
+     "56",
+     "63"
+    ],
+    "resposta": 2,
+    "porque": "Agrupe de 3 em 3 pela direita: 110 vale 6 e 101 vale 5. O 53 é o valor em decimal e o 35 é o valor em hexadecimal.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -447,6 +498,41 @@ window.TOPICOS.t01 = [
      "RFC 3629, UTF-8",
      "https://www.rfc-editor.org/rfc/rfc3629"
     ]
+   },
+   {
+    "resumo": "Letras no ASCII",
+    "pergunta": "Na tabela ASCII, a letra A maiúscula tem o código decimal 65. O código da letra D maiúscula é:",
+    "opcoes": [
+     "68",
+     "64",
+     "67",
+     "69",
+     "100"
+    ],
+    "resposta": 0,
+    "porque": "As letras seguem em ordem: A 65, B 66, C 67, D 68. O 100 é o código do d minúsculo.",
+    "fonte": [
+     "oficial",
+     "RFC 20, código ASCII",
+     "https://www.rfc-editor.org/rfc/rfc20"
+    ]
+   },
+   {
+    "resumo": "Tempo de download",
+    "pergunta": "Um arquivo de 100 MB será baixado por uma conexão de 80 Mb/s, usada por inteiro e sem perdas. O tempo do download será de:",
+    "opcoes": [
+     "1,25 segundo",
+     "8 segundos",
+     "80 segundos",
+     "10 segundos",
+     "100 segundos"
+    ],
+    "resposta": 3,
+    "porque": "B maiúsculo é byte e b minúsculo é bit. 100 MB são 800 Mb, e 800 / 80 = 10 segundos.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -634,6 +720,41 @@ window.TOPICOS.t01 = [
      "conta",
      "resultado conferido por cálculo"
     ]
+   },
+   {
+    "resumo": "Soma de binários",
+    "pergunta": "O resultado da soma binária 1011 + 0110 é:",
+    "opcoes": [
+     "1101",
+     "10001",
+     "1111",
+     "10010",
+     "10101"
+    ],
+    "resposta": 1,
+    "porque": "11 + 6 = 17, que em binário é 10001. Lembre que 1 + 1 dá 0 e vai 1.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Faixa com sinal",
+    "pergunta": "Em complemento de dois, um número inteiro de 8 bits pode guardar valores de:",
+    "opcoes": [
+     "-127 a 128",
+     "-255 a 255",
+     "-256 a 255",
+     "0 a 255",
+     "-128 a 127"
+    ],
+    "resposta": 4,
+    "porque": "São 256 combinações: 128 negativas, o zero e 127 positivas. De 0 a 255 é a faixa sem sinal.",
+    "fonte": [
+     "educação",
+     "Universidade Cornell, complemento de dois",
+     "https://www.cs.cornell.edu/~tomf/notes/cps104/twoscomp.html"
+    ]
    }
   ]
  },
@@ -802,6 +923,41 @@ window.TOPICOS.t01 = [
      "Wikipédia, arquitetura de von Neumann",
      "https://pt.wikipedia.org/wiki/Arquitetura_de_von_Neumann"
     ]
+   },
+   {
+    "resumo": "Linhas de endereço",
+    "pergunta": "Um processador tem 20 linhas no barramento de endereços, e cada endereço guarda 1 byte. A memória máxima que ele alcança é de:",
+    "opcoes": [
+     "20 KiB",
+     "64 KiB",
+     "1 MiB",
+     "20 MiB",
+     "1 GiB"
+    ],
+    "resposta": 2,
+    "porque": "Com 20 linhas há 2 elevado a 20 endereços, ou 1.048.576 bytes, que é 1 MiB.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Arquitetura Harvard",
+    "pergunta": "A arquitetura Harvard se diferencia da de von Neumann porque:",
+    "opcoes": [
+     "usa memórias separadas para instruções e dados",
+     "dispensa a unidade de controle",
+     "guarda programa e dados na mesma memória",
+     "não permite dispositivos de entrada e saída",
+     "funciona apenas com números decimais"
+    ],
+    "resposta": 0,
+    "porque": "Com caminhos separados, a CPU pode buscar uma instrução e um dado ao mesmo tempo, o que alivia o gargalo de von Neumann.",
+    "fonte": [
+     "educação",
+     "Wikipédia, arquitetura de von Neumann",
+     "https://pt.wikipedia.org/wiki/Arquitetura_de_von_Neumann"
+    ]
    }
   ]
  },
@@ -937,6 +1093,11 @@ window.TOPICOS.t01 = [
     "educação",
     "Wikipédia, unidade lógica e aritmética",
     "https://pt.wikipedia.org/wiki/Unidade_l%C3%B3gica_e_aritm%C3%A9tica"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, Hyper-Threading e núcleos lógicos",
+    "https://en.wikipedia.org/wiki/Hyper-threading"
    ]
   ],
   "conferido": "27/12/2026",
@@ -994,6 +1155,60 @@ window.TOPICOS.t01 = [
      "educação",
      "Wikipédia em inglês, redução de frequência (throttling)",
      "https://en.wikipedia.org/wiki/Dynamic_frequency_scaling"
+    ]
+   },
+   {
+    "resumo": "Contador de programa",
+    "pergunta": "Durante o ciclo de instrução, o registrador que guarda o endereço da PRÓXIMA instrução a ser buscada é o:",
+    "opcoes": [
+     "registrador de instrução (IR)",
+     "acumulador",
+     "registrador de dados da memória",
+     "contador de programa (PC)",
+     "apontador de pilha"
+    ],
+    "resposta": 3,
+    "porque": "O PC aponta a próxima instrução. O IR guarda a que está sendo executada agora.",
+    "fonte": [
+     "oficial",
+     "IBM, unidade central de processamento",
+     "https://www.ibm.com/br-pt/think/topics/central-processing-unit"
+    ]
+   },
+   {
+    "resumo": "Núcleos e threads",
+    "pergunta": "Um processador tem 8 núcleos físicos e Hyper-Threading com 2 threads por núcleo. O sistema operacional enxerga:",
+    "opcoes": [
+     "8 processadores lógicos",
+     "16 processadores lógicos",
+     "10 processadores lógicos",
+     "16 núcleos físicos",
+     "64 processadores lógicos"
+    ],
+    "resposta": 1,
+    "porque": "8 x 2 = 16 processadores lógicos. Os núcleos físicos continuam sendo 8.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, Hyper-Threading e núcleos lógicos",
+     "https://en.wikipedia.org/wiki/Hyper-threading"
+    ]
+   },
+   {
+    "resumo": "Papel da ULA",
+    "pergunta": "Em um processador, somar dois números e comparar se um é maior que o outro são tarefas da:",
+    "opcoes": [
+     "unidade de controle",
+     "memória cache",
+     "ponte sul",
+     "unidade de gerenciamento de memória",
+     "unidade lógica e aritmética"
+    ],
+    "resposta": 4,
+    "porque": "A ULA faz as contas e as comparações. A unidade de controle coordena a execução das instruções.",
+    "fonte": [
+     "educação",
+     "Wikipédia, unidade lógica e aritmética",
+     "https://pt.wikipedia.org/wiki/Unidade_l%C3%B3gica_e_aritm%C3%A9tica"
     ]
    }
   ]
@@ -1130,6 +1345,11 @@ window.TOPICOS.t01 = [
     "concurso",
     "Gran Concursos, hardware",
     "https://blog.grancursosonline.com.br/hardware-o-que-e/"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, hierarquia de memória",
+    "https://en.wikipedia.org/wiki/Memory_hierarchy"
    ]
   ],
   "conferido": "27/12/2026",
@@ -1208,6 +1428,60 @@ window.TOPICOS.t01 = [
      "educação",
      "Wikipédia em inglês, dual channel",
      "https://en.wikipedia.org/wiki/Multi-channel_memory_architecture"
+    ]
+   },
+   {
+    "resumo": "Ordem da hierarquia",
+    "pergunta": "Assinale a alternativa que apresenta as memórias em ordem, da MAIS rápida para a MAIS lenta.",
+    "opcoes": [
+     "Cache L1, registrador, RAM, cache L3 e SSD",
+     "Cache L3, cache L1, registrador, RAM e SSD",
+     "Registrador, cache L1, cache L3, RAM e SSD",
+     "RAM, cache L1, cache L3, registrador e SSD",
+     "Registrador, cache L3, cache L1, SSD e RAM"
+    ],
+    "resposta": 2,
+    "porque": "Quanto mais perto da CPU, mais rápida e menor é a memória. A L1 é mais rápida que a L3.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, hierarquia de memória",
+     "https://en.wikipedia.org/wiki/Memory_hierarchy"
+    ]
+   },
+   {
+    "resumo": "Dado fora da cache",
+    "pergunta": "A CPU procura um dado na memória cache, não o encontra e precisa buscá-lo na memória principal. Essa situação é chamada de:",
+    "opcoes": [
+     "cache miss",
+     "cache hit",
+     "write-back",
+     "refresh",
+     "overflow"
+    ],
+    "resposta": 0,
+    "porque": "Miss é não achar e hit é achar. Write-back é uma política de escrita.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, cache, write-back e write-through",
+     "https://en.wikipedia.org/wiki/Cache_(computing)"
+    ]
+   },
+   {
+    "resumo": "Escrita direta",
+    "pergunta": "Na política de escrita write-through, a cada gravação o processador:",
+    "opcoes": [
+     "atualiza só a cache e adia a memória principal",
+     "atualiza só o disco",
+     "apaga o bloco da cache",
+     "atualiza a cache e a memória principal",
+     "atualiza só os registradores"
+    ],
+    "resposta": 3,
+    "porque": "A memória principal fica sempre atualizada, ao custo de mais tráfego. Adiar a gravação é o write-back.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, cache, write-back e write-through",
+     "https://en.wikipedia.org/wiki/Cache_(computing)"
     ]
    }
   ]
@@ -1394,6 +1668,24 @@ window.TOPICOS.t01 = [
      "oficial",
      "Microsoft, Windows de 32 e 64 bits",
      "https://support.microsoft.com/pt-br/windows/windows-de-32-e-64-bits-perguntas-frequentes-c6ca9541-8dce-4d48-0415-94a3faa2e13d"
+    ]
+   },
+   {
+    "resumo": "Windows 11 em 32 bits",
+    "pergunta": "Um computador antigo tem processador de 32 bits. Sobre instalar nele o Windows 11, é correto afirmar que:",
+    "opcoes": [
+     "é possível, com a edição Home de 32 bits",
+     "não é possível, porque o sistema exige processador de 64 bits",
+     "é possível, se houver mais de 4 GB de RAM",
+     "é possível, porque o WOW64 converte o processador",
+     "não é possível, porque falta uma placa de vídeo dedicada"
+    ],
+    "resposta": 1,
+    "porque": "O requisito é um processador de 64 bits compatível. O WOW64 faz o contrário: roda programa de 32 em sistema de 64 bits.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, requisitos do Windows 11",
+     "https://learn.microsoft.com/pt-br/windows/whats-new/windows-11-requirements"
     ]
    }
   ]
@@ -1606,6 +1898,42 @@ window.TOPICOS.t01 = [
      "Wikipédia em inglês, PCI Express",
      "https://en.wikipedia.org/wiki/PCI_Express"
     ]
+   },
+   {
+    "resumo": "Formato M.2",
+    "pergunta": "Sobre um SSD no formato M.2, é correto afirmar que ele:",
+    "opcoes": [
+     "é sempre NVMe",
+     "é sempre SATA",
+     "usa o mesmo encaixe da memória RAM",
+     "precisa de cabo de dados separado",
+     "pode usar SATA ou PCI Express, conforme o modelo"
+    ],
+    "resposta": 4,
+    "porque": "M.2 é o formato da peça e do encaixe. O caminho dos dados pode ser SATA ou PCIe, e o NVMe só aparece no segundo caso.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, M.2",
+     "https://en.wikipedia.org/wiki/M.2"
+    ]
+   },
+   {
+    "resumo": "Taxa útil do SATA III",
+    "pergunta": "O SATA III transmite a 6 Gb/s e usa a codificação 8b/10b, em que cada byte ocupa 10 bits na linha. Sua taxa útil máxima é de:",
+    "opcoes": [
+     "60 MB/s",
+     "480 MB/s",
+     "600 MB/s",
+     "750 MB/s",
+     "6.000 MB/s"
+    ],
+    "resposta": 2,
+    "porque": "6.000 Mb/s divididos por 10 bits por byte dão 600 MB/s. O 750 vem de dividir por 8, sem contar a codificação.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, SATA",
+     "https://en.wikipedia.org/wiki/SATA"
+    ]
    }
   ]
  },
@@ -1797,6 +2125,42 @@ window.TOPICOS.t01 = [
      "Universidade de Wisconsin, livro OSTEP, polling, interrupções e DMA",
      "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
     ]
+   },
+   {
+    "resumo": "Aviso do dispositivo",
+    "pergunta": "A CPU executava um programa quando o controlador do disco sinalizou que a leitura pedida tinha terminado. Esse sinal, que evita que a CPU fique perguntando, é:",
+    "opcoes": [
+     "uma interrupção",
+     "um polling",
+     "um spooling",
+     "um barramento",
+     "um refresh"
+    ],
+    "resposta": 0,
+    "porque": "Na interrupção, o dispositivo avisa. No polling, é a CPU que fica verificando.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, polling, interrupções e DMA",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
+    ]
+   },
+   {
+    "resumo": "CPU e DMA",
+    "pergunta": "Em uma transferência por DMA, a CPU participa:",
+    "opcoes": [
+     "em cada byte copiado para a memória",
+     "apenas se a memória RAM estiver cheia",
+     "verificando o disco sem parar até o término",
+     "no início, ao programar o controlador, e no fim, ao ser interrompida",
+     "traduzindo os endereços virtuais de cada bloco"
+    ],
+    "resposta": 3,
+    "porque": "O controlador de DMA move os dados sozinho. A CPU só dá a ordem e recebe uma interrupção quando tudo acaba.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, polling, interrupções e DMA",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
+    ]
    }
   ]
  },
@@ -1922,6 +2286,11 @@ window.TOPICOS.t01 = [
     "oficial",
     "Kingston, NVMe e SATA",
     "https://www.kingston.com/br/blog/pc-performance/nvme-vs-sata"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, NVMe e PCI Express",
+    "https://en.wikipedia.org/wiki/NVM_Express"
    ]
   ],
   "conferido": "27/12/2026",
@@ -1991,6 +2360,42 @@ window.TOPICOS.t01 = [
     "fonte": [
      "conta",
      "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Comando TRIM",
+    "pergunta": "Em um SSD, o comando TRIM serve para o sistema operacional:",
+    "opcoes": [
+     "desfragmentar os arquivos gravados",
+     "informar quais blocos não estão mais em uso",
+     "aumentar a rotação do disco",
+     "criptografar os dados apagados",
+     "criar uma cópia de segurança"
+    ],
+    "resposta": 1,
+    "porque": "Sabendo o que é lixo, o SSD não precisa preservar esses blocos na limpeza interna. SSD não tem peça que gira.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, SSDs",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf"
+    ]
+   },
+   {
+    "resumo": "NVMe e SATA",
+    "pergunta": "A principal razão de um SSD NVMe ser mais rápido que um SSD SATA é que o NVMe:",
+    "opcoes": [
+     "usa pratos magnéticos mais finos",
+     "tem memória volátil",
+     "gira em rotação mais alta",
+     "dispensa memória flash",
+     "usa o barramento PCI Express"
+    ],
+    "resposta": 4,
+    "porque": "Os dois usam flash. O NVMe foi criado para esse tipo de memória e conversa pelo PCIe, bem mais rápido que o SATA.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, NVMe e PCI Express",
+     "https://en.wikipedia.org/wiki/NVM_Express"
     ]
    }
   ]

@@ -175,6 +175,60 @@ window.TOPICOS.t04 = [
      "Wikipédia em inglês, edições do Windows 11",
      "https://en.wikipedia.org/wiki/Windows_11_editions"
     ]
+   },
+   {
+    "resumo": "Preparar a imagem",
+    "pergunta": "Antes de capturar a imagem de um Windows já configurado para instalá-la em 30 computadores, o técnico deve executar o:",
+    "opcoes": [
+     "chkdsk, para copiar os arquivos",
+     "regedit, para apagar o Registro",
+     "diskpart, para ativar o domínio",
+     "Sysprep, para generalizar a instalação",
+     "gpupdate, para criar a imagem"
+    ],
+    "resposta": 3,
+    "porque": "O Sysprep retira as informações únicas daquele computador, para que cada máquina clonada receba as suas.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, Sysprep",
+     "https://learn.microsoft.com/pt-br/windows-hardware/manufacture/desktop/sysprep--generalize--a-windows-installation"
+    ]
+   },
+   {
+    "resumo": "Respostas automáticas",
+    "pergunta": "Para instalar o Debian em vários computadores sem responder às perguntas do instalador em cada um, usa-se:",
+    "opcoes": [
+     "o comando apt upgrade",
+     "um arquivo de preconfiguração (preseed)",
+     "uma partição de swap maior",
+     "o serviço WSUS",
+     "o modo de recuperação do GRUB"
+    ],
+    "resposta": 1,
+    "porque": "O preseed traz as respostas prontas, e o instalador segue sozinho. O WSUS distribui atualizações do Windows.",
+    "fonte": [
+     "educação",
+     "Manual do Administrador Debian, instalação automatizada",
+     "https://debian-handbook.info/browse/pt-BR/stable/sect.automated-installation.html"
+    ]
+   },
+   {
+    "resumo": "Aplicar mudança no GRUB",
+    "pergunta": "No Debian, o administrador alterou o tempo de espera do menu em /etc/default/grub. Para que a mudança tenha efeito na próxima inicialização, ele deve executar:",
+    "opcoes": [
+     "apt update",
+     "systemctl enable grub",
+     "mount -a",
+     "fdisk -l",
+     "update-grub"
+    ],
+    "resposta": 4,
+    "porque": "O update-grub gera de novo o arquivo de configuração lido na inicialização, a partir de /etc/default/grub.",
+    "fonte": [
+     "educação",
+     "Manual do Administrador Debian, GRUB",
+     "https://debian-handbook.info/browse/pt-BR/stable/sect.config-bootloader.html"
+    ]
    }
   ]
  },
@@ -331,6 +385,60 @@ window.TOPICOS.t04 = [
      "concurso",
      "Gran Concursos, DAS, NAS e SAN",
      "https://blog.grancursosonline.com.br/meios-de-armazenamento-das-nas-e-san/"
+    ]
+   },
+   {
+    "resumo": "Capacidade do RAID 5",
+    "pergunta": "Um servidor tem 4 discos de 2 TB em RAID 5. O espaço útil e o número de discos que podem falhar ao mesmo tempo, sem perda de dados, são:",
+    "opcoes": [
+     "4 TB e 2 discos",
+     "6 TB e 2 discos",
+     "6 TB e 1 disco",
+     "8 TB e nenhum disco",
+     "8 TB e 1 disco"
+    ],
+    "resposta": 2,
+    "porque": "O RAID 5 usa o equivalente a um disco para a paridade: (4 - 1) x 2 = 6 TB, e tolera uma falha.",
+    "fonte": [
+     "educação",
+     "Manual do Administrador Debian, RAID e LVM",
+     "https://debian-handbook.info/browse/pt-BR/stable/advanced-administration.html"
+    ]
+   },
+   {
+    "resumo": "Camadas do LVM",
+    "pergunta": "No LVM do Linux, a ordem correta de criação, do disco até a área que será formatada, é:",
+    "opcoes": [
+     "volume físico, grupo de volumes e volume lógico",
+     "grupo de volumes, volume lógico e volume físico",
+     "volume lógico, volume físico e grupo de volumes",
+     "volume físico, volume lógico e grupo de volumes",
+     "grupo de volumes, volume físico e volume lógico"
+    ],
+    "resposta": 0,
+    "porque": "Os discos viram volumes físicos (PV), que se juntam em um grupo (VG), de onde saem os volumes lógicos (LV).",
+    "fonte": [
+     "educação",
+     "Manual do Administrador Debian, RAID e LVM",
+     "https://debian-handbook.info/browse/pt-BR/stable/advanced-administration.html"
+    ]
+   },
+   {
+    "resumo": "UUID no fstab",
+    "pergunta": "No arquivo /etc/fstab, a vantagem de identificar uma partição pelo UUID, em vez de /dev/sdb1, é que o UUID:",
+    "opcoes": [
+     "torna a leitura do disco mais rápida",
+     "criptografa a partição",
+     "dispensa o ponto de montagem",
+     "continua valendo se o nome do dispositivo mudar",
+     "permite montar sem sistema de arquivos"
+    ],
+    "resposta": 3,
+    "porque": "Ao acrescentar ou trocar discos, sdb pode virar sdc. O UUID acompanha o sistema de arquivos.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do fstab",
+     "https://manpages.debian.org/bookworm/mount/fstab.5.en.html"
     ]
    }
   ]
@@ -513,6 +621,60 @@ window.TOPICOS.t04 = [
      "GNU, manual do Bash",
      "https://www.gnu.org/software/bash/manual/bash.html"
     ]
+   },
+   {
+    "resumo": "Achar arquivos grandes",
+    "pergunta": "O comando find /home -name \"*.log\" -size +10M:",
+    "opcoes": [
+     "apaga os arquivos .log com mais de 10 MiB em /home",
+     "lista os arquivos .log com mais de 10 MiB em /home e nas subpastas",
+     "mostra as 10 primeiras linhas de cada .log",
+     "lista os .log alterados há mais de 10 minutos",
+     "cria um arquivo .log de 10 MiB em /home"
+    ],
+    "resposta": 1,
+    "porque": "O -name filtra pelo nome e o -size +10M pelo tamanho. Sem -delete, o find apenas mostra.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do find",
+     "https://manpages.debian.org/bookworm/findutils/find.1.en.html"
+    ]
+   },
+   {
+    "resumo": "Acrescentar ao arquivo",
+    "pergunta": "O arquivo lista.txt já tem 5 linhas. Após o comando echo fim >> lista.txt, ele terá:",
+    "opcoes": [
+     "1 linha, com fim",
+     "5 linhas, com fim na primeira",
+     "6 linhas, com fim na primeira",
+     "5 linhas, pois o >> só mostra na tela",
+     "6 linhas, com fim na última"
+    ],
+    "resposta": 4,
+    "porque": "O >> acrescenta no final. Com um único >, o conteúdo antigo seria apagado e sobraria uma linha.",
+    "fonte": [
+     "oficial",
+     "GNU, manual do Bash",
+     "https://www.gnu.org/software/bash/manual/bash.html"
+    ]
+   },
+   {
+    "resumo": "Inverter o grep",
+    "pergunta": "Para mostrar as linhas de status.txt que NÃO contêm a palavra OK, usa-se:",
+    "opcoes": [
+     "grep -i \"OK\" status.txt",
+     "grep -c \"OK\" status.txt",
+     "grep -v \"OK\" status.txt",
+     "grep -n \"OK\" status.txt",
+     "grep -r \"OK\" status.txt"
+    ],
+    "resposta": 2,
+    "porque": "O -v inverte a seleção. O -i ignora maiúsculas, o -c conta, o -n numera e o -r percorre pastas.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do grep",
+     "https://manpages.debian.org/bookworm/grep/grep.1.en.html"
+    ]
    }
   ]
  },
@@ -680,6 +842,60 @@ window.TOPICOS.t04 = [
      "oficial",
      "Debian, manual do chmod",
      "https://manpages.debian.org/bookworm/coreutils/chmod.1.en.html"
+    ]
+   },
+   {
+    "resumo": "Permissão 640",
+    "pergunta": "Após o comando chmod 640 notas.txt, as permissões do arquivo serão:",
+    "opcoes": [
+     "rw-r-----",
+     "rw-r--r--",
+     "rwxr-----",
+     "rw-rw----",
+     "r--rw----"
+    ],
+    "resposta": 0,
+    "porque": "6 é rw- para o dono, 4 é r-- para o grupo e 0 é --- para os outros.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do chmod",
+     "https://manpages.debian.org/bookworm/coreutils/chmod.1.en.html"
+    ]
+   },
+   {
+    "resumo": "Incluir em um grupo",
+    "pergunta": "Para incluir a usuária ana no grupo projeto SEM retirá-la dos outros grupos, o comando correto é:",
+    "opcoes": [
+     "usermod -G projeto ana",
+     "chmod -aG projeto ana",
+     "chown projeto ana",
+     "usermod -aG projeto ana",
+     "groupdel projeto ana"
+    ],
+    "resposta": 3,
+    "porque": "O -a acrescenta. Só com -G, a lista de grupos extras é substituída, e ela sairia dos demais.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do usermod",
+     "https://manpages.debian.org/bookworm/passwd/usermod.8.en.html"
+    ]
+   },
+   {
+    "resumo": "Dono e grupo",
+    "pergunta": "O comando chown ana:ti relatorio.txt faz com que:",
+    "opcoes": [
+     "ana e ti recebam permissão de escrita",
+     "o dono passe a ser ana e o grupo, ti",
+     "o arquivo seja copiado para ana e ti",
+     "o dono passe a ser ti e o grupo, ana",
+     "o arquivo seja renomeado para ana:ti"
+    ],
+    "resposta": 1,
+    "porque": "No chown, antes dos dois-pontos vem o dono e depois vem o grupo. As permissões não mudam, isso é com o chmod.",
+    "fonte": [
+     "educação",
+     "Manual do Administrador Debian, permissões",
+     "https://debian-handbook.info/browse/pt-BR/stable/sect.rights-management.html"
     ]
    }
   ]
@@ -1025,6 +1241,60 @@ window.TOPICOS.t04 = [
      "Microsoft Learn, evento 4625",
      "https://learn.microsoft.com/pt-br/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625"
     ]
+   },
+   {
+    "resumo": "Ativar serviço",
+    "pergunta": "Em um servidor com systemd, o comando systemctl enable nginx, sem outras opções, faz com que o serviço:",
+    "opcoes": [
+     "seja iniciado agora, mas não após reiniciar",
+     "seja reiniciado na hora",
+     "seja instalado a partir do repositório",
+     "mostre seus registros na tela",
+     "passe a iniciar junto com o sistema, sem ser iniciado agora"
+    ],
+    "resposta": 4,
+    "porque": "O enable vale para a inicialização. Para iniciar já, use start, ou enable --now para as duas coisas.",
+    "fonte": [
+     "educação",
+     "Manual do Administrador Debian, systemd",
+     "https://debian-handbook.info/browse/pt-BR/stable/unix-services.html"
+    ]
+   },
+   {
+    "resumo": "Registros de um serviço",
+    "pergunta": "O comando que mostra, no journal do systemd, apenas as mensagens do serviço nginx é:",
+    "opcoes": [
+     "journalctl -k nginx",
+     "systemctl start nginx",
+     "journalctl -u nginx",
+     "apt show nginx",
+     "eventvwr nginx"
+    ],
+    "resposta": 2,
+    "porque": "O -u filtra por unidade (unit). O -k mostra só as mensagens do kernel, e o eventvwr é do Windows.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do journalctl",
+     "https://manpages.debian.org/bookworm/systemd/journalctl.1.en.html"
+    ]
+   },
+   {
+    "resumo": "Update e upgrade",
+    "pergunta": "No Debian, os comandos apt update e apt upgrade servem, respectivamente, para:",
+    "opcoes": [
+     "atualizar a lista de pacotes e instalar as novas versões",
+     "instalar as novas versões e atualizar a lista de pacotes",
+     "atualizar o kernel e trocar a versão da distribuição",
+     "remover pacotes e limpar o cache",
+     "atualizar um pacote e atualizar todos"
+    ],
+    "resposta": 0,
+    "porque": "O update só consulta os repositórios. Quem troca os programas pelas versões novas é o upgrade.",
+    "fonte": [
+     "educação",
+     "Manual do Administrador Debian, apt",
+     "https://debian-handbook.info/browse/pt-BR/stable/sect.apt-get.html"
+    ]
    }
   ]
  },
@@ -1139,6 +1409,11 @@ window.TOPICOS.t04 = [
     "oficial",
     "Microsoft Learn, ingresso no domínio",
     "https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/manage/join-computer-to-domain"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, problemas ao ingressar no domínio",
+    "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/active-directory-domain-join-troubleshooting-guidance"
    ]
   ],
   "conferido": "27/12/2026",
@@ -1185,6 +1460,60 @@ window.TOPICOS.t04 = [
      "oficial",
      "Microsoft Learn, sites do Active Directory",
      "https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"
+    ]
+   },
+   {
+    "resumo": "Conflito de políticas",
+    "pergunta": "Uma GPO ligada ao domínio define papel de parede azul, e outra, ligada à OU do setor, define verde. Sem imposição nem bloqueio de herança, os usuários do setor terão papel de parede:",
+    "opcoes": [
+     "azul, porque o domínio sempre vence",
+     "azul, porque a política do domínio é aplicada por último",
+     "verde, porque a OU é aplicada primeiro",
+     "verde, porque a política da OU é aplicada por último",
+     "nenhum, porque as políticas se anulam"
+    ],
+    "resposta": 3,
+    "porque": "A ordem é local, site, domínio e OU. No conflito, vale a última aplicada.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, ordem das políticas de grupo",
+     "https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"
+    ]
+   },
+   {
+    "resumo": "Relógio fora de hora",
+    "pergunta": "Um computador do domínio está com o relógio 20 minutos adiantado e o usuário não consegue autenticar. A explicação é que:",
+    "opcoes": [
+     "o LDAP só funciona em horário comercial",
+     "o Kerberos aceita só uma pequena diferença de horário",
+     "o DHCP bloqueia relógios adiantados",
+     "a GPO apaga contas com hora errada",
+     "o DNS exige horário de verão"
+    ],
+    "resposta": 1,
+    "porque": "Os tíquetes têm carimbo de tempo, e a tolerância usual é de 5 minutos. Isso evita o reuso de tíquetes capturados.",
+    "fonte": [
+     "oficial",
+     "RFC 4120, Kerberos",
+     "https://www.rfc-editor.org/rfc/rfc4120"
+    ]
+   },
+   {
+    "resumo": "Domínio não encontrado",
+    "pergunta": "Um computador acessa a internet, mas, ao ingressar no domínio, aparece a mensagem de que o controlador não foi encontrado. A primeira configuração a conferir é:",
+    "opcoes": [
+     "o papel de parede do usuário",
+     "a resolução do monitor",
+     "o tamanho do arquivo de paginação",
+     "o idioma do teclado",
+     "o servidor DNS usado pelo computador"
+    ],
+    "resposta": 4,
+    "porque": "O computador acha o controlador por registros no DNS do domínio. Com um DNS público, a internet abre, mas o domínio não aparece.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, problemas ao ingressar no domínio",
+     "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/active-directory-domain-join-troubleshooting-guidance"
     ]
    }
   ]
@@ -1560,6 +1889,60 @@ window.TOPICOS.t04 = [
      "oficial",
      "Docker, imagens e contêineres",
      "https://docs.docker.com/get-started/docker-overview/"
+    ]
+   },
+   {
+    "resumo": "Rede NAT no VirtualBox",
+    "pergunta": "No VirtualBox, uma máquina virtual está no modo de rede NAT padrão. Nessa situação, ela:",
+    "opcoes": [
+     "não acessa a internet",
+     "recebe IP da rede local como se fosse outro computador",
+     "acessa a internet, mas não recebe conexões de fora sem redirecionamento de porta",
+     "é acessada livremente por toda a rede",
+     "só conversa com o hospedeiro"
+    ],
+    "resposta": 2,
+    "porque": "O VirtualBox age como um roteador à frente da VM. Para ela aparecer na rede local, usa-se o modo bridge.",
+    "fonte": [
+     "oficial",
+     "VirtualBox, modos de rede",
+     "https://www.virtualbox.org/manual/ch06.html"
+    ]
+   },
+   {
+    "resumo": "Dados do contêiner",
+    "pergunta": "Um contêiner Docker gravou arquivos dentro dele mesmo, sem usar volume. Se o contêiner for removido, esses arquivos:",
+    "opcoes": [
+     "são perdidos",
+     "passam para a imagem original",
+     "ficam guardados no Docker Hub",
+     "são copiados para o próximo contêiner",
+     "viram uma máquina virtual"
+    ],
+    "resposta": 0,
+    "porque": "Mudanças fora do armazenamento persistente somem com o contêiner. Para manter dados, usa-se um volume.",
+    "fonte": [
+     "oficial",
+     "Docker, imagens e contêineres",
+     "https://docs.docker.com/get-started/docker-overview/"
+    ]
+   },
+   {
+    "resumo": "Tipo do Hyper-V",
+    "pergunta": "Com o Hyper-V ativado, o hipervisor funciona:",
+    "opcoes": [
+     "como um programa comum do Windows, o que o torna de tipo 2",
+     "dentro do navegador",
+     "apenas em computadores sem processador de 64 bits",
+     "direto sobre o hardware, com o Windows acima dele, o que o torna de tipo 1",
+     "como um contêiner que divide o kernel"
+    ],
+    "resposta": 3,
+    "porque": "Embora seja ativado pelo Windows, o Hyper-V passa a ficar abaixo dele. O VirtualBox é exemplo de tipo 2.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, Hyper-V",
+     "https://learn.microsoft.com/pt-br/windows-server/virtualization/hyper-v/overview"
     ]
    }
   ]

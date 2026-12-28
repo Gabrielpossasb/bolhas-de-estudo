@@ -371,6 +371,23 @@ window.TOPICOS.t08 = [
      "conta",
      "resultado conferido por cálculo"
     ]
+   },
+   {
+    "resumo": "Conta com caractere",
+    "pergunta": "O que o trecho em C imprime, em um sistema que usa ASCII?<pre class=\"cod\">char c = 'A';\nc = c + 2;\nprintf(\"%c\", c);</pre>",
+    "opcoes": [
+     "A2",
+     "C",
+     "B",
+     "67",
+     "D"
+    ],
+    "resposta": 1,
+    "porque": "O char guarda um número: 'A' é 65. Somando 2, dá 67, que com %c aparece como a letra C. Com %d apareceria 67.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -538,6 +555,23 @@ window.TOPICOS.t08 = [
      "conta",
      "resultado conferido por cálculo"
     ]
+   },
+   {
+    "resumo": "Voltas do while",
+    "pergunta": "Ao final do trecho em C, o valor de c é:<pre class=\"cod\">int n = 20, c = 0;\nwhile (n &gt; 1) {\n  n = n / 2;\n  c++;\n}</pre>",
+    "opcoes": [
+     "3",
+     "5",
+     "10",
+     "20",
+     "4"
+    ],
+    "resposta": 4,
+    "porque": "n passa por 20, 10, 5, 2 e 1. São 4 divisões, porque 5 / 2 entre inteiros dá 2.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -647,6 +681,58 @@ window.TOPICOS.t08 = [
      "educação",
      "Wikipédia em inglês, coesão e acoplamento",
      "https://en.wikipedia.org/wiki/Cohesion_(computer_science)"
+    ]
+   },
+   {
+    "resumo": "Passagem por valor",
+    "pergunta": "O que o programa em C imprime?<pre class=\"cod\">void soma(int x) { x = x + 5; }\n\nint main(void) {\n  int a = 10;\n  soma(a);\n  printf(\"%d\", a);\n  return 0;\n}</pre>",
+    "opcoes": [
+     "0",
+     "5",
+     "10",
+     "15",
+     "105"
+    ],
+    "resposta": 2,
+    "porque": "A função recebe uma cópia de a. Mudar a cópia não altera a variável original.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Soma recursiva",
+    "pergunta": "Dada a função em C, o valor de s(482) é:<pre class=\"cod\">int s(int n) {\n  if (n &lt; 10) return n;\n  return n % 10 + s(n / 10);\n}</pre>",
+    "opcoes": [
+     "14",
+     "2",
+     "4",
+     "12",
+     "482"
+    ],
+    "resposta": 0,
+    "porque": "Ela soma os algarismos: 2 + s(48) = 2 + 8 + s(4) = 2 + 8 + 4 = 14.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Sem caso base",
+    "pergunta": "Uma função recursiva foi escrita sem caso base. Ao ser chamada, o mais provável é que:",
+    "opcoes": [
+     "ela devolva zero",
+     "ela execute uma única vez",
+     "o compilador a transforme em um laço finito",
+     "as chamadas se acumulem até esgotar a pilha",
+     "ela devolva o último parâmetro"
+    ],
+    "resposta": 3,
+    "porque": "Cada chamada ocupa espaço na pilha. Sem condição de parada, elas não terminam e o programa é derrubado.",
+    "fonte": [
+     "educação",
+     "USP, recursão (Feofiloff)",
+     "https://www.ime.usp.br/~pf/algoritmos/aulas/recu.html"
     ]
    }
   ]
@@ -1015,6 +1101,58 @@ window.TOPICOS.t08 = [
      "Wikipédia em inglês, pilha vazia e underflow",
      "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)"
     ]
+   },
+   {
+    "resumo": "Topo da pilha",
+    "pergunta": "Em uma pilha vazia, foram feitas as operações: push 3, push 7, pop, push 5, push 9, pop, pop. O elemento no topo é:",
+    "opcoes": [
+     "5",
+     "3",
+     "7",
+     "9",
+     "nenhum, a pilha está vazia"
+    ],
+    "resposta": 1,
+    "porque": "Depois do primeiro pop, sai o 7. Entram 5 e 9, e saem 9 e 5. Sobra o 3.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Começo da fila",
+    "pergunta": "Em uma fila vazia, entram A, B e C, sai um elemento, entra D e sai mais um. O próximo a sair é:",
+    "opcoes": [
+     "A",
+     "B",
+     "D",
+     "nenhum, a fila está vazia",
+     "C"
+    ],
+    "resposta": 4,
+    "porque": "Saem primeiro A e depois B, na ordem de chegada. Restam C e D.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Inserir no início",
+    "pergunta": "Inserir um elemento no início de uma lista encadeada com um milhão de nós é rápido porque:",
+    "opcoes": [
+     "todos os nós são deslocados de uma vez",
+     "a lista é ordenada antes",
+     "basta mudar o ponteiro de início e o do novo nó",
+     "os nós ficam em posições vizinhas da memória",
+     "o acesso é feito pelo índice"
+    ],
+    "resposta": 2,
+    "porque": "O custo não depende do tamanho da lista. Em um vetor, seria preciso empurrar todos os elementos.",
+    "fonte": [
+     "educação",
+     "USP, listas encadeadas (Feofiloff)",
+     "https://www.ime.usp.br/~pf/algoritmos/aulas/lista.html"
+    ]
    }
   ]
  },
@@ -1157,6 +1295,57 @@ window.TOPICOS.t08 = [
      "educação",
      "Wikipédia, árvore binária",
      "https://pt.wikipedia.org/wiki/%C3%81rvore_bin%C3%A1ria"
+    ]
+   },
+   {
+    "resumo": "Árvore de busca em pré-ordem",
+    "pergunta": "Em uma árvore binária de busca vazia, inserem-se 50, 30, 70, 20 e 40, nessa ordem. O percurso em PRÉ-ORDEM é:",
+    "opcoes": [
+     "50, 30, 20, 40, 70",
+     "20, 30, 40, 50, 70",
+     "20, 40, 30, 70, 50",
+     "50, 30, 70, 20, 40",
+     "70, 50, 40, 30, 20"
+    ],
+    "resposta": 0,
+    "porque": "Pré-ordem visita raiz, esquerda e direita. A lista crescente é a em ordem, e a que termina em 50 é a pós-ordem.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Máximo de nós",
+    "pergunta": "Uma árvore binária tem altura 3, contada em ligações da raiz até a folha mais distante. O número MÁXIMO de nós é:",
+    "opcoes": [
+     "7",
+     "8",
+     "14",
+     "15",
+     "31"
+    ],
+    "resposta": 3,
+    "porque": "Os níveis podem ter 1, 2, 4 e 8 nós. A soma é 15, ou 2 elevado a 4, menos 1.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Soma dos graus",
+    "pergunta": "Um grafo não dirigido tem 6 arestas. A soma dos graus de todos os seus vértices é:",
+    "opcoes": [
+     "3",
+     "12",
+     "5",
+     "6",
+     "36"
+    ],
+    "resposta": 1,
+    "porque": "Cada aresta conta uma vez em cada ponta, então a soma é sempre o dobro do número de arestas.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
     ]
    }
   ]
@@ -1324,6 +1513,60 @@ window.TOPICOS.t08 = [
      "oficial",
      "Debian, manual do sqrt e math.h",
      "https://manpages.debian.org/bookworm/manpages-dev/sqrt.3.en.html"
+    ]
+   },
+   {
+    "resumo": "Decimal e hexadecimal",
+    "pergunta": "O que o comando em C imprime?<pre class=\"cod\">printf(\"%d %x\", 26, 26);</pre>",
+    "opcoes": [
+     "1a 26",
+     "26 26",
+     "26 32",
+     "26 A1",
+     "26 1a"
+    ],
+    "resposta": 4,
+    "porque": "O %d mostra em decimal e o %x em hexadecimal: 26 = 1 x 16 + 10, e 10 é a.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do printf",
+     "https://manpages.debian.org/bookworm/manpages-dev/printf.3.en.html"
+    ]
+   },
+   {
+    "resumo": "Ler um inteiro",
+    "pergunta": "Dada a variável int n;, o comando correto em C para ler um número inteiro do teclado é:",
+    "opcoes": [
+     "scanf(\"%d\", n);",
+     "scanf(\"%f\", &n);",
+     "scanf(\"%d\", &n);",
+     "printf(\"%d\", &n);",
+     "scanf(n, \"%d\");"
+    ],
+    "resposta": 2,
+    "porque": "O scanf precisa do endereço da variável, por isso o &. O %f é para número real.",
+    "fonte": [
+     "educação",
+     "USP, entrada e saída (Feofiloff)",
+     "https://www.ime.usp.br/~pf/algoritmos/aulas/io.html"
+    ]
+   },
+   {
+    "resumo": "Zeros à esquerda",
+    "pergunta": "O que o comando em C imprime?<pre class=\"cod\">printf(\"%03d\", 7);</pre>",
+    "opcoes": [
+     "007",
+     "7",
+     "03",
+     "0007",
+     "7.000"
+    ],
+    "resposta": 0,
+    "porque": "O 3 é a largura mínima e o 0 manda completar com zeros. O número 7 vira 007.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do printf",
+     "https://manpages.debian.org/bookworm/manpages-dev/printf.3.en.html"
     ]
    }
   ]
@@ -1498,6 +1741,23 @@ window.TOPICOS.t08 = [
      "oficial",
      "Debian, manual do malloc, calloc e free",
      "https://manpages.debian.org/bookworm/manpages-dev/malloc.3.en.html"
+    ]
+   },
+   {
+    "resumo": "Tamanho do texto",
+    "pergunta": "Após char s[] = \"REDES\";, em C, os valores de strlen(s) e sizeof(s) são, respectivamente:",
+    "opcoes": [
+     "5 e 5",
+     "6 e 5",
+     "6 e 6",
+     "5 e 6",
+     "5 e 8"
+    ],
+    "resposta": 3,
+    "porque": "O strlen conta só as letras. O vetor ocupa um byte a mais, para o \\0 que marca o fim do texto.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
     ]
    }
   ]

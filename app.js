@@ -7,6 +7,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const semTag = s => String(s).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 const norm = s => semTag(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const plural = n => n === 1 ? "1 questão" : n + " questões";
+/* Total de exercícios do tópico (banca e criados), diferente de n.q, que conta só o que caiu na FAPEC. */
+const totalEx = n => n.folha ? (n.teste ? doTopico(n).length : 0) : n.filhos.reduce((s, f) => s + totalEx(f), 0);
+const contagem = n => { const e = totalEx(n), c = n.q ? `${plural(n.q)} da FAPEC` : "nenhuma da FAPEC"; return e ? `${e} exercícios (${c})` : `ainda sem exercícios (${c})`; };
 
 /* ---------- dados ---------- */
 const raiz = { id: "inicio", nome: "UFMS 2026, Técnico em TI", nomeCurto: "UFMS Técnico em\u00a0TI", cor: "#f3f3f3", filhos: window.CONTEUDO };
@@ -171,7 +174,7 @@ function bolha(n, p, centro) {
   b.type = "button"; const pt = pronto(n), selo = !centro && pt.v && (n.folha || n.tema) ? (n.folha ? "▶" : `▶ ${pt.v}/${pt.total}`) : "";
   b.className = "bolha" + (centro ? " centro" : pt.nivel ? "" : " falta"); b.dataset.id = n.id;
   b.style.cssText = `left:${p.x - r}px;top:${p.y - r}px;width:${2 * r}px;height:${2 * r}px;--c:${n.cor}`;
-  const sub = plural(n.q), curto = r < 62 ? n.q + " q." : sub, t = encaixar(n.nomeCurto, curto, r), pr = progresso(n), c = 2 * Math.PI * (r - 2);
+  const ex = totalEx(n), sub = ex ? ex + " exercícios" : "em breve", curto = r < 62 && ex ? ex + " q." : sub, t = encaixar(n.nomeCurto, curto, r), pr = progresso(n), c = 2 * Math.PI * (r - 2);
   b.setAttribute("aria-label", `${n.nome}, ${sub}, ${Math.round(pr * 100)}% estudado${centro ? "" : ", " + textoPronto(n)}${centro && n.pai ? ", voltar um nível" : ""}`);
   b.innerHTML = `<span class="disco"></span><svg class="anel" viewBox="0 0 ${2 * r} ${2 * r}"><circle class="t" cx="${r}" cy="${r}" r="${r - 2}"/>${pr > 0 ? `<circle class="p" cx="${r}" cy="${r}" r="${r - 2}" stroke-dasharray="${c * pr} ${c}"/>` : ""}</svg><span class="rot" style="font-size:${t.fs}px">${t.linhas.map(l => `<span>${esc(l)}</span>`).join("")}<small style="font-size:${t.fsub}px">${curto}</small></span>${selo ? `<span class="selo">${selo}</span>` : ""}`;
   b.onclick = () => centro ? (n.pai ? ir(n.pai.id) : abrirPainel()) : ir(n.id);
@@ -242,7 +245,7 @@ function marcarSel() { document.querySelectorAll("#palco .bolha").forEach(b => b
 /* ---------- painel ---------- */
 function abrirPainel() { document.body.classList.add("painel"); $("#painel").scrollTop = 0; }
 const pri = p => `<span class="pri ${p}">${p}</span>`;
-const item = (n, extra) => `<li><button type="button" data-ir="${n.id}"><b>${esc(n.nome)}</b>${pri(n.prioridade)}<small>${extra || `${plural(n.q)} da FAPEC, ${n.folha ? NOME_ESTADO[estado(n)].toLowerCase() : Math.round(progresso(n) * 100) + "% estudado"}, ${textoPronto(n)}`}</small></button></li>`;
+const item = (n, extra) => `<li><button type="button" data-ir="${n.id}"><b>${esc(n.nome)}</b>${pri(n.prioridade)}<small>${extra || `${contagem(n)}, ${n.folha ? NOME_ESTADO[estado(n)].toLowerCase() : Math.round(progresso(n) * 100) + "% estudado"}, ${textoPronto(n)}`}</small></button></li>`;
 const tabela = t => `<div class="rolar"><table><caption>${esc(t.titulo)}</caption><thead><tr>${t.colunas.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.linhas.map(l => `<tr>${l.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 function sequencia(s) {
   const n = s.atores.length, x = i => (i + .5) / n * 100;
@@ -358,18 +361,18 @@ function desenharPainel() {
     <p class="rodape">A bolha cresce com os pontos do edital e com o número de vezes que o assunto caiu nas 6 provas da FAPEC analisadas (cinco de Técnico de TI, da UFMS 2018, 2020 e 2022 e da UFGD 2025, e a de Assistente em Administração da UFMS 2018). Questões anuladas ou fora do edital atual não entram.</p>
     <h2>Seu progresso</h2><p>Fica salvo neste navegador. Exporte para guardar uma cópia ou levar para o celular.</p><div class="acoes"><button type="button" id="exportar">Exportar</button><button type="button" id="importar">Importar</button></div>`;
   } else if (!n.folha) {
-    h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${plural(n.q)} da FAPEC, ${Math.round(progresso(n) * 100)}% estudado</p>
+    h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${contagem(n)}, ${Math.round(progresso(n) * 100)}% estudado</p>
     ${n.resumo ? `<p>${esc(n.resumo)}</p>` : ""}${n.edital ? secao("O que o edital pede", `<p>${esc(n.edital)}</p>`) : ""}${n.cobertura ? secao("Cobertura do edital", `<p>Cada item que o edital pede neste tema e onde ele é explicado.</p><ul class="lista cob">${n.cobertura.map(([t, ...ids]) => `<li><b>${esc(t)}</b><span>${ids.map(i => `<button type="button" data-ir="${i}">${esc(porId[i].nomeCurto)}</button>`).join("")}</span></li>`).join("")}</ul>`, false, plural(n.cobertura.length).replace("questões", "itens").replace("questão", "item")) : ""}${n.caiu ? secao("Questões por prova", `<table>${listaCaiu(n.caiu)}</table>`) : ""}
     ${n.tema && folhas(n).some(f => questoesDe(f).length) ? blocoGeral(n) : ""}<h2>Tópicos por prioridade</h2><ul class="lista">${[...n.filhos].sort((a, b) => ordem[a.prioridade] - ordem[b.prioridade] || b.peso - a.peso).map(f => item(f)).join("")}</ul>`;
   } else if (!n.frase) {
-    h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${plural(n.q)} da FAPEC</p>${botoesEstado(n)}
+    h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${contagem(n)}</p>${botoesEstado(n)}
     <p class="obs">A explicação deste tema ainda não foi escrita. Por enquanto você tem o que o edital pede e onde o assunto já caiu.</p>
     <h2>O que o edital pede</h2><p>${esc(n.edital)}</p>${n.mat.id === "leg" ? "<p>Confira a versão atual da norma antes de estudar.</p>" : ""}
     <h2>Como já caiu</h2>${n.q ? `<table><thead><tr><th>Prova</th><th>Questões</th></tr></thead><tbody>${listaCaiu(n.caiu)}</tbody></table>` : "<p>Não apareceu nas 6 provas da FAPEC analisadas, mas está no edital e pode cair.</p>"}${comum(n)}`;
   } else {
     const fap = (n.jaCaiu || []).filter(t => t.fapec), out = (n.jaCaiu || []).filter(t => !t.fapec), mais = doReforco(n).length;
     const li = t => `<li>${esc(t.origem)}, questão ${t.numero}: ${esc(t.resumo)}${t.vizinha ? ` (ligada ao ${t.vizinha})` : ""}</li>`;
-    h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${plural(n.q)} da FAPEC</p>${botoesEstado(n)}
+    h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${contagem(n)}</p>${botoesEstado(n)}
     <p class="frase">${esc(n.frase)}</p>${n.video ? `<figure class="video"><video controls preload="metadata" playsinline poster="${n.video.capa}" src="${n.video.arquivo}"></video><figcaption>Vídeo da explicação, ${n.video.tempo}</figcaption></figure>` : ""}${secao("Explicação", explicacao(n), true)}
     ${secao("Exemplo", n.exemplo)}${secao("O que decorar", `<ul>${n.decorar.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}${secao("Pegadinhas", `<ul>${n.pegadinhas.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}
     ${secao("Como já caiu", (fap.length ? `<p><b>FAPEC</b></p><ul>${fap.map(li).join("")}</ul>` : "<p>Não apareceu nas 6 provas da FAPEC analisadas.</p>") + (out.length ? `<p><b>Outras bancas</b></p><ul>${out.map(li).join("")}</ul>` : ""))}
