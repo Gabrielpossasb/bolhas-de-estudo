@@ -81,6 +81,44 @@ window.TOPICOS.t04 = [
   ],
   "explicacao": "<p>A instalação segue o mesmo roteiro em qualquer sistema. Você grava a imagem (<b>ISO</b>) em um pendrive, muda a ordem de boot, inicia por ele e responde às perguntas. O que muda é a linguagem.</p>\n<p><b>Live</b> é rodar o sistema do pendrive sem instalar. Bom para testar e recuperar arquivos.</p>\n\n<p>Todo sistema precisa de um <b>carregador de boot</b>. No Linux é o <b>GRUB 2</b>, que também mostra o menu quando há dois sistemas (<b>dual boot</b>). No Windows é o Gerenciador de Inicialização, com as opções guardadas no <b>BCD</b>. Se for instalar os dois na mesma máquina, instale o <b>Windows primeiro</b>, porque ele não reconhece o Linux e toma o lugar do carregador.</p>\n<p>Sequência do Linux ao ligar: <b>firmware, GRUB, kernel, initramfs, systemd</b>.</p>\n\n<p>A <b>estação</b> é o computador de quem trabalha: tem interface gráfica e programas. O <b>servidor</b> oferece serviços o tempo todo: tem IP fixo, poucos programas, atualização planejada e, muitas vezes, nenhuma tela gráfica. O Windows Server pode ser instalado como <b>Server Core</b>, sem janelas, que consome menos e tem menos pontos de ataque.</p>\n\n<p>Instalar um por um em 50 máquinas é inviável. Por isso existe a <b>implantação pela rede</b>. A máquina inicia por <b>PXE</b>, pega IP no DHCP e baixa a imagem do servidor. No Windows Server o papel se chama <b>WDS</b> (Windows Deployment Services). No Linux há <b>FAI</b> e <b>preseed</b> (Debian) e <b>Kickstart</b> (Red Hat).</p>\n<p><b>netinst</b> do Debian é uma imagem pequena que baixa o resto da internet.</p>\n\n<p>Outra saída é a <b>clonagem</b>: preparar uma máquina modelo e copiar o disco, com Clonezilla, por exemplo. No Windows, antes de clonar, roda-se o <b>Sysprep</b>, que apaga a identidade da máquina (SID e nome) para cada cópia gerar a sua.</p>\n<p><b>Edições</b>: o Windows Home não entra em domínio nem recebe conexão de Área de Trabalho Remota. O Pro sim. <b>LTS</b> no Ubuntu é a versão com suporte longo (5 anos), indicada para servidor.</p>\n<p>Reparo de boot no Windows: <code>bootrec /fixmbr</code>, <code>bootrec /fixboot</code> e <code>bcdboot</code>.</p>",
   "nomeCurto": "Instalação e boot",
+  "fontes": [
+   [
+    "educação",
+    "Manual do Administrador Debian, inicialização e serviços",
+    "https://debian-handbook.info/browse/pt-BR/stable/unix-services.html"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, edições do Windows 11",
+    "https://en.wikipedia.org/wiki/Windows_11_editions"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, passos da instalação",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.installation-steps.html"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, instalação automatizada",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.automated-installation.html"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, GRUB",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.config-bootloader.html"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, Sysprep",
+    "https://learn.microsoft.com/pt-br/windows-hardware/manufacture/desktop/sysprep--generalize--a-windows-installation"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, WDS",
+    "https://learn.microsoft.com/pt-br/windows/deployment/wds-boot-support"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -113,7 +151,12 @@ window.TOPICOS.t04 = [
      "Kernel, firmware, GRUB, initramfs e systemd"
     ],
     "resposta": 2,
-    "porque": "O firmware acha o GRUB, que carrega o kernel com o initramfs. O systemd é o primeiro processo."
+    "porque": "O firmware acha o GRUB, que carrega o kernel com o initramfs. O systemd é o primeiro processo.",
+    "fonte": [
+     "educação",
+     "Manual do Administrador Debian, inicialização e serviços",
+     "https://debian-handbook.info/browse/pt-BR/stable/unix-services.html"
+    ]
    },
    {
     "resumo": "Edição do Windows",
@@ -126,7 +169,12 @@ window.TOPICOS.t04 = [
      "mudar a edição para Pro, Education ou Enterprise"
     ],
     "resposta": 4,
-    "porque": "A edição Home não ingressa em domínio nem recebe conexão de Área de Trabalho Remota."
+    "porque": "A edição Home não ingressa em domínio nem recebe conexão de Área de Trabalho Remota.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, edições do Windows 11",
+     "https://en.wikipedia.org/wiki/Windows_11_editions"
+    ]
    }
   ]
  },
@@ -207,6 +255,39 @@ window.TOPICOS.t04 = [
   ],
   "explicacao": "<p>Um disco novo é um terreno vazio. <b>Particionar</b> é dividir em lotes. <b>Formatar</b> é construir a casa, ou seja, criar o sistema de arquivos. <b>Montar</b> (Linux) ou atribuir letra (Windows) é abrir a porta para usar.</p>\n\n<p>O mapa dos lotes fica na <b>tabela de partições</b>. A antiga é a <b>MBR</b>: até 2 TB e só <b>4 partições primárias</b>. Para ter mais, uma delas vira <b>estendida</b> e recebe <b>lógicas</b> dentro. A atual é a <b>GPT</b>: muito acima de 2 TB, 128 partições no Windows, cópia de segurança da tabela no fim do disco e par natural da UEFI.</p>\n<p>Para <b>redimensionar</b> partição no terminal: <code>parted</code>, que lida com MBR e GPT. Depois, <code>resize2fs</code> ajusta o sistema de arquivos ext4.</p>\n\n<p>No Windows, use o <b>Gerenciamento de Disco</b> (<code>diskmgmt.msc</code>) ou o <code>diskpart</code>. No Linux, o <code>fdisk -l</code> <b>lista</b>, <code>fdisk /dev/sdb</code> altera, <code>mkfs.ext4 /dev/sdb1</code> formata e <code>mount /dev/sdb1 /dados</code> monta. Para montar sempre ao ligar, escreva no <code>/etc/fstab</code>.</p>\n\n<p>Partição comum é rígida. O <b>LVM</b> do Linux dá flexibilidade: junta discos (<b>PV</b>) em um grupo (<b>VG</b>) e corta volumes (<b>LV</b>) que podem crescer depois, até com o sistema ligado. No Windows, o papel parecido é dos <b>discos dinâmicos</b> e dos Espaços de Armazenamento.</p>\n<p>Comandos do Linux: <code>df -h</code> espaço livre por sistema montado, <code>du -sh pasta</code> tamanho de uma pasta, <code>lsblk</code> árvore dos discos, <code>blkid</code> mostra o UUID.</p>\n\n<p>O <b>RAID</b> junta discos para ganhar velocidade, segurança ou os dois. <b>Striping</b> divide o dado entre discos. <b>Espelhamento</b> repete o dado. <b>Paridade</b> guarda uma conta que permite reconstruir o que faltou. RAID <b>não é backup</b>: se você apagar um arquivo, ele some em todos os discos.</p>\n<p><b>Hot spare</b> é o disco reserva que entra sozinho no RAID quando outro falha. <b>DAS</b> é o disco ligado direto. <b>NAS</b> é a caixa de arquivos na rede (SMB, NFS). <b>SAN</b> entrega blocos por rede própria (Fibre Channel, iSCSI).</p>\n<p><b>Cota de disco</b> limita quanto cada usuário pode gravar. Swap: <code>mkswap</code> prepara, <code>swapon</code> ativa. <code>parted</code> trabalha bem com GPT.</p>\n<p>Converter no Windows: <code>mbr2gpt</code> passa um disco de sistema para GPT sem perder dados.</p>",
   "nomeCurto": "Discos e partições",
+  "fontes": [
+   [
+    "oficial",
+    "Debian, manual do du",
+    "https://manpages.debian.org/bookworm/coreutils/du.1.en.html"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, DAS, NAS e SAN",
+    "https://blog.grancursosonline.com.br/meios-de-armazenamento-das-nas-e-san/"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, RAID e LVM",
+    "https://debian-handbook.info/browse/pt-BR/stable/advanced-administration.html"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, GPT e MBR",
+    "https://learn.microsoft.com/pt-br/windows-server/storage/disk-management/initialize-new-disks"
+   ],
+   [
+    "oficial",
+    "Debian, manual do fstab",
+    "https://manpages.debian.org/bookworm/mount/fstab.5.en.html"
+   ],
+   [
+    "oficial",
+    "Dell, níveis de RAID",
+    "https://www.dell.com/support/kbdoc/pt-br/000128635/dell-servers-what-are-the-raid-levels-and-their-specifications"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -227,7 +308,12 @@ window.TOPICOS.t04 = [
      "blkid /var/log"
     ],
     "resposta": 0,
-    "porque": "O du mede a pasta. O df mostra o espaço do sistema de arquivos inteiro."
+    "porque": "O du mede a pasta. O df mostra o espaço do sistema de arquivos inteiro.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do du",
+     "https://manpages.debian.org/bookworm/coreutils/du.1.en.html"
+    ]
    },
    {
     "resumo": "SAN e NAS",
@@ -240,7 +326,12 @@ window.TOPICOS.t04 = [
      "DAS"
     ],
     "resposta": 3,
-    "porque": "A SAN entrega blocos. O NAS entrega arquivos por SMB ou NFS, e o DAS é ligado direto ao servidor."
+    "porque": "A SAN entrega blocos. O NAS entrega arquivos por SMB ou NFS, e o DAS é ligado direto ao servidor.",
+    "fonte": [
+     "concurso",
+     "Gran Concursos, DAS, NAS e SAN",
+     "https://blog.grancursosonline.com.br/meios-de-armazenamento-das-nas-e-san/"
+    ]
    }
   ]
  },
@@ -355,6 +446,29 @@ window.TOPICOS.t04 = [
   ],
   "explicacao": "<p>No terminal você escreve <code>comando -opções alvo</code>. Em <code>ls -l /etc</code>, o comando é listar, a opção pede detalhes e o alvo é a pasta. O símbolo no fim do prompt diz quem você é: <b>$</b> é usuário comum e <b>#</b> é o administrador, o <b>root</b>.</p>\n\n<p>Caminho <b>absoluto</b> começa na raiz: <code>/home/ana/doc.txt</code>. Caminho <b>relativo</b> parte de onde você está: <code>doc.txt</code>. Atalhos: <b>.</b> é a pasta atual, <b>..</b> a de cima, <b>~</b> a sua pasta pessoal.</p>\n\n<p>A força do terminal é combinar. O <b>pipe</b> <code>|</code> entrega a saída de um comando para o outro. O <code>></code> grava a saída em arquivo, <b>apagando</b> o que havia. O <code>>></code> <b>acrescenta</b> no fim. O <code>2></code> desvia só os erros.</p>\n<p><code>whoami</code> mostra o usuário atual, <code>tail</code> mostra o fim do arquivo e <code>head</code> o começo.</p>\n\n<p>O comando <code>history</code> mostra os últimos digitados. <b>!3</b> repete o de número 3, <b>!!</b> repete o último e <b>!top</b> repete o último que começou com top. Para ajuda, <code>man comando</code> ou <code>comando --help</code>.</p>\n<p>tar: <b>c</b> cria, <b>x</b> extrai, <b>t</b> lista, <b>z</b> usa gzip, <b>j</b> usa bzip2, <b>v</b> mostra, <b>f</b> indica o arquivo. Editores: <b>nano</b> (simples) e <b>vi/vim</b>. No vi: <code>i</code> escreve, <code>Esc</code> volta, <code>:wq</code> salva e sai, <code>:q!</code> sai sem salvar.</p>\n<p>Informações: <code>uname -a</code> kernel, <code>uptime</code> tempo ligado, <code>free -h</code> memória, <code>who</code> quem está logado, <code>hostname</code> nome. <code>cut</code> corta colunas, <code>sed</code> substitui texto, <code>awk</code> processa colunas, <code>diff</code> compara.</p>\n<p>Encadear: <code>&&</code> roda o segundo só se o primeiro deu certo, <code>||</code> só se falhou, <code>;</code> sempre. Agendar: <b>cron</b>, com <code>crontab -e</code>. Veja o tema 09.</p>\n<p><code>grep -c palavra arquivo</code> <b>conta</b> as linhas com a palavra. <code>-i</code> ignora maiúsculas, <code>-v</code> inverte, <code>-n</code> numera, <code>-r</code> entra nas pastas. <b>Expressão regular</b>: <code>^</code> início da linha, <code>$</code> fim, <code>.</code> qualquer caractere, <code>\\d</code> ou <code>[0-9]</code> algarismo, <code>+</code> um ou mais, <code>*</code> zero ou mais, <code>|</code> ou. Para ponto de verdade, <code>\\.</code></p>",
   "nomeCurto": "Comandos Linux",
+  "fontes": [
+   [
+    "oficial",
+    "Debian, manual do grep",
+    "https://manpages.debian.org/bookworm/grep/grep.1.en.html"
+   ],
+   [
+    "oficial",
+    "GNU, manual do Bash",
+    "https://www.gnu.org/software/bash/manual/bash.html"
+   ],
+   [
+    "oficial",
+    "Debian, manual do find",
+    "https://manpages.debian.org/bookworm/findutils/find.1.en.html"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, Linux para concursos",
+    "https://blog.grancursosonline.com.br/linux-para-concursos-comandos-e-conceitos-mais-cobrados/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -375,7 +489,12 @@ window.TOPICOS.t04 = [
      "grep \"*ERRO\" acesso.log"
     ],
     "resposta": 1,
-    "porque": "^ é início de linha e $ é fim. O -v inverte a busca e o -c só conta."
+    "porque": "^ é início de linha e $ é fim. O -v inverte a busca e o -c só conta.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do grep",
+     "https://manpages.debian.org/bookworm/grep/grep.1.en.html"
+    ]
    },
    {
     "resumo": "Encadear comandos",
@@ -388,7 +507,12 @@ window.TOPICOS.t04 = [
      "cp novo.conf /etc/app.conf && systemctl restart app"
     ],
     "resposta": 4,
-    "porque": "&& roda o segundo só se o primeiro teve sucesso. || roda só na falha e ; roda sempre."
+    "porque": "&& roda o segundo só se o primeiro teve sucesso. || roda só na falha e ; roda sempre.",
+    "fonte": [
+     "oficial",
+     "GNU, manual do Bash",
+     "https://www.gnu.org/software/bash/manual/bash.html"
+    ]
    }
   ]
  },
@@ -474,6 +598,34 @@ window.TOPICOS.t04 = [
   ],
   "explicacao": "<p>Todo arquivo pertence a um <b>dono</b> e a um <b>grupo</b>. As permissões se repetem para três públicos, <b>sempre nesta ordem</b>: dono, grupo e outros. Cada um pode ter <b>r</b> (ler), <b>w</b> (escrever) e <b>x</b> (executar).</p>\n\n<p>Cada letra vale um número: <b>r = 4, w = 2, x = 1</b>. Some por público. Assim, rwx é 7, r-x é 5, rw- é 6 e r-- é 4. O arquivo acima é <b>750</b>. O comando <code>chmod</code> muda a permissão, por número (<code>chmod 750 script.sh</code>) ou por letra (<code>chmod u+x,o-r script.sh</code>), em que u é dono, g grupo, o outros e a todos.</p>\n\n<p>Em <b>pasta</b> o significado muda. <b>r</b> permite listar os nomes. <b>w</b> permite criar e apagar arquivos dentro dela. <b>x</b> permite <b>entrar</b> (acessar), e não executar. Por isso, para apagar um arquivo, o que conta é a escrita na <b>pasta</b>, não no arquivo.</p>\n\n<p>Para trocar o dono use <code>chown ana arquivo</code>, ou <code>chown ana:ti arquivo</code> para dono e grupo. Só o grupo: <code>chgrp ti arquivo</code>. Com <b>-R</b> a mudança vale para tudo dentro da pasta.</p>\n\n<p>As contas ficam em três arquivos. <code>/etc/passwd</code> tem os usuários, <code>/etc/shadow</code> tem as senhas em <b>hash</b> (só o root lê) e <code>/etc/group</code> tem os grupos. Comandos: <code>useradd</code> ou <code>adduser</code> cria, <code>usermod -aG ti ana</code> põe no grupo, <code>passwd ana</code> muda a senha, <code>userdel -r ana</code> remove com a pasta.</p>\n<p>O root tem <b>UID 0</b>. Usuários comuns começam em geral no 1000. <code>su - ana</code> troca de usuário. <code>id</code> e <code>groups</code> mostram a quais grupos você pertence.</p>\n<p>Membros de grupo: <code>gpasswd -a ana ti</code> inclui e <code>gpasswd -d ana ti</code> retira. <code>usermod -aG ti ana</code> também inclui.</p>\n\n<p>O <b>root</b> pode tudo, então não se deve trabalhar logado como ele. A boa prática é usar conta comum e o <b>sudo</b> só quando necessário: pede a sua própria senha, dá poder a um comando e <b>registra quem fez</b>. As regras ficam em <code>/etc/sudoers</code>, editado com <code>visudo</code>.</p>\n<p><b>umask</b> define o que tirar das permissões padrão. Com 022, arquivo nasce 644 e pasta 755. Bits especiais: <b>SUID</b> (4) executa como o dono, <b>SGID</b> (2) executa como o grupo ou faz a pasta passar o grupo adiante, <b>sticky bit</b> (1) deixa apagar só o que é seu, como em /tmp (1777).</p>\n<p><b>DAC</b> é o controle em que o dono decide (as permissões comuns). <b>MAC</b> é imposto pelo sistema, como <b>SELinux</b> e AppArmor. <b>ACL</b> dá permissão a uma pessoa específica: <code>setfacl</code> e <code>getfacl</code>.</p>\n<p>Para usar <b>ACL</b>, a partição precisa estar montada com a opção <b>acl</b>. Nos sistemas atuais ela costuma já vir ligada.</p>",
   "nomeCurto": "Permissões no Linux",
+  "fontes": [
+   [
+    "oficial",
+    "Debian, manual do umask",
+    "https://manpages.debian.org/bookworm/manpages-dev/umask.2.en.html"
+   ],
+   [
+    "oficial",
+    "Debian, manual do chmod",
+    "https://manpages.debian.org/bookworm/coreutils/chmod.1.en.html"
+   ],
+   [
+    "oficial",
+    "Debian, manual do usermod",
+    "https://manpages.debian.org/bookworm/passwd/usermod.8.en.html"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, permissões",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.rights-management.html"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, Linux para concursos",
+    "https://blog.grancursosonline.com.br/linux-para-concursos-comandos-e-conceitos-mais-cobrados/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -506,7 +658,11 @@ window.TOPICOS.t04 = [
      "027"
     ],
     "resposta": 2,
-    "porque": "Pasta parte de 777. Tirando 027 fica 750. Um arquivo, que parte de 666, ficaria 640."
+    "porque": "Pasta parte de 777. Tirando 027 fica 750. Um arquivo, que parte de 666, ficaria 640.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Sticky bit",
@@ -519,7 +675,12 @@ window.TOPICOS.t04 = [
      "os programas rodem com o usuário dono do arquivo"
     ],
     "resposta": 0,
-    "porque": "1 é o sticky bit. SUID (4) roda como o dono e SGID (2) faz a pasta passar o grupo adiante."
+    "porque": "1 é o sticky bit. SUID (4) roda como o dono e SGID (2) faz a pasta passar o grupo adiante.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do chmod",
+     "https://manpages.debian.org/bookworm/coreutils/chmod.1.en.html"
+    ]
    }
   ]
  },
@@ -588,6 +749,39 @@ window.TOPICOS.t04 = [
   ],
   "explicacao": "<p>Uma <b>conta local</b> só existe naquele computador. Uma <b>conta de domínio</b> vale na rede toda. Cada conta tem um identificador interno, o <b>SID</b>. Se você apaga a conta ana e cria outra com o mesmo nome, o SID é novo e as permissões antigas não voltam.</p>\n\n<p>Em vez de dar permissão pessoa por pessoa, use <b>grupos</b>. Os embutidos mais citados são <b>Administradores</b> (tudo), <b>Usuários</b> (uso comum), <b>Convidados</b> e <b>Usuários da Área de Trabalho Remota</b>. O <b>UAC</b> é a janela que pede confirmação antes de uma ação de administrador, mesmo que você já seja um.</p>\n\n<p>As permissões do <b>NTFS</b> valem sempre, tanto no teclado quanto pela rede. Elas são <b>herdadas</b> da pasta de cima, e somadas quando a pessoa está em vários grupos. Mas <b>Negar vence Permitir</b>. Por isso negar só se usa em exceção.</p>\n\n<p>As permissões de <b>compartilhamento</b> são só três: Leitura, Alteração e Controle total, e valem <b>só pela rede</b>. Para quem acessa de longe, o sistema calcula as duas e aplica a <b>mais restritiva</b>. O costume é liberar no compartilhamento e controlar fino no NTFS.</p>\n\n<p>O caminho de rede se escreve no formato <b>UNC</b>: <code>\\\\servidor\\pasta</code>. Um <b>$</b> no fim esconde o compartilhamento, como em <code>\\\\srv\\backup$</code>, e o <code>C$</code> é o administrativo, criado pelo sistema. Para ligar uma letra à pasta: <code>net use Z: \\\\srv\\notas</code>.</p>\n<p>Comandos: <code>net user</code> contas, <code>net localgroup</code> grupos, <code>net share</code> compartilhamentos, <code>icacls</code> permissões, <code>takeown</code> toma posse.</p>\n\n<p>O protocolo do Windows para isso é o <b>SMB</b> (porta 445). No Linux, o <b>Samba</b> fala SMB e permite trocar arquivos com Windows, com a configuração em <code>/etc/samba/smb.conf</code>. Entre máquinas Linux, o comum é o <b>NFS</b>, com as pastas listadas em <code>/etc/exports</code>.</p>\n<p>Mover dentro do <b>mesmo volume NTFS</b> mantém as permissões. Copiar, ou mover para outro volume, herda as do destino. Ferramentas: <code>lusrmgr.msc</code> usuários locais e <code>secpol.msc</code> política de segurança local (não existem no Home).</p>\n<p><b>Acesso efetivo</b>, em Segurança avançada, mostra o resultado final para uma pessoa. O <b>SMBv1</b> é inseguro e deve ficar desligado. Foi a porta do WannaCry.</p>\n<p>Montar no Linux: <code>mount -t cifs //srv/notas /mnt</code>.</p>",
   "nomeCurto": "Permissões no Windows",
+  "fontes": [
+   [
+    "oficial",
+    "Microsoft Learn, permissões ao copiar e mover",
+    "https://learn.microsoft.com/pt-br/troubleshoot/windows-client/windows-security/permissions-on-copying-moving-files"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, icacls",
+    "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/icacls"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, ordem das permissões",
+    "https://learn.microsoft.com/pt-br/windows/win32/secauthz/order-of-aces-in-a-dacl"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, SID",
+    "https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/manage/understand-security-identifiers"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, compartilhamento e NTFS",
+    "https://learn.microsoft.com/pt-br/previous-versions/windows/it-pro/windows-server-2003/cc780823(v=ws.10)"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, UAC",
+    "https://learn.microsoft.com/pt-br/windows/security/application-security/application-control/user-account-control/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -601,7 +795,12 @@ window.TOPICOS.t04 = [
      "passam a valer só para o administrador"
     ],
     "resposta": 3,
-    "porque": "Mover no mesmo volume só muda o endereço. Copiar, ou mover para outro volume, cria um arquivo novo, que herda do destino."
+    "porque": "Mover no mesmo volume só muda o endereço. Copiar, ou mover para outro volume, cria um arquivo novo, que herda do destino.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, permissões ao copiar e mover",
+     "https://learn.microsoft.com/pt-br/troubleshoot/windows-client/windows-security/permissions-on-copying-moving-files"
+    ]
    },
    {
     "resumo": "Comandos de administração",
@@ -614,7 +813,66 @@ window.TOPICOS.t04 = [
      "netstat"
     ],
     "resposta": 1,
-    "porque": "icacls trata permissões NTFS, net share trata compartilhamentos e net user trata contas."
+    "porque": "icacls trata permissões NTFS, net share trata compartilhamentos e net user trata contas.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, icacls",
+     "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/icacls"
+    ]
+   },
+   {
+    "resumo": "Compartilhamento e NTFS juntos",
+    "pergunta": "Uma pasta tem permissão de compartilhamento Leitura e permissão NTFS Modificar para o mesmo usuário. Ao acessar a pasta PELA REDE, ele poderá:",
+    "opcoes": [
+     "ler e modificar, porque o NTFS sempre vence",
+     "apenas ler, porque vale a mais restritiva",
+     "ter controle total, porque as duas se somam",
+     "nada, porque há conflito",
+     "apenas apagar arquivos"
+    ],
+    "resposta": 1,
+    "porque": "Pela rede valem as duas, e a mais restritiva decide. No próprio computador, só o NTFS valeria e ele poderia modificar.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, compartilhamento e NTFS",
+     "https://learn.microsoft.com/pt-br/previous-versions/windows/it-pro/windows-server-2003/cc780823(v=ws.10)"
+    ]
+   },
+   {
+    "resumo": "Conta recriada",
+    "pergunta": "A conta \"maria\" foi excluída por engano e o administrador criou outra com o mesmo nome e a mesma senha. Os acessos às pastas não voltaram porque:",
+    "opcoes": [
+     "a senha precisa ser diferente",
+     "o Windows proíbe nomes repetidos",
+     "a nova conta só funciona após 24 horas",
+     "as permissões do NTFS vencem a cada troca de senha",
+     "a nova conta tem outro SID, e as permissões apontam para o SID antigo"
+    ],
+    "resposta": 4,
+    "porque": "O Windows identifica a conta pelo SID, que é único. O nome é só um rótulo.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, SID",
+     "https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/manage/understand-security-identifiers"
+    ]
+   },
+   {
+    "resumo": "Negar e permitir",
+    "pergunta": "Uma usuária está em dois grupos. Na mesma pasta, um grupo recebeu Permitir Gravação e o outro recebeu Negar Gravação, ambas de forma explícita. O resultado é que ela:",
+    "opcoes": [
+     "grava, porque as permissões somam",
+     "grava apenas pela rede",
+     "não grava, porque a negação é avaliada antes",
+     "grava apenas se for a dona da pasta",
+     "passa a ter Controle total"
+    ],
+    "resposta": 2,
+    "porque": "Entre permissões explícitas, as de negação são lidas primeiro, então a gravação é bloqueada.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, ordem das permissões",
+     "https://learn.microsoft.com/pt-br/windows/win32/secauthz/order-of-aces-in-a-dacl"
+    ]
    }
   ]
  },
@@ -695,6 +953,34 @@ window.TOPICOS.t04 = [
   ],
   "explicacao": "<p>No <b>Linux</b>, programas vêm em <b>pacotes</b> guardados em <b>repositórios</b>. O gerenciador baixa o pacote e tudo de que ele depende (as <b>dependências</b>). Cada família tem o seu.</p>\n<p><code>apt remove</code> tira o programa e deixa configurações. <code>apt purge</code> tira tudo. <code>apt autoremove</code> tira dependências sem uso.</p>\n\n<p>Repare na dupla do apt: <code>apt update</code> só atualiza a <b>lista</b> do que existe. <code>apt upgrade</code> é que <b>instala</b> as versões novas. Os endereços dos repositórios ficam em <code>/etc/apt/sources.list</code>.</p>\n\n<p>No <b>Windows</b>, os instaladores são <b>.exe</b> e <b>.msi</b>. O MSI é padronizado e permite instalação <b>silenciosa</b>, sem janelas (<code>msiexec /i programa.msi /quiet</code>), ideal para instalar em massa por política. Há também o <code>winget</code>, gerenciador pelo terminal. As atualizações vêm do <b>Windows Update</b> e, em empresas, do <b>WSUS</b>, que baixa uma vez e distribui após aprovação.</p>\n\n<p><b>Serviço</b> é um programa que roda sem janela, mesmo sem ninguém logado. No Windows são controlados em <code>services.msc</code>, com início <b>automático</b>, <b>manual</b> ou <b>desativado</b>. No Linux, pelo <b>systemd</b>, com o <code>systemctl</code>. Cuidado com dois pares: <b>start</b> inicia agora, <b>enable</b> faz iniciar junto com a máquina.</p>\n<p><b>init</b> (antigo) sobe os serviços por <b>runlevels</b>, um após o outro. <b>systemd</b> usa <b>units</b>, controla dependências e inicia em paralelo.</p>\n\n<p>Quando algo falha, a resposta está no <b>registro de eventos</b>. No Windows, abra o <b>Visualizador de Eventos</b> (<code>eventvwr.msc</code>). Os logs principais são <b>Aplicativo</b>, <b>Segurança</b> (logins) e <b>Sistema</b> (drivers e serviços), com níveis Informação, Aviso, Erro e Crítico.</p>\n<p>Eventos de segurança famosos no Windows: <b>4624</b> login com sucesso, <b>4625</b> falha de login, <b>4720</b> conta criada.</p>\n\n<p>No Linux, os logs ficam em <code>/var/log</code>, e o <code>journalctl</code> lê o diário do systemd: <code>journalctl -u nginx</code> mostra só aquele serviço. Já o <b>Registro do Windows</b> é outra coisa: é o banco de configurações do sistema e dos programas, editado com o <b>regedit</b>.</p>\n<p><b>logrotate</b> arquiva logs antigos para não encher o disco. <b>rsyslog</b> manda logs para um servidor central. Consoles do Windows: <code>msconfig</code> inicialização, <code>taskschd.msc</code> tarefas, <code>gpedit.msc</code> política local, <code>compmgmt.msc</code> computador, <code>perfmon</code> desempenho.</p>\n<p><b>Ponto de restauração</b> volta arquivos do sistema e o Registro, sem mexer nos seus documentos. Exporte a chave antes de editar o Registro. Não há desfazer.</p>",
   "nomeCurto": "Programas e serviços",
+  "fontes": [
+   [
+    "educação",
+    "Manual do Administrador Debian, apt",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.apt-get.html"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, evento 4625",
+    "https://learn.microsoft.com/pt-br/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, systemd",
+    "https://debian-handbook.info/browse/pt-BR/stable/unix-services.html"
+   ],
+   [
+    "oficial",
+    "Debian, manual do journalctl",
+    "https://manpages.debian.org/bookworm/systemd/journalctl.1.en.html"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, Linux para concursos",
+    "https://blog.grancursosonline.com.br/linux-para-concursos-comandos-e-conceitos-mais-cobrados/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -715,7 +1001,12 @@ window.TOPICOS.t04 = [
      "apt purge apache2"
     ],
     "resposta": 4,
-    "porque": "O remove deixa as configurações. O purge apaga tudo."
+    "porque": "O remove deixa as configurações. O purge apaga tudo.",
+    "fonte": [
+     "educação",
+     "Manual do Administrador Debian, apt",
+     "https://debian-handbook.info/browse/pt-BR/stable/sect.apt-get.html"
+    ]
    },
    {
     "resumo": "Evento de logon",
@@ -728,7 +1019,12 @@ window.TOPICOS.t04 = [
      "4720"
     ],
     "resposta": 1,
-    "porque": "4624 é logon com sucesso e 4720 é conta criada. 404 é código HTTP e 514 é a porta do syslog."
+    "porque": "4624 é logon com sucesso e 4720 é conta criada. 404 é código HTTP e 514 é a porta do syslog.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, evento 4625",
+     "https://learn.microsoft.com/pt-br/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625"
+    ]
    }
   ]
  },
@@ -808,6 +1104,44 @@ window.TOPICOS.t04 = [
   ],
   "explicacao": "<p>Em um <b>grupo de trabalho</b>, cada computador cuida das próprias contas. Com 5 máquinas, tudo bem. Com 50, uma troca de senha precisa ser feita 50 vezes. No <b>domínio</b>, existe um servidor que guarda as contas, o <b>controlador de domínio (DC)</b>, e todos perguntam a ele.</p>\n\n<p>O <b>serviço de diretório</b> é um banco de dados hierárquico, como uma lista telefônica da organização: pessoas, computadores, grupos, impressoras. O da Microsoft é o <b>Active Directory (AD DS)</b>. O protocolo para consultar diretórios é o <b>LDAP</b> (porta 389, ou 636 com TLS). No Linux há o <b>OpenLDAP</b> e o <b>Samba 4</b>, que age como controlador de domínio compatível com o AD.</p>\n<p><b>Microsoft Entra ID</b> (antigo Azure AD) é o diretório na nuvem.</p>\n\n<p>O AD se organiza em níveis. A <b>floresta</b> reúne árvores, a <b>árvore</b> reúne domínios com nome em comum (ufms.br, ti.ufms.br) e o <b>domínio</b> contém <b>unidades organizacionais (OU)</b>, que são pastas para arrumar usuários e computadores por setor.</p>\n<p><b>DN</b> (Distinguished Name) é o caminho completo e único do objeto no diretório: <code>CN=Ana,OU=TI,DC=ufms,DC=br</code>. CN é o nome, OU a unidade organizacional e DC as partes do domínio.</p>\n\n<p>A autenticação usa o <b>Kerberos</b> (porta 88). Você digita a senha uma vez e recebe um <b>tíquete</b>, como a pulseira de um evento. Depois mostra o tíquete a cada serviço, sem digitar de novo. É o <b>login único</b> (SSO). Como o tíquete tem horário, relógios com mais de <b>5 minutos</b> de diferença fazem o login falhar.</p>\n<p><b>RADIUS</b> centraliza login de rede (Wi-Fi, VPN). <b>TACACS+</b> é parecido, da Cisco. Ambos fazem <b>AAA</b>: autenticação, autorização e auditoria.</p>\n\n<p>As regras são distribuídas por <b>políticas de grupo (GPO)</b>: exigir senha forte, bloquear pendrive, mapear unidade de rede, instalar programa, definir papel de parede. A ordem é <b>local, site, domínio e OU</b> (LSDO). Se houver conflito, vence a <b>última aplicada</b>, a da OU. <code>gpupdate /force</code> aplica na hora e <code>gpresult /r</code> mostra o que valeu.</p>\n<p><b>Site</b> do AD representa um <b>local físico</b> (campus, filial). Serve para controlar a <b>replicação</b> entre controladores e poupar o link lento. OU é organização lógica, site é geografia.</p>\n\n<p>Com <b>perfil móvel</b> (roaming profile), a área de trabalho e as configurações ficam no servidor e seguem a pessoa para qualquer máquina.</p>\n<p>Um domínio deve ter <b>dois ou mais DCs</b>. Eles se replicam, e se um cair o outro atende. <b>Catálogo global</b> guarda um resumo dos objetos de toda a floresta. <b>RODC</b> é um DC só de leitura, para filiais.</p>\n<p><b>Relação de confiança</b> permite que usuários de um domínio usem recursos de outro. Ferramentas: <code>dsa.msc</code> usuários e computadores, <code>gpmc.msc</code> políticas.</p>",
   "nomeCurto": "Domínio e diretório",
+  "fontes": [
+   [
+    "oficial",
+    "RFC 4514, nomes no LDAP",
+    "https://www.rfc-editor.org/rfc/rfc4514"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, sites do Active Directory",
+    "https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"
+   ],
+   [
+    "oficial",
+    "RFC 4511, LDAP",
+    "https://www.rfc-editor.org/rfc/rfc4511"
+   ],
+   [
+    "oficial",
+    "RFC 4120, Kerberos",
+    "https://www.rfc-editor.org/rfc/rfc4120"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, ordem das políticas de grupo",
+    "https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, Active Directory",
+    "https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, ingresso no domínio",
+    "https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/manage/join-computer-to-domain"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
@@ -828,7 +1162,12 @@ window.TOPICOS.t04 = [
      "o grupo de administradores do servidor"
     ],
     "resposta": 3,
-    "porque": "CN é o nome comum, OU a unidade organizacional e DC as partes do domínio, aqui ufms.br."
+    "porque": "CN é o nome comum, OU a unidade organizacional e DC as partes do domínio, aqui ufms.br.",
+    "fonte": [
+     "oficial",
+     "RFC 4514, nomes no LDAP",
+     "https://www.rfc-editor.org/rfc/rfc4514"
+    ]
    },
    {
     "resumo": "Filial com link lento",
@@ -841,7 +1180,12 @@ window.TOPICOS.t04 = [
      "criar uma nova conta de administrador"
     ],
     "resposta": 2,
-    "porque": "Site representa local físico e controla a replicação. OU é apenas organização lógica."
+    "porque": "Site representa local físico e controla a replicação. OU é apenas organização lógica.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, sites do Active Directory",
+     "https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"
+    ]
    }
   ]
  },
@@ -888,7 +1232,7 @@ window.TOPICOS.t04 = [
      "WinRM",
      "5985 e 5986",
      "PowerShell remoto",
-     "sim na 5986"
+     "sim, por TLS na 5986 e, no domínio, na própria mensagem na 5985"
     ],
     [
      "AnyDesk, TeamViewer",
@@ -928,6 +1272,44 @@ window.TOPICOS.t04 = [
   ],
   "explicacao": "<p>Administrar de longe economiza viagem, mas abre uma porta. A primeira escolha é se você precisa de <b>texto</b> ou de <b>tela</b>.</p>\n\n<p>O <b>SSH</b> (porta 22) é o padrão no Linux e já existe no Windows. Ele criptografa tudo e pode entrar por senha ou por <b>par de chaves</b>. Você cria o par com <code>ssh-keygen</code>, deixa a <b>pública</b> no servidor (<code>~/.ssh/authorized_keys</code>) e guarda a <b>privada</b> só com você.</p>\n<p><b>Túnel SSH</b>: <code>ssh -L 8080:interno:80 ana@srv</code> leva uma porta interna até você.</p>\n\n<p>O <b>RDP</b> (porta 3389) é a Área de Trabalho Remota do Windows. O cliente é o <code>mstsc</code>. O computador que recebe precisa de edição Pro, Enterprise ou Server, do recurso ativado e de usuário autorizado. No Windows comum, quem está na frente da tela é bloqueado enquanto outro usa. Já a <b>Assistência Remota</b> e a Assistência Rápida mostram a <b>mesma</b> tela para os dois.</p>\n<p>Peça autorização antes de assumir a tela de alguém e registre no chamado.</p>\n\n<p>Deixar a porta 22 ou 3389 aberta na internet atrai robôs testando senha o dia inteiro. A receita segura: acessar por <b>VPN</b>, usar <b>MFA</b>, limitar quem pode, bloquear após tentativas e manter tudo atualizado.</p>\n<p>Configuração do SSH: <code>/etc/ssh/sshd_config</code>. Boas práticas: <code>PermitRootLogin no</code> e <code>PasswordAuthentication no</code>. Copiar por SSH: <code>scp arquivo ana@srv:/tmp</code> e <code>rsync</code>, que envia só o que mudou.</p>\n<p><b>screen</b> e <b>tmux</b> mantêm a sessão viva se a conexão cair. <b>iLO, iDRAC e IPMI</b> dão acesso ao servidor até desligado, pela placa de gerenciamento.</p>",
   "nomeCurto": "Acesso remoto",
+  "fontes": [
+   [
+    "oficial",
+    "OpenSSH, manual do sshd_config",
+    "https://man.openbsd.org/sshd_config"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, gerenciamento fora de banda",
+    "https://en.wikipedia.org/wiki/Out-of-band_management"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, Área de Trabalho Remota",
+    "https://learn.microsoft.com/pt-br/windows-server/remote/remote-desktop-services/remotepc/remote-desktop-allow-access"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, Assistência Rápida",
+    "https://learn.microsoft.com/pt-br/windows/client-management/client-tools/quick-assist"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, segurança do WinRM",
+    "https://learn.microsoft.com/pt-br/powershell/scripting/security/remoting/winrm-security"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, acesso remoto",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.remote-login.html"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, VPN e RDP",
+    "https://www.estrategiaconcursos.com.br/blog/acesso-remoto-vpn-rdp-concurso-pf/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -941,7 +1323,12 @@ window.TOPICOS.t04 = [
      "PermitRootLogin yes e PasswordAuthentication yes"
     ],
     "resposta": 0,
-    "porque": "Assim o root não entra direto e só se entra com chave. É preciso cadastrar a chave antes."
+    "porque": "Assim o root não entra direto e só se entra com chave. É preciso cadastrar a chave antes.",
+    "fonte": [
+     "oficial",
+     "OpenSSH, manual do sshd_config",
+     "https://man.openbsd.org/sshd_config"
+    ]
    },
    {
     "resumo": "Servidor desligado a distância",
@@ -954,7 +1341,66 @@ window.TOPICOS.t04 = [
      "o SSH com chave pública"
     ],
     "resposta": 2,
-    "porque": "iLO, iDRAC e IPMI funcionam fora do sistema operacional. RDP e SSH precisam dele rodando."
+    "porque": "iLO, iDRAC e IPMI funcionam fora do sistema operacional. RDP e SSH precisam dele rodando.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, gerenciamento fora de banda",
+     "https://en.wikipedia.org/wiki/Out-of-band_management"
+    ]
+   },
+   {
+    "resumo": "Quem recebe conexão RDP",
+    "pergunta": "Um usuário quer acessar de casa, pela Área de Trabalho Remota (RDP), um computador do setor. Para RECEBER a conexão, esse computador precisa:",
+    "opcoes": [
+     "ter uma edição como a Pro ou a Enterprise, com o recurso ativado",
+     "ter o Windows Home atualizado",
+     "estar com o Telnet ativado",
+     "usar um cabo cruzado",
+     "ter o mesmo papel de parede do cliente"
+    ],
+    "resposta": 0,
+    "porque": "O Windows Home pode se conectar a outros, mas não funciona como host do RDP. O usuário também precisa estar autorizado.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, Área de Trabalho Remota",
+     "https://learn.microsoft.com/pt-br/windows-server/remote/remote-desktop-services/remotepc/remote-desktop-allow-access"
+    ]
+   },
+   {
+    "resumo": "Ver a mesma tela",
+    "pergunta": "Uma servidora precisa que o técnico veja a tela dela e mostre os passos, com os dois acompanhando ao mesmo tempo. No Windows, o recurso feito para isso é:",
+    "opcoes": [
+     "o SSH",
+     "o Agendador de Tarefas",
+     "o WSUS",
+     "a Assistência Rápida",
+     "o Hyper-V"
+    ],
+    "resposta": 3,
+    "porque": "Na Assistência Rápida a pessoa compartilha a própria tela com quem ajuda. No RDP comum, quem está na frente do computador fica bloqueado.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, Assistência Rápida",
+     "https://learn.microsoft.com/pt-br/windows/client-management/client-tools/quick-assist"
+    ]
+   },
+   {
+    "resumo": "Portas do WinRM",
+    "pergunta": "O PowerShell remoto usa o WinRM. As portas padrão dele em HTTP e em HTTPS são, respectivamente:",
+    "opcoes": [
+     "80 e 443",
+     "22 e 23",
+     "5985 e 5986",
+     "3389 e 5900",
+     "389 e 636"
+    ],
+    "resposta": 2,
+    "porque": "5985 é HTTP e 5986 é HTTPS. 3389 é do RDP, 5900 do VNC e 389 e 636 do LDAP.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, segurança do WinRM",
+     "https://learn.microsoft.com/pt-br/powershell/scripting/security/remoting/winrm-security"
+    ]
    }
   ]
  },
@@ -1030,6 +1476,29 @@ window.TOPICOS.t04 = [
   ],
   "explicacao": "<p>Um servidor físico costuma passar o dia usando 10% da capacidade. Com <b>virtualização</b>, você roda vários servidores <b>virtuais</b> nele, cada um com seu sistema, isolados. A máquina física é o <b>hospedeiro</b> (host) e a virtual é a <b>convidada</b> (guest).</p>\n\n<p>Quem divide o hardware é o <b>hipervisor</b>. O de <b>tipo 1</b> (bare metal) roda <b>direto no hardware</b>: mais rápido, usado em data center. O de <b>tipo 2</b> (hospedado) é um programa <b>sobre</b> um sistema comum: bom para testes.</p>\n\n<p>As vantagens: melhor uso do hardware, menos energia, <b>isolamento</b> (uma VM infectada não atinge a outra), criação rápida e facilidade para mover. O <b>snapshot</b> guarda o estado da VM em um instante, ótimo antes de uma atualização. Mas <b>snapshot não é backup</b>, porque depende do disco original. O risco: se o hospedeiro cai, caem todas.</p>\n\n<p>Por isso existem <b>cluster</b> e <b>alta disponibilidade</b>: vários hospedeiros, e se um falha as VMs sobem em outro. A <b>migração ao vivo</b> (vMotion, Live Migration) move uma VM ligada sem parar.</p>\n\n<p>O <b>contêiner</b> não leva um sistema inteiro. Leva só o programa e suas bibliotecas, e usa o <b>kernel do hospedeiro</b>. Por isso ocupa megabytes, e não gigabytes, e inicia em segundos. O mais conhecido é o <b>Docker</b>. Para controlar centenas deles, usa-se o <b>Kubernetes</b>.</p>\n<p>Redes da VM: <b>bridge</b> (aparece na rede como uma máquina a mais), <b>NAT</b> (sai pelo IP do hospedeiro) e <b>host-only</b> (só conversa com o hospedeiro). <b>Virtualização total</b>: o convidado não sabe que é virtual. <b>Paravirtualização</b>: o convidado é adaptado e coopera com o hipervisor.</p>\n<p><b>P2V</b> converte máquina física em virtual. <b>Thin provisioning</b> só ocupa o disco conforme o uso. <b>VDI</b> é a virtualização da área de trabalho: o usuário usa um terminal simples e o sistema roda no servidor.</p>\n<p>Discos virtuais: <b>VHDX</b> (Hyper-V), <b>VMDK</b> (VMware), <b>VDI</b> (VirtualBox), <b>QCOW2</b> (KVM). No Docker, <b>imagem</b> é o modelo e <b>contêiner</b> é a imagem rodando. O <b>Dockerfile</b> é a receita.</p>\n<p><b>Proxmox VE</b> junta KVM e LXC em uma interface web. <b>Código aberto</b>: Xen, XenServer, KVM e VirtualBox. <b>Proprietários</b>: VMware ESXi e Hyper-V.</p>",
   "nomeCurto": "Virtualização",
+  "fontes": [
+   [
+    "oficial",
+    "VirtualBox, modos de rede",
+    "https://www.virtualbox.org/manual/ch06.html"
+   ],
+   [
+    "oficial",
+    "Docker, imagens e contêineres",
+    "https://docs.docker.com/get-started/docker-overview/"
+   ],
+   [
+    "oficial",
+    "Red Hat, hipervisor de tipo 1 e 2",
+    "https://www.redhat.com/pt-br/topics/virtualization/what-is-a-hypervisor"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, Hyper-V",
+    "https://learn.microsoft.com/pt-br/windows-server/virtualization/hyper-v/overview"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FURG 2024, Técnico de TI Serviços de Rede",
@@ -1068,7 +1537,12 @@ window.TOPICOS.t04 = [
      "host-only"
     ],
     "resposta": 1,
-    "porque": "No NAT ela sai pelo IP do hospedeiro. No host-only só conversa com ele."
+    "porque": "No NAT ela sai pelo IP do hospedeiro. No host-only só conversa com ele.",
+    "fonte": [
+     "oficial",
+     "VirtualBox, modos de rede",
+     "https://www.virtualbox.org/manual/ch06.html"
+    ]
    },
    {
     "resumo": "Imagem, contêiner e provisionamento",
@@ -1081,7 +1555,12 @@ window.TOPICOS.t04 = [
      "I, II e III"
     ],
     "resposta": 2,
-    "porque": "Contêineres compartilham o kernel do hospedeiro. Kernel próprio é da máquina virtual."
+    "porque": "Contêineres compartilham o kernel do hospedeiro. Kernel próprio é da máquina virtual.",
+    "fonte": [
+     "oficial",
+     "Docker, imagens e contêineres",
+     "https://docs.docker.com/get-started/docker-overview/"
+    ]
    }
   ]
  },
@@ -1151,6 +1630,34 @@ window.TOPICOS.t04 = [
   ],
   "explicacao": "<p>Nuvem é usar computadores de outra empresa pela rede e pagar pelo uso, como energia elétrica. O <b>NIST</b> define cinco características: <b>autosserviço sob demanda</b>, <b>acesso amplo pela rede</b>, <b>agrupamento de recursos</b> (vários clientes no mesmo hardware), <b>elasticidade rápida</b> e <b>serviço medido</b>.</p>\n<p><b>Responsabilidade compartilhada</b>: o provedor cuida da segurança <b>da</b> nuvem, o cliente cuida da segurança <b>na</b> nuvem.</p>\n\n<p>A diferença entre os modelos é <b>quem cuida do quê</b>. Pense em pizza. No <b>IaaS</b> você recebe a cozinha e faz tudo. No <b>PaaS</b> recebe a massa pronta e só põe o recheio. No <b>SaaS</b> a pizza chega assada.</p>\n\n<p>Quanto a <b>quem usa</b>, há quatro modelos de implantação. <b>Pública</b>: aberta a qualquer cliente. <b>Privada</b>: só de uma organização, no prédio dela ou não. <b>Híbrida</b>: junta as duas, com dados sensíveis na privada e picos na pública. <b>Comunitária</b>: dividida por organizações com o mesmo interesse, como universidades.</p>\n\n<p>Dois termos se confundem. <b>Escalabilidade</b> é poder crescer. <b>Elasticidade</b> é crescer <b>e diminuir</b> automaticamente, conforme a demanda. Crescer pode ser <b>vertical</b> (máquina mais forte) ou <b>horizontal</b> (mais máquinas).</p>\n\n<p>Vantagens: sem investimento inicial, rapidez e alcance. Cuidados: depende da internet, o custo pode disparar, há risco de ficar preso a um fornecedor (<b>vendor lock-in</b>) e é preciso cumprir a LGPD.</p>\n<p><b>Região</b> é o local geográfico e <b>zona de disponibilidade</b> é um data center separado dentro dela. Armazenamento: <b>objeto</b> (S3, arquivos soltos), <b>bloco</b> (disco de uma VM) e <b>arquivo</b> (pasta compartilhada).</p>\n<p><b>CapEx</b> é investir em comprar. <b>OpEx</b> é a despesa mensal. A nuvem troca o primeiro pelo segundo. <b>Infraestrutura como código</b> (Terraform) descreve servidores em arquivos.</p>\n<p><b>Multicloud</b> usa vários provedores públicos. Não é o mesmo que híbrida.</p>",
   "nomeCurto": "Nuvem",
+  "fontes": [
+   [
+    "oficial",
+    "Microsoft Learn, responsabilidade compartilhada",
+    "https://learn.microsoft.com/pt-br/azure/security/fundamentals/shared-responsibility"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, CapEx e OpEx",
+    "https://learn.microsoft.com/pt-br/training/modules/describe-cloud-compute/6-describe-consumption-based-model"
+   ],
+   [
+    "oficial",
+    "NIST SP 800-145, definição de nuvem",
+    "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+   ],
+   [
+    "oficial",
+    "AWS, responsabilidade compartilhada",
+    "https://aws.amazon.com/pt/compliance/shared-responsibility-model/"
+   ],
+   [
+    "oficial",
+    "Microsoft Azure, computação elástica",
+    "https://azure.microsoft.com/pt-br/resources/cloud-computing-dictionary/what-is-elastic-computing"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -1164,7 +1671,12 @@ window.TOPICOS.t04 = [
      "proteger o prédio do data center"
     ],
     "resposta": 3,
-    "porque": "No IaaS, o provedor cuida da infraestrutura física e do hipervisor. Do sistema para cima é com o cliente."
+    "porque": "No IaaS, o provedor cuida da infraestrutura física e do hipervisor. Do sistema para cima é com o cliente.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, responsabilidade compartilhada",
+     "https://learn.microsoft.com/pt-br/azure/security/fundamentals/shared-responsibility"
+    ]
    },
    {
     "resumo": "CapEx e OpEx",
@@ -1177,7 +1689,66 @@ window.TOPICOS.t04 = [
      "investimento de capital (CapEx) para despesa operacional (OpEx)"
     ],
     "resposta": 4,
-    "porque": "CapEx é comprar o bem. OpEx é pagar todo mês pelo uso."
+    "porque": "CapEx é comprar o bem. OpEx é pagar todo mês pelo uso.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, CapEx e OpEx",
+     "https://learn.microsoft.com/pt-br/training/modules/describe-cloud-compute/6-describe-consumption-based-model"
+    ]
+   },
+   {
+    "resumo": "Elasticidade",
+    "pergunta": "No período de matrículas, um sistema em nuvem passa sozinho de 2 para 10 servidores e, depois, volta a 2. Essa característica é a:",
+    "opcoes": [
+     "comunitária",
+     "elasticidade rápida",
+     "virtualização aninhada",
+     "portabilidade de dados",
+     "alta coesão"
+    ],
+    "resposta": 1,
+    "porque": "Elasticidade é aumentar e diminuir recursos conforme a demanda. É uma das cinco características da nuvem segundo o NIST.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-145, definição de nuvem",
+     "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+    ]
+   },
+   {
+    "resumo": "Plataforma como serviço",
+    "pergunta": "Uma equipe envia apenas o código do sistema, e o provedor cuida de servidores, sistema operacional e ambiente de execução. O modelo de serviço é o:",
+    "opcoes": [
+     "IaaS",
+     "SaaS",
+     "nuvem privada",
+     "on-premises",
+     "PaaS"
+    ],
+    "resposta": 4,
+    "porque": "No PaaS o cliente controla só a aplicação. No IaaS ele também cuidaria do sistema operacional, e no SaaS só usaria um programa pronto.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-145, definição de nuvem",
+     "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+    ]
+   },
+   {
+    "resumo": "Nuvem híbrida",
+    "pergunta": "Um órgão mantém dados sigilosos em uma nuvem privada e usa uma nuvem pública para atender picos de acesso, com as duas integradas. O modelo de implantação é o:",
+    "opcoes": [
+     "híbrido",
+     "comunitário",
+     "público",
+     "privado",
+     "de software como serviço"
+    ],
+    "resposta": 0,
+    "porque": "Híbrida é a união de duas ou mais nuvens distintas que trabalham juntas. Comunitária é a dividida por organizações com o mesmo interesse.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-145, definição de nuvem",
+     "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf"
+    ]
    }
   ]
  }

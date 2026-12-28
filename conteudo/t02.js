@@ -67,6 +67,39 @@ window.TOPICOS.t02 = [
   ],
   "explicacao": "<p>A <b>placa-mãe</b> decide quase tudo. Ela define qual processador entra (pelo <b>soquete</b> e pelo <b>chipset</b>), qual memória aceita, quantos discos liga e o tamanho do gabinete. Antes de comprar qualquer peça, abra o manual dela.</p>\n<p><b>VRM</b> é o circuito da placa-mãe que ajusta a tensão do processador.</p>\n\n<p>Processadores <b>Intel e AMD usam soquetes diferentes</b> e não são trocáveis entre si. Mesmo dentro da mesma marca, cada geração pode ter soquete próprio. No tipo <b>PGA</b> os pinos ficam no processador, e no <b>LGA</b> ficam na placa.</p>\n<p><b>XMP</b> (Intel) e <b>EXPO</b> (AMD) são perfis na BIOS que ativam a frequência anunciada da memória.</p>\n\n<p>A <b>memória RAM</b> muda de encaixe a cada geração. O corte (chanfro) fica em outra posição, então um pente DDR3 <b>não entra</b> em slot DDR4. A frequência é mais flexível: um pente mais rápido trabalha na velocidade que a placa e os outros pentes aguentam, ou seja, na <b>menor</b>.</p>\n\n<p>Computadores de mesa usam módulos <b>DIMM</b>. Notebooks usam <b>SO-DIMM</b>, mais curtos. Servidores usam memória <b>ECC</b>, que corrige erros de um bit. Com dois pentes iguais nos slots certos, a placa ativa o <b>dual channel</b> e acessa os dois ao mesmo tempo.</p>\n\n<p>As placas de expansão entram em slots <b>PCI Express (PCIe)</b>, com tamanhos x1, x4, x8 e x16. Quanto mais vias, mais dados por segundo. Uma placa x1 funciona em um slot x16. A placa de vídeo costuma usar o x16.</p>\n<p><b>TDP</b> indica o calor que o cooler precisa dissipar. Processador forte com cooler fraco reduz a velocidade para não queimar. Um sistema de <b>32 bits</b> usa em geral até 4 GB de RAM. Instalar mais não ajuda se o sistema não for de 64 bits.</p>\n<p>Trocar o processador pode exigir <b>atualizar a BIOS antes</b>, com o processador antigo ainda na placa.</p>",
   "nomeCurto": "Compatibilidade",
+  "fontes": [
+   [
+    "oficial",
+    "Intel, perfil XMP de memória",
+    "https://www.intel.com/content/www/us/en/gaming/extreme-memory-profile-xmp.html"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, atualização da BIOS e microcódigo",
+    "https://en.wikipedia.org/wiki/BIOS"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, memória DDR4",
+    "https://en.wikipedia.org/wiki/DDR4_SDRAM"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, memória DDR5",
+    "https://en.wikipedia.org/wiki/DDR5_SDRAM"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, eficiência de fontes 80 Plus",
+    "https://en.wikipedia.org/wiki/80_Plus"
+   ],
+   [
+    "oficial",
+    "Intel, montagem de um computador",
+    "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -93,7 +126,12 @@ window.TOPICOS.t02 = [
      "ativar o perfil XMP na configuração da BIOS/UEFI"
     ],
     "resposta": 4,
-    "porque": "Sem o perfil XMP (ou EXPO, na AMD), a memória usa a velocidade padrão, mais baixa."
+    "porque": "Sem o perfil XMP (ou EXPO, na AMD), a memória usa a velocidade padrão, mais baixa.",
+    "fonte": [
+     "oficial",
+     "Intel, perfil XMP de memória",
+     "https://www.intel.com/content/www/us/en/gaming/extreme-memory-profile-xmp.html"
+    ]
    },
    {
     "resumo": "Processador novo que não liga",
@@ -106,7 +144,12 @@ window.TOPICOS.t02 = [
      "aumentar a tensão da fonte manualmente"
     ],
     "resposta": 2,
-    "porque": "A BIOS antiga não conhece o processador novo. Por isso a atualização é feita antes da troca."
+    "porque": "A BIOS antiga não conhece o processador novo. Por isso a atualização é feita antes da troca.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, atualização da BIOS e microcódigo",
+     "https://en.wikipedia.org/wiki/BIOS"
+    ]
    }
   ]
  },
@@ -172,6 +215,44 @@ window.TOPICOS.t02 = [
   ],
   "explicacao": "<p>O <b>HD</b> tem pratos magnéticos que giram a 5.400 ou 7.200 rotações por minuto e uma cabeça que se move para achar o dado, como um toca-discos. Esse movimento gasta tempo e quebra com impacto. O <b>SSD</b> usa memória <b>flash NAND</b>, sem peças móveis: é silencioso, resistente e acha qualquer dado quase na hora.</p>\n<p><b>Partes do HD</b>: prato, eixo, cabeça, braço, trilhas, setores e cilindros. O setor tem 512 bytes ou 4 KB.</p>\n\n<p>Não confunda três palavras. <b>SATA</b> e <b>PCIe</b> são interfaces, o caminho por onde o dado passa. <b>NVMe</b> é o protocolo feito para SSD sobre PCIe. <b>M.2</b> é só o formato físico da plaquinha, e ela pode ser SATA <b>ou</b> NVMe. Por isso um SSD M.2 pode encaixar e não funcionar, se o slot aceitar só o outro tipo.</p>\n\n<p>O SSD tem número limitado de gravações, medido em <b>TBW</b>. Para durar mais, a controladora espalha as gravações por todas as células (<b>wear leveling</b>). O comando <b>TRIM</b> avisa quais blocos foram apagados e mantém a velocidade.</p>\n\n<p>O HD sofre com <b>fragmentação</b>: pedaços do arquivo espalhados obrigam a cabeça a pular. Por isso se <b>desfragmenta</b> HD. No SSD isso não traz ganho e ainda gasta as células. No Windows, a ferramenta de otimizar unidades faz desfragmentação no HD e TRIM no SSD.</p>\n<p>Um HD de 1 TB aparece como 931 GB no Windows, porque o fabricante conta de 1.000 em 1.000 e o sistema de 1.024 em 1.024.</p>\n\n<p>Os discos se vigiam por meio do <b>S.M.A.R.T.</b>, que conta setores realocados, horas de uso e temperatura. Aviso de S.M.A.R.T. significa fazer cópia dos dados e trocar o disco, não esperar.</p>\n<p>Células do SSD: <b>SLC</b> (1 bit, dura mais), <b>MLC</b> (2), <b>TLC</b> (3) e <b>QLC</b> (4, mais barata e menos durável). <b>Hot swap</b> é trocar o disco com a máquina ligada, comum em servidores.</p>\n<p><b>Fita LTO</b> ainda é usada em backup, por ser barata e ficar desligada da rede.</p>",
   "nomeCurto": "HD e SSD",
+  "fontes": [
+   [
+    "oficial",
+    "NIST, prefixos binários e decimais",
+    "https://physics.nist.gov/cuu/Units/binary.html"
+   ],
+   [
+    "oficial",
+    "Kingston, células SLC, MLC, TLC e QLC",
+    "https://www.kingston.com/br/blog/pc-performance/difference-between-slc-mlc-tlc-3d-nand"
+   ],
+   [
+    "oficial",
+    "Kingston, NVMe e SATA",
+    "https://www.kingston.com/br/blog/pc-performance/nvme-vs-sata"
+   ],
+   [
+    "oficial",
+    "Kingston, tipos de SSD M.2",
+    "https://www.kingston.com/br/blog/pc-performance/two-types-m2-vs-ssd"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, SATA e suas velocidades",
+    "https://en.wikipedia.org/wiki/SATA"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, SSDs e TRIM",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, DAS, NAS e SAN",
+    "https://blog.grancursosonline.com.br/meios-de-armazenamento-das-nas-e-san/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -185,7 +266,12 @@ window.TOPICOS.t02 = [
      "o disco foi formatado em FAT32, que limita o tamanho"
     ],
     "resposta": 3,
-    "porque": "1.000.000.000.000 de bytes divididos por 1.024 três vezes dá cerca de 931."
+    "porque": "1.000.000.000.000 de bytes divididos por 1.024 três vezes dá cerca de 931.",
+    "fonte": [
+     "oficial",
+     "NIST, prefixos binários e decimais",
+     "https://physics.nist.gov/cuu/Units/binary.html"
+    ]
    },
    {
     "resumo": "Discos e fitas",
@@ -198,7 +284,66 @@ window.TOPICOS.t02 = [
      "I, II e III"
     ],
     "resposta": 3,
-    "porque": "A I inverte: SLC dura mais, QLC é mais barata."
+    "porque": "A I inverte: SLC dura mais, QLC é mais barata.",
+    "fonte": [
+     "oficial",
+     "Kingston, células SLC, MLC, TLC e QLC",
+     "https://www.kingston.com/br/blog/pc-performance/difference-between-slc-mlc-tlc-3d-nand"
+    ]
+   },
+   {
+    "resumo": "SSD M.2 não reconhecido",
+    "pergunta": "Um SSD M.2 encaixou na placa-mãe, mas não é reconhecido. O SSD usa a interface SATA, e o manual informa que o slot aceita apenas PCIe (NVMe). A conclusão correta é:",
+    "opcoes": [
+     "todo M.2 é NVMe, então o SSD está com defeito",
+     "o SSD precisa de um cabo de energia SATA",
+     "M.2 é o formato da peça, e a interface do SSD não é aceita por esse slot",
+     "basta formatar o SSD em NTFS",
+     "o slot M.2 é exclusivo para memória RAM"
+    ],
+    "resposta": 2,
+    "porque": "M.2 é só o formato. Por dentro, o SSD pode ser SATA ou NVMe, e o slot precisa aceitar a interface dele.",
+    "fonte": [
+     "oficial",
+     "Kingston, tipos de SSD M.2",
+     "https://www.kingston.com/br/blog/pc-performance/two-types-m2-vs-ssd"
+    ]
+   },
+   {
+    "resumo": "Velocidade do SATA III",
+    "pergunta": "O limite do SATA III é de 6 Gb/s. Descontada a codificação usada no cabo, a taxa máxima de dados fica em torno de:",
+    "opcoes": [
+     "6.000 MB/s",
+     "60 MB/s",
+     "750 GB/s",
+     "600 MB/s",
+     "3.500 MB/s"
+    ],
+    "resposta": 3,
+    "porque": "O cabo transmite 10 bits para cada byte de dados: 6.000 / 10 = 600 MB/s. Os 3.500 MB/s são de SSDs NVMe.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, SATA e suas velocidades",
+     "https://en.wikipedia.org/wiki/SATA"
+    ]
+   },
+   {
+    "resumo": "Função do TRIM",
+    "pergunta": "O comando TRIM, enviado pelo sistema operacional a um SSD, serve para:",
+    "opcoes": [
+     "informar quais blocos não têm mais dados válidos",
+     "desfragmentar os arquivos do SSD",
+     "aumentar a rotação do disco",
+     "criptografar o conteúdo do SSD",
+     "converter o SSD de SATA para NVMe"
+    ],
+    "resposta": 0,
+    "porque": "Sabendo o que já foi apagado, o SSD não precisa copiar dados inúteis na limpeza interna, o que ajuda no desempenho e no desgaste.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, SSDs e TRIM",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf"
+    ]
    }
   ]
  },
@@ -263,6 +408,39 @@ window.TOPICOS.t02 = [
   ],
   "explicacao": "<p>A ordem de montagem existe para facilitar o acesso e proteger as peças. O processador e a memória entram com a placa-mãe ainda fora do gabinete, sobre uma superfície que não conduz.</p>\n\n<p>O processador tem uma marca, um triângulo no canto, que deve bater com a do soquete. Ele <b>desce sem força</b>. Entre ele e o cooler vai a <b>pasta térmica</b>, uma camada fina que preenche os poros e conduz o calor. Pasta demais atrapalha. Sem ela, a máquina superaquece e desliga.</p>\n\n<p>Os <b>espaçadores</b> metálicos no gabinete são essenciais: sem eles, a parte de baixo da placa encosta na chapa e dá curto. O cooler do processador vai ligado no conector <b>CPU_FAN</b>. Sem ele girando, muitas placas nem deixam iniciar.</p>\n\n<p>A <b>fonte</b> transforma a corrente alternada da tomada em contínua, nas tensões <b>12 V, 5 V e 3,3 V</b>. A potência, em watts, deve cobrir a soma das peças com folga. O selo <b>80 Plus</b> indica eficiência: quanto da energia puxada vira energia útil, e não calor.</p>\n\n<p>Na primeira ligada, o <b>POST</b> testa as peças. Entre no setup, confira se a memória e o disco aparecem, ajuste data e hora e a ordem de inicialização. Depois instale o sistema e os drivers, começando pelo chipset.</p>\n<p>Formatos de placa-mãe, do maior para o menor: <b>E-ATX, ATX, Micro-ATX, Mini-ITX</b>. O <b>painel frontal</b> tem os fios do botão de ligar, do reset e dos LEDs. LED tem polaridade, botão não.</p>\n<p>Fonte <b>modular</b> permite tirar os cabos que não usa. <b>Chave 110/220 V</b> errada: em 220 V na posição 110 a fonte queima. Fontes com <b>PFC ativo</b> costumam ser bivolt automáticas.</p>\n<p>Fluxo de ar: entra frio pela frente e por baixo, sai quente por trás e por cima.</p>",
   "nomeCurto": "Montagem",
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia em inglês, polaridade do LED",
+    "https://en.wikipedia.org/wiki/Light-emitting_diode"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, fonte e seleção de tensão",
+    "https://en.wikipedia.org/wiki/Power_supply_unit_(computer)"
+   ],
+   [
+    "oficial",
+    "Intel, montagem de um computador",
+    "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html"
+   ],
+   [
+    "oficial",
+    "ESD Association, controle da eletricidade estática",
+    "https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, dual channel",
+    "https://en.wikipedia.org/wiki/Multi-channel_memory_architecture"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, POST e códigos de bipe",
+    "https://en.wikipedia.org/wiki/Power-on_self-test"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -276,7 +454,12 @@ window.TOPICOS.t02 = [
      "do botão de reset, porque invertido ele apaga a BIOS"
     ],
     "resposta": 0,
-    "porque": "Botão é só um contato que fecha, funciona nos dois sentidos. LED só conduz em um sentido."
+    "porque": "Botão é só um contato que fecha, funciona nos dois sentidos. LED só conduz em um sentido.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, polaridade do LED",
+     "https://en.wikipedia.org/wiki/Light-emitting_diode"
+    ]
    },
    {
     "resumo": "Tensão da fonte",
@@ -289,7 +472,65 @@ window.TOPICOS.t02 = [
      "o funcionamento normal, porque toda fonte é bivolt automática"
     ],
     "resposta": 1,
-    "porque": "Só as fontes bivolt automáticas (full range) dispensam a chave."
+    "porque": "Só as fontes bivolt automáticas (full range) dispensam a chave.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, fonte e seleção de tensão",
+     "https://en.wikipedia.org/wiki/Power_supply_unit_(computer)"
+    ]
+   },
+   {
+    "resumo": "Pasta térmica",
+    "pergunta": "Na montagem, a pasta térmica é aplicada entre o processador e o dissipador para:",
+    "opcoes": [
+     "colar o processador no soquete",
+     "melhorar a passagem de calor, preenchendo as pequenas falhas entre as superfícies",
+     "isolar o processador de choques elétricos",
+     "conduzir energia da placa-mãe ao cooler",
+     "impedir que a ventoinha gire rápido demais"
+    ],
+    "resposta": 1,
+    "porque": "As duas superfícies parecem lisas, mas têm falhas com ar, que conduz mal o calor. A pasta ocupa esse espaço.",
+    "fonte": [
+     "oficial",
+     "Intel, montagem de um computador",
+     "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html"
+    ]
+   },
+   {
+    "resumo": "Escolha da fonte",
+    "pergunta": "Um computador consome no máximo 125 W no processador, 220 W na placa de vídeo e 75 W no restante. Deixando 30% de folga, a MENOR fonte suficiente entre as opções é a de:",
+    "opcoes": [
+     "400 W",
+     "450 W",
+     "500 W",
+     "550 W",
+     "750 W"
+    ],
+    "resposta": 3,
+    "porque": "O consumo é 125 + 220 + 75 = 420 W. Com 30% de folga: 420 x 1,3 = 546 W. A de 550 W atende.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Bipes ao ligar",
+    "pergunta": "Ao ser ligado, um computador recém-montado não mostra imagem e emite uma sequência de bipes. Esses bipes são:",
+    "opcoes": [
+     "um aviso de vírus no disco",
+     "o som normal da instalação do Windows",
+     "um código do POST, o teste inicial, que indica uma falha de hardware",
+     "o sinal de que a internet caiu",
+     "o ruído do HD ao gravar"
+    ],
+    "resposta": 2,
+    "porque": "O POST testa o hardware antes do sistema. Sem vídeo, o erro é informado por bipes, e o significado está no manual da placa-mãe.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, POST e códigos de bipe",
+     "https://en.wikipedia.org/wiki/Power-on_self-test"
+    ]
    }
   ]
  },
@@ -332,7 +573,7 @@ window.TOPICOS.t02 = [
     ]
    ]
   },
-  "exemplo": "<p>A impressora laser solta uma mancha que se repete a cada 7 centímetros na folha. Mancha em <b>intervalo regular</b> é sinal de peça redonda com defeito, quase sempre o <b>cilindro</b>. O passo da mancha é a volta completa da peça.</p>",
+  "exemplo": "<p>A impressora laser solta uma mancha que se repete a cada 7 centímetros na folha. Mancha em <b>intervalo regular</b> é sinal de peça redonda com defeito: o <b>cilindro</b>, um rolo do toner ou o <b>fusor</b>. O intervalo é igual à volta completa da peça, e a tabela do manual mostra qual delas tem essa medida.</p>",
   "decorar": [
    "Tela touch e multifuncional são de entrada e saída.",
    "USB 2.0 é 480 Mb/s e USB 3.0 é 5 Gb/s.",
@@ -362,6 +603,34 @@ window.TOPICOS.t02 = [
   ],
   "explicacao": "<p>Os periféricos se dividem pelo sentido do dado. De <b>entrada</b>: teclado, mouse, scanner, microfone, webcam, leitor de código de barras. De <b>saída</b>: monitor, impressora, caixa de som, projetor. De <b>entrada e saída</b> (mistos): tela sensível ao toque, multifuncional, headset, pendrive.</p>\n<p><b>KVM</b> é o aparelho que usa um teclado, vídeo e mouse para vários computadores.</p>\n\n<p>O <b>USB</b> liga quase tudo. Ele é <b>plug and play</b> (o sistema reconhece sozinho), aceita <b>hot plug</b> (ligar com a máquina ligada) e fornece energia. O formato do conector (A, B, micro, C) é uma coisa e a versão, que dá a velocidade, é outra. O <b>USB-C</b> encaixa dos dois lados e pode levar vídeo e carregar notebook.</p>\n<p><b>PS/2</b> é o conector redondo antigo: roxo para teclado e verde para mouse. Não aceita bem troca com a máquina ligada.</p>\n\n<p>Para vídeo: <b>VGA</b> é analógico e só imagem. <b>DVI</b> é digital na maioria dos casos e não costuma levar som. <b>HDMI</b> e <b>DisplayPort</b> são digitais e levam imagem e som. O <b>FireWire</b> (IEEE 1394) foi um concorrente serial do USB, usado em filmadoras.</p>\n\n<p>Entre as <b>impressoras</b>, a <b>matricial</b> bate agulhas em uma fita, faz barulho e imprime em papel com cópia carbono. A <b>jato de tinta</b> borrifa gotas, tem custo baixo na compra e alto por página, e entope parada. A <b>laser</b> usa pó (<b>toner</b>), é rápida e barata por página. A <b>térmica</b> aquece papel especial, como em cupom.</p>\n<p><b>Fila de impressão</b> travada no Windows: parar o serviço <b>Spooler de Impressão</b>, limpar a pasta de spool e iniciar de novo. Linguagens de impressora: <b>PCL</b> e <b>PostScript</b>. Driver errado imprime símbolos sem sentido.</p>\n<p>Monitor: <b>resolução</b> (Full HD 1920 x 1080), <b>taxa de atualização</b> em Hz e <b>tempo de resposta</b> em ms. Painéis <b>IPS</b>, <b>VA</b> e <b>TN</b>.</p>",
   "nomeCurto": "Periféricos",
+  "fontes": [
+   [
+    "oficial",
+    "Microsoft, problemas de impressão e spooler",
+    "https://support.microsoft.com/pt-br/windows/corrigir-problemas-de-conex%C3%A3o-e-impress%C3%A3o-da-impressora-no-windows-fb830bff-7702-6349-33cd-9443fe987f73"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, linguagem PCL",
+    "https://en.wikipedia.org/wiki/Printer_Command_Language"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, impressão a laser",
+    "https://en.wikipedia.org/wiki/Laser_printing"
+   ],
+   [
+    "educação",
+    "Wikipédia, USB",
+    "https://pt.wikipedia.org/wiki/USB"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, hardware",
+    "https://blog.grancursosonline.com.br/hardware-o-que-e/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -383,7 +652,12 @@ window.TOPICOS.t02 = [
      "executar ipconfig /flushdns e reiniciar a impressora"
     ],
     "resposta": 1,
-    "porque": "A fila é mantida pelo Spooler. Com ele parado, os arquivos presos podem ser apagados."
+    "porque": "A fila é mantida pelo Spooler. Com ele parado, os arquivos presos podem ser apagados.",
+    "fonte": [
+     "oficial",
+     "Microsoft, problemas de impressão e spooler",
+     "https://support.microsoft.com/pt-br/windows/corrigir-problemas-de-conex%C3%A3o-e-impress%C3%A3o-da-impressora-no-windows-fb830bff-7702-6349-33cd-9443fe987f73"
+    ]
    },
    {
     "resumo": "Símbolos sem sentido na impressão",
@@ -396,7 +670,48 @@ window.TOPICOS.t02 = [
      "driver incompatível com a linguagem da impressora, como PCL ou PostScript"
     ],
     "resposta": 4,
-    "porque": "A impressora recebe comandos em uma linguagem que não entende e os imprime como texto."
+    "porque": "A impressora recebe comandos em uma linguagem que não entende e os imprime como texto.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, linguagem PCL",
+     "https://en.wikipedia.org/wiki/Printer_Command_Language"
+    ]
+   },
+   {
+    "resumo": "Toner que solta do papel",
+    "pergunta": "Em uma impressora laser, o texto sai nítido, mas borra e solta do papel quando se passa o dedo. A peça mais provável de estar com defeito é:",
+    "opcoes": [
+     "o fusor",
+     "o scanner",
+     "a bandeja de papel",
+     "o cabo de rede",
+     "o cabeçote de tinta"
+    ],
+    "resposta": 0,
+    "porque": "O fusor usa calor e pressão para fixar o toner. Se ele não aquece direito, o pó fica solto sobre a folha.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, impressão a laser",
+     "https://en.wikipedia.org/wiki/Laser_printing"
+    ]
+   },
+   {
+    "resumo": "Taxa do USB 2.0",
+    "pergunta": "O USB 2.0 tem taxa máxima de 480 Mb/s. Em megabytes por segundo, esse limite é de:",
+    "opcoes": [
+     "480 MB/s",
+     "48 MB/s",
+     "3.840 MB/s",
+     "240 MB/s",
+     "60 MB/s"
+    ],
+    "resposta": 4,
+    "porque": "Um byte tem 8 bits: 480 / 8 = 60 MB/s. Na prática, a taxa real é menor.",
+    "fonte": [
+     "educação",
+     "Wikipédia, USB",
+     "https://pt.wikipedia.org/wiki/USB"
+    ]
    }
   ]
  },
@@ -467,6 +782,39 @@ window.TOPICOS.t02 = [
   ],
   "explicacao": "<p><b>Firmware</b> é um software gravado no hardware, que o faz funcionar. Fica em memória que não apaga sem energia, como <b>EEPROM</b> ou <b>flash</b>. Existe na placa-mãe, no SSD, no roteador, na impressora. Ele fica entre o hardware puro e o sistema operacional.</p>\n\n<p>Na placa-mãe, o firmware antigo é a <b>BIOS</b>. Ao ligar, ela faz o <b>POST</b>, um teste rápido de memória, vídeo e teclado, e depois procura um disco para iniciar. O <b>setup</b> é a tela em que se mudam as opções, aberta com Del, F2 ou outra tecla.</p>\n<p><b>Senha de supervisor</b> protege o setup, e a <b>de usuário</b> impede ligar. Para o Hyper-V, VMware ou VirtualBox, é preciso ligar no setup o <b>Intel VT-x</b> ou <b>AMD-V</b>.</p>\n\n<p>As configurações ficam em uma pequena memória chamada <b>CMOS</b>, mantida por uma <b>bateria CR2032</b>, que também alimenta o relógio. Se a data volta sempre para o passado e o setup se perde, a bateria acabou. Tirar a bateria por alguns minutos ou usar o jumper <b>Clear CMOS</b> restaura o padrão.</p>\n\n<p>A <b>UEFI</b> é a sucessora. Tem interface gráfica, usa mouse, inicia mais rápido e trabalha com discos no padrão <b>GPT</b>, acima de 2 TB. Para sistemas antigos existe o modo de compatibilidade, chamado <b>CSM</b> ou Legacy.</p>\n\n<p>O <b>Secure Boot</b> é um recurso da UEFI: só deixa iniciar programas com assinatura digital reconhecida. Assim impede um <b>bootkit</b>, malware que carrega antes do sistema. O <b>TPM</b> é um chip que guarda chaves de criptografia, usado pelo BitLocker. O Windows 11 pede TPM 2.0 e máquina com UEFI capaz de Secure Boot.</p>\n<p><b>Bipes</b> e LEDs do POST indicam a peça com defeito, mas o código muda com o fabricante. Consulte o manual. <b>PXE</b> é a opção de iniciar pela rede, usada para instalar muitos computadores.</p>\n<p><b>Wake-on-LAN</b> liga o computador por um pacote de rede.</p>",
   "nomeCurto": "BIOS e UEFI",
+  "fontes": [
+   [
+    "oficial",
+    "Microsoft Learn, inicialização PXE",
+    "https://learn.microsoft.com/pt-br/troubleshoot/mem/configmgr/os-deployment/understand-pxe-boot"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, virtualização na BIOS ou UEFI",
+    "https://learn.microsoft.com/pt-br/windows-server/virtualization/hyper-v/host-hardware-requirements"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, Secure Boot",
+    "https://learn.microsoft.com/pt-br/windows-hardware/design/device-experiences/oem-secure-boot"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, modos UEFI e BIOS",
+    "https://learn.microsoft.com/pt-br/windows-hardware/manufacture/desktop/boot-to-uefi-mode-or-legacy-bios-mode"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, GPT e MBR",
+    "https://learn.microsoft.com/pt-br/windows-server/storage/disk-management/initialize-new-disks"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, BIOS",
+    "https://en.wikipedia.org/wiki/BIOS"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -493,7 +841,12 @@ window.TOPICOS.t02 = [
      "POST"
     ],
     "resposta": 2,
-    "porque": "PXE inicia pela placa de rede. TPM guarda chaves, POST testa o hardware e SMART avalia o disco."
+    "porque": "PXE inicia pela placa de rede. TPM guarda chaves, POST testa o hardware e SMART avalia o disco.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, inicialização PXE",
+     "https://learn.microsoft.com/pt-br/troubleshoot/mem/configmgr/os-deployment/understand-pxe-boot"
+    ]
    },
    {
     "resumo": "Virtualização desativada",
@@ -506,7 +859,30 @@ window.TOPICOS.t02 = [
      "entrar no setup e desativar o Secure Boot"
     ],
     "resposta": 0,
-    "porque": "As extensões VT-x e AMD-V costumam vir desligadas no firmware."
+    "porque": "As extensões VT-x e AMD-V costumam vir desligadas no firmware.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, virtualização na BIOS ou UEFI",
+     "https://learn.microsoft.com/pt-br/windows-server/virtualization/hyper-v/host-hardware-requirements"
+    ]
+   },
+   {
+    "resumo": "Disco maior que 2 TB",
+    "pergunta": "Um técnico vai instalar o Windows em um disco de 4 TB e quer usar todo o espaço, iniciando por ele. A combinação adequada é:",
+    "opcoes": [
+     "BIOS legada com MBR",
+     "UEFI com GPT",
+     "UEFI com FAT16",
+     "BIOS legada com exFAT",
+     "qualquer firmware com MBR"
+    ],
+    "resposta": 1,
+    "porque": "A MBR, com setores de 512 bytes, só endereça até 2 TB. A GPT passa disso, e o Windows inicia por ela em modo UEFI.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, GPT e MBR",
+     "https://learn.microsoft.com/pt-br/windows-server/storage/disk-management/initialize-new-disks"
+    ]
    }
   ]
  },
@@ -542,6 +918,49 @@ window.TOPICOS.t02 = [
   ],
   "explicacao": "<p>O sistema operacional não conhece todos os aparelhos do mundo. Ele dá uma ordem genérica, como \"imprima\", e o <b>driver</b> traduz para a linguagem daquela impressora. Por isso o driver depende de três coisas: o <b>modelo</b> da peça, o <b>sistema operacional</b> e a <b>arquitetura</b> (32 ou 64 bits).</p>\n\n<p>No Windows, os drivers aparecem no <b>Gerenciador de Dispositivos</b> (<code>devmgmt.msc</code>). Um <b>ponto de exclamação amarelo</b> indica problema ou falta de driver. Uma <b>seta para baixo</b> indica dispositivo desativado. Dispositivo desconhecido se identifica pelo <b>ID de hardware</b>, na aba Detalhes, com fabricante (VEN) e modelo (DEV).</p>\n\n<p>A fonte certa é o <b>site do fabricante</b> ou o Windows Update. Fuja de programas que prometem atualizar todos os drivers. Se um driver novo causar problema, use <b>Reverter Driver</b>, que volta ao anterior. Se o sistema nem abre, entre em <b>modo de segurança</b>, que carrega só o básico, e remova.</p>\n\n<p>No Linux, a maioria dos drivers já vem no <b>kernel</b>, como <b>módulos</b>. O comando <code>lsmod</code> lista os carregados, <code>modprobe</code> carrega um, <code>lspci</code> mostra as placas e <code>lsusb</code> mostra o que está no USB.</p>\n<p>No Linux, <code>dmesg</code> mostra as mensagens do kernel sobre dispositivos e <code>fwupd</code> atualiza firmware.</p>\n\n<p>Atualizar <b>firmware</b> é mais arriscado. Se a energia cair no meio, a peça pode não ligar mais. Só atualize quando houver motivo: falha de segurança, defeito conhecido ou suporte a uma peça nova.</p>\n<p><b>Assinatura de driver</b>: o Windows de 64 bits exige driver assinado, para impedir código malicioso no kernel. <b>Tela azul</b> (BSOD) quase sempre é driver ou hardware. O código de parada e o arquivo de despejo (minidump) ajudam a achar o culpado.</p>\n<p>Algumas placas têm <b>Dual BIOS</b> ou <b>BIOS Flashback</b>, que salvam uma gravação que deu errado. O <b>driver genérico</b> da Microsoft faz o vídeo aparecer, mas sem aceleração.</p>",
   "nomeCurto": "Drivers",
+  "fontes": [
+   [
+    "oficial",
+    "Microsoft Learn, despejo de memória pequeno",
+    "https://learn.microsoft.com/pt-br/windows-hardware/drivers/debugger/small-memory-dump"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, política de assinatura de drivers",
+    "https://learn.microsoft.com/pt-br/windows-hardware/drivers/install/kernel-mode-code-signing-policy--windows-vista-and-later-"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, ID de hardware",
+    "https://learn.microsoft.com/pt-br/windows-hardware/drivers/install/hardware-ids"
+   ],
+   [
+    "oficial",
+    "Microsoft, atualizar e reverter drivers",
+    "https://support.microsoft.com/pt-br/windows/atualizar-drivers-pelo-gerenciador-de-dispositivos-no-windows-ec62f46c-ff14-c91d-eead-d7126dc1f7b6"
+   ],
+   [
+    "oficial",
+    "Debian, manual do modprobe",
+    "https://manpages.debian.org/bookworm/kmod/modprobe.8.en.html"
+   ],
+   [
+    "oficial",
+    "Debian, manual do lsmod",
+    "https://manpages.debian.org/bookworm/kmod/lsmod.8.en.html"
+   ],
+   [
+    "oficial",
+    "Debian, manual do lspci",
+    "https://manpages.debian.org/bookworm/pciutils/lspci.8.en.html"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, códigos de parada",
+    "https://learn.microsoft.com/pt-br/troubleshoot/windows-client/performance/stop-code-error-troubleshooting"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFGD 2021, Técnico de TI",
@@ -562,7 +981,12 @@ window.TOPICOS.t02 = [
      "aumentar o brilho do monitor e atualizar o navegador"
     ],
     "resposta": 3,
-    "porque": "A tela azul costuma vir de driver ou hardware, e o despejo mostra qual módulo falhou."
+    "porque": "A tela azul costuma vir de driver ou hardware, e o despejo mostra qual módulo falhou.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, despejo de memória pequeno",
+     "https://learn.microsoft.com/pt-br/windows-hardware/drivers/debugger/small-memory-dump"
+    ]
    },
    {
     "resumo": "Assinatura de driver",
@@ -575,7 +999,48 @@ window.TOPICOS.t02 = [
      "impedir que código adulterado ou malicioso rode no kernel"
     ],
     "resposta": 4,
-    "porque": "O driver roda com alto privilégio. A assinatura prova a origem e a integridade."
+    "porque": "O driver roda com alto privilégio. A assinatura prova a origem e a integridade.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, política de assinatura de drivers",
+     "https://learn.microsoft.com/pt-br/windows-hardware/drivers/install/kernel-mode-code-signing-policy--windows-vista-and-later-"
+    ]
+   },
+   {
+    "resumo": "Dispositivo desconhecido",
+    "pergunta": "No Gerenciador de Dispositivos do Windows aparece um \"dispositivo desconhecido\". Para descobrir o fabricante e o modelo e achar o driver certo, o técnico deve consultar:",
+    "opcoes": [
+     "o endereço IP da máquina",
+     "o número de série do Windows",
+     "o ID de hardware do dispositivo",
+     "a letra da unidade",
+     "o tamanho da memória RAM"
+    ],
+    "resposta": 2,
+    "porque": "O ID de hardware traz os códigos do fabricante e do produto. É com ele que o Windows encontra o driver correspondente.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, ID de hardware",
+     "https://learn.microsoft.com/pt-br/windows-hardware/drivers/install/hardware-ids"
+    ]
+   },
+   {
+    "resumo": "Carregar módulo no Linux",
+    "pergunta": "No Linux, o comando que carrega um módulo do kernel (driver) junto com os módulos de que ele depende é:",
+    "opcoes": [
+     "lsmod",
+     "lspci",
+     "dmesg",
+     "modprobe",
+     "uname"
+    ],
+    "resposta": 3,
+    "porque": "O modprobe resolve as dependências. O lsmod só lista os módulos carregados e o lspci lista os dispositivos PCI.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do modprobe",
+     "https://manpages.debian.org/bookworm/kmod/modprobe.8.en.html"
+    ]
    }
   ]
  },
@@ -651,6 +1116,29 @@ window.TOPICOS.t02 = [
   ],
   "explicacao": "<p>Pense no carro. Trocar o óleo a cada 10 mil quilômetros é <b>preventiva</b>: tem data, com ou sem defeito. Medir o desgaste da pastilha e trocar quando chegar perto do fim é <b>preditiva</b>: segue sinais. Trocar o pneu que furou é <b>corretiva</b>.</p>\n\n<p>A preventiva de um computador inclui limpar a poeira, trocar a pasta térmica, conferir cabos e ventoinhas, atualizar sistema e antivírus, checar espaço em disco e testar o backup. A poeira é inimiga porque funciona como um <b>cobertor</b>: segura o calor. E o calor encurta a vida de tudo.</p>\n\n<p>A corretiva pode ser <b>planejada</b> (a peça está ruim e a troca é marcada) ou <b>não planejada</b>, também chamada de emergencial, que é a mais cara, porque para o trabalho de surpresa.</p>\n\n<p>Na limpeza, use <b>ar comprimido</b> com a máquina desligada e fora da tomada, segurando a ventoinha para ela não girar solta. Para placas e contatos, <b>álcool isopropílico</b>, que evapora rápido e quase não tem água. Nada de álcool comum, água ou pano molhado. Em tela, pano de microfibra levemente úmido, sem borrifar direto.</p>\n<p><b>MTBF</b> é o tempo médio entre falhas e <b>MTTR</b> é o tempo médio para reparar. Disponibilidade = MTBF / (MTBF + MTTR). <b>Checklist</b> e registro do que foi feito permitem repetir o serviço e achar equipamento que sempre quebra.</p>\n<p>Equipamento na <b>garantia</b>: abrir pode cancelar a cobertura. Verifique antes. <b>Lixo eletrônico</b>: pilhas, baterias e placas têm metais pesados e devem ir para descarte próprio, com logística reversa.</p>\n<p>Ao descartar um disco, apague com segurança ou destrua: formatação rápida não elimina os dados.</p>",
   "nomeCurto": "Tipos de manutenção",
+  "fontes": [
+   [
+    "oficial",
+    "NIST SP 800-88, limpeza de mídias",
+    "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r1.pdf"
+   ],
+   [
+    "oficial",
+    "IBM, MTBF",
+    "https://www.ibm.com/br-pt/think/topics/mtbf"
+   ],
+   [
+    "oficial",
+    "IBM, manutenção preditiva, preventiva e reativa",
+    "https://www.ibm.com/br-pt/think/topics/predictive-maintenance"
+   ],
+   [
+    "oficial",
+    "Atlassian, MTBF e MTTR",
+    "https://www.atlassian.com/br/incident-management/kpis/common-metrics"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -664,7 +1152,11 @@ window.TOPICOS.t02 = [
      "98%"
     ],
     "resposta": 0,
-    "porque": "Disponibilidade = MTBF / (MTBF + MTTR) = 990 / 1000 = 99%."
+    "porque": "Disponibilidade = MTBF / (MTBF + MTTR) = 990 / 1000 = 99%.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Descarte de disco",
@@ -677,7 +1169,65 @@ window.TOPICOS.t02 = [
      "renomear as pastas com nomes aleatórios"
     ],
     "resposta": 2,
-    "porque": "A formatação rápida só recria os índices. Os dados continuam no disco e podem ser recuperados."
+    "porque": "A formatação rápida só recria os índices. Os dados continuam no disco e podem ser recuperados.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-88, limpeza de mídias",
+     "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r1.pdf"
+    ]
+   },
+   {
+    "resumo": "Troca com base em medição",
+    "pergunta": "Um programa acompanha a temperatura e os setores realocados dos discos e avisa quando os valores indicam falha próxima. O disco é trocado antes de parar. Essa manutenção é:",
+    "opcoes": [
+     "preditiva",
+     "corretiva",
+     "evolutiva",
+     "corretiva emergencial",
+     "adaptativa"
+    ],
+    "resposta": 0,
+    "porque": "A preditiva decide pela medição do estado do equipamento. A preventiva seguiria um calendário e a corretiva viria depois da falha.",
+    "fonte": [
+     "oficial",
+     "IBM, manutenção preditiva, preventiva e reativa",
+     "https://www.ibm.com/br-pt/think/topics/predictive-maintenance"
+    ]
+   },
+   {
+    "resumo": "Cálculo do MTBF",
+    "pergunta": "Um equipamento somou 1.200 horas de funcionamento em um período e apresentou 4 falhas. O MTBF dele é de:",
+    "opcoes": [
+     "1.204 horas",
+     "4.800 horas",
+     "300 horas",
+     "240 horas",
+     "1.196 horas"
+    ],
+    "resposta": 2,
+    "porque": "MTBF é o tempo total em operação dividido pelo número de falhas: 1.200 / 4 = 300 horas.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Limpeza por calendário",
+    "pergunta": "Uma equipe limpa os computadores de todos os laboratórios a cada seis meses, mesmo que não apresentem defeito. Esse serviço é um exemplo de manutenção:",
+    "opcoes": [
+     "corretiva",
+     "preditiva",
+     "reativa",
+     "preventiva",
+     "emergencial"
+    ],
+    "resposta": 3,
+    "porque": "O que define é o cronograma fixo, sem esperar o defeito e sem depender de medição.",
+    "fonte": [
+     "oficial",
+     "IBM, manutenção preditiva, preventiva e reativa",
+     "https://www.ibm.com/br-pt/think/topics/predictive-maintenance"
+    ]
    }
   ]
  },
@@ -742,6 +1292,34 @@ window.TOPICOS.t02 = [
   ],
   "explicacao": "<p>Ao andar em carpete, seu corpo acumula carga elétrica. Ao tocar uma peça, ela passa de uma vez: é a <b>ESD</b> (descarga eletrostática). Uma pessoa só percebe o choque acima de uns 3.000 volts, mas um chip pode ser danificado com <b>menos de 100</b>. Ou seja, você estraga a peça sem notar.</p>\n\n<p>O dano pode ser <b>imediato</b>, quando a peça para, ou <b>latente</b>, quando ela funciona hoje e falha semanas depois. O latente é o pior, porque ninguém liga o defeito à manutenção.</p>\n\n<p>A proteção se baseia em <b>igualar o potencial</b>. A <b>pulseira antiestática</b> liga seu pulso ao aterramento ou à parte metálica do gabinete. Ela tem um resistor de cerca de <b>1 megaohm</b>, que protege você em caso de contato com energia. Completam o conjunto a <b>manta</b>, os <b>sacos antiestáticos</b> e o pulso limpo e sem roupa de lã.</p>\n\n<p>Sobre a segurança <b>sua</b>: nunca abra a <b>fonte</b> nem monitor de tubo. Os <b>capacitores</b> guardam carga perigosa mesmo fora da tomada. Tire anéis e relógio. O <b>aterramento</b> da tomada, o terceiro pino, desvia a fuga de corrente. Cortar esse pino elimina a proteção.</p>\n\n<p>Para a energia da rede há três aparelhos. O <b>filtro de linha</b> tem fusível e filtra ruído, com pouca proteção. O <b>estabilizador</b> tenta corrigir a tensão. O <b>nobreak</b> (UPS) tem <b>bateria</b> e mantém a máquina ligada para salvar e desligar com calma.</p>\n<p>Umidade recomendada em sala de equipamentos: em torno de <b>40% a 60%</b>. Seca demais gera estática, úmida demais causa corrosão. <b>DPS</b> é o dispositivo que desvia surtos, como os de raio. <b>Disjuntor</b> protege contra sobrecarga e curto. <b>DR</b> protege a pessoa contra fuga de corrente.</p>\n<p><b>Autonomia</b> do nobreak depende da carga ligada. A potência vem em <b>VA</b>, e watts = VA x fator de potência. Incêndio em equipamento energizado é <b>classe C</b>: use CO2 ou pó químico, nunca água.</p>\n<p><b>NR-10</b> trata de segurança em eletricidade e <b>NR-17</b> de ergonomia. Impressora laser tem fusor quente e alta tensão interna: desligue e espere esfriar.</p>",
   "nomeCurto": "Estática e segurança",
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia em inglês, extintores",
+    "https://en.wikipedia.org/wiki/Fire_extinguisher"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, dispositivo DR",
+    "https://en.wikipedia.org/wiki/Residual-current_device"
+   ],
+   [
+    "oficial",
+    "ESD Association, introdução à descarga eletrostática",
+    "https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/"
+   ],
+   [
+    "oficial",
+    "ESD Association, pulseira e bancada",
+    "https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, tipos de nobreak",
+    "https://en.wikipedia.org/wiki/Uninterruptible_power_supply"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -755,7 +1333,12 @@ window.TOPICOS.t02 = [
      "qualquer tipo, desde que a sala esteja ventilada"
     ],
     "resposta": 1,
-    "porque": "Equipamento energizado é classe C. Água e espuma conduzem eletricidade."
+    "porque": "Equipamento energizado é classe C. Água e espuma conduzem eletricidade.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, extintores",
+     "https://en.wikipedia.org/wiki/Fire_extinguisher"
+    ]
    },
    {
     "resumo": "Proteção elétrica",
@@ -768,7 +1351,66 @@ window.TOPICOS.t02 = [
      "DPS: manter o computador ligado na falta de energia"
     ],
     "resposta": 1,
-    "porque": "DPS desvia surtos, disjuntor age em sobrecarga e curto, e nobreak dá autonomia."
+    "porque": "DPS desvia surtos, disjuntor age em sobrecarga e curto, e nobreak dá autonomia.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, dispositivo DR",
+     "https://en.wikipedia.org/wiki/Residual-current_device"
+    ]
+   },
+   {
+    "resumo": "Dano que aparece depois",
+    "pergunta": "Um técnico tocou em um pente de memória sem proteção antiestática. O pente funcionou no teste, mas passou a falhar semanas depois. Sobre a descarga eletrostática, é correto afirmar que ela:",
+    "opcoes": [
+     "só danifica peças quando a faísca é visível",
+     "só afeta equipamentos ligados na tomada",
+     "nunca atinge memórias",
+     "queima a peça na hora ou não causa dano algum",
+     "pode causar um defeito latente, que só aparece com o tempo"
+    ],
+    "resposta": 4,
+    "porque": "A descarga pode enfraquecer o componente sem queimá-lo na hora. A pessoa muitas vezes nem percebe o choque.",
+    "fonte": [
+     "oficial",
+     "ESD Association, introdução à descarga eletrostática",
+     "https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/"
+    ]
+   },
+   {
+    "resumo": "Pulseira antiestática",
+    "pergunta": "A função da pulseira antiestática durante a manutenção é:",
+    "opcoes": [
+     "medir a tensão da fonte",
+     "manter a pessoa ligada ao terra, escoando a carga do corpo de forma controlada",
+     "aumentar a resistência do corpo ao choque de 220 V",
+     "substituir o aterramento da tomada",
+     "impedir que o equipamento seja ligado"
+    ],
+    "resposta": 1,
+    "porque": "A pulseira iguala o potencial da pessoa ao da bancada. Ela protege a peça e não serve de proteção contra choque da rede elétrica.",
+    "fonte": [
+     "oficial",
+     "ESD Association, pulseira e bancada",
+     "https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/"
+    ]
+   },
+   {
+    "resumo": "Nobreak sem interrupção",
+    "pergunta": "Para um servidor que não pode sofrer nenhuma interrupção na passagem para a bateria, o nobreak indicado é o do tipo:",
+    "opcoes": [
+     "offline (standby)",
+     "estabilizador comum",
+     "filtro de linha",
+     "online de dupla conversão",
+     "régua com fusível"
+    ],
+    "resposta": 3,
+    "porque": "No online de dupla conversão a carga é alimentada o tempo todo pelo inversor, sem tempo de troca. No offline há uma breve comutação.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, tipos de nobreak",
+     "https://en.wikipedia.org/wiki/Uninterruptible_power_supply"
+    ]
    }
   ]
  },
@@ -853,6 +1495,44 @@ window.TOPICOS.t02 = [
   ],
   "explicacao": "<p>Trocar peças no chute pode até funcionar, mas gasta dinheiro e não ensina a causa. O método clássico tem seis passos.</p>\n\n<p>A primeira pergunta que elimina caminhos é: a máquina <b>liga</b>? E em seguida: dá <b>imagem</b>? Passa do <b>POST</b>? Carrega o <b>sistema</b>? Cada etapa vencida inocenta as peças anteriores.</p>\n\n<p>Duas técnicas ajudam muito. A <b>substituição</b> troca a peça suspeita por uma que você sabe que é boa. A <b>montagem mínima</b> deixa só placa, processador, um pente de memória e fonte. Se funcionar, vá devolvendo as peças até achar a culpada.</p>\n\n<p>Descubra também se o defeito é de <b>hardware ou de software</b>. Inicie por um <b>pendrive com outro sistema</b> (live). Se o problema some, a causa está no sistema instalado. Se continua, é hardware.</p>\n<p>Ferramentas do Windows: <code>mdsched</code> (memória), <code>chkdsk</code> (disco), <code>sfc /scannow</code> e <code>DISM</code> (arquivos do sistema), <code>perfmon</code> e Monitor de Confiabilidade. Ferramentas do Linux: <code>smartctl</code> (disco), <code>memtest86+</code> (memória), <code>sensors</code> (temperatura), <code>dmesg</code> e <code>journalctl</code>.</p>\n<p><b>Teste da fonte</b>: com multímetro, os fios amarelos dão 12 V, vermelhos 5 V e laranja 3,3 V, com tolerância de 5%. <b>Capacitor estufado</b> ou vazando na placa é defeito visível a olho nu.</p>\n<p><b>Defeito intermitente</b>: tente reproduzir e anote horário, temperatura e o que estava aberto.</p>",
   "nomeCurto": "Diagnóstico",
+  "fontes": [
+   [
+    "oficial",
+    "Microsoft, verificador de arquivos do sistema (sfc)",
+    "https://support.microsoft.com/pt-br/topic/use-a-ferramenta-verificador-de-arquivos-do-sistema-para-reparar-arquivos-de-sistema-ausentes-ou-corrompidos-79aa86cb-ca52-166a-92a3-966e85d4094e"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, cores e tensões da fonte",
+    "https://en.wikipedia.org/wiki/Power_supply_unit_(computer)"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, chkdsk",
+    "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/chkdsk"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, POST e códigos de bipe",
+    "https://en.wikipedia.org/wiki/Power-on_self-test"
+   ],
+   [
+    "oficial",
+    "MemTest86, teste de memória",
+    "https://www.memtest86.com/"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, tela azul",
+    "https://learn.microsoft.com/pt-br/troubleshoot/windows-client/performance/stop-code-error-troubleshooting"
+   ],
+   [
+    "educação",
+    "Arch Wiki, SMART",
+    "https://wiki.archlinux.org/title/S.M.A.R.T."
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -866,7 +1546,12 @@ window.TOPICOS.t02 = [
      "diskpart clean"
     ],
     "resposta": 0,
-    "porque": "O sfc repara arquivos do sistema. O mdsched testa memória, e o diskpart clean apagaria o disco."
+    "porque": "O sfc repara arquivos do sistema. O mdsched testa memória, e o diskpart clean apagaria o disco.",
+    "fonte": [
+     "oficial",
+     "Microsoft, verificador de arquivos do sistema (sfc)",
+     "https://support.microsoft.com/pt-br/topic/use-a-ferramenta-verificador-de-arquivos-do-sistema-para-reparar-arquivos-de-sistema-ausentes-ou-corrompidos-79aa86cb-ca52-166a-92a3-966e85d4094e"
+    ]
    },
    {
     "resumo": "Tensões da fonte",
@@ -879,7 +1564,66 @@ window.TOPICOS.t02 = [
      "5 V, 12 V e 3,3 V"
     ],
     "resposta": 3,
-    "porque": "Amarelo 12, vermelho 5 e laranja 3,3, com tolerância de 5%."
+    "porque": "Amarelo 12, vermelho 5 e laranja 3,3, com tolerância de 5%.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, cores e tensões da fonte",
+     "https://en.wikipedia.org/wiki/Power_supply_unit_(computer)"
+    ]
+   },
+   {
+    "resumo": "Setores defeituosos",
+    "pergunta": "No Windows, um disco apresenta erros de leitura. O comando que localiza setores defeituosos e tenta recuperar os dados legíveis é:",
+    "opcoes": [
+     "chkdsk /r",
+     "sfc /scannow",
+     "ipconfig /release",
+     "diskpart clean",
+     "gpupdate /force"
+    ],
+    "resposta": 0,
+    "porque": "O /r inclui o que o /f faz e ainda procura setores ruins. O sfc verifica arquivos do sistema e o clean do diskpart apaga as partições.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, chkdsk",
+     "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/chkdsk"
+    ]
+   },
+   {
+    "resumo": "Alerta do SMART",
+    "pergunta": "O SMART de um HD mostra que a quantidade de setores realocados cresce a cada semana. A atitude correta é:",
+    "opcoes": [
+     "ignorar, porque o disco ainda funciona",
+     "desfragmentar o disco todos os dias",
+     "trocar o cabo de vídeo",
+     "fazer backup logo e programar a troca do disco",
+     "aumentar a memória virtual"
+    ],
+    "resposta": 3,
+    "porque": "Setor realocado é setor que falhou e foi substituído pela reserva. Se o número cresce, o disco está se degradando.",
+    "fonte": [
+     "educação",
+     "Arch Wiki, SMART",
+     "https://wiki.archlinux.org/title/S.M.A.R.T."
+    ]
+   },
+   {
+    "resumo": "Suspeita de memória",
+    "pergunta": "Um computador trava em momentos aleatórios, em programas diferentes, mesmo após reinstalar o sistema. Para testar a hipótese de defeito na RAM, a ferramenta adequada é:",
+    "opcoes": [
+     "CrystalDiskInfo",
+     "MemTest86",
+     "Clonezilla",
+     "Wireshark",
+     "PuTTY"
+    ],
+    "resposta": 1,
+    "porque": "O MemTest86 inicia fora do sistema e grava e confere padrões em toda a RAM. As outras ferramentas tratam de disco, rede e acesso remoto.",
+    "fonte": [
+     "oficial",
+     "MemTest86, teste de memória",
+     "https://www.memtest86.com/"
+    ]
    }
   ]
  }

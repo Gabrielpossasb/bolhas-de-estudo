@@ -31,6 +31,44 @@ window.TOPICOS.t05 = [
   ],
   "explicacao": "<p>A primeira classificação é pelo <b>alcance</b>. A <b>PAN</b> é a rede pessoal, de poucos metros, como o fone Bluetooth. A <b>LAN</b> é a rede local, de uma sala ou prédio. A <b>MAN</b> cobre uma cidade, como a rede que liga os prédios de uma prefeitura. A <b>WAN</b> liga cidades e países, e a internet é o maior exemplo.</p>\n\n<p>Um <b>W</b> na frente indica sem fio: <b>WLAN</b> é a LAN por Wi-Fi e WPAN é a PAN sem fio. Já a <b>SAN</b> (Storage Area Network) é outra coisa: uma rede dedicada a ligar servidores a discos de armazenamento.</p>\n\n<p>A segunda classificação é por <b>quem usa</b>. A <b>intranet</b> usa as mesmas tecnologias da internet, mas só para quem é da organização. A <b>extranet</b> abre parte da intranet para parceiros de fora, como fornecedores. A <b>internet</b> é pública.</p>\n\n<p>Também importa <b>quem oferece os serviços</b>. No modelo <b>cliente-servidor</b> há uma máquina central que atende as outras. No <b>ponto a ponto</b> (peer-to-peer) todas as máquinas pedem e oferecem ao mesmo tempo, o que é simples e barato, mas difícil de administrar quando a rede cresce.</p>\n\n<p>Sobre o sentido da conversa: <b>simplex</b> só vai (rádio FM), <b>half-duplex</b> vai e volta, um de cada vez (walkie-talkie), e <b>full-duplex</b> vai e volta ao mesmo tempo (telefone). Sobre o destino: <b>unicast</b> é para um, <b>multicast</b> para um grupo, <b>broadcast</b> para todos da rede e <b>anycast</b> para o mais próximo de um grupo.</p>\n\n<p>Por fim, duas medidas que se confundem. A <b>largura de banda</b> é quanto cabe por segundo, em bits por segundo (a largura da estrada). A <b>latência</b> é quanto tempo demora para chegar, em milissegundos (o tempo da viagem). O <b>jitter</b> é a variação da latência, e atrapalha muito voz e vídeo. O <b>throughput</b> (vazão) é a taxa que você consegue de verdade, sempre menor que a contratada.</p>\n<p><b>Comutação de circuitos</b> reserva um caminho só para a conversa (telefonia antiga). <b>Comutação de pacotes</b> divide os dados em pacotes que podem seguir caminhos diferentes (internet). <b>QoS</b> é dar prioridade a certos tráfegos, como voz, quando a rede está cheia.</p>\n<p><b>Broadcast</b> não atravessa roteador. É por isso que se divide uma rede grande em redes menores. IPv6 não tem broadcast, usa multicast no lugar.</p>",
   "nomeCurto": "Tipos de redes",
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia em inglês, comutação de pacotes e de circuitos",
+    "https://en.wikipedia.org/wiki/Packet_switching"
+   ],
+   [
+    "oficial",
+    "RFC 2475, serviços diferenciados (QoS)",
+    "https://www.rfc-editor.org/rfc/rfc2475"
+   ],
+   [
+    "oficial",
+    "RFC 3393, variação do atraso",
+    "https://www.rfc-editor.org/rfc/rfc3393"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, tipos de redes",
+    "https://www.estrategiaconcursos.com.br/blog/tipos-redes-concurso-pf"
+   ],
+   [
+    "educação",
+    "UFPE, introdução às redes (livro Kurose e Ross)",
+    "https://www.cin.ufpe.br/~kld/slides/cap1-br.pdf"
+   ],
+   [
+    "oficial",
+    "RFC 4291, anycast e multicast",
+    "https://www.rfc-editor.org/rfc/rfc4291"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, conceitos básicos de redes",
+    "https://www.estrategiaconcursos.com.br/blog/conceitos-basicos-redes-cnu/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -44,7 +82,12 @@ window.TOPICOS.t05 = [
      "portas"
     ],
     "resposta": 0,
-    "porque": "A comutação de circuitos reserva um caminho inteiro, como na telefonia antiga."
+    "porque": "A comutação de circuitos reserva um caminho inteiro, como na telefonia antiga.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, comutação de pacotes e de circuitos",
+     "https://en.wikipedia.org/wiki/Packet_switching"
+    ]
    },
    {
     "resumo": "Prioridade para a voz",
@@ -57,7 +100,65 @@ window.TOPICOS.t05 = [
      "broadcast"
     ],
     "resposta": 1,
-    "porque": "QoS (qualidade de serviço) define quais tráfegos passam na frente."
+    "porque": "QoS (qualidade de serviço) define quais tráfegos passam na frente.",
+    "fonte": [
+     "oficial",
+     "RFC 2475, serviços diferenciados (QoS)",
+     "https://www.rfc-editor.org/rfc/rfc2475"
+    ]
+   },
+   {
+    "resumo": "Variação do atraso",
+    "pergunta": "Em uma chamada de vídeo, os pacotes chegam com atrasos muito diferentes entre si, e a voz sai picotada. Essa variação do atraso é chamada de:",
+    "opcoes": [
+     "largura de banda",
+     "throughput",
+     "jitter",
+     "broadcast",
+     "full-duplex"
+    ],
+    "resposta": 2,
+    "porque": "Latência é o atraso. Jitter é o quanto ele varia de um pacote para outro, o que atrapalha voz e vídeo ao vivo.",
+    "fonte": [
+     "oficial",
+     "RFC 3393, variação do atraso",
+     "https://www.rfc-editor.org/rfc/rfc3393"
+    ]
+   },
+   {
+    "resumo": "Tempo de download",
+    "pergunta": "Em uma conexão que entrega 100 Mb/s de forma constante, baixar um arquivo de 500 MB leva:",
+    "opcoes": [
+     "5 segundos",
+     "40 segundos",
+     "50 segundos",
+     "4 segundos",
+     "62,5 segundos"
+    ],
+    "resposta": 1,
+    "porque": "500 megabytes são 500 x 8 = 4.000 megabits. 4.000 / 100 = 40 segundos. Quem esquece de trocar byte por bit responde 5.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Destino mais próximo",
+    "pergunta": "Vários servidores no mundo usam o mesmo endereço IP, e o roteamento entrega o pacote ao mais próximo do usuário. Essa forma de comunicação é o:",
+    "opcoes": [
+     "unicast",
+     "broadcast",
+     "multicast",
+     "anycast",
+     "simplex"
+    ],
+    "resposta": 3,
+    "porque": "No anycast um grupo divide o endereço e só um membro recebe. No multicast todos os membros do grupo recebem.",
+    "fonte": [
+     "oficial",
+     "RFC 4291, anycast e multicast",
+     "https://www.rfc-editor.org/rfc/rfc4291"
+    ]
    }
   ]
  },
@@ -134,6 +235,24 @@ window.TOPICOS.t05 = [
   ],
   "explicacao": "<p>A topologia <b>física</b> é por onde os cabos passam. A <b>lógica</b> é como os dados circulam. As duas podem ser diferentes: uma rede com hub é estrela física, porque todos os cabos vão ao centro, mas barramento lógico, porque o hub repete tudo para todos.</p>\n\n<p>No <b>barramento</b>, todos dividem um único cabo, com um terminador em cada ponta. É barato, mas dois transmitindo juntos causam <b>colisão</b>, e o cabo rompido derruba a rede. No <b>anel</b>, cada máquina fala com as vizinhas e o dado passa de uma em uma. No anel simples uma falha interrompe tudo, por isso existem anéis duplos.</p>\n<p><b>Token Ring</b>: no anel, uma ficha (token) circula e só transmite quem está com ela, então não há colisão.</p>\n\n<p>Na <b>estrela</b>, a mais usada hoje, cada máquina tem seu cabo até um ponto central. Se um cabo rompe, só aquela máquina cai. O ponto fraco é o centro: se o switch para, para tudo. Não existe um número fixo de máquinas, depende das portas do equipamento.</p>\n<p><b>Ponto a ponto</b> é a topologia mais simples: só dois equipamentos ligados.</p>\n\n<p>Na <b>malha</b> (mesh), as máquinas se ligam entre si por vários caminhos. É a mais tolerante a falhas e a mais cara. Na malha completa, em que todos se ligam a todos, o número de ligações é <b>n × (n - 1) / 2</b>. A <b>árvore</b>, ou hierárquica, é uma estrela de estrelas. A <b>híbrida</b> mistura tipos.</p>\n<p>Wi-Fi com ponto de acesso tem forma de estrela. Wi-Fi <b>mesh</b> usa vários pontos que conversam entre si. <b>Malha parcial</b>: só os pontos mais importantes têm ligações extras. É o comum em WAN.</p>\n\n<p>Um <b>salto</b> é passar por um enlace, ou seja, por um trecho de ligação. Em uma estrela, ir de uma máquina a outra custa 2 saltos: máquina ao switch e switch à máquina. Em um anel de duas direções com n máquinas, a mais distante está a <b>n / 2</b> saltos. Na malha completa é sempre 1.</p>\n<p>O protocolo <b>STP</b> evita que caminhos redundantes entre switches criem laços infinitos. Outra divisão: rede <b>plana</b> (todos no mesmo nível) ou <b>hierárquica</b> (camadas de <b>núcleo, distribuição e acesso</b>).</p>",
   "nomeCurto": "Topologias",
+  "fontes": [
+   [
+    "oficial",
+    "Kernel Linux, bridge e STP",
+    "https://docs.kernel.org/networking/bridge.html"
+   ],
+   [
+    "educação",
+    "Wikipédia, Token Ring",
+    "https://pt.wikipedia.org/wiki/Token_ring"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, conceitos básicos de redes",
+    "https://www.estrategiaconcursos.com.br/blog/conceitos-basicos-redes-cnu/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -166,7 +285,12 @@ window.TOPICOS.t05 = [
      "DHCP"
     ],
     "resposta": 3,
-    "porque": "O STP bloqueia o caminho extra e o libera se o principal falhar."
+    "porque": "O STP bloqueia o caminho extra e o libera se o principal falhar.",
+    "fonte": [
+     "oficial",
+     "Kernel Linux, bridge e STP",
+     "https://docs.kernel.org/networking/bridge.html"
+    ]
    },
    {
     "resumo": "Malha parcial, token e camadas",
@@ -179,7 +303,12 @@ window.TOPICOS.t05 = [
      "I, II e III"
     ],
     "resposta": 3,
-    "porque": "Ligação direta entre todos é malha completa. Na parcial, só alguns pontos têm ligações extras."
+    "porque": "Ligação direta entre todos é malha completa. Na parcial, só alguns pontos têm ligações extras.",
+    "fonte": [
+     "educação",
+     "Wikipédia, Token Ring",
+     "https://pt.wikipedia.org/wiki/Token_ring"
+    ]
    }
   ]
  },
@@ -259,6 +388,34 @@ window.TOPICOS.t05 = [
   ],
   "explicacao": "<p>Meios <b>guiados</b> levam o sinal por um caminho físico: par trançado, coaxial, fibra e até a rede elétrica. Meios <b>não guiados</b> usam o ar: rádio, micro-ondas, infravermelho e satélite.</p>\n\n<p>O <b>par trançado</b> tem 8 fios em 4 pares. Eles são torcidos de propósito: a torção faz a interferência de um par cancelar a do outro, efeito chamado de redução da <b>diafonia</b> (crosstalk). O conector é o <b>RJ-45</b> (nome técnico 8P8C). O <b>RJ-11</b> é o menor, do telefone.</p>\n<p>Leitura do nome <b>1000BASE-T</b>: 1000 Mb/s, banda base, T de par trançado. Em 1000BASE-SX e LX o final indica fibra.</p>\n\n<p>Quanto à blindagem, o <b>UTP</b> não tem proteção e é o mais comum. O <b>STP</b> e o <b>FTP</b> têm malha ou folha metálica contra interferência, úteis perto de motores e máquinas, mas exigem aterramento.</p>\n\n<p>Os fios seguem uma ordem de cores padronizada: <b>T568A</b> ou <b>T568B</b>. Se as duas pontas têm o mesmo padrão, o cabo é <b>direto</b>, usado entre equipamentos diferentes (computador e switch). Com um padrão em cada ponta, o cabo é <b>cruzado</b> (crossover), usado antigamente entre equipamentos iguais. Hoje o recurso <b>Auto-MDIX</b> se ajusta sozinho, então o direto serve para quase tudo.</p>\n\n<p>O <b>cabo coaxial</b> tem um condutor central, um isolante, uma malha e a capa. Foi usado nas primeiras redes em barramento, com conector <b>BNC</b>, e hoje aparece em TV a cabo e internet por cabo.</p>\n<p><b>PoE</b> (Power over Ethernet) leva energia pelo cabo de rede. Alimenta câmeras, telefones IP e pontos de acesso. <b>Cabeamento estruturado</b> segue normas (NBR 14565 e ANSI/TIA-568) e divide o prédio em cabeamento horizontal, vertical (backbone), sala de telecomunicações e área de trabalho.</p>\n<p><b>Patch panel</b> é o painel onde chegam os cabos da parede. <b>Patch cord</b> é o cabo curto que liga o painel ao switch. <b>Atenuação</b> é a perda de força do sinal com a distância. Ferramentas do técnico: alicate de crimpar, testador de cabo e certificador.</p>",
   "nomeCurto": "Cabo metálico",
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia em inglês, PoE",
+    "https://en.wikipedia.org/wiki/Power_over_Ethernet"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, patch panel",
+    "https://en.wikipedia.org/wiki/Patch_panel"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, norma TIA-568, T568A e T568B",
+    "https://en.wikipedia.org/wiki/ANSI/TIA-568"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, Cat 6 e Cat 6A",
+    "https://en.wikipedia.org/wiki/Category_6_cable"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, classes e frequências",
+    "https://en.wikipedia.org/wiki/ISO/IEC_11801"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -285,7 +442,12 @@ window.TOPICOS.t05 = [
      "PoE"
     ],
     "resposta": 4,
-    "porque": "Power over Ethernet leva dados e energia pelo par trançado, até 100 metros."
+    "porque": "Power over Ethernet leva dados e energia pelo par trançado, até 100 metros.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, PoE",
+     "https://en.wikipedia.org/wiki/Power_over_Ethernet"
+    ]
    },
    {
     "resumo": "Elementos do cabeamento estruturado",
@@ -298,7 +460,30 @@ window.TOPICOS.t05 = [
      "backbone e patch panel"
     ],
     "resposta": 0,
-    "porque": "Panel é painel, cord é cordão. Backbone é o cabeamento vertical, entre andares."
+    "porque": "Panel é painel, cord é cordão. Backbone é o cabeamento vertical, entre andares.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, patch panel",
+     "https://en.wikipedia.org/wiki/Patch_panel"
+    ]
+   },
+   {
+    "resumo": "10 Gb/s em 100 metros",
+    "pergunta": "Um prédio precisa de 10 Gb/s em cabos de par trançado de até 100 metros. A MENOR categoria que garante isso é a:",
+    "opcoes": [
+     "Cat 5e",
+     "Cat 6A",
+     "Cat 6",
+     "Cat 5",
+     "Cat 3"
+    ],
+    "resposta": 1,
+    "porque": "A Cat 6 chega a 10 Gb/s só até cerca de 55 metros. A Cat 6A foi feita para 500 MHz e cobre os 100 metros.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, Cat 6 e Cat 6A",
+     "https://en.wikipedia.org/wiki/Category_6_cable"
+    ]
    }
   ]
  },
@@ -333,6 +518,34 @@ window.TOPICOS.t05 = [
   ],
   "explicacao": "<p>A fibra é um fio de vidro (ou plástico) com um <b>núcleo</b>, por onde a luz anda, cercado pela <b>casca</b>. Os dois têm índices de refração diferentes, então a luz bate na borda e volta para dentro. É a <b>reflexão interna total</b>, como em um corredor de espelhos. Por fora há um revestimento de proteção.</p>\n\n<p>Existem dois tipos. A <b>monomodo</b> tem núcleo finíssimo (cerca de 9 micrômetros), usa laser e a luz segue praticamente um único caminho. Por isso alcança dezenas de quilômetros. A <b>multimodo</b> tem núcleo maior (50 ou 62,5 micrômetros), usa LED ou laser de baixo custo (VCSEL) e a luz faz vários caminhos. Eles chegam em tempos um pouco diferentes, efeito chamado <b>dispersão modal</b>, que limita a distância a centenas de metros.</p>\n<p>Multimodo tem classes <b>OM1 a OM5</b> e monomodo <b>OS1 e OS2</b>. Gigabit: <b>1000BASE-SX</b> é curta distância, em multimodo (até uns 550 m). <b>1000BASE-LX</b> é longa, em monomodo (até 5 km). <b>1000BASE-CX</b> é cobre curto (25 m) e <b>1000BASE-T</b> é par trançado (100 m). Truque: S de short, L de long.</p>\n\n<p>As vantagens sobre o cobre: maior distância, mais banda, <b>imunidade a interferência eletromagnética</b>, não conduz raio nem choque e é difícil de grampear. As desvantagens: emendas e equipamentos mais caros, e o cabo não aceita curva fechada.</p>\n\n<p>Os conectores mais citados são <b>LC</b> (pequeno, comum em switches), <b>SC</b> (quadrado, de encaixe), <b>ST</b> (redondo, de baioneta) e <b>FC</b> (de rosca). No switch, a fibra entra em um módulo trocável chamado <b>SFP</b> (1 Gb/s) ou SFP+ (10 Gb/s). Para ligar fibra a uma porta de cobre usa-se um <b>conversor de mídia</b>.</p>\n<p><b>GPON</b>: a internet por fibra até a casa (FTTH). A operadora tem a <b>OLT</b>, o sinal é dividido por <b>splitters</b> passivos e chega à <b>ONU</b> (ou ONT) do cliente. <b>Emenda por fusão</b> derrete e une as pontas, com perda mínima. A mecânica só alinha as pontas.</p>\n<p>Ferramentas: máquina de fusão, clivador, medidor de potência óptica e <b>OTDR</b>, que mostra a que distância está o rompimento. <b>WDM</b> passa vários comprimentos de onda (cores) na mesma fibra, multiplicando a capacidade.</p>",
   "nomeCurto": "Fibra óptica",
+  "fontes": [
+   [
+    "educação",
+    "Fiber Optic Association, OTDR",
+    "https://www.thefoa.org/tech/ref/testing/OTDR/OTDR.html"
+   ],
+   [
+    "educação",
+    "Fiber Optic Association, redes PON",
+    "https://www.thefoa.org/tech/ref/appln/FTTH-PON.html"
+   ],
+   [
+    "educação",
+    "Fiber Optic Association, monomodo e multimodo",
+    "https://www.thefoa.org/tech/ref/basic/fiber.html"
+   ],
+   [
+    "educação",
+    "Fiber Optic Association, conectores",
+    "https://www.thefoa.org/tech/connID.htm"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, SFP e SFP+",
+    "https://en.wikipedia.org/wiki/Small_Form-factor_Pluggable"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FUNDEP, UFOP 2024, Técnico de TI",
@@ -353,7 +566,12 @@ window.TOPICOS.t05 = [
      "alicate de crimpar"
     ],
     "resposta": 1,
-    "porque": "O OTDR envia pulsos de luz e mede o retorno. O clivador só corta a fibra com precisão."
+    "porque": "O OTDR envia pulsos de luz e mede o retorno. O clivador só corta a fibra com precisão.",
+    "fonte": [
+     "educação",
+     "Fiber Optic Association, OTDR",
+     "https://www.thefoa.org/tech/ref/testing/OTDR/OTDR.html"
+    ]
    },
    {
     "resumo": "Internet por fibra na casa",
@@ -366,7 +584,48 @@ window.TOPICOS.t05 = [
      "OLT e ONU"
     ],
     "resposta": 4,
-    "porque": "OLT fica na operadora. ONU (ou ONT) fica no cliente. O splitter, no caminho, divide o sinal sem energia."
+    "porque": "OLT fica na operadora. ONU (ou ONT) fica no cliente. O splitter, no caminho, divide o sinal sem energia.",
+    "fonte": [
+     "educação",
+     "Fiber Optic Association, redes PON",
+     "https://www.thefoa.org/tech/ref/appln/FTTH-PON.html"
+    ]
+   },
+   {
+    "resumo": "Fibra para longa distância",
+    "pergunta": "Para ligar dois campi separados por 20 km de fibra, sem repetidores no caminho, a escolha adequada é a fibra:",
+    "opcoes": [
+     "multimodo OM1",
+     "multimodo com LED",
+     "plástica de núcleo grosso",
+     "monomodo",
+     "coaxial"
+    ],
+    "resposta": 3,
+    "porque": "A monomodo tem núcleo de 8 a 10 micrômetros e a luz segue um só caminho, sem dispersão modal. A multimodo fica nas centenas de metros.",
+    "fonte": [
+     "educação",
+     "Fiber Optic Association, monomodo e multimodo",
+     "https://www.thefoa.org/tech/ref/basic/fiber.html"
+    ]
+   },
+   {
+    "resumo": "Módulo de 10 Gb/s",
+    "pergunta": "Um switch tem portas para módulos trocáveis de fibra, e o enlace será de 10 Gb/s. O módulo adequado é o:",
+    "opcoes": [
+     "SFP+",
+     "RJ-45",
+     "BNC",
+     "RJ-11",
+     "SATA"
+    ],
+    "resposta": 0,
+    "porque": "O SFP comum atende 1 Gb/s e o SFP+ atende 10 Gb/s. RJ-45, BNC e RJ-11 são conectores de cabos metálicos.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, SFP e SFP+",
+     "https://en.wikipedia.org/wiki/Small_Form-factor_Pluggable"
+    ]
    }
   ]
  },
@@ -442,6 +701,39 @@ window.TOPICOS.t05 = [
   ],
   "explicacao": "<p>O <b>hub</b> é um repetidor com várias portas. Ele recebe o sinal em uma e copia para todas as outras, sem saber para quem é. Trabalha na <b>camada 1</b>. Como todos dividem o meio, duas máquinas falando juntas causam colisão. Está em desuso, mas continua caindo em prova.</p>\n\n<p>O <b>switch</b> trabalha na <b>camada 2</b>. Ele anota em uma tabela qual <b>endereço MAC</b> está em cada porta e entrega o quadro só na porta certa. Quando ainda não conhece o destino, envia para todas menos a de origem (<b>flooding</b>) e aprende com a resposta. A <b>bridge</b> (ponte) faz o mesmo entre dois segmentos e é a antecessora dele.</p>\n<p>Métodos de encaminhamento: <b>store-and-forward</b> recebe o quadro inteiro e confere erros; <b>cut-through</b> envia assim que lê o destino, mais rápido e sem conferir.</p>\n\n<p>O <b>roteador</b> trabalha na <b>camada 3</b>. Ele liga redes diferentes, olha o <b>endereço IP</b> de destino e escolhe o próximo salto na tabela de rotas. Pode ligar redes de tecnologias diferentes, como Ethernet e fibra da operadora, e outros roteadores. O roteador <b>não repassa broadcast</b>.</p>\n\n<p>Daí saem dois conceitos. <b>Domínio de colisão</b> é a área em que duas transmissões se atrapalham. <b>Domínio de broadcast</b> é a área alcançada por uma mensagem para todos. No hub, tudo é um só domínio de cada. No switch, <b>cada porta é um domínio de colisão</b>, mas o broadcast continua único. No roteador, cada porta separa os dois.</p>\n\n<p>O <b>ponto de acesso</b> (access point) liga aparelhos sem fio à rede cabeada. Ele funciona como uma ponte entre o Wi-Fi e o cabo, por isso é de camada 2. O aparelho de casa junta quatro coisas em uma caixa: roteador, switch, ponto de acesso e, às vezes, <b>modem</b>, que converte o sinal da operadora em sinal digital de rede.</p>\n<p>Switch <b>gerenciável</b> permite VLAN, espelhamento de porta e SNMP. O <b>não gerenciável</b> só liga e funciona. <b>Porta uplink</b> liga um switch a outro. <b>Cascateamento</b> usa portas comuns, <b>empilhamento</b> usa um cabo próprio e vira um switch só.</p>\n\n<p>Outros nomes que aparecem: <b>switch de camada 3</b>, que também roteia entre VLANs; <b>gateway</b>, que é a porta de saída da rede (o gateway padrão costuma ser o roteador) ou, em sentido teórico, um tradutor entre protocolos nas camadas mais altas; <b>placa de rede (NIC)</b>, que tem o MAC; e <b>firewall</b>, que filtra o tráfego por regras.</p>\n<p><b>Agregação de link</b> (LACP) junta duas ou mais portas como se fossem uma, somando banda e dando redundância. <b>Balanceador de carga</b> divide os acessos entre vários servidores. <b>Proxy</b> acessa a internet em nome dos usuários e pode filtrar e guardar cópias.</p>",
   "nomeCurto": "Equipamentos",
+  "fontes": [
+   [
+    "oficial",
+    "Kernel Linux, agregação de links 802.3ad",
+    "https://docs.kernel.org/networking/bonding.html"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, store-and-forward",
+    "https://en.wikipedia.org/wiki/Store_and_forward"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, cut-through",
+    "https://en.wikipedia.org/wiki/Cut-through_switching"
+   ],
+   [
+    "oficial",
+    "Cloudflare, switch de rede",
+    "https://www.cloudflare.com/pt-br/learning/network-layer/what-is-a-network-switch/"
+   ],
+   [
+    "oficial",
+    "Cloudflare, roteador",
+    "https://www.cloudflare.com/pt-br/learning/network-layer/what-is-a-router/"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, modelo OSI",
+    "https://blog.grancursosonline.com.br/modelo-osi/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -486,7 +778,12 @@ window.TOPICOS.t05 = [
      "espelhamento de porta"
     ],
     "resposta": 0,
-    "porque": "O LACP agrupa as portas. O espelhamento copia o tráfego para análise."
+    "porque": "O LACP agrupa as portas. O espelhamento copia o tráfego para análise.",
+    "fonte": [
+     "oficial",
+     "Kernel Linux, agregação de links 802.3ad",
+     "https://docs.kernel.org/networking/bonding.html"
+    ]
    },
    {
     "resumo": "Métodos de encaminhamento do switch",
@@ -499,7 +796,12 @@ window.TOPICOS.t05 = [
      "uplink"
     ],
     "resposta": 2,
-    "porque": "O cut-through é mais rápido, porque envia assim que lê o destino, mas não confere erros."
+    "porque": "O cut-through é mais rápido, porque envia assim que lê o destino, mas não confere erros.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, store-and-forward",
+     "https://en.wikipedia.org/wiki/Store_and_forward"
+    ]
    }
   ]
  },
@@ -535,6 +837,34 @@ window.TOPICOS.t05 = [
   ],
   "explicacao": "<p>Pense em enviar uma encomenda. Um escreve a carta, outro embala, outro põe o endereço, outro dirige o caminhão. Ninguém precisa saber o trabalho do outro, só passar adiante. O <b>modelo OSI</b>, criado pela ISO, organiza a rede assim, em <b>7 camadas</b>. É um modelo de <b>referência</b>: serve para estudar, projetar e achar defeitos.</p>\n\n<p>As três de cima cuidam do <b>programa</b>. <b>Aplicação</b> é o serviço usado pelo programa, como HTTP e DNS. <b>Apresentação</b> cuida do formato: criptografa, comprime e converte códigos de caracteres. <b>Sessão</b> abre, sincroniza e encerra o diálogo.</p>\n\n<p>A de <b>transporte</b> liga um programa ao outro, de ponta a ponta: divide os dados, numera, controla o fluxo e usa portas. A de <b>rede</b> escolhe o caminho entre redes diferentes, com endereço lógico (IP). A de <b>enlace</b> entrega ao vizinho no mesmo trecho, com endereço físico (MAC), e detecta erros. A <b>física</b> transforma bits em sinal elétrico, luz ou rádio.</p>\n<p>Detecção de erros: <b>paridade</b>, <b>checksum</b> (IP, TCP, UDP) e <b>CRC</b> (Ethernet).</p>\n\n<p>Em cada camada o pacote de dados muda de nome, a chamada <b>PDU</b>. Na 4 é <b>segmento</b> (ou datagrama, no UDP), na 3 é <b>pacote</b>, na 2 é <b>quadro</b> (frame) e na 1 são <b>bits</b>. Ao descer, cada camada acrescenta o próprio cabeçalho. Isso é o <b>encapsulamento</b>. Quem recebe faz o contrário.</p>\n<p><b>Controle de fluxo</b> evita afogar quem recebe. <b>Controle de congestionamento</b> evita afogar a rede.</p>\n\n<p>No dia a dia o modelo ajuda a achar defeitos de baixo para cima. O cabo está ligado (1)? A placa e o switch se enxergam (2)? O IP está certo e o ping responde (3)? A porta do serviço está aberta (4)? O programa responde (7)?</p>\n<p>A camada de enlace é dividida em duas: <b>LLC</b> (conversa com a camada de cima) e <b>MAC</b> (controla o acesso ao meio). Camadas <b>iguais</b> de máquinas diferentes conversam por <b>protocolos</b>. Camadas <b>vizinhas</b> da mesma máquina conversam por <b>interfaces</b>.</p>\n<p>O TLS costuma ser citado entre transporte e aplicação, ou na apresentação do OSI. Veja o que a questão adota.</p>",
   "nomeCurto": "Modelo OSI",
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia em inglês, subcamadas LLC e MAC",
+    "https://en.wikipedia.org/wiki/Data_link_layer"
+   ],
+   [
+    "oficial",
+    "RFC 5681, controle de congestionamento",
+    "https://www.rfc-editor.org/rfc/rfc5681"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, modelo OSI",
+    "https://learn.microsoft.com/pt-br/windows-hardware/drivers/network/windows-network-architecture-and-the-osi-model"
+   ],
+   [
+    "oficial",
+    "Cloudflare, modelo OSI",
+    "https://www.cloudflare.com/pt-br/learning/ddos/glossary/open-systems-interconnection-model-osi/"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, modelo OSI",
+    "https://blog.grancursosonline.com.br/modelo-osi/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -555,7 +885,12 @@ window.TOPICOS.t05 = [
      "TCP"
     ],
     "resposta": 2,
-    "porque": "A LLC conversa com a camada de cima. PHY é da camada física."
+    "porque": "A LLC conversa com a camada de cima. PHY é da camada física.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, subcamadas LLC e MAC",
+     "https://en.wikipedia.org/wiki/Data_link_layer"
+    ]
    },
    {
     "resumo": "Controle de fluxo e de congestionamento",
@@ -568,7 +903,12 @@ window.TOPICOS.t05 = [
      "O de fluxo protege o receptor e o de congestionamento protege a rede"
     ],
     "resposta": 4,
-    "porque": "Fluxo: não enviar mais do que o destino aguenta. Congestionamento: não enviar mais do que a rede aguenta."
+    "porque": "Fluxo: não enviar mais do que o destino aguenta. Congestionamento: não enviar mais do que a rede aguenta.",
+    "fonte": [
+     "oficial",
+     "RFC 5681, controle de congestionamento",
+     "https://www.rfc-editor.org/rfc/rfc5681"
+    ]
    }
   ]
  },
@@ -604,6 +944,44 @@ window.TOPICOS.t05 = [
   ],
   "explicacao": "<p>Enquanto o OSI é o mapa teórico, o <b>TCP/IP</b> é a estrada que existe. Ele tem <b>4 camadas</b>: aplicação, transporte, internet (ou inter-redes) e acesso à rede (ou enlace, ou host/rede). Alguns livros usam uma versão didática com 5, separando a física do enlace.</p>\n\n<p>O coração é o <b>IP</b>. Ele leva cada pacote de forma independente, sem criar conexão e sem garantir entrega. É o chamado serviço de <b>melhor esforço</b>. Se precisa de garantia, quem dá é o TCP, na camada de cima.</p>\n\n<p>Em volta do IP há ajudantes. O <b>ICMP</b> leva avisos e erros, como o do ping e do traceroute. O <b>ARP</b> descobre o MAC a partir do IP dentro da rede local. O <b>IGMP</b> cuida dos grupos de multicast. Todo pacote IP tem um <b>TTL</b>, um contador que cai 1 a cada roteador. Ao chegar a zero o pacote é descartado, para não rodar para sempre.</p>\n<p>No caminho entre redes, o <b>MAC muda a cada salto</b> e o <b>IP de destino não muda</b>. <b>RARP</b> fazia o inverso do ARP (do MAC para o IP). Foi substituído por BOOTP e depois DHCP.</p>\n\n<p>Existem outras diferenças: no OSI o modelo veio antes dos protocolos, no TCP/IP foi o contrário. E os <b>padrões da internet</b> são documentos públicos chamados <b>RFC</b>.</p>\n<p><b>MTU</b> é o maior pacote que cabe no enlace: 1.500 bytes na Ethernet. Pacote maior é <b>fragmentado</b> no IPv4. No IPv6 só a origem pode fragmentar. <b>Socket</b> é o par endereço IP mais porta, como 10.0.0.5:443.</p>\n<p>Órgãos: <b>IETF</b> faz as RFCs, <b>IANA</b> administra números e portas, <b>IEEE</b> faz os padrões 802.</p>",
   "nomeCurto": "TCP/IP",
+  "fontes": [
+   [
+    "oficial",
+    "RFC 1812, encaminhamento em roteadores",
+    "https://www.rfc-editor.org/rfc/rfc1812"
+   ],
+   [
+    "oficial",
+    "RFC 8200, fragmentação no IPv6",
+    "https://www.rfc-editor.org/rfc/rfc8200"
+   ],
+   [
+    "oficial",
+    "RFC 791, protocolo IP e fragmentação",
+    "https://www.rfc-editor.org/rfc/rfc791"
+   ],
+   [
+    "oficial",
+    "RFC 826, ARP",
+    "https://www.rfc-editor.org/rfc/rfc826"
+   ],
+   [
+    "oficial",
+    "RFC 1122, camadas do TCP/IP",
+    "https://www.rfc-editor.org/rfc/rfc1122"
+   ],
+   [
+    "oficial",
+    "RFC 792, ICMP",
+    "https://www.rfc-editor.org/rfc/rfc792"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, modelo TCP/IP",
+    "https://concursos.estrategia.com/portal/modelo-tcp-ip-pf/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -624,7 +1002,12 @@ window.TOPICOS.t05 = [
      "o IP de destino muda a cada enlace e os endereços MAC permanecem"
     ],
     "resposta": 1,
-    "porque": "O quadro é refeito em cada enlace, com novos MACs. O pacote IP dentro dele mantém origem e destino."
+    "porque": "O quadro é refeito em cada enlace, com novos MACs. O pacote IP dentro dele mantém origem e destino.",
+    "fonte": [
+     "oficial",
+     "RFC 1812, encaminhamento em roteadores",
+     "https://www.rfc-editor.org/rfc/rfc1812"
+    ]
    },
    {
     "resumo": "MTU e fragmentação",
@@ -637,7 +1020,48 @@ window.TOPICOS.t05 = [
      "A fragmentação é feita pelo switch, na camada física"
     ],
     "resposta": 3,
-    "porque": "A MTU da Ethernet é de 1.500 bytes. No IPv6, a origem descobre o tamanho que cabe no caminho."
+    "porque": "A MTU da Ethernet é de 1.500 bytes. No IPv6, a origem descobre o tamanho que cabe no caminho.",
+    "fonte": [
+     "oficial",
+     "RFC 8200, fragmentação no IPv6",
+     "https://www.rfc-editor.org/rfc/rfc8200"
+    ]
+   },
+   {
+    "resumo": "TTL igual a zero",
+    "pergunta": "Um roteador recebe um pacote IPv4, diminui o TTL e o valor chega a zero. O que ele faz é:",
+    "opcoes": [
+     "devolver o pacote ao servidor DNS",
+     "enviar o pacote por broadcast",
+     "descartar o pacote e avisar a origem com uma mensagem ICMP",
+     "reiniciar o TTL em 255 e continuar",
+     "trocar o TCP pelo UDP"
+    ],
+    "resposta": 2,
+    "porque": "O TTL impede que um pacote circule para sempre. O aviso é a mensagem ICMP de tempo excedido, que o traceroute aproveita para listar os roteadores.",
+    "fonte": [
+     "oficial",
+     "RFC 792, ICMP",
+     "https://www.rfc-editor.org/rfc/rfc792"
+    ]
+   },
+   {
+    "resumo": "Descobrir o MAC",
+    "pergunta": "Um computador conhece o IP de outro na mesma rede local, mas não sabe o endereço MAC. O protocolo que descobre esse MAC é o:",
+    "opcoes": [
+     "DNS",
+     "ARP",
+     "DHCP",
+     "ICMP",
+     "IGMP"
+    ],
+    "resposta": 1,
+    "porque": "O ARP pergunta em broadcast quem tem aquele IP, e o dono responde com o MAC. O DNS traduz nomes em IPs.",
+    "fonte": [
+     "oficial",
+     "RFC 826, ARP",
+     "https://www.rfc-editor.org/rfc/rfc826"
+    ]
    }
   ]
  },
@@ -746,6 +1170,39 @@ window.TOPICOS.t05 = [
   ],
   "explicacao": "<p>O <b>TCP</b> funciona como uma ligação telefônica: primeiro os dois lados confirmam que estão ouvindo, depois conversam. Essa abertura é o <b>handshake de três vias</b>: SYN, SYN-ACK e ACK. No fim, a conexão é encerrada com FIN e ACK.</p>\n<p>Bandeiras (flags) do TCP: <b>SYN</b> abre, <b>ACK</b> confirma, <b>FIN</b> encerra, <b>RST</b> derruba na hora, <b>PSH</b> entrega já, <b>URG</b> urgente. <b>SYN flood</b>: ataque que manda muitos SYN e nunca completa o handshake, esgotando o servidor.</p>\n\n<p>Durante a conversa, cada byte tem um <b>número de sequência</b>. Quem recebe responde com um <b>ACK</b> dizendo qual espera a seguir. Se o ACK não vem, o TCP <b>reenvia</b>. Assim ele entrega tudo, em ordem e sem repetição. A <b>janela deslizante</b> diz quanto pode ser enviado antes de esperar confirmação, o que faz o controle de fluxo.</p>\n\n<p>O <b>UDP</b> é como enviar cartões-postais: sem conexão, sem confirmação e sem ordem. O cabeçalho tem só 8 bytes, contra 20 no mínimo do TCP. Serve para quando a rapidez vale mais que a perfeição (voz, vídeo ao vivo, jogos) ou para perguntas curtas (DNS, DHCP).</p>\n\n<p>Os dois usam <b>portas</b> de 16 bits, então vão de 0 a 65.535. De <b>0 a 1023</b> são as conhecidas, de <b>1024 a 49151</b> as registradas e de <b>49152 a 65535</b> as dinâmicas, usadas pelos clientes. No cabeçalho, porta de origem e de destino vêm nele, mas o IP e o MAC não: são das camadas de baixo.</p>\n<p>Congestionamento no TCP: <b>slow start</b> começa devagar e acelera até perder pacote. <b>QUIC</b>, usado no HTTP/3, roda sobre UDP e refaz a confiabilidade dentro do próprio protocolo.</p>\n<p><b>TLS</b> roda sobre TCP e <b>DTLS</b> sobre UDP.</p>",
   "nomeCurto": "TCP e UDP",
+  "fontes": [
+   [
+    "oficial",
+    "RFC 9293, TCP",
+    "https://www.rfc-editor.org/rfc/rfc9293"
+   ],
+   [
+    "oficial",
+    "RFC 4987, SYN flood",
+    "https://www.rfc-editor.org/rfc/rfc4987"
+   ],
+   [
+    "oficial",
+    "RFC 768, UDP",
+    "https://www.rfc-editor.org/rfc/rfc768"
+   ],
+   [
+    "oficial",
+    "RFC 5681, controle de congestionamento",
+    "https://www.rfc-editor.org/rfc/rfc5681"
+   ],
+   [
+    "oficial",
+    "RFC 9000, QUIC",
+    "https://www.rfc-editor.org/rfc/rfc9000"
+   ],
+   [
+    "educação",
+    "UFPE, camada de transporte (livro Kurose e Ross)",
+    "https://www.cin.ufpe.br/~kld/slides/cap3-br.pdf"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -766,7 +1223,12 @@ window.TOPICOS.t05 = [
      "SYN"
     ],
     "resposta": 0,
-    "porque": "RST encerra na hora. FIN é o encerramento normal, combinado entre as partes."
+    "porque": "RST encerra na hora. FIN é o encerramento normal, combinado entre as partes.",
+    "fonte": [
+     "oficial",
+     "RFC 9293, TCP",
+     "https://www.rfc-editor.org/rfc/rfc9293"
+    ]
    },
    {
     "resumo": "Ataque ao aperto de mão",
@@ -779,7 +1241,12 @@ window.TOPICOS.t05 = [
      "ARP spoofing"
     ],
     "resposta": 0,
-    "porque": "As conexões incompletas esgotam os recursos do servidor. Slow start é o controle de congestionamento do TCP."
+    "porque": "As conexões incompletas esgotam os recursos do servidor. Slow start é o controle de congestionamento do TCP.",
+    "fonte": [
+     "oficial",
+     "RFC 4987, SYN flood",
+     "https://www.rfc-editor.org/rfc/rfc4987"
+    ]
    }
   ]
  },
@@ -844,6 +1311,39 @@ window.TOPICOS.t05 = [
   ],
   "explicacao": "<p>A <b>Ethernet</b> é o padrão <b>IEEE 802.3</b>. Ela define o cabo, o sinal e o formato do <b>quadro</b>. Cada quadro leva o MAC de destino, o MAC de origem, o tipo do conteúdo, os dados (de 46 a 1.500 bytes) e, no fim, o <b>FCS</b>, que detecta erros.</p>\n\n<p>O <b>endereço MAC</b> tem <b>48 bits</b> (6 bytes), escrito em 12 dígitos hexadecimais, como <code>00:1A:2B:3C:4D:5E</code>. Os 3 primeiros bytes identificam o fabricante (<b>OUI</b>) e os 3 últimos a placa. Ele vem de fábrica. O endereço <code>FF:FF:FF:FF:FF:FF</code> é o broadcast.</p>\n\n<p>Dentro da rede local, quem entrega é o MAC, mas o programa só conhece o IP. O <b>ARP</b> faz a ponte: pergunta em broadcast \"quem tem o IP 10.0.0.7?\" e o dono responde, só para quem perguntou, com seu MAC. A resposta fica na <b>tabela ARP</b>, que você vê com <code>arp -a</code>.</p>\n<p><b>ARP spoofing</b>: o atacante responde ARP falso e se põe no meio da conversa.</p>\n\n<p>Quando o destino está <b>em outra rede</b>, a máquina não procura o MAC dele. Ela procura o MAC do <b>gateway</b> e entrega o quadro ao roteador, com o IP do destino final dentro.</p>\n\n<p>Na Ethernet antiga, com hub, usava-se <b>CSMA/CD</b>: escutar antes de falar, detectar a colisão, parar e tentar de novo após um tempo aleatório. Com switch em full-duplex não há colisão, então ele não é mais usado. O Wi-Fi usa <b>CSMA/CA</b>, que tenta <b>evitar</b> a colisão, porque no ar é difícil detectá-la.</p>\n<p>Outros padrões IEEE: <b>802.1Q</b> VLAN, <b>802.1X</b> autenticação na porta, <b>802.3af</b> PoE, <b>802.15.1</b> Bluetooth, <b>802.1D</b> STP. O IPv6 não usa ARP. Usa <b>NDP</b>, com mensagens ICMPv6.</p>\n<p><b>Autonegociação</b>: as duas pontas combinam velocidade e duplex. Se um lado estiver fixo e o outro automático, pode haver erro de duplex e lentidão. Alguns sistemas usam <b>MAC aleatório</b> no Wi-Fi para dar privacidade, então o MAC pode ser alterado por software.</p>\n<p><b>MAC flooding</b> (envenenamento do comutador): o atacante enche a tabela MAC com endereços falsos. Sem espaço, o switch passa a repetir tudo, como um hub. Defesa: <b>port security</b>, que limita MACs por porta.</p>",
   "nomeCurto": "Ethernet e MAC",
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia em inglês, MAC flooding e port security",
+    "https://en.wikipedia.org/wiki/MAC_flooding"
+   ],
+   [
+    "oficial",
+    "RFC 3580, 802.1X",
+    "https://www.rfc-editor.org/rfc/rfc3580"
+   ],
+   [
+    "oficial",
+    "IEEE 802.3, Ethernet",
+    "https://standards.ieee.org/ieee/802.3/10422/"
+   ],
+   [
+    "oficial",
+    "IEEE, registro de fabricantes (OUI)",
+    "https://standards.ieee.org/products-programs/regauth/"
+   ],
+   [
+    "oficial",
+    "RFC 826, ARP",
+    "https://www.rfc-editor.org/rfc/rfc826"
+   ],
+   [
+    "educação",
+    "UFPE, camada de enlace (livro Kurose e Ross)",
+    "https://www.cin.ufpe.br/~kld/slides/cap5-br.pdf"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FGV, DPE-RJ 2014, Téc. Superior Suporte",
@@ -882,7 +1382,12 @@ window.TOPICOS.t05 = [
      "ativar o NAT nas portas de usuário"
     ],
     "resposta": 3,
-    "porque": "Esse é o MAC flooding. Com a tabela cheia, o switch repete tudo, como um hub."
+    "porque": "Esse é o MAC flooding. Com a tabela cheia, o switch repete tudo, como um hub.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, MAC flooding e port security",
+     "https://en.wikipedia.org/wiki/MAC_flooding"
+    ]
    },
    {
     "resumo": "Padrões IEEE",
@@ -895,7 +1400,12 @@ window.TOPICOS.t05 = [
      "802.1X: autenticação na porta"
     ],
     "resposta": 4,
-    "porque": "802.1Q é VLAN, 802.3af é PoE, 802.1D é STP e 802.15.1 é Bluetooth."
+    "porque": "802.1Q é VLAN, 802.3af é PoE, 802.1D é STP e 802.15.1 é Bluetooth.",
+    "fonte": [
+     "oficial",
+     "RFC 3580, 802.1X",
+     "https://www.rfc-editor.org/rfc/rfc3580"
+    ]
    }
   ]
  }

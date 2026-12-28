@@ -72,6 +72,29 @@ window.TOPICOS.t11 = [
   ],
   "explicacao": "<p>Pense em um prontuário médico. Só o médico pode ler: <b>confidencialidade</b>. Ninguém pode trocar o tipo sanguíneo: <b>integridade</b>. Precisa abrir na emergência: <b>disponibilidade</b>. E é preciso ter certeza de que foi aquele médico quem escreveu: <b>autenticidade</b>. A sigla mais usada é <b>CIDA</b>, ou CID para os três primeiros.</p>\n\n<p>Da autenticidade nasce outro conceito: o <b>não repúdio</b>, ou irretratabilidade. Quem fez não consegue negar depois. A assinatura digital dá isso.</p>\n\n<p>Na prova, a pergunta costuma ser uma historinha. O truque é perguntar <b>o que foi prejudicado</b>. Alguém <b>viu</b> o que não devia? Confidencialidade. O dado <b>mudou</b> ou está errado? Integridade. Ninguém <b>consegue usar</b>? Disponibilidade. Alguém se <b>passou por outro</b>? Autenticidade.</p>\n\n<p>Outros três termos formam uma frase. <b>Vulnerabilidade</b> é a fraqueza (porta sem tranca). <b>Ameaça</b> é o que pode explorá-la (ladrão). <b>Risco</b> é a chance de acontecer combinada com o estrago. <b>Ataque</b> é a ação em si.</p>\n<p><b>Contramedidas</b>: <b>redução</b> diminui a chance, <b>preventiva</b> impede, <b>detecção</b> percebe, <b>repressiva</b> limita o ataque em andamento e <b>corretiva</b> recupera o dano. Nenhuma tem o papel de achar culpados.</p>\n\n<p>As informações também se <b>classificam</b> pelo sigilo, para saber quanto proteger. Os nomes variam: pública, interna, sensível, confidencial, secreta. Nos órgãos públicos, a <b>Lei de Acesso à Informação</b> (Lei 12.527/2011) usa três graus: <b>reservada</b> (5 anos), <b>secreta</b> (15) e <b>ultrassecreta</b> (25). A regra é a publicidade, e o sigilo é a exceção.</p>\n<p>Tratamento do risco: <b>evitar, reduzir (mitigar), transferir</b> (seguro) ou <b>aceitar</b>. Normas: <b>ISO/IEC 27001</b> traz requisitos do sistema de gestão e permite certificação. A <b>27002</b> traz os controles e boas práticas.</p>\n<p>Controles: <b>preventivos</b> (evitam), <b>detectivos</b> (percebem) e <b>corretivos</b> (consertam). Também se dividem em físicos, técnicos e administrativos. <b>Defesa em profundidade</b>: várias camadas, para que a falha de uma não derrube tudo.</p>\n<p><b>Política de Segurança da Informação</b> (PSI ou POSIC) é o documento, aprovado pela direção, que define as regras. <b>Barreiras de segurança</b> (Sêmola): desencorajar, dificultar, discriminar, detectar, deter e diagnosticar. São seis letras D, e “desligar” não é uma delas.</p>",
   "nomeCurto": "Pilares da segurança",
+  "fontes": [
+   [
+    "oficial",
+    "NIST SP 800-39, gestão de riscos",
+    "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-39.pdf"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, ISO 27001",
+    "https://en.wikipedia.org/wiki/ISO/IEC_27001"
+   ],
+   [
+    "oficial",
+    "NIST, confidencialidade, integridade e disponibilidade",
+    "https://csrc.nist.gov/glossary/term/cia"
+   ],
+   [
+    "oficial",
+    "NIST, risco",
+    "https://csrc.nist.gov/glossary/term/risk"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -98,7 +121,12 @@ window.TOPICOS.t11 = [
      "eliminar o risco"
     ],
     "resposta": 3,
-    "porque": "O prejuízo passa para a seguradora. Evitar seria deixar de fazer a atividade."
+    "porque": "O prejuízo passa para a seguradora. Evitar seria deixar de fazer a atividade.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-39, gestão de riscos",
+     "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-39.pdf"
+    ]
    },
    {
     "resumo": "ISO 27001 e 27002",
@@ -111,7 +139,12 @@ window.TOPICOS.t11 = [
      "ISO 9001"
     ],
     "resposta": 1,
-    "porque": "A 27002 traz orientações sobre os controles, mas não certifica. A 20000 é de serviços de TI."
+    "porque": "A 27002 traz orientações sobre os controles, mas não certifica. A 20000 é de serviços de TI.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, ISO 27001",
+     "https://en.wikipedia.org/wiki/ISO/IEC_27001"
+    ]
    }
   ]
  },
@@ -208,6 +241,34 @@ window.TOPICOS.t11 = [
   ],
   "explicacao": "<p><b>Malware</b> é o nome geral. Vírus é só um dos tipos. Para não se perder, faça duas perguntas: <b>como ele entra e se espalha?</b> E <b>o que ele quer?</b></p>\n\n<p>Pela forma de se espalhar, há três clássicos. O <b>vírus</b> se prende a um arquivo e precisa que alguém <b>execute</b> o hospedeiro, como um vírus biológico precisa da célula. O <b>worm</b> (verme) anda <b>sozinho</b> pela rede, explorando falhas, e sobrecarrega tudo. O <b>cavalo de Troia</b> (trojan) finge ser um programa útil e você mesmo o instala. Ele não se replica.</p>\n<p><b>Dropper</b> é o programa que carrega e instala outro malware. Casos famosos: <b>WannaCry</b> (2017) era ransomware com comportamento de worm, pela falha no SMB.</p>\n\n<p>Pelo objetivo, a lista é maior, e o nome em inglês costuma entregar.</p>\n\n<p>O <b>ransomware</b> merece atenção: ele criptografa os arquivos e cobra resgate, em geral em criptomoeda. A versão atual também <b>rouba</b> antes de criptografar, para ameaçar publicar. Pagar não garante a volta. A defesa que funciona é <b>backup desligado da rede</b>.</p>\n<p><b>Vírus de macro</b> vive em documentos do Word e Excel. <b>Vírus de boot</b> fica no setor de inicialização. <b>Polimórfico</b> muda a própria aparência a cada infecção, para escapar da assinatura.</p>\n<p><b>Fileless</b> roda só na memória, usando ferramentas do sistema como o PowerShell. <b>Hoax</b> é boato: não é programa, mas espalha pânico e links.</p>\n<p><b>Scareware</b> assusta com aviso falso de infecção para vender um falso antivírus.</p>",
   "nomeCurto": "Malware",
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia em inglês, malware sem arquivo",
+    "https://en.wikipedia.org/wiki/Fileless_malware"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, código polimórfico",
+    "https://en.wikipedia.org/wiki/Polymorphic_code"
+   ],
+   [
+    "oficial",
+    "CERT.br, cartilha de códigos maliciosos",
+    "https://cartilha.cert.br/fasciculos/codigos-maliciosos/fasciculo-codigos-maliciosos.pdf"
+   ],
+   [
+    "oficial",
+    "NIST SP 800-83, prevenção de malware",
+    "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-83r1.pdf"
+   ],
+   [
+    "oficial",
+    "CISA, guia sobre ransomware",
+    "https://www.cisa.gov/stopransomware/ransomware-guide"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFES 2024, Técnico de TI",
@@ -234,7 +295,12 @@ window.TOPICOS.t11 = [
      "vírus de boot"
     ],
     "resposta": 2,
-    "porque": "Por não deixar arquivo, ele escapa do antivírus baseado só em assinatura."
+    "porque": "Por não deixar arquivo, ele escapa do antivírus baseado só em assinatura.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, malware sem arquivo",
+     "https://en.wikipedia.org/wiki/Fileless_malware"
+    ]
    },
    {
     "resumo": "Vírus que muda de aparência",
@@ -247,7 +313,30 @@ window.TOPICOS.t11 = [
      "residente"
     ],
     "resposta": 0,
-    "porque": "Polimórfico quer dizer de muitas formas. Contra ele, ajuda a detecção por comportamento."
+    "porque": "Polimórfico quer dizer de muitas formas. Contra ele, ajuda a detecção por comportamento.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, código polimórfico",
+     "https://en.wikipedia.org/wiki/Polymorphic_code"
+    ]
+   },
+   {
+    "resumo": "Cavalo de troia",
+    "pergunta": "Um usuário baixou um \"jogo grátis\" que funciona, mas também instala, sem avisar, um programa que rouba senhas. O jogo é um exemplo de:",
+    "opcoes": [
+     "worm",
+     "cavalo de troia",
+     "spam",
+     "hoax",
+     "firewall"
+    ],
+    "resposta": 1,
+    "porque": "O trojan faz o que promete e também o que esconde. Ele depende da pessoa executá-lo, enquanto o worm se espalha sozinho.",
+    "fonte": [
+     "oficial",
+     "CERT.br, cartilha de códigos maliciosos",
+     "https://cartilha.cert.br/fasciculos/codigos-maliciosos/fasciculo-codigos-maliciosos.pdf"
+    ]
    }
   ]
  },
@@ -337,6 +426,29 @@ window.TOPICOS.t11 = [
   ],
   "explicacao": "<p><b>Engenharia social</b> é convencer alguém a entregar o que não devia. Explora <b>urgência, medo, autoridade, curiosidade e ganância</b>. \"Aqui é da TI, preciso da sua senha agora ou sua conta será bloqueada\" usa três de uma vez. Nenhum firewall barra isso, só treinamento.</p>\n\n<p>O <b>phishing</b> joga a isca para muita gente: e-mail que imita banco, com link para página falsa. As variações têm nome próprio.</p>\n\n<p>Como reconhecer: remetente estranho, erro de português, saudação genérica, pedido urgente, link que mostra um endereço e aponta para outro, anexo inesperado. O cadeado do HTTPS <b>não prova</b> que o site é honesto, só que a conexão é criptografada. Golpista também tem certificado.</p>\n\n<p>Outros ataques miram a <b>técnica</b>. <b>DoS</b> sobrecarrega um serviço até cair. <b>DDoS</b> faz o mesmo partindo de <b>muitas</b> máquinas, em geral uma botnet. <b>Força bruta</b> tenta todas as senhas. <b>Dicionário</b> tenta as mais comuns. No <b>homem no meio</b> (man-in-the-middle), o atacante se põe entre os dois lados e lê ou altera.</p>\n\n<p>Em sites, os dois mais citados são <b>SQL injection</b>, que põe comandos SQL em um campo de formulário para atingir o <b>banco</b>, e <b>XSS</b>, que põe script na página para atingir o <b>navegador de outro usuário</b>. A defesa comum é nunca confiar no que o usuário digita.</p>\n<p><b>Spoofing</b> é falsificar a origem: de e-mail, de IP, de MAC (ARP) ou de site. <b>Sniffing</b> é escutar o tráfego. <b>Scan</b> é varrer portas abertas.</p>\n<p><b>Zero-day</b> é falha ainda sem correção. <b>Exploit</b> é o código que explora a falha. <b>CSRF</b> faz o navegador já logado enviar um pedido sem você querer.</p>\n<p><b>Credential stuffing</b> testa em um site as senhas vazadas de outro. Por isso não se repete senha. <b>Shoulder surfing</b> é olhar por cima do ombro. <b>Dumpster diving</b> é vasculhar o lixo.</p>\n<p><b>Deepfake</b> de voz e vídeo tem sido usado em golpes de falso chefe. <b>Buffer overflow</b>: o programa grava mais dados do que cabem no vetor e invade a memória vizinha. Comum em C, que não confere o tamanho.</p>\n<p><b>Phreaking</b> é o ataque a sistemas de telefonia, por exemplo para ligar de graça.</p>",
   "nomeCurto": "Golpes e ataques",
+  "fontes": [
+   [
+    "educação",
+    "OWASP, credential stuffing",
+    "https://owasp.org/www-community/attacks/Credential_stuffing"
+   ],
+   [
+    "oficial",
+    "NIST, ataque de dia zero",
+    "https://csrc.nist.gov/glossary/term/zero_day_attack"
+   ],
+   [
+    "educação",
+    "OWASP, injeção de SQL",
+    "https://owasp.org/www-community/attacks/SQL_Injection"
+   ],
+   [
+    "oficial",
+    "CISA, phishing e engenharia social",
+    "https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFES 2023, Técnico em TI",
@@ -381,7 +493,12 @@ window.TOPICOS.t11 = [
      "shoulder surfing"
     ],
     "resposta": 1,
-    "porque": "A defesa é não repetir senha e usar segundo fator."
+    "porque": "A defesa é não repetir senha e usar segundo fator.",
+    "fonte": [
+     "educação",
+     "OWASP, credential stuffing",
+     "https://owasp.org/www-community/attacks/Credential_stuffing"
+    ]
    },
    {
     "resumo": "Falha sem correção",
@@ -394,7 +511,12 @@ window.TOPICOS.t11 = [
      "zero-day"
     ],
     "resposta": 4,
-    "porque": "Exploit é o código que aproveita a falha. Zero-day é a falha ainda sem correção."
+    "porque": "Exploit é o código que aproveita a falha. Zero-day é a falha ainda sem correção.",
+    "fonte": [
+     "oficial",
+     "NIST, ataque de dia zero",
+     "https://csrc.nist.gov/glossary/term/zero_day_attack"
+    ]
    }
   ]
  },
@@ -488,6 +610,24 @@ window.TOPICOS.t11 = [
   ],
   "explicacao": "<p><b>Atualizar</b> é a defesa mais barata. Quando sai uma correção (<b>patch</b>), os criminosos a estudam para descobrir a falha e atacar quem não atualizou. Em empresas, testa-se em poucas máquinas antes de espalhar. Sistema <b>sem suporte</b>, que não recebe mais correção, deve ser trocado ou isolado.</p>\n\n<p>O <b>antivírus</b> usa três formas de detecção. Por <b>assinatura</b>, compara com uma lista de pragas conhecidas: precisa, mas cega para o novo. Por <b>heurística</b>, procura características suspeitas. Por <b>comportamento</b>, observa o que o programa faz. A suspeita vai para a <b>quarentena</b>, isolada, sem ser apagada.</p>\n\n<p>O <b>firewall</b> é o porteiro da rede: confere cada conexão com uma lista de regras. A boa política é <b>negar tudo e liberar só o necessário</b>. As regras são lidas de cima para baixo, e a primeira que combina vale. Ele <b>não é antivírus</b>: não examina os arquivos do seu disco.</p>\n<p>Firewall <b>stateless</b> olha cada pacote sozinho. <b>Stateful</b> lembra da conexão e deixa passar só a resposta do que saiu de dentro. No Linux, o <b>iptables</b> tem as tabelas <b>filter, nat, mangle, raw e security</b>.</p>\n\n<p>Servidores que precisam ser vistos de fora ficam em uma <b>DMZ</b>, uma área entre a internet e a rede interna. Se o servidor web for invadido, o atacante ainda não está dentro.</p>\n<p><b>Zero Trust</b>: nunca confiar por estar dentro da rede, sempre verificar.</p>\n\n<p>Nos <b>dispositivos</b>: bloqueio de tela, criptografia do disco (<b>BitLocker</b> no Windows, <b>LUKS</b> no Linux), sem programas piratas, USB controlado e, no celular, localização e limpeza remota por <b>MDM</b>.</p>\n<p>Linux: <b>iptables</b>, <b>nftables</b>, <b>ufw</b> (<code>ufw allow 22</code>) e firewalld. Windows: Firewall do Windows Defender, <code>wf.msc</code>. <b>Falso positivo</b>: acusa o que é bom. <b>Falso negativo</b>: deixa passar o ruim, e é mais perigoso.</p>\n<p><b>Hardening</b> é endurecer o sistema: desligar serviços sem uso, trocar senhas padrão, fechar portas. <b>Sandbox</b> executa o arquivo suspeito em ambiente isolado.</p>\n<p><b>Honeypot</b> é um sistema isca para atrair e estudar o atacante. <b>Pentest</b> é invasão autorizada para achar falhas. <b>CVE</b> é o número que identifica cada vulnerabilidade pública.</p>",
   "nomeCurto": "Defesas",
+  "fontes": [
+   [
+    "oficial",
+    "NIST SP 800-41, firewalls",
+    "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"
+   ],
+   [
+    "oficial",
+    "NIST, honeypot",
+    "https://csrc.nist.gov/glossary/term/honeypot"
+   ],
+   [
+    "oficial",
+    "NIST SP 800-94, IDS e IPS",
+    "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFES 2024, Técnico de TI",
@@ -520,7 +660,12 @@ window.TOPICOS.t11 = [
      "proxy reverso"
     ],
     "resposta": 3,
-    "porque": "O stateless analisa cada pacote sozinho, sem lembrar da conexão."
+    "porque": "O stateless analisa cada pacote sozinho, sem lembrar da conexão.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-41, firewalls",
+     "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf"
+    ]
    },
    {
     "resumo": "Sistema isca",
@@ -533,7 +678,12 @@ window.TOPICOS.t11 = [
      "DMZ"
     ],
     "resposta": 2,
-    "porque": "A sandbox isola um arquivo suspeito para executá-lo. O honeypot é a isca."
+    "porque": "A sandbox isola um arquivo suspeito para executá-lo. O honeypot é a isca.",
+    "fonte": [
+     "oficial",
+     "NIST, honeypot",
+     "https://csrc.nist.gov/glossary/term/honeypot"
+    ]
    }
   ]
  },
@@ -603,6 +753,29 @@ window.TOPICOS.t11 = [
   ],
   "explicacao": "<p>Entrar em um sistema tem quatro momentos. <b>Identificação</b>: sou a Ana. <b>Autenticação</b>: aqui está a prova. <b>Autorização</b>: Ana pode ler, não pode apagar. <b>Auditoria</b>: fica registrado o que ela fez. Os três últimos formam o <b>AAA</b>.</p>\n\n<p>As provas são de três tipos, os <b>fatores</b>: algo que você <b>sabe</b> (senha, PIN), algo que você <b>tem</b> (celular, token, smartcard) e algo que você <b>é</b> (digital, rosto, íris). <b>MFA</b> exige provas de <b>tipos diferentes</b>. Senha mais pergunta secreta <b>não</b> é MFA, porque as duas são coisas que se sabe.</p>\n\n<p>Boa <b>senha</b> é longa e única. Uma frase com quatro palavras é mais forte que oito letras com símbolos, e mais fácil de lembrar. Use <b>gerenciador de senhas</b>. O sistema não deve guardar a senha, e sim o <b>hash</b> dela com <b>salt</b>, um valor aleatório que faz senhas iguais terem hashes diferentes.</p>\n\n<p>O <b>menor privilégio</b> dá a cada pessoa só o acesso necessário para o trabalho, pelo tempo necessário. A <b>segregação de funções</b> separa tarefas críticas: quem pede a compra não aprova. Existem modelos para distribuir o acesso.</p>\n<p><b>CAPTCHA</b> separa pessoas de robôs. <b>Bloqueio por tentativas</b> freia força bruta.</p>\n\n<p>O ciclo de vida da conta importa tanto quanto a senha. Ao entrar, criar com o mínimo. Ao mudar de setor, <b>tirar</b> o acesso antigo. Ao sair, <b>bloquear na hora</b>. Conta compartilhada impede saber quem fez, por isso cada um tem a sua.</p>\n<p><b>OTP</b> é senha de uso único. <b>TOTP</b> muda a cada 30 segundos, como no Google Authenticator. SMS é o segundo fator mais fraco, por causa do golpe do chip (<b>SIM swap</b>). <b>Passkey</b> e <b>FIDO2</b> trocam a senha por um par de chaves e resistem a phishing.</p>\n<p><b>SSO</b> é entrar uma vez e usar vários sistemas. Protocolos: SAML, OAuth 2.0 e OpenID Connect. Biometria tem dois erros: <b>FAR</b> aceita o impostor e <b>FRR</b> recusa o verdadeiro.</p>\n<p>Recomendação atual (NIST): priorizar o <b>tamanho</b> e não forçar troca periódica sem motivo. Muitas políticas e provas ainda pedem complexidade e troca.</p>",
   "nomeCurto": "Senhas e acesso",
+  "fontes": [
+   [
+    "oficial",
+    "NIST, taxa de falsa aceitação",
+    "https://csrc.nist.gov/glossary/term/false_accept_rate"
+   ],
+   [
+    "oficial",
+    "NIST, login único (SSO)",
+    "https://csrc.nist.gov/glossary/term/single_sign_on"
+   ],
+   [
+    "oficial",
+    "NIST SP 800-63B, senhas e autenticação",
+    "https://pages.nist.gov/800-63-4/sp800-63b.html"
+   ],
+   [
+    "oficial",
+    "CERT.br, cartilha de autenticação",
+    "https://cartilha.cert.br/fasciculos/autenticacao/fasciculo-autenticacao.pdf"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
@@ -629,7 +802,12 @@ window.TOPICOS.t11 = [
      "TOTP"
     ],
     "resposta": 1,
-    "porque": "FAR é a falsa aceitação, a mais perigosa. FRR é a falsa rejeição do usuário verdadeiro."
+    "porque": "FAR é a falsa aceitação, a mais perigosa. FRR é a falsa rejeição do usuário verdadeiro.",
+    "fonte": [
+     "oficial",
+     "NIST, taxa de falsa aceitação",
+     "https://csrc.nist.gov/glossary/term/false_accept_rate"
+    ]
    },
    {
     "resumo": "Entrar uma vez só",
@@ -642,7 +820,12 @@ window.TOPICOS.t11 = [
      "ACL"
     ],
     "resposta": 0,
-    "porque": "Single sign-on. MFA é usar mais de um fator, e OTP é a senha de uso único."
+    "porque": "Single sign-on. MFA é usar mais de um fator, e OTP é a senha de uso único.",
+    "fonte": [
+     "oficial",
+     "NIST, login único (SSO)",
+     "https://csrc.nist.gov/glossary/term/single_sign_on"
+    ]
    }
   ]
  },
@@ -729,6 +912,24 @@ window.TOPICOS.t11 = [
   ],
   "explicacao": "<p><b>Criptografar</b> é embaralhar com uma chave, de modo que só quem tem a chave certa desembaralha. Na <b>simétrica</b>, a <b>mesma chave</b> fecha e abre. É muito rápida. O problema é entregar a chave ao outro sem ninguém ver. Exemplos: <b>AES</b>, 3DES, RC4, ChaCha20.</p>\n\n<p>Na <b>assimétrica</b> cada pessoa tem <b>duas chaves</b>: a <b>pública</b>, que se distribui, e a <b>privada</b>, que não sai de casa. O que uma fecha, só a outra abre. Resolve a entrega, mas é lenta. Exemplos: <b>RSA</b>, ECC, ElGamal. Imagine uma caixa de correio: qualquer um põe a carta (pública), só o dono abre (privada).</p>\n\n<p>O <b>hash</b> é diferente: não tem chave e <b>não tem volta</b>. Ele transforma qualquer conteúdo em um resumo de tamanho fixo, como uma impressão digital. O mesmo conteúdo dá sempre o mesmo resumo, e mudar uma vírgula muda tudo. Serve para conferir integridade e guardar senhas. Exemplos: <b>SHA-256</b>, bcrypt e os antigos <b>MD5</b> e SHA-1, hoje inseguros.</p>\n<p><b>Colisão</b>: dois conteúdos com o mesmo hash. Foi o que aposentou MD5 e SHA-1. <b>SHA-256</b> gera 256 bits, que são <b>64 algarismos hexadecimais</b> (cada um vale 4 bits). MD5: 128 bits, 32 algarismos. SHA-1: 160 bits, 40.</p>\n\n<p>A <b>assinatura digital</b> junta os dois. Calcula-se o hash do documento e cifra-se esse hash com a chave <b>privada</b> do autor. Quem recebe confere com a pública. Ela dá <b>autenticidade, integridade e não repúdio</b>, mas <b>não esconde</b> o texto.</p>\n\n<p>Falta uma peça: como sei que aquela chave pública é mesmo do banco? O <b>certificado digital</b> responde. É um documento que liga a chave <b>pública</b> a um dono, assinado por uma <b>Autoridade Certificadora (AC)</b>. Tem titular, validade, emissor e a chave pública, <b>nunca a privada</b>. No Brasil, a cadeia oficial é a <b>ICP-Brasil</b>, com a AC Raiz no ITI.</p>\n<p>Certificados ICP-Brasil: <b>A1</b> fica em arquivo no computador, com validade de até 1 ano. <b>A3</b> fica em token, cartão ou nuvem, com validade maior. <b>Certificado em um site</b>, na ordem: gerar o par de chaves, enviar o <b>CSR</b> à autoridade certificadora, receber o certificado e <b>configurar o servidor</b>.</p>\n\n<p>O <b>TLS</b>, do HTTPS, mistura tudo: usa a <b>assimétrica</b> e o certificado para se apresentar e combinar uma chave, e a <b>simétrica</b> para o resto da conversa, porque é rápida. É a criptografia <b>híbrida</b>.</p>\n<p>Certificado vencido ou comprometido entra na <b>LCR</b> (lista de revogados, CRL). O <b>OCSP</b> consulta na hora. A <b>AC</b> emite e revoga. A <b>AR</b> confere a identidade de quem pede.</p>\n<p><b>Diffie-Hellman</b> combina uma chave em canal público. <b>HMAC</b> é hash com chave, para autenticar mensagens. <b>Esteganografia</b> esconde a existência da mensagem, por exemplo dentro de uma foto.</p>\n<p>A Lei 14.063/2020 define assinatura eletrônica <b>simples, avançada e qualificada</b>. A qualificada usa ICP-Brasil. <b>Cifra de César</b> troca cada letra por outra a distância fixa. É a simétrica mais simples.</p>\n<p><b>Procuração digital</b>: o <b>outorgante</b> concede o poder e o <b>outorgado</b> recebe.</p>",
   "nomeCurto": "Criptografia",
+  "fontes": [
+   [
+    "oficial",
+    "NIST FIPS 180-4, funções SHA",
+    "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf"
+   ],
+   [
+    "oficial",
+    "RFC 6960, OCSP",
+    "https://www.rfc-editor.org/rfc/rfc6960"
+   ],
+   [
+    "oficial",
+    "ITI, certificado digital",
+    "https://www.gov.br/iti/pt-br/assuntos/certificado-digital"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
@@ -749,7 +950,11 @@ window.TOPICOS.t11 = [
      "128"
     ],
     "resposta": 3,
-    "porque": "Cada algarismo hexadecimal vale 4 bits: 256 / 4 = 64."
+    "porque": "Cada algarismo hexadecimal vale 4 bits: 256 / 4 = 64.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Consulta de revogação",
@@ -762,7 +967,12 @@ window.TOPICOS.t11 = [
      "CSR"
     ],
     "resposta": 2,
-    "porque": "A LCR é a lista inteira dos revogados. O CSR é o pedido de emissão do certificado."
+    "porque": "A LCR é a lista inteira dos revogados. O CSR é o pedido de emissão do certificado.",
+    "fonte": [
+     "oficial",
+     "RFC 6960, OCSP",
+     "https://www.rfc-editor.org/rfc/rfc6960"
+    ]
    }
   ]
  },
@@ -848,6 +1058,39 @@ window.TOPICOS.t11 = [
   ],
   "explicacao": "<p>Backup é uma cópia <b>separada</b> para voltar no tempo. Protege contra defeito, erro humano, roubo, incêndio e ransomware. Não confunda com RAID (disco espelhado) nem sincronização em nuvem: neles, um arquivo apagado some em todos os lugares.</p>\n\n<p>Os três tipos diferem no <b>ponto de referência</b>. <b>Completo</b> (full, normal): tudo. <b>Incremental</b>: o que mudou desde o <b>último backup, seja qual for</b>. <b>Diferencial</b>: o que mudou desde o <b>último completo</b>, então cresce a cada dia.</p>\n\n<p>A diferença aparece na <b>restauração</b>. Se o disco quebra na quinta de manhã: com <b>incremental</b>, você precisa do completo e de <b>todos</b> os incrementais, na ordem (domingo, segunda, terça e quarta). Com <b>diferencial</b>, bastam <b>dois</b>: o completo e o último diferencial (domingo e quarta).</p>\n\n<p>O Windows marca arquivos alterados com o <b>bit de arquivamento</b>. O completo e o incremental <b>limpam</b> a marca. O diferencial <b>não limpa</b>, por isso copia de novo no dia seguinte. É detalhe, mas cai.</p>\n<p>Backup de <b>cópia</b> copia tudo sem mexer no bit de arquivamento. O <b>diário</b> copia o que mudou no dia.</p>\n\n<p>Onde guardar? A regra <b>3-2-1</b>: <b>3</b> cópias dos dados, em <b>2</b> tipos de mídia, com <b>1</b> fora do local. A versão atual pede ainda uma cópia <b>offline ou imutável</b>, que o ransomware não alcança.</p>\n\n<p>Com que frequência? Depende de dois números. O <b>RPO</b> é <b>quanto dado</b> se aceita perder: se são 4 horas, o backup roda a cada 4 horas. O <b>RTO</b> é <b>em quanto tempo</b> o serviço precisa voltar.</p>\n<p><b>Retenção</b> é por quanto tempo se guarda. <b>Janela de backup</b> é o horário em que ele pode rodar.</p>\n\n<p>Por fim, <b>teste a restauração</b>. Backup que nunca foi restaurado é só esperança. Marque testes periódicos, confira o conteúdo e registre o resultado e o tempo que levou.</p>\n<p>Rotação <b>GFS</b> (avô, pai e filho): cópias mensais, semanais e diárias. <b>Hot, warm e cold site</b>: local reserva pronto para uso, parcialmente pronto ou só o espaço.</p>\n<p><b>Deduplicação</b> guarda uma só vez os blocos repetidos. Backup com dado pessoal também segue a LGPD: criptografe e controle quem acessa.</p>\n<p><b>Plano de continuidade</b> (PCN) cuida do negócio todo. <b>Plano de recuperação de desastres</b> (PRD) cuida da TI.</p>",
   "nomeCurto": "Backup",
+  "fontes": [
+   [
+    "oficial",
+    "CERT.br, cartilha de backup",
+    "https://cartilha.cert.br/fasciculos/backup/fasciculo-backup.pdf"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, backup incremental",
+    "https://en.wikipedia.org/wiki/Incremental_backup"
+   ],
+   [
+    "oficial",
+    "NIST SP 800-34, planos de contingência e locais reserva",
+    "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, rotação de mídias",
+    "https://en.wikipedia.org/wiki/Backup_rotation_scheme"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, backup diferencial",
+    "https://en.wikipedia.org/wiki/Differential_backup"
+   ],
+   [
+    "oficial",
+    "CISA, regra 3-2-1",
+    "https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FURG 2024, Técnico de TI Serviços de Rede",
@@ -874,7 +1117,12 @@ window.TOPICOS.t11 = [
      "hot site"
     ],
     "resposta": 4,
-    "porque": "Cold site é só o espaço com infraestrutura básica. Warm site fica no meio."
+    "porque": "Cold site é só o espaço com infraestrutura básica. Warm site fica no meio.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-34, planos de contingência e locais reserva",
+     "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf"
+    ]
    },
    {
     "resumo": "Rotação de mídias",
@@ -887,7 +1135,30 @@ window.TOPICOS.t11 = [
      "completas, espelhadas e em nuvem"
     ],
     "resposta": 3,
-    "porque": "O avô é a cópia mais antiga, a mensal. O filho é a mais recente, a diária."
+    "porque": "O avô é a cópia mais antiga, a mensal. O filho é a mais recente, a diária.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, rotação de mídias",
+     "https://en.wikipedia.org/wiki/Backup_rotation_scheme"
+    ]
+   },
+   {
+    "resumo": "Quantas cópias restaurar",
+    "pergunta": "O backup completo é feito no domingo e o INCREMENTAL de segunda a sábado. O disco falhou na quinta de manhã, antes do backup do dia. Para restaurar, são necessários:",
+    "opcoes": [
+     "só o de quarta",
+     "o completo e o de quarta",
+     "só o completo",
+     "o completo e os de segunda, terça e quarta",
+     "todos, inclusive o de quinta"
+    ],
+    "resposta": 3,
+    "porque": "Cada incremental guarda só o que mudou desde o backup anterior, então todos são usados, em ordem. No diferencial bastariam o completo e o de quarta.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, backup incremental",
+     "https://en.wikipedia.org/wiki/Incremental_backup"
+    ]
    }
   ]
  },
@@ -964,6 +1235,39 @@ window.TOPICOS.t11 = [
   ],
   "explicacao": "<p><b>Evento</b> é qualquer ocorrência observável, como um login. <b>Incidente de segurança</b> é o evento que compromete ou ameaça um dos pilares: conta invadida, vazamento, malware, site fora do ar por ataque, notebook furtado.</p>\n<p><b>Indicadores de comprometimento</b> (IoC): IPs, arquivos e domínios ligados a um ataque.</p>\n\n<p>O tratamento segue etapas. As mais usadas vêm do <b>NIST</b>: preparação, detecção e análise, contenção, erradicação e recuperação, e lições aprendidas.</p>\n\n<p>Para o técnico de suporte, o começo é o mais importante. Diante de um computador com ransomware: <b>tire da rede</b> (cabo e Wi-Fi), mas em geral <b>não desligue nem formate</b> antes de consultar a equipe de segurança, porque a memória e o disco guardam provas. Fotografe a tela e anote a hora.</p>\n<p><b>Hash</b> da cópia do disco prova que ela não foi alterada. Ordem de coleta: do mais <b>volátil</b> (memória) para o menos (disco).</p>\n\n<p>O <b>registro</b> precisa permitir que outra pessoa entenda: quem relatou, quando, qual equipamento, o que foi visto, o que já foi feito, que dados podem ter sido atingidos e a gravidade. O <b>encaminhamento</b> segue o caminho definido: central de serviços, equipe de resposta a incidentes (<b>ETIR</b> ou CSIRT), gestor e encarregado de dados, se houver dado pessoal.</p>\n<p><b>Cadeia de custódia</b> documenta quem pegou a prova, quando e como, para que ela valha depois. Marco Civil da Internet (Lei 12.965/2014): provedor de conexão guarda registros por <b>1 ano</b> e o de aplicações por <b>6 meses</b>.</p>\n<p>Invadir dispositivo é crime: art. 154-A do Código Penal, da <b>Lei Carolina Dieckmann</b> (12.737/2012). <b>Planos</b>: <b>administração de crise</b> (quem decide e comunica), <b>continuidade operacional</b> (manter o trabalho do dia a dia) e <b>recuperação de desastres</b> (restaurar o ambiente original).</p>\n<p><b>Marco Civil da Internet</b> (Lei 12.965/2014), <b>neutralidade da rede</b>: tratar os pacotes de forma igual, sem distinguir conteúdo, origem, destino, serviço ou aplicação.</p>",
   "nomeCurto": "Incidentes de segurança",
+  "fontes": [
+   [
+    "oficial",
+    "RFC 3227, coleta de evidências",
+    "https://www.rfc-editor.org/rfc/rfc3227"
+   ],
+   [
+    "oficial",
+    "Planalto, Lei 12.965/2014, Marco Civil da Internet",
+    "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm"
+   ],
+   [
+    "oficial",
+    "NIST SP 800-61, resposta a incidentes",
+    "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf"
+   ],
+   [
+    "oficial",
+    "Planalto, Lei 12.737/2012",
+    "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12737.htm"
+   ],
+   [
+    "oficial",
+    "Planalto, Lei 12.527/2011, acesso à informação",
+    "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm"
+   ],
+   [
+    "oficial",
+    "Planalto, Lei 14.063/2020, assinaturas eletrônicas",
+    "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14063.htm"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FURG 2024, Técnico de TI Serviços de Rede",
@@ -1002,7 +1306,12 @@ window.TOPICOS.t11 = [
      "o conteúdo da memória RAM"
     ],
     "resposta": 4,
-    "porque": "A RAM se perde ao desligar. O disco permanece e vem depois."
+    "porque": "A RAM se perde ao desligar. O disco permanece e vem depois.",
+    "fonte": [
+     "oficial",
+     "RFC 3227, coleta de evidências",
+     "https://www.rfc-editor.org/rfc/rfc3227"
+    ]
    },
    {
     "resumo": "Guarda de registros no Marco Civil",
@@ -1015,7 +1324,12 @@ window.TOPICOS.t11 = [
      "30 dias e 90 dias"
     ],
     "resposta": 1,
-    "porque": "Conexão: 1 ano (art. 13). Aplicações: 6 meses (art. 15)."
+    "porque": "Conexão: 1 ano (art. 13). Aplicações: 6 meses (art. 15).",
+    "fonte": [
+     "oficial",
+     "Planalto, Lei 12.965/2014, Marco Civil da Internet",
+     "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm"
+    ]
    }
   ]
  },
@@ -1109,6 +1423,29 @@ window.TOPICOS.t11 = [
   ],
   "explicacao": "<p>A <b>Lei 13.709/2018</b> protege os direitos de liberdade e privacidade. Vale para pessoa física e jurídica, <b>pública ou privada</b>, em meio digital <b>ou em papel</b>. Protege dados de <b>pessoas naturais</b>, não de empresas.</p>\n<p><b>Fundamentos</b> (art. 2º): respeito à privacidade, autodeterminação informativa, liberdade de expressão, inviolabilidade da intimidade, desenvolvimento econômico, livre iniciativa, direitos humanos. <b>Alcance</b>: vale se o tratamento ocorre no Brasil, se oferece bens ou serviços a quem está aqui ou se os dados foram coletados aqui, mesmo com empresa estrangeira.</p>\n\n<p><b>Dado pessoal</b> é o que identifica alguém ou permite identificar: nome, CPF, RGA, IP, localização. <b>Dado sensível</b> é o que pode gerar discriminação e tem proteção maior. A lista é fechada, então vale decorar.</p>\n\n<p><b>Tratamento</b> é <b>qualquer operação</b> com o dado: coletar, ver, guardar, copiar, enviar, apagar. Só guardar já é tratar. <b>Dado anonimizado</b> não permite chegar à pessoa e, em regra, sai da lei. Se der para reverter com esforço razoável, volta a ser pessoal. O <b>pseudonimizado</b> só fica oculto por uma chave guardada à parte e continua sendo pessoal.</p>\n\n<p>O tratamento segue a <b>boa-fé</b> e <b>10 princípios</b> (art. 6º). Os três primeiros são os mais cobrados, porque se parecem.</p>\n\n<p>Além do princípio, é preciso uma <b>base legal</b>, a autorização. O <b>consentimento</b> é a mais famosa, mas é só <b>uma de dez</b> (art. 7º). Órgão público quase sempre usa outras.</p>\n<p>Dados tornados públicos pelo titular dispensam consentimento, mas os princípios continuam valendo.</p>\n\n<p>O <b>consentimento</b> deve ser <b>livre, informado e inequívoco</b>, para finalidade determinada. Autorização genérica é nula. Pode ser <b>revogado</b> a qualquer momento, de forma gratuita e fácil. Para dado sensível (art. 11) ele deve ser <b>específico e destacado</b>, e <b>não valem</b> as bases legítimo interesse, proteção do crédito nem execução de contrato comum.</p>\n<p><b>Não se aplica</b> (art. 4º) a: uso particular sem fim econômico, fim jornalístico, artístico ou acadêmico (com ressalvas), segurança pública, defesa nacional e investigação penal. <b>Crianças</b> (art. 14): tratamento no melhor interesse, e a lei prevê consentimento específico de um dos pais ou responsável.</p>\n<p>A proteção de dados é <b>direito fundamental</b> na Constituição (art. 5º, LXXIX, desde a EC 115/2022).</p>",
   "nomeCurto": "LGPD: princípios e bases",
+  "fontes": [
+   [
+    "oficial",
+    "Planalto, Lei 13.709/2018, LGPD",
+    "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+   ],
+   [
+    "oficial",
+    "Planalto, Constituição Federal, art. 5º",
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, resumo da LGPD",
+    "https://www.estrategiaconcursos.com.br/blog/resumo-da-lgpd-para-o-tcu/"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, bases legais da LGPD",
+    "https://concursos.estrategia.com/portal/bases-legais-lgpd/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FURG 2024, Técnico de TI Serviços de Rede",
@@ -1135,7 +1472,12 @@ window.TOPICOS.t11 = [
      "Banco de currículos de uma empresa estrangeira com candidatos no Brasil"
     ],
     "resposta": 0,
-    "porque": "O art. 4º exclui o uso particular sem fim econômico. Órgão público e empresa seguem a lei."
+    "porque": "O art. 4º exclui o uso particular sem fim econômico. Órgão público e empresa seguem a lei.",
+    "fonte": [
+     "oficial",
+     "Planalto, Lei 13.709/2018, LGPD",
+     "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    ]
    },
    {
     "resumo": "Alcance e fundamentos da LGPD",
@@ -1148,7 +1490,30 @@ window.TOPICOS.t11 = [
      "I, II e III"
     ],
     "resposta": 2,
-    "porque": "O art. 3º alcança quem oferece bens ou serviços a pessoas no Brasil, mesmo com sede fora."
+    "porque": "O art. 3º alcança quem oferece bens ou serviços a pessoas no Brasil, mesmo com sede fora.",
+    "fonte": [
+     "oficial",
+     "Planalto, Lei 13.709/2018, LGPD",
+     "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    ]
+   },
+   {
+    "resumo": "Dado pessoal sensível",
+    "pergunta": "Segundo a LGPD, é dado pessoal SENSÍVEL:",
+    "opcoes": [
+     "o CPF",
+     "o endereço residencial",
+     "a filiação a sindicato",
+     "o número de telefone",
+     "a data de nascimento"
+    ],
+    "resposta": 2,
+    "porque": "O artigo 5º lista, entre outros, saúde, religião, opinião política, filiação a sindicato, dado genético e biométrico. CPF e endereço são pessoais, mas não sensíveis.",
+    "fonte": [
+     "oficial",
+     "Planalto, Lei 13.709/2018, LGPD",
+     "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    ]
    }
   ]
  },
@@ -1234,6 +1599,34 @@ window.TOPICOS.t11 = [
   ],
   "explicacao": "<p>A lei dá nome a cada personagem. O <b>titular</b> é a pessoa a quem o dado se refere. O <b>controlador</b> toma as <b>decisões</b>: por que e como tratar. O <b>operador</b> trata <b>em nome</b> do controlador, seguindo ordens. Os dois últimos são os <b>agentes de tratamento</b>.</p>\n<p><b>Registro das operações</b> de tratamento é dever do controlador e do operador (art. 37). Responsabilidade: quem causa dano repara. O operador responde <b>solidariamente</b> se descumprir a lei ou as ordens lícitas (art. 42).</p>\n\n<p>O <b>encarregado</b> (DPO) é o canal entre controlador, titulares e ANPD. Recebe reclamações e orienta os funcionários. O contato dele deve ser público. Ele <b>não</b> é agente de tratamento. A <b>ANPD</b> regula, fiscaliza e aplica sanções. Desde a <b>Lei 15.352/2026</b> ela se chama <b>Agência</b> Nacional de Proteção de Dados. Antes era Autoridade, e provas antigas usam esse nome.</p>\n<p><b>RIPD</b> é o relatório de impacto à proteção de dados: descreve o tratamento, os riscos e as medidas.</p>\n\n<p>O titular pode pedir, <b>de graça</b> e a qualquer momento (art. 18), uma série de coisas ao controlador.</p>\n<p>O titular pode pedir <b>revisão de decisão automatizada</b> que afete seus interesses (art. 20).</p>\n\n<p>O <b>poder público</b> tem capítulo próprio. Pode tratar dados para atender <b>finalidade pública</b> e executar suas competências (art. 23), informando com clareza o que faz, em geral no site, e indicando um encarregado. O <b>compartilhamento</b> entre órgãos é permitido para políticas públicas. Para <b>empresas privadas</b>, a regra é <b>proibido</b>, com exceções no art. 26, como execução descentralizada de atividade pública, previsão legal ou contrato, e prevenção a fraudes.</p>\n<p><b>Término do tratamento</b> (arts. 15 e 16): alcançada a finalidade, os dados são eliminados, salvo obrigação legal, pesquisa e outros casos previstos.</p>\n\n<p>Sobre <b>segurança</b> (art. 46), os agentes devem adotar medidas <b>técnicas e administrativas</b> desde a criação do produto: é o <b>privacy by design</b>. Na prática: controle de acesso, criptografia, log, treinamento e apagar o que não é mais necessário.</p>\n\n<p>Se houver <b>incidente</b> com risco ou dano relevante, o controlador comunica à <b>ANPD e aos titulares</b>. A lei fala em prazo razoável, e a <b>Resolução 15/2024</b> da ANPD fixou <b>3 dias úteis</b> a partir de quando se soube que dados pessoais foram atingidos.</p>\n<p><b>Transferência internacional</b> só para país com proteção adequada, com garantias como cláusulas-padrão, ou nas demais hipóteses do art. 33.</p>",
   "nomeCurto": "LGPD: agentes e direitos",
+  "fontes": [
+   [
+    "oficial",
+    "Planalto, Lei 13.709/2018, LGPD",
+    "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+   ],
+   [
+    "oficial",
+    "ANPD, comunicação de incidente",
+    "https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis"
+   ],
+   [
+    "oficial",
+    "Planalto, Lei 15.352/2026",
+    "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15352.htm"
+   ],
+   [
+    "oficial",
+    "CERT.br, cartilha de proteção de dados",
+    "https://cartilha.cert.br/fasciculos/protecao-de-dados/fasciculo-protecao-de-dados.pdf"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, resumo da LGPD",
+    "https://www.estrategiaconcursos.com.br/blog/resumo-da-lgpd-para-o-tcu/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -1254,7 +1647,12 @@ window.TOPICOS.t11 = [
      "PCN"
     ],
     "resposta": 0,
-    "porque": "Relatório de Impacto à Proteção de Dados Pessoais. O PCN é o plano de continuidade."
+    "porque": "Relatório de Impacto à Proteção de Dados Pessoais. O PCN é o plano de continuidade.",
+    "fonte": [
+     "oficial",
+     "Planalto, Lei 13.709/2018, LGPD",
+     "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    ]
    },
    {
     "resumo": "Decisão automatizada",
@@ -1267,7 +1665,48 @@ window.TOPICOS.t11 = [
      "obter os dados de outros clientes"
     ],
     "resposta": 2,
-    "porque": "O art. 20 dá ao titular o direito de pedir revisão. Multa administrativa é da ANPD."
+    "porque": "O art. 20 dá ao titular o direito de pedir revisão. Multa administrativa é da ANPD.",
+    "fonte": [
+     "oficial",
+     "Planalto, Lei 13.709/2018, LGPD",
+     "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    ]
+   },
+   {
+    "resumo": "Quem decide sobre o tratamento",
+    "pergunta": "Uma universidade contrata uma empresa para processar a folha de pagamento, seguindo as instruções da universidade. Na LGPD, universidade e empresa são, respectivamente:",
+    "opcoes": [
+     "titular e controladora",
+     "operadora e controladora",
+     "encarregada e titular",
+     "controladora e encarregada",
+     "controladora e operadora"
+    ],
+    "resposta": 4,
+    "porque": "O controlador toma as decisões sobre o tratamento. O operador trata os dados em nome dele.",
+    "fonte": [
+     "oficial",
+     "Planalto, Lei 13.709/2018, LGPD",
+     "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    ]
+   },
+   {
+    "resumo": "Limite da multa",
+    "pergunta": "A multa simples da LGPD é de até 2% do faturamento da empresa no Brasil no último exercício, sem os tributos, limitada, por infração, a:",
+    "opcoes": [
+     "R$ 50 milhões",
+     "R$ 5 milhões",
+     "R$ 100 milhões",
+     "R$ 500 mil",
+     "R$ 2 bilhões"
+    ],
+    "resposta": 0,
+    "porque": "É o artigo 52. Há outras sanções, como advertência, multa diária e bloqueio dos dados.",
+    "fonte": [
+     "oficial",
+     "Planalto, Lei 13.709/2018, LGPD",
+     "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+    ]
    }
   ]
  }

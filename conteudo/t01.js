@@ -162,6 +162,19 @@ window.TOPICOS.t01 = [
     "<figure class=\"fig\"><figcaption>Mais e menos significativo</figcaption><div class=\"partes\"><div class=\"vm\"><code>7</code><span>mais significativo</span></div><div class=\"cz\"><code>65431</code><span>do meio</span></div><div class=\"vd\"><code>2</code><span>menos significativo</span></div></div><p class=\"leg\">Em 7654312 o menos significativo é o 2, pela <b>posição</b>, e não o 1, que é o menor em valor.</p></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "Python, representação de números binários e frações",
+    "https://docs.python.org/pt-br/3/tutorial/floatingpoint.html"
+   ],
+   [
+    "educação",
+    "Universidade Cornell, números binários e complemento de dois",
+    "https://www.cs.cornell.edu/~tomf/notes/cps104/twoscomp.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -218,7 +231,11 @@ window.TOPICOS.t01 = [
      "59"
     ],
     "resposta": 0,
-    "porque": "F (15) + A (10) = 25, que é 16 + 9: escreve 9 e vai 1. Depois, 2 + 1 + 1 = 4."
+    "porque": "F (15) + A (10) = 25, que é 16 + 9: escreve 9 e vai 1. Depois, 2 + 1 + 1 = 4.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Fração decimal em binário",
@@ -231,7 +248,11 @@ window.TOPICOS.t01 = [
      "110,011"
     ],
     "resposta": 3,
-    "porque": "5 é 101. Para 0,375: 0,75 (0), 1,5 (1), 1,0 (1). Resultado: 101,011."
+    "porque": "5 é 101. Para 0,375: 0,75 (0), 1,5 (1), 1,0 (1). Resultado: 101,011.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -331,6 +352,34 @@ window.TOPICOS.t01 = [
     "<figure class=\"fig\"><figcaption>Por que aparece Ã§</figcaption><div class=\"lig\"><div class=\"no\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1.5\"/><path d=\"M8 20h8M12 16v4\"/></svg><b>Quem grava</b><span>UTF-8</span></div><div class=\"setas\"><div class=\"lin d \"><span>ç vira 2 bytes: C3 A7</span></div><div class=\"meio vm\">cada byte vira um símbolo</div><div class=\"lin x vm\"><span>Ã§</span></div></div><div class=\"no\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1.5\"/><path d=\"M8 20h8M12 16v4\"/></svg><b>Quem lê</b><span>Latin-1</span></div></div><p class=\"leg\">O arquivo está certo. Quem lê é que usou a tabela errada.</p></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "NIST, prefixos binários e decimais",
+    "https://physics.nist.gov/cuu/Units/binary.html"
+   ],
+   [
+    "oficial",
+    "RFC 20, código ASCII",
+    "https://www.rfc-editor.org/rfc/rfc20"
+   ],
+   [
+    "oficial",
+    "RFC 3629, UTF-8",
+    "https://www.rfc-editor.org/rfc/rfc3629"
+   ],
+   [
+    "oficial",
+    "Unicode, perguntas sobre UTF-8, UTF-16 e UTF-32",
+    "https://www.unicode.org/faq/utf_bom.html"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, código BCD",
+    "https://en.wikipedia.org/wiki/Binary-coded_decimal"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -357,7 +406,12 @@ window.TOPICOS.t01 = [
      "0100 0111"
     ],
     "resposta": 4,
-    "porque": "Em BCD cada algarismo é convertido sozinho: 4 é 0100 e 7 é 0111. O 0010 1111 é o 47 em binário puro."
+    "porque": "Em BCD cada algarismo é convertido sozinho: 4 é 0100 e 7 é 0111. O 0010 1111 é o 47 em binário puro.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, código BCD",
+     "https://en.wikipedia.org/wiki/Binary-coded_decimal"
+    ]
    },
    {
     "resumo": "Tamanho de imagem sem compressão",
@@ -370,7 +424,29 @@ window.TOPICOS.t01 = [
      "480.000 bytes"
     ],
     "resposta": 2,
-    "porque": "800 x 600 = 480.000 pixels. Cada um usa 24 bits, ou seja, 3 bytes. Total: 1.440.000 bytes."
+    "porque": "800 x 600 = 480.000 pixels. Cada um usa 24 bits, ou seja, 3 bytes. Total: 1.440.000 bytes.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Características do UTF-8",
+    "pergunta": "Sobre a codificação UTF-8, é correto afirmar que ela:",
+    "opcoes": [
+     "usa sempre 2 bytes por caractere",
+     "não consegue representar letras acentuadas",
+     "usa 1 byte para os caracteres do ASCII e mais bytes para os demais",
+     "é incompatível com textos gravados em ASCII",
+     "é um formato de compressão de imagens"
+    ],
+    "resposta": 2,
+    "porque": "O UTF-8 usa de 1 a 4 bytes. Os 128 caracteres do ASCII continuam com 1 byte, por isso um texto ASCII já é UTF-8 válido.",
+    "fonte": [
+     "oficial",
+     "RFC 3629, UTF-8",
+     "https://www.rfc-editor.org/rfc/rfc3629"
+    ]
    }
   ]
  },
@@ -475,6 +551,24 @@ window.TOPICOS.t01 = [
     "<figure class=\"fig\"><figcaption>Foi overflow?</figcaption><div class=\"cards\"><div class=\"cd vm\"><b>Positivo + positivo</b>resultado negativo: <b>sim</b></div><div class=\"cd vm\"><b>Negativo + negativo</b>resultado positivo: <b>sim</b></div><div class=\"cd vd\"><b>Sinais diferentes</b><b>nunca</b> dá overflow</div></div></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "educação",
+    "Universidade Cornell, complemento de dois",
+    "https://www.cs.cornell.edu/~tomf/notes/cps104/twoscomp.html"
+   ],
+   [
+    "educação",
+    "Goldberg, aritmética de ponto flutuante",
+    "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html"
+   ],
+   [
+    "oficial",
+    "Python, limites do ponto flutuante",
+    "https://docs.python.org/pt-br/3/tutorial/floatingpoint.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "IFPB 2019 (Edital 147/2018), Técnico em TI",
@@ -501,7 +595,11 @@ window.TOPICOS.t01 = [
      "00001010"
     ],
     "resposta": 1,
-    "porque": "Repete-se o bit de sinal à esquerda. Nos dois casos o valor é -6."
+    "porque": "Repete-se o bit de sinal à esquerda. Nos dois casos o valor é -6.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Máscara de bits",
@@ -514,7 +612,28 @@ window.TOPICOS.t01 = [
      "AND com 0000 1111"
     ],
     "resposta": 4,
-    "porque": "AND com 0 zera e AND com 1 mantém. OR serve para ligar bits e XOR para inverter."
+    "porque": "AND com 0 zera e AND com 1 mantém. OR serve para ligar bits e XOR para inverter.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Overflow com sinal",
+    "pergunta": "Em um byte com sinal, em complemento de dois, soma-se 100 + 50. O valor guardado no byte será:",
+    "opcoes": [
+     "150",
+     "-106",
+     "106",
+     "-50",
+     "22"
+    ],
+    "resposta": 1,
+    "porque": "Um byte com sinal vai de -128 a 127. Como 150 não cabe, ocorre overflow, e o que fica é 150 - 256 = -106.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -587,6 +706,34 @@ window.TOPICOS.t01 = [
     "<figure class=\"fig\"><figcaption>Cada linha de endereço dobra a memória</figcaption><div class=\"faixa\"><div class=\"cz\" style=\"flex-grow:1\"><b>16 linhas</b><span>64 KB</span></div><div class=\"\" style=\"flex-grow:1.3\"><b>20 linhas</b><span>1 MB</span></div><div class=\"am\" style=\"flex-grow:2\"><b>32 linhas</b><span>4 GB</span></div><div class=\"vd\" style=\"flex-grow:2.6\"><b>36 linhas</b><span>64 GB</span></div></div><p class=\"leg\">Fórmula: 2 elevado ao número de linhas. A barra é ilustrativa, não está em escala.</p></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia, arquitetura de von Neumann",
+    "https://pt.wikipedia.org/wiki/Arquitetura_de_von_Neumann"
+   ],
+   [
+    "educação",
+    "Laboratório Lawrence Livermore, taxonomia de Flynn",
+    "https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, ponte norte",
+    "https://en.wikipedia.org/wiki/Northbridge_(computing)"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, interrupções e barramentos",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, hardware",
+    "https://blog.grancursosonline.com.br/hardware-o-que-e/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -613,7 +760,12 @@ window.TOPICOS.t01 = [
      "I, II e III"
     ],
     "resposta": 2,
-    "porque": "SIMD é uma instrução e muitos dados, como nas GPUs. Por isso a II erra."
+    "porque": "SIMD é uma instrução e muitos dados, como nas GPUs. Por isso a II erra.",
+    "fonte": [
+     "educação",
+     "Laboratório Lawrence Livermore, taxonomia de Flynn",
+     "https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial"
+    ]
    },
    {
     "resumo": "Ponte norte e ponte sul",
@@ -626,7 +778,30 @@ window.TOPICOS.t01 = [
      "fonte, bateria e BIOS"
     ],
     "resposta": 3,
-    "porque": "A ponte norte cuidava do que é rápido. Hoje essa função está dentro do processador."
+    "porque": "A ponte norte cuidava do que é rápido. Hoje essa função está dentro do processador.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, ponte norte",
+     "https://en.wikipedia.org/wiki/Northbridge_(computing)"
+    ]
+   },
+   {
+    "resumo": "Modelo de von Neumann",
+    "pergunta": "A característica central da arquitetura de von Neumann é:",
+    "opcoes": [
+     "ter um processador para cada programa",
+     "guardar instruções e dados na mesma memória",
+     "dispensar a unidade de controle",
+     "usar memórias separadas para instruções e dados",
+     "executar sempre várias instruções ao mesmo tempo"
+    ],
+    "resposta": 1,
+    "porque": "No modelo de von Neumann, programa e dados dividem a mesma memória. Memórias separadas são da arquitetura Harvard.",
+    "fonte": [
+     "educação",
+     "Wikipédia, arquitetura de von Neumann",
+     "https://pt.wikipedia.org/wiki/Arquitetura_de_von_Neumann"
+    ]
    }
   ]
  },
@@ -727,6 +902,44 @@ window.TOPICOS.t01 = [
     "<figure class=\"fig\"><figcaption>Famílias de processadores</figcaption><div class=\"pilha\"><div class=\"\"><b>Uso geral</b><span><em>Intel Core</em><em>AMD Ryzen</em></span></div><div class=\"am\"><b>Servidores</b><span><em>Intel Xeon</em><em>AMD EPYC</em></span></div><div class=\"rx\"><b>CPU + GPU</b><span><em>AMD APU</em></span></div><div class=\"vd\"><b>Celulares</b><span><em>ARM, tipo RISC</em></span></div></div></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "IBM, unidade central de processamento",
+    "https://www.ibm.com/br-pt/think/topics/central-processing-unit"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, redução de frequência (throttling)",
+    "https://en.wikipedia.org/wiki/Dynamic_frequency_scaling"
+   ],
+   [
+    "oficial",
+    "Intel, frequência do processador",
+    "https://www.intel.com/content/www/us/en/gaming/resources/cpu-clock-speed.html"
+   ],
+   [
+    "oficial",
+    "Intel, Hyper-Threading",
+    "https://www.intel.com.br/content/www/br/pt/gaming/resources/hyper-threading.html"
+   ],
+   [
+    "educação",
+    "MIT, pipeline",
+    "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/"
+   ],
+   [
+    "oficial",
+    "Arm, RISC",
+    "https://www.arm.com/glossary/risc"
+   ],
+   [
+    "educação",
+    "Wikipédia, unidade lógica e aritmética",
+    "https://pt.wikipedia.org/wiki/Unidade_l%C3%B3gica_e_aritm%C3%A9tica"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -759,7 +972,11 @@ window.TOPICOS.t01 = [
      "25 nanossegundos"
     ],
     "resposta": 1,
-    "porque": "Tempo = 1 dividido pela frequência. 1 / 4.000.000.000 = 0,25 x 10^-9 segundo."
+    "porque": "Tempo = 1 dividido pela frequência. 1 / 4.000.000.000 = 0,25 x 10^-9 segundo.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Queda de velocidade por calor",
@@ -772,7 +989,12 @@ window.TOPICOS.t01 = [
      "turbo boost"
     ],
     "resposta": 0,
-    "porque": "Throttling reduz para proteger. Turbo sobe por pouco tempo e overclock força acima do padrão."
+    "porque": "Throttling reduz para proteger. Turbo sobe por pouco tempo e overclock força acima do padrão.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, redução de frequência (throttling)",
+     "https://en.wikipedia.org/wiki/Dynamic_frequency_scaling"
+    ]
    }
   ]
  },
@@ -883,6 +1105,34 @@ window.TOPICOS.t01 = [
     "tab"
    ]
   ],
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia em inglês, cache, write-back e write-through",
+    "https://en.wikipedia.org/wiki/Cache_(computing)"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, dual channel",
+    "https://en.wikipedia.org/wiki/Multi-channel_memory_architecture"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, memória DDR4",
+    "https://en.wikipedia.org/wiki/DDR4_SDRAM"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, memória DDR5",
+    "https://en.wikipedia.org/wiki/DDR5_SDRAM"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, hardware",
+    "https://blog.grancursosonline.com.br/hardware-o-que-e/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -935,7 +1185,12 @@ window.TOPICOS.t01 = [
      "mapeamento direto"
     ],
     "resposta": 2,
-    "porque": "Write-through grava nas duas ao mesmo tempo. LRU é regra de substituição, não de escrita."
+    "porque": "Write-through grava nas duas ao mesmo tempo. LRU é regra de substituição, não de escrita.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, cache, write-back e write-through",
+     "https://en.wikipedia.org/wiki/Cache_(computing)"
+    ]
    },
    {
     "resumo": "Dual channel e DDR",
@@ -948,7 +1203,12 @@ window.TOPICOS.t01 = [
      "I, II e III"
     ],
     "resposta": 1,
-    "porque": "Dois pentes de 8 GB continuam somando 16 GB. O que cresce é a banda."
+    "porque": "Dois pentes de 8 GB continuam somando 16 GB. O que cresce é a banda.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, dual channel",
+     "https://en.wikipedia.org/wiki/Multi-channel_memory_architecture"
+    ]
    }
   ]
  },
@@ -1027,6 +1287,34 @@ window.TOPICOS.t01 = [
     "tab"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "Debian, arquitetura de 64 bits (AMD64)",
+    "https://www.debian.org/ports/amd64/"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, PAE",
+    "https://learn.microsoft.com/pt-br/windows/win32/memory/physical-address-extension"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, WOW64",
+    "https://learn.microsoft.com/pt-br/windows/win32/winprog64/running-32-bit-applications"
+   ],
+   [
+    "oficial",
+    "Microsoft, Windows de 32 e 64 bits",
+    "https://support.microsoft.com/pt-br/windows/windows-de-32-e-64-bits-perguntas-frequentes-c6ca9541-8dce-4d48-0415-94a3faa2e13d"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, requisitos do Windows 11",
+    "https://learn.microsoft.com/pt-br/windows/whats-new/windows-11-requirements"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FGV, DPE-RJ 2014, Técnico Superior Especializado em Suporte",
@@ -1047,7 +1335,12 @@ window.TOPICOS.t01 = [
      "x86_64"
     ],
     "resposta": 4,
-    "porque": "i386 e i686 são de 32 bits, armv7l é ARM de 32 bits e ext4 é sistema de arquivos."
+    "porque": "i386 e i686 são de 32 bits, armv7l é ARM de 32 bits e ext4 é sistema de arquivos.",
+    "fonte": [
+     "oficial",
+     "Debian, arquitetura de 64 bits (AMD64)",
+     "https://www.debian.org/ports/amd64/"
+    ]
    },
    {
     "resumo": "Recurso PAE",
@@ -1060,7 +1353,48 @@ window.TOPICOS.t01 = [
      "dobrar a frequência do processador quando a memória está cheia"
     ],
     "resposta": 3,
-    "porque": "O PAE aumenta o endereço físico, mas o espaço de cada processo continua de 32 bits."
+    "porque": "O PAE aumenta o endereço físico, mas o espaço de cada processo continua de 32 bits.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, PAE",
+     "https://learn.microsoft.com/pt-br/windows/win32/memory/physical-address-extension"
+    ]
+   },
+   {
+    "resumo": "Programa de 32 bits no Windows de 64",
+    "pergunta": "Em um Windows de 64 bits, um programa comum de 32 bits:",
+    "opcoes": [
+     "não pode ser instalado",
+     "só funciona com a internet ligada",
+     "precisa ser recompilado pelo usuário",
+     "é executado pela camada de compatibilidade WOW64",
+     "passa a usar 128 bits de endereçamento"
+    ],
+    "resposta": 3,
+    "porque": "O WOW64 faz os programas de 32 bits rodarem no Windows de 64 bits, sem ação do usuário.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, WOW64",
+     "https://learn.microsoft.com/pt-br/windows/win32/winprog64/running-32-bit-applications"
+    ]
+   },
+   {
+    "resumo": "De 32 para 64 bits",
+    "pergunta": "Um computador com processador de 64 bits está com Windows de 32 bits. Para passar ao Windows de 64 bits, o técnico deve:",
+    "opcoes": [
+     "fazer backup e uma instalação limpa do sistema de 64 bits",
+     "aumentar a memória RAM para 8 GB",
+     "ativar o PAE nas configurações",
+     "trocar o processador",
+     "instalar o WOW64 pelo Windows Update"
+    ],
+    "resposta": 0,
+    "porque": "Não há atualização direta de uma versão para a outra. É preciso formatar e instalar, por isso o backup vem antes.",
+    "fonte": [
+     "oficial",
+     "Microsoft, Windows de 32 e 64 bits",
+     "https://support.microsoft.com/pt-br/windows/windows-de-32-e-64-bits-perguntas-frequentes-c6ca9541-8dce-4d48-0415-94a3faa2e13d"
+    ]
    }
   ]
  },
@@ -1071,7 +1405,7 @@ window.TOPICOS.t01 = [
   "importancia": 7,
   "prioridade": "alta",
   "frase": "A placa-mãe liga todos os componentes, e cada interface é um padrão de conector, protocolo e velocidade para uma finalidade.",
-  "explicacao": "\n<p>A <b>placa-mãe</b> não faz contas nem guarda arquivos. A função dela é <b>conectar os componentes e permitir a comunicação entre eles</b>, além de distribuir a energia que vem da fonte. É a cidade com as ruas: não produz nada, mas sem ela ninguém se encontra.</p>\n\n<p>Nela você encontra o <b>soquete</b>, onde encaixa o processador (cada família usa o seu, e não são intercambiáveis), os <b>slots de memória</b>, os <b>slots de expansão</b> PCI Express, os conectores de disco e o <b>chipset</b>, conjunto de circuitos que controla o tráfego e define os recursos disponíveis. Antigamente o chipset tinha dois chips: a <b>ponte norte</b>, para memória e vídeo, e a <b>ponte sul</b>, para dispositivos mais lentos. Hoje a função da ponte norte está dentro do processador.</p>\n<p>Soquete <b>LGA</b> tem os pinos na placa, <b>PGA</b> tem no processador.</p>\n\n<p>Também ficam ali o chip do <b>firmware</b> (BIOS ou UEFI), que inicia a máquina, e a <b>bateria</b>, que mantém relógio e configurações quando o computador está fora da tomada. O tamanho segue padrões chamados <b>fatores de forma</b>: <b>ATX</b>, micro-ATX (menor) e mini-ITX (menor ainda). Montagem, manutenção e firmware são assunto do tema 02.</p>\n<p><b>Formatos</b>: ATX, Micro-ATX e Mini-ITX, do maior para o menor.</p>\n\n<p>As interfaces internas principais são três. <b>PCI Express</b> (PCIe) liga placas de vídeo, de rede e SSDs rápidos. É serial e organizada em <b>vias</b> (x1, x4, x8, x16): quanto mais vias, mais banda. <b>SATA</b> liga HDs e SSDs comuns, com até 6 Gb/s na versão III. <b>M.2</b> é o formato do conector para placas pequenas, e pode levar SATA ou PCIe, por isso M.2 não é sinônimo de NVMe.</p>\n<p><b>PCI Express</b>: cada pista (lane) vale x1. Vídeo usa x16. Cada geração dobra a velocidade da anterior. Conectores de energia: <b>24 pinos</b> na placa, <b>4 ou 8</b> no processador (EPS), <b>6 ou 8</b> no vídeo (PCIe).</p>\n\n<p>Entre as externas, o <b>USB</b> domina: é serial, fornece energia e permite conectar com o computador ligado, recurso chamado <b>hot-plug</b>. O <b>FireWire</b>, ou <b>IEEE 1394</b>, já caiu: também é serial e hot-plug, usado em filmadoras, e perdeu espaço para o USB. Para vídeo, <b>VGA</b> é analógico e só imagem, <b>DVI</b> é voltado a imagem digital, e <b>HDMI</b> e <b>DisplayPort</b> levam imagem e som digitais. Para rede, o conector é o <b>RJ-45</b>.</p>\n<p>Vídeo: <b>VGA</b> é analógico. <b>DVI, HDMI e DisplayPort</b> são digitais. HDMI e DisplayPort levam áudio. <b>USB-C</b> é o formato do conector, não a velocidade. <b>Thunderbolt</b> pode usar o mesmo formato.</p>",
+  "explicacao": "\n<p>A <b>placa-mãe</b> não faz contas nem guarda arquivos. A função dela é <b>conectar os componentes e permitir a comunicação entre eles</b>, além de distribuir a energia que vem da fonte. É a cidade com as ruas: não produz nada, mas sem ela ninguém se encontra.</p>\n\n<p>Nela você encontra o <b>soquete</b>, onde encaixa o processador (cada família usa o seu, e não são intercambiáveis), os <b>slots de memória</b>, os <b>slots de expansão</b> PCI Express, os conectores de disco e o <b>chipset</b>, conjunto de circuitos que controla o tráfego e define os recursos disponíveis. Antigamente o chipset tinha dois chips: a <b>ponte norte</b>, para memória e vídeo, e a <b>ponte sul</b>, para dispositivos mais lentos. Hoje a função da ponte norte está dentro do processador.</p>\n<p>Soquete <b>LGA</b> tem os pinos na placa, <b>PGA</b> tem no processador.</p>\n\n<p>Também ficam ali o chip do <b>firmware</b> (BIOS ou UEFI), que inicia a máquina, e a <b>bateria</b>, que mantém relógio e configurações quando o computador está fora da tomada. O tamanho segue padrões chamados <b>fatores de forma</b>: <b>ATX</b>, micro-ATX (menor) e mini-ITX (menor ainda). Montagem, manutenção e firmware são assunto do tema 02.</p>\n<p><b>Formatos</b>: ATX, Micro-ATX e Mini-ITX, do maior para o menor.</p>\n\n<p>As interfaces internas principais são três. <b>PCI Express</b> (PCIe) liga placas de vídeo, de rede e SSDs rápidos. É serial e organizada em <b>vias</b> (x1, x4, x8, x16): quanto mais vias, mais banda. <b>SATA</b> liga HDs e SSDs comuns, com até 6 Gb/s na versão III. <b>M.2</b> é o formato do conector para placas pequenas, e pode levar SATA ou PCIe, por isso M.2 não é sinônimo de NVMe.</p>\n<p><b>PCI Express</b>: cada pista (lane) vale x1. Vídeo usa x16. Cada geração dobra a velocidade da anterior. Conectores de energia: <b>24 pinos</b> na placa, <b>4 ou 8</b> no processador (EPS), <b>6 ou 8</b> no vídeo (PCIe).</p>\n\n<p>Entre as externas, o <b>USB</b> domina: é serial, fornece energia e permite conectar com o computador ligado, recurso chamado <b>hot-plug</b>. O <b>FireWire</b>, ou <b>IEEE 1394</b>, já caiu: também é serial e hot-plug, usado em filmadoras, e perdeu espaço para o USB. Para vídeo, <b>VGA</b> é analógico e só imagem, <b>DVI</b> é digital na maioria dos casos (o DVI-I também leva sinal analógico), e <b>HDMI</b> e <b>DisplayPort</b> levam imagem e som digitais. Para rede, o conector é o <b>RJ-45</b>.</p>\n<p>Vídeo: <b>VGA</b> é analógico. <b>DVI, HDMI e DisplayPort</b> são digitais. HDMI e DisplayPort levam áudio. <b>USB-C</b> é o formato do conector, não a velocidade. <b>Thunderbolt</b> pode usar o mesmo formato.</p>",
   "tabela": {
    "titulo": "Interfaces que caem",
    "colunas": [
@@ -1166,6 +1500,44 @@ window.TOPICOS.t01 = [
     "tab"
    ]
   ],
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia em inglês, formatos de placa-mãe",
+    "https://en.wikipedia.org/wiki/MicroATX"
+   ],
+   [
+    "educação",
+    "Wikipédia, VGA",
+    "https://pt.wikipedia.org/wiki/Video_Graphics_Array"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, DVI",
+    "https://en.wikipedia.org/wiki/Digital_Visual_Interface"
+   ],
+   [
+    "educação",
+    "Wikipédia, USB",
+    "https://pt.wikipedia.org/wiki/USB"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, PCI Express",
+    "https://en.wikipedia.org/wiki/PCI_Express"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, SATA",
+    "https://en.wikipedia.org/wiki/SATA"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, M.2",
+    "https://en.wikipedia.org/wiki/M.2"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Informática (comum aos dois cadernos)",
@@ -1192,7 +1564,12 @@ window.TOPICOS.t01 = [
      "Mini-ITX, Micro-ATX e ATX"
     ],
     "resposta": 0,
-    "porque": "Os nomes ajudam: ATX, depois Micro, depois Mini."
+    "porque": "Os nomes ajudam: ATX, depois Micro, depois Mini.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, formatos de placa-mãe",
+     "https://en.wikipedia.org/wiki/MicroATX"
+    ]
    },
    {
     "resumo": "Conexões de vídeo",
@@ -1205,7 +1582,30 @@ window.TOPICOS.t01 = [
      "PCI Express x1"
     ],
     "resposta": 3,
-    "porque": "VGA é analógica. HDMI e DisplayPort são digitais, SATA é de disco e PCIe é de expansão."
+    "porque": "VGA é analógica. HDMI e DisplayPort são digitais, SATA é de disco e PCIe é de expansão.",
+    "fonte": [
+     "educação",
+     "Wikipédia, VGA",
+     "https://pt.wikipedia.org/wiki/Video_Graphics_Array"
+    ]
+   },
+   {
+    "resumo": "Slot da placa de vídeo",
+    "pergunta": "Uma placa de vídeo dedicada atual deve ser encaixada, em um computador de mesa, no slot:",
+    "opcoes": [
+     "DIMM",
+     "SATA",
+     "PCI Express x16",
+     "M.2",
+     "PCI Express x1"
+    ],
+    "resposta": 2,
+    "porque": "O x16 tem mais vias e, por isso, mais banda. DIMM é da memória, SATA e M.2 são usados por discos.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, PCI Express",
+     "https://en.wikipedia.org/wiki/PCI_Express"
+    ]
    }
   ]
  },
@@ -1311,6 +1711,24 @@ window.TOPICOS.t01 = [
     "tab"
    ]
   ],
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia em inglês, spooling",
+    "https://en.wikipedia.org/wiki/Spooling"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, hardware",
+    "https://blog.grancursosonline.com.br/hardware-o-que-e/"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, polling, interrupções e DMA",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -1337,7 +1755,12 @@ window.TOPICOS.t01 = [
      "swapping"
     ],
     "resposta": 1,
-    "porque": "Spool é a fila em disco. Buffer é uma área de espera, em geral na memória."
+    "porque": "Spool é a fila em disco. Buffer é uma área de espera, em geral na memória.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, spooling",
+     "https://en.wikipedia.org/wiki/Spooling"
+    ]
    },
    {
     "resumo": "Classificação de dispositivos",
@@ -1350,7 +1773,30 @@ window.TOPICOS.t01 = [
      "Leitor de código de barras, mouse e monitor comum"
     ],
     "resposta": 0,
-    "porque": "Scanner entra, plotter sai e a tela de toque faz os dois. Microfone e mouse são de entrada."
+    "porque": "Scanner entra, plotter sai e a tela de toque faz os dois. Microfone e mouse são de entrada.",
+    "fonte": [
+     "concurso",
+     "Gran Concursos, hardware",
+     "https://blog.grancursosonline.com.br/hardware-o-que-e/"
+    ]
+   },
+   {
+    "resumo": "Acesso direto à memória",
+    "pergunta": "Ao copiar um arquivo grande, um controlador transfere os dados entre o disco e a RAM sozinho, e a CPU só é avisada no fim. Essa técnica é:",
+    "opcoes": [
+     "polling",
+     "spooling",
+     "pipeline",
+     "E/S programada",
+     "DMA"
+    ],
+    "resposta": 4,
+    "porque": "No DMA (acesso direto à memória) o controlador faz a cópia e gera uma interrupção ao terminar. A CPU fica livre para outro processo.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, polling, interrupções e DMA",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
+    ]
    }
   ]
  },
@@ -1451,6 +1897,34 @@ window.TOPICOS.t01 = [
     "<figure class=\"fig\"><figcaption>Capacidade das mídias ópticas</figcaption><div class=\"faixa\"><div class=\"cz\" style=\"flex-grow:1\"><b>CD</b><span>700 MB</span></div><div class=\"am\" style=\"flex-grow:2\"><b>DVD</b><span>4,7 ou 8,5 GB</span></div><div class=\"\" style=\"flex-grow:4\"><b>Blu-ray</b><span>25 ou 50 GB</span></div></div><p class=\"leg\">O segundo valor é sempre o de camada dupla. A barra é ilustrativa.</p></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "Kingston, células SLC, MLC, TLC e QLC",
+    "https://www.kingston.com/br/blog/pc-performance/difference-between-slc-mlc-tlc-3d-nand"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, IOPS",
+    "https://en.wikipedia.org/wiki/IOPS"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, discos rígidos",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, SSDs",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf"
+   ],
+   [
+    "oficial",
+    "Kingston, NVMe e SATA",
+    "https://www.kingston.com/br/blog/pc-performance/nvme-vs-sata"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -1477,7 +1951,12 @@ window.TOPICOS.t01 = [
      "SLC"
     ],
     "resposta": 4,
-    "porque": "Quanto mais bits por célula, mais barato e menos durável. NVMe é protocolo, não tipo de célula."
+    "porque": "Quanto mais bits por célula, mais barato e menos durável. NVMe é protocolo, não tipo de célula.",
+    "fonte": [
+     "oficial",
+     "Kingston, células SLC, MLC, TLC e QLC",
+     "https://www.kingston.com/br/blog/pc-performance/difference-between-slc-mlc-tlc-3d-nand"
+    ]
    },
    {
     "resumo": "Disco para banco de dados",
@@ -1490,7 +1969,29 @@ window.TOPICOS.t01 = [
      "resolução"
     ],
     "resposta": 2,
-    "porque": "IOPS é o número de operações por segundo. A taxa em MB/s importa mais para arquivos grandes."
+    "porque": "IOPS é o número de operações por segundo. A taxa em MB/s importa mais para arquivos grandes.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, IOPS",
+     "https://en.wikipedia.org/wiki/IOPS"
+    ]
+   },
+   {
+    "resumo": "Atraso de rotação do HD",
+    "pergunta": "Um HD gira a 7.200 rotações por minuto. O tempo médio de espera pela rotação, que equivale a meia volta, é de cerca de:",
+    "opcoes": [
+     "8,33 ms",
+     "4,17 ms",
+     "0,42 ms",
+     "7,2 ms",
+     "41,7 ms"
+    ],
+    "resposta": 1,
+    "porque": "São 7.200 / 60 = 120 voltas por segundo, ou 8,33 ms por volta. Meia volta leva 4,17 ms.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  }

@@ -71,6 +71,39 @@ window.TOPICOS.t09 = [
   ],
   "explicacao": "<p>Na programação estruturada, os dados ficam de um lado e as funções de outro. Na <b>orientação a objetos (POO)</b>, os dois moram juntos. A <b>classe</b> é o modelo, a planta. O <b>objeto</b> é o que se constrói com ela, e cada um tem seus próprios valores. Criar um objeto se chama <b>instanciar</b>.</p>\n\n<p><b>Atributo</b> é o que o objeto <b>tem</b> (variável). <b>Método</b> é o que ele <b>faz</b> (função). O conjunto dos valores em um instante é o <b>estado</b>. Chamar um método é, na linguagem da POO, enviar uma <b>mensagem</b> ao objeto.</p>\n\n<p>O <b>construtor</b> é um método especial chamado na criação do objeto, para iniciar os atributos. Em Java tem o mesmo nome da classe e <b>nenhum tipo de retorno</b>. O <b>this</b> significa \"este objeto\". O destrutor faz o contrário, e em Java o papel é do <b>coletor de lixo</b>.</p>\n<p>No <b>diagrama de classes UML</b>, o retângulo tem três partes: nome, atributos e métodos. O + é público, o - é privado e o # é protegido.</p>\n\n<p>Um membro <b>estático</b> (static) pertence à <b>classe</b>, não a cada objeto. Um contador de quantos alunos foram criados seria estático: existe um só, dividido por todos.</p>\n<p>Os quatro pilares: <b>abstração, encapsulamento, herança e polimorfismo</b>. <b>Abstração</b> é ficar só com o que importa para o problema. Um sistema acadêmico guarda a nota do aluno, não a altura.</p>\n<p>Uma classe pode ter <b>vários construtores</b>, com parâmetros diferentes. <b>Pacote</b> (package) ou namespace agrupa classes.</p>",
   "nomeCurto": "Classes e objetos",
+  "fontes": [
+   [
+    "educação",
+    "Microsoft, diagrama de classe UML",
+    "https://support.microsoft.com/pt-br/office/criar-um-diagrama-de-classe-uml-de6be927-8a7f-4a79-ae63-90da8f1a8a6b"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, abstração",
+    "https://en.wikipedia.org/wiki/Abstraction_(computer_science)"
+   ],
+   [
+    "oficial",
+    "Oracle, tutorial de Java, construtores",
+    "https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html"
+   ],
+   [
+    "oficial",
+    "Oracle, tutorial de Java, conceitos de orientação a objetos",
+    "https://docs.oracle.com/javase/tutorial/java/concepts/index.html"
+   ],
+   [
+    "oficial",
+    "Oracle, tutorial de Java, controle de acesso",
+    "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html"
+   ],
+   [
+    "oficial",
+    "Oracle, tutorial de Java, membros estáticos",
+    "https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -91,7 +124,12 @@ window.TOPICOS.t09 = [
      "de pacote"
     ],
     "resposta": 2,
-    "porque": "O + é público, o - é privado e o # é protegido."
+    "porque": "O + é público, o - é privado e o # é protegido.",
+    "fonte": [
+     "educação",
+     "Microsoft, diagrama de classe UML",
+     "https://support.microsoft.com/pt-br/office/criar-um-diagrama-de-classe-uml-de6be927-8a7f-4a79-ae63-90da8f1a8a6b"
+    ]
    },
    {
     "resumo": "Pilar da abstração",
@@ -104,7 +142,30 @@ window.TOPICOS.t09 = [
      "herança"
     ],
     "resposta": 0,
-    "porque": "Abstrair é ficar só com o que importa para o problema."
+    "porque": "Abstrair é ficar só com o que importa para o problema.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, abstração",
+     "https://en.wikipedia.org/wiki/Abstraction_(computer_science)"
+    ]
+   },
+   {
+    "resumo": "Método construtor",
+    "pergunta": "Em Java, sobre o construtor de uma classe, é correto afirmar que ele:",
+    "opcoes": [
+     "tem sempre o tipo de retorno void",
+     "tem o mesmo nome da classe e não declara tipo de retorno",
+     "só pode existir um por classe",
+     "é chamado quando o objeto é destruído",
+     "precisa ser estático"
+    ],
+    "resposta": 1,
+    "porque": "O construtor roda no new e prepara o objeto. Uma classe pode ter vários, desde que os parâmetros sejam diferentes.",
+    "fonte": [
+     "oficial",
+     "Oracle, tutorial de Java, construtores",
+     "https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html"
+    ]
    }
   ]
  },
@@ -188,6 +249,34 @@ window.TOPICOS.t09 = [
   ],
   "explicacao": "<p><b>Encapsulamento</b> é esconder o interior e oferecer botões. Você usa um caixa eletrônico sem mexer no cofre. Na prática, os atributos ficam <b>privados</b> e o acesso é feito por métodos públicos, os <b>getters</b> (leem) e <b>setters</b> (alteram, conferindo se o valor é válido).</p>\n\n<p><b>Herança</b> é uma classe receber o que outra já tem. A de cima é a <b>superclasse</b> (mãe, base) e a de baixo é a <b>subclasse</b> (filha, derivada). A subclasse <b>herda</b> atributos e métodos da superclasse, <b>nunca o contrário</b>, e pode acrescentar os seus. O teste é a frase \"<b>é um</b>\": Professor é uma Pessoa.</p>\n<p>O <b>problema do diamante</b> aparece na herança múltipla: a classe recebe o mesmo método de dois caminhos.</p>\n\n<p><b>Polimorfismo</b> quer dizer muitas formas. Classes filhas da mesma mãe têm um método com a <b>mesma assinatura</b> e <b>comportamentos diferentes</b>. Você manda \"emitir som\" e o cão late, o gato mia. Quem chama não precisa saber qual é.</p>\n<p><b>super</b> chama o construtor ou método da classe mãe.</p>\n\n<p>Aqui há dois termos parecidos. <b>Sobrescrita</b> (override): a filha <b>refaz</b> o método da mãe, com a mesma assinatura. É o polimorfismo clássico, resolvido durante a execução. <b>Sobrecarga</b> (overload): na <b>mesma classe</b>, métodos de mesmo nome e <b>parâmetros diferentes</b>, resolvida na compilação.</p>\n<p><b>final</b> em Java: classe final não pode ser herdada, método final não pode ser sobrescrito, variável final é constante. <b>Ligação tardia</b> (dynamic binding) é escolher o método na execução.</p>\n<p>Autores chamam a sobrecarga de <b>polimorfismo estático</b> e a sobrescrita de <b>dinâmico</b>.</p>",
   "nomeCurto": "Os pilares da POO",
+  "fontes": [
+   [
+    "oficial",
+    "Oracle, tutorial de Java, final",
+    "https://docs.oracle.com/javase/tutorial/java/IandI/final.html"
+   ],
+   [
+    "oficial",
+    "Oracle, tutorial de Java, super",
+    "https://docs.oracle.com/javase/tutorial/java/IandI/super.html"
+   ],
+   [
+    "oficial",
+    "Oracle, tutorial de Java, sobrescrita",
+    "https://docs.oracle.com/javase/tutorial/java/IandI/override.html"
+   ],
+   [
+    "oficial",
+    "Oracle, tutorial de Java, polimorfismo",
+    "https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html"
+   ],
+   [
+    "oficial",
+    "Oracle, tutorial de Java, encapsulamento e acesso",
+    "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -214,7 +303,12 @@ window.TOPICOS.t09 = [
      "não pode ser herdada"
     ],
     "resposta": 4,
-    "porque": "Classe que não pode ter objetos é a abstrata. Método final não pode ser sobrescrito."
+    "porque": "Classe que não pode ter objetos é a abstrata. Método final não pode ser sobrescrito.",
+    "fonte": [
+     "oficial",
+     "Oracle, tutorial de Java, final",
+     "https://docs.oracle.com/javase/tutorial/java/IandI/final.html"
+    ]
    },
    {
     "resumo": "Super e ligação tardia",
@@ -227,7 +321,12 @@ window.TOPICOS.t09 = [
      "I, II e III"
     ],
     "resposta": 1,
-    "porque": "Na sobrecarga, o nome é igual e os parâmetros são diferentes."
+    "porque": "Na sobrecarga, o nome é igual e os parâmetros são diferentes.",
+    "fonte": [
+     "oficial",
+     "Oracle, tutorial de Java, super",
+     "https://docs.oracle.com/javase/tutorial/java/IandI/super.html"
+    ]
    }
   ]
  },
@@ -302,6 +401,34 @@ window.TOPICOS.t09 = [
   ],
   "explicacao": "<p>Alguém já viu um \"animal\" que não fosse de alguma espécie? A <b>classe abstrata</b> é isso: uma ideia geral que <b>não pode ser instanciada</b>, só herdada. Ela pode ter métodos prontos e <b>métodos abstratos</b>, que têm só a assinatura, <b>sem implementação</b>. A primeira filha concreta é obrigada a implementá-los.</p>\n\n<p>A <b>interface</b> é um contrato: diz <b>o que</b> a classe precisa fazer, sem dizer como. Uma classe estende <b>uma</b> mãe, mas pode implementar <b>várias</b> interfaces. Classe concreta é a comum, que pode virar objeto.</p>\n\n<p>As classes também se relacionam sem herança. A <b>associação</b> é uma ligação simples: professor leciona para aluno. A <b>agregação</b> é \"tem um\" fraco: o time tem jogadores, e se o time acaba, eles continuam. A <b>composição</b> é \"tem um\" forte: o pedido tem itens, e sem o pedido eles não existem.</p>\n<p>Prefira composição à herança quando a relação não for claramente é um.</p>\n\n<p>Dois critérios medem a qualidade. <b>Coesão</b> é o quanto a classe se dedica a <b>um só assunto</b>: queremos <b>alta</b>. <b>Acoplamento</b> é o quanto uma classe depende de outra: queremos <b>baixo</b>. Assim, uma mudança em um lugar não quebra os outros.</p>\n<p><b>SOLID</b> são cinco princípios: responsabilidade única, aberto/fechado, substituição de Liskov, segregação de interfaces e inversão de dependência. <b>Padrões de projeto</b> citados: <b>Singleton</b> (um só objeto), <b>Factory</b> (cria objetos), <b>Observer</b> (avisa interessados).</p>\n<p><b>Multiplicidade</b> na UML: 1, 0..1, 1..* e * dizem quantos objetos participam. <b>Exceções</b> tratam erros: <code>try</code> tenta, <code>catch</code> trata, <code>finally</code> executa sempre, <code>throw</code> lança.</p>",
   "nomeCurto": "Abstrata e interface",
+  "fontes": [
+   [
+    "educação",
+    "Refactoring Guru, Singleton",
+    "https://refactoring.guru/pt-br/design-patterns/singleton"
+   ],
+   [
+    "oficial",
+    "Oracle, tutorial de Java, finally",
+    "https://docs.oracle.com/javase/tutorial/essential/exceptions/finally.html"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, relações no diagrama de classes",
+    "https://en.wikipedia.org/wiki/Class_diagram"
+   ],
+   [
+    "oficial",
+    "Oracle, tutorial de Java, interfaces",
+    "https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html"
+   ],
+   [
+    "oficial",
+    "Oracle, tutorial de Java, classes abstratas",
+    "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -322,7 +449,12 @@ window.TOPICOS.t09 = [
      "Adapter"
     ],
     "resposta": 2,
-    "porque": "Singleton garante uma só instância. Observer avisa interessados e Factory cria objetos."
+    "porque": "Singleton garante uma só instância. Observer avisa interessados e Factory cria objetos.",
+    "fonte": [
+     "educação",
+     "Refactoring Guru, Singleton",
+     "https://refactoring.guru/pt-br/design-patterns/singleton"
+    ]
    },
    {
     "resumo": "Tratamento de exceções",
@@ -335,7 +467,48 @@ window.TOPICOS.t09 = [
      "throw"
     ],
     "resposta": 3,
-    "porque": "try tenta, catch trata o erro e throw lança uma exceção."
+    "porque": "try tenta, catch trata o erro e throw lança uma exceção.",
+    "fonte": [
+     "oficial",
+     "Oracle, tutorial de Java, finally",
+     "https://docs.oracle.com/javase/tutorial/essential/exceptions/finally.html"
+    ]
+   },
+   {
+    "resumo": "Composição na UML",
+    "pergunta": "Em UML, um Prédio é formado por Salas que não existem sem ele. Essa relação é uma composição, desenhada com:",
+    "opcoes": [
+     "seta tracejada",
+     "losango vazio do lado do Prédio",
+     "triângulo vazio do lado da Sala",
+     "losango preenchido do lado do Prédio",
+     "linha dupla"
+    ],
+    "resposta": 3,
+    "porque": "O losango preenchido, do lado do todo, indica que a parte depende dele. O losango vazio é da agregação, em que a parte vive sozinha.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, relações no diagrama de classes",
+     "https://en.wikipedia.org/wiki/Class_diagram"
+    ]
+   },
+   {
+    "resumo": "Interface em Java",
+    "pergunta": "Em Java, uma classe pode:",
+    "opcoes": [
+     "herdar de várias classes e implementar só uma interface",
+     "herdar de uma classe e implementar várias interfaces",
+     "implementar interfaces apenas se for abstrata",
+     "herdar de uma interface com extends e de várias classes",
+     "criar objetos diretamente de uma interface com new"
+    ],
+    "resposta": 1,
+    "porque": "Java não tem herança múltipla de classes. As interfaces permitem assumir vários contratos com implements.",
+    "fonte": [
+     "oficial",
+     "Oracle, tutorial de Java, interfaces",
+     "https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html"
+    ]
    }
   ]
  },
@@ -412,6 +585,19 @@ window.TOPICOS.t09 = [
   ],
   "explicacao": "<p>Em vez de digitar dez comandos toda noite, você os escreve em um arquivo. A primeira linha, <code>#!/bin/bash</code>, é o <b>shebang</b> e diz qual interpretador usar. Para executar há dois caminhos: <code>bash script.sh</code>, ou dar permissão com <code>chmod +x script.sh</code> e chamar <code>./script.sh</code>.</p>\n<p><code>set -e</code> para o script no primeiro erro e <code>bash -x script.sh</code> mostra cada linha executada.</p>\n\n<p>Variável em Bash <b>não tem tipo</b> e não aceita espaço em volta do <b>=</b>. Para usar o valor, ponha <b>$</b> na frente. <code>$(comando)</code> guarda a <b>saída</b> de um comando, e <code>$((conta))</code> faz aritmética com inteiros.</p>\n\n<p>As <b>aspas</b> mudam tudo. Entre aspas <b>duplas</b>, as variáveis são trocadas pelo valor. Entre aspas <b>simples</b>, tudo é texto puro. A <b>crase</b> é a forma antiga de <code>$( )</code>.</p>\n\n<p>Quem chama o script pode passar valores, os <b>parâmetros</b>. Em <code>bash copia.sh notas.txt /backup</code>, o <b>$1</b> é notas.txt e o <b>$2</b> é /backup.</p>\n\n<p>Todo comando devolve um número ao terminar, o <b>código de saída</b>, guardado em <b>$?</b>. <b>Zero é sucesso</b> e qualquer outro valor é erro. É o contrário do C, em que 0 é falso.</p>\n<p><code>export NOME=valor</code> deixa a variável disponível para os programas chamados. <b>env</b> lista as variáveis de ambiente. O <b>~/.bashrc</b> roda ao abrir o terminal.</p>\n<p>Bash só calcula inteiros. Para decimais, use <code>bc</code>: <code>echo \"7/2\" | bc -l</code>. <b>alias</b> cria apelido: <code>alias ll='ls -la'</code>.</p>\n<p><b>Vetor</b>: <code>frutas=(uva maçã)</code>, e o índice começa em 0.</p>",
   "nomeCurto": "Bash: o básico",
+  "fontes": [
+   [
+    "oficial",
+    "GNU, manual do Bash",
+    "https://www.gnu.org/software/bash/manual/bash.html"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, Linux para concursos",
+    "https://blog.grancursosonline.com.br/linux-para-concursos-comandos-e-conceitos-mais-cobrados/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -425,7 +611,11 @@ window.TOPICOS.t09 = [
      "um erro de sintaxe"
     ],
     "resposta": 0,
-    "porque": "O Bash só calcula inteiros e descarta a parte decimal. Para 3.5, usa-se o bc."
+    "porque": "O Bash só calcula inteiros e descarta a parte decimal. Para 3.5, usa-se o bc.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Variável para outros programas",
@@ -438,7 +628,66 @@ window.TOPICOS.t09 = [
      "alias PASTA=/dados"
     ],
     "resposta": 0,
-    "porque": "Sem export, a variável fica só no shell atual. Com espaço em volta do =, dá erro."
+    "porque": "Sem export, a variável fica só no shell atual. Com espaço em volta do =, dá erro.",
+    "fonte": [
+     "oficial",
+     "GNU, manual do Bash",
+     "https://www.gnu.org/software/bash/manual/bash.html"
+    ]
+   },
+   {
+    "resumo": "Argumentos do script",
+    "pergunta": "O script foi chamado com <code>./copia.sh fotos backup</code>. Dentro dele, <code>$2</code> e <code>$#</code> valem, respectivamente:",
+    "opcoes": [
+     "backup e 2",
+     "fotos e 2",
+     "backup e 3",
+     "./copia.sh e 2",
+     "fotos e 3"
+    ],
+    "resposta": 0,
+    "porque": "$0 é o nome do script, $1 é fotos e $2 é backup. $# conta só os argumentos, sem o nome do script.",
+    "fonte": [
+     "oficial",
+     "GNU, manual do Bash",
+     "https://www.gnu.org/software/bash/manual/bash.html"
+    ]
+   },
+   {
+    "resumo": "Teste de arquivo",
+    "pergunta": "Em Bash, o teste <code>if [ -f \"$arq\" ]; then</code> é verdadeiro quando:",
+    "opcoes": [
+     "o arquivo está vazio",
+     "$arq é um diretório",
+     "$arq existe e é um arquivo comum",
+     "o usuário é o root",
+     "o arquivo tem permissão de execução"
+    ],
+    "resposta": 2,
+    "porque": "O -d testa diretório, o -x testa execução e o -s testa se o arquivo tem conteúdo.",
+    "fonte": [
+     "oficial",
+     "GNU, manual do Bash",
+     "https://www.gnu.org/software/bash/manual/bash.html"
+    ]
+   },
+   {
+    "resumo": "Código de saída",
+    "pergunta": "Logo após um comando, <code>echo $?</code> mostra 0. Isso significa que o comando:",
+    "opcoes": [
+     "não foi encontrado",
+     "ainda está em execução",
+     "não recebeu argumentos",
+     "terminou com sucesso",
+     "falhou"
+    ],
+    "resposta": 3,
+    "porque": "No shell, 0 é sucesso e qualquer outro valor indica falha. O 127, por exemplo, é comando não encontrado.",
+    "fonte": [
+     "oficial",
+     "GNU, manual do Bash",
+     "https://www.gnu.org/software/bash/manual/bash.html"
+    ]
    }
   ]
  },
@@ -522,6 +771,19 @@ window.TOPICOS.t09 = [
   ],
   "explicacao": "<p>O teste fica entre colchetes, <b>com espaço por dentro</b>: <code>[ $n -gt 5 ]</code>. Números são comparados por letras e textos por símbolos. Trocar os dois é o erro mais comum.</p>\n<p>Combinar testes: <code>[ -f a ] &amp;&amp; [ -r a ]</code>, ou <code>-a</code> e <code>-o</code> dentro dos colchetes.</p>\n\n<p>O <code>for</code> percorre uma lista: nomes, números ou arquivos. O <code>while</code> repete <b>enquanto</b> o teste for verdadeiro. O <code>until</code> repete <b>até</b> ele ficar verdadeiro.</p>\n\n<p>Função em Bash não declara parâmetros: usa <b>$1, $2</b>, os dela. O <code>return</code> só devolve número de 0 a 255 (código de saída). Para devolver texto, a função usa <code>echo</code> e quem chama captura com <code>$( )</code>.</p>\n<p><b>[[ ]]</b> é a versão melhorada do Bash: aceita &amp;&amp;, || e padrões. <b>break</b> e <b>continue</b> funcionam como em C.</p>\n<p>O <b>:</b> é um comando que não faz nada e devolve sucesso. <code>exit 1</code> encerra o script com erro.</p>\n<p><code>shift</code> descarta o $1 e empurra os outros para a esquerda. <code>/dev/null</code> joga a saída fora: <code>comando &gt; /dev/null 2&gt;&amp;1</code>.</p>",
   "nomeCurto": "Bash: if, for e case",
+  "fontes": [
+   [
+    "oficial",
+    "GNU, manual do Bash",
+    "https://www.gnu.org/software/bash/manual/bash.html"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, Linux para concursos",
+    "https://blog.grancursosonline.com.br/linux-para-concursos-comandos-e-conceitos-mais-cobrados/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -554,7 +816,12 @@ window.TOPICOS.t09 = [
      "./rotina.sh | /dev/null"
     ],
     "resposta": 1,
-    "porque": "A saída 1 vai para /dev/null e a 2 (erros) segue para o mesmo lugar da 1."
+    "porque": "A saída 1 vai para /dev/null e a 2 (erros) segue para o mesmo lugar da 1.",
+    "fonte": [
+     "oficial",
+     "GNU, manual do Bash",
+     "https://www.gnu.org/software/bash/manual/bash.html"
+    ]
    },
    {
     "resumo": "Efeito do shift",
@@ -567,7 +834,12 @@ window.TOPICOS.t09 = [
      "c"
     ],
     "resposta": 2,
-    "porque": "O shift descarta o primeiro argumento e empurra os outros para a esquerda."
+    "porque": "O shift descarta o primeiro argumento e empurra os outros para a esquerda.",
+    "fonte": [
+     "oficial",
+     "GNU, manual do Bash",
+     "https://www.gnu.org/software/bash/manual/bash.html"
+    ]
    }
   ]
  },
@@ -676,6 +948,34 @@ window.TOPICOS.t09 = [
   ],
   "explicacao": "<p>O <b>PowerShell</b> é o terminal e a linguagem de automação da Microsoft. Seus comandos, os <b>cmdlets</b>, seguem um padrão que ajuda a adivinhar: <b>Verbo-Substantivo</b>, sempre no singular. Se você sabe o verbo e o assunto, quase sabe o comando.</p>\n<p><b>Aliases</b>: ls, dir, cat, cp e rm funcionam no Windows PowerShell como apelidos dos cmdlets.</p>\n\n<p>A grande diferença para o Bash é o <b>pipe</b>. No Bash passa <b>texto</b>, que você precisa recortar. No PowerShell passa <b>objetos</b>, com propriedades prontas. Dentro do bloco, <b>$_</b> é o item da vez.</p>\n\n<p>Variáveis começam com <b>$</b>, também na criação: <code>$nome = \"Ana\"</code>, e aqui o espaço é permitido. As comparações usam letras: <b>-eq -ne -gt -ge -lt -le</b>, <b>-like</b> para curingas e <b>-match</b> para expressão regular. Valem para números <b>e textos</b>, sem diferenciar maiúsculas.</p>\n\n<p>Por segurança, o Windows de estação vem com a <b>política de execução</b> em <b>Restricted</b>, que não roda scripts <code>.ps1</code>. <code>Set-ExecutionPolicy RemoteSigned</code> libera os locais e exige assinatura dos baixados. Três comandos ensinam o resto: <b>Get-Help</b>, <b>Get-Command</b> e <b>Get-Member</b>.</p>\n<p>O <b>Windows PowerShell 5.1</b> vem no Windows. O <b>PowerShell 7</b> (pwsh) é instalado à parte, livre e multiplataforma. <code>Get-CimInstance -ClassName Win32_LogonSession</code> consulta sessões de logon. O <b>CIM/WMI</b> dá acesso a informações do sistema.</p>\n<p>Exportar: <code>Export-Csv</code>, <code>ConvertTo-Json</code>, <code>Out-File</code>. Erros: <code>try { } catch { }</code> e o parâmetro <code>-ErrorAction Stop</code>.</p>\n<p><b>-WhatIf</b> mostra o que seria feito, sem fazer. Ótimo antes de apagar. Remoto: <code>Invoke-Command -ComputerName PC01 { Get-Service }</code> e <code>Enter-PSSession</code>.</p>",
   "nomeCurto": "PowerShell",
+  "fontes": [
+   [
+    "oficial",
+    "Microsoft Learn, Remove-Item e -WhatIf",
+    "https://learn.microsoft.com/pt-br/powershell/module/microsoft.powershell.management/remove-item"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, Export-Csv",
+    "https://learn.microsoft.com/pt-br/powershell/module/microsoft.powershell.utility/export-csv"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, políticas de execução",
+    "https://learn.microsoft.com/pt-br/powershell/module/microsoft.powershell.core/about/about_execution_policies"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, operadores de comparação",
+    "https://learn.microsoft.com/pt-br/powershell/module/microsoft.powershell.core/about/about_comparison_operators"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, pipeline",
+    "https://learn.microsoft.com/pt-br/powershell/scripting/learn/ps101/04-pipelines"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -702,7 +1002,12 @@ window.TOPICOS.t09 = [
      "-Recurse"
     ],
     "resposta": 3,
-    "porque": "-WhatIf só mostra. -Force e -Confirm:$false fazem o contrário, tiram a proteção."
+    "porque": "-WhatIf só mostra. -Force e -Confirm:$false fazem o contrário, tiram a proteção.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, Remove-Item e -WhatIf",
+     "https://learn.microsoft.com/pt-br/powershell/module/microsoft.powershell.management/remove-item"
+    ]
    },
    {
     "resumo": "Exportar para planilha",
@@ -715,7 +1020,30 @@ window.TOPICOS.t09 = [
      "Get-Service | Export-Csv servicos.csv -NoTypeInformation"
     ],
     "resposta": 4,
-    "porque": "O pipe envia os objetos do Get-Service para o Export-Csv, que cria as colunas."
+    "porque": "O pipe envia os objetos do Get-Service para o Export-Csv, que cria as colunas.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, Export-Csv",
+     "https://learn.microsoft.com/pt-br/powershell/module/microsoft.powershell.utility/export-csv"
+    ]
+   },
+   {
+    "resumo": "Política de execução",
+    "pergunta": "No PowerShell, a política RemoteSigned:",
+    "opcoes": [
+     "bloqueia todos os scripts, inclusive os locais",
+     "libera tudo sem nenhum aviso",
+     "só aceita scripts da Microsoft",
+     "criptografa os scripts baixados",
+     "roda scripts locais e exige assinatura nos baixados da internet"
+    ],
+    "resposta": 4,
+    "porque": "Ela exige assinatura de um editor confiável no que veio da internet. Restricted é a que impede qualquer script.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, políticas de execução",
+     "https://learn.microsoft.com/pt-br/powershell/module/microsoft.powershell.core/about/about_execution_policies"
+    ]
    }
   ]
  },
@@ -788,6 +1116,34 @@ window.TOPICOS.t09 = [
   ],
   "explicacao": "<p>Criar 300 contas à mão leva dias, e alguma sairá errada. Um <b>script</b> faz em minutos, sempre igual. Bons candidatos para automatizar são tarefas <b>repetitivas, com regra clara e sujeitas a erro humano</b>: contas, backup, limpeza de logs, relatórios, reinício de serviço.</p>\n<p>Princípios: <b>menor privilégio</b> (conta de serviço própria), <b>teste antes</b>, <b>log</b>, <b>tratamento de erro</b>, <b>versão no Git</b> e <b>documentação</b>. Rotina de limpeza: <code>find /var/log/app -name \"*.log\" -mtime +30 -delete</code> apaga logs com mais de 30 dias.</p>\n\n<p>No <b>Linux</b> o agendador é o <b>cron</b>. <code>crontab -e</code> edita e <code>crontab -l</code> lista. Cada linha tem <b>cinco campos</b> e o comando.</p>\n\n<p>No <b>Windows</b> é o <b>Agendador de Tarefas</b> (<code>taskschd.msc</code>, ou <code>schtasks</code> no terminal). Ele dispara por horário, ao ligar, ao entrar ou quando ocorre um evento.</p>\n\n<p>Essa qualidade, rodar várias vezes e chegar ao mesmo resultado, se chama <b>idempotência</b>. Ferramentas como <b>Ansible</b>, Puppet e Chef são feitas assim: você descreve o <b>estado desejado</b> e elas ajustam centenas de máquinas.</p>\n<p><b>at</b> agenda uma única vez: <code>at 22:00</code>. <b>systemd timers</b> são a alternativa moderna ao cron. <b>anacron</b> roda tarefas perdidas porque a máquina estava desligada.</p>\n<p>Ansible não precisa de agente nas máquinas: usa SSH, e as receitas (<b>playbooks</b>) são em YAML. Contas de quem sai: primeiro <b>desativar</b>, depois arquivar e só então remover.</p>",
   "nomeCurto": "Automação",
+  "fontes": [
+   [
+    "oficial",
+    "Debian, manual do find",
+    "https://manpages.debian.org/bookworm/findutils/find.1.en.html"
+   ],
+   [
+    "oficial",
+    "Debian, manual do crontab",
+    "https://manpages.debian.org/bookworm/cron/crontab.5.en.html"
+   ],
+   [
+    "oficial",
+    "Debian, manual do at",
+    "https://manpages.debian.org/bookworm/at/at.1.en.html"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, schtasks",
+    "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/schtasks"
+   ],
+   [
+    "oficial",
+    "Ansible, introdução",
+    "https://docs.ansible.com/ansible/latest/getting_started/introduction.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -801,7 +1157,12 @@ window.TOPICOS.t09 = [
      "listar 30 arquivos .log sem apagar nada"
     ],
     "resposta": 2,
-    "porque": "-mtime trata de dias desde a modificação, e +30 é mais de 30. Teste antes sem o -delete."
+    "porque": "-mtime trata de dias desde a modificação, e +30 é mais de 30. Teste antes sem o -delete.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do find",
+     "https://manpages.debian.org/bookworm/findutils/find.1.en.html"
+    ]
    },
    {
     "resumo": "Automação sem agente",
@@ -814,7 +1175,66 @@ window.TOPICOS.t09 = [
      "GLPI"
     ],
     "resposta": 1,
-    "porque": "O Ansible usa playbooks em YAML. O cron só agenda tarefas em uma máquina."
+    "porque": "O Ansible usa playbooks em YAML. O cron só agenda tarefas em uma máquina.",
+    "fonte": [
+     "oficial",
+     "Ansible, introdução",
+     "https://docs.ansible.com/ansible/latest/getting_started/introduction.html"
+    ]
+   },
+   {
+    "resumo": "Leitura do crontab",
+    "pergunta": "A linha <code>30 2 * * 1 /usr/local/bin/backup.sh</code> no crontab executa o script:",
+    "opcoes": [
+     "todo dia às 2h30",
+     "às 2h30 de toda segunda-feira",
+     "no dia 30 de fevereiro",
+     "a cada 30 minutos, às segundas",
+     "no dia 1º de cada mês às 2h30"
+    ],
+    "resposta": 1,
+    "porque": "A ordem é minuto, hora, dia do mês, mês e dia da semana. Aqui: minuto 30, hora 2, qualquer dia e mês, segunda (1).",
+    "fonte": [
+     "oficial",
+     "Debian, manual do crontab",
+     "https://manpages.debian.org/bookworm/cron/crontab.5.en.html"
+    ]
+   },
+   {
+    "resumo": "Tarefa que roda uma vez",
+    "pergunta": "No Linux, para executar um comando UMA única vez, hoje às 23h, a ferramenta adequada é o:",
+    "opcoes": [
+     "cron",
+     "watch",
+     "at",
+     "nice",
+     "tail"
+    ],
+    "resposta": 2,
+    "porque": "O at agenda uma execução só. O cron é para o que se repete.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do at",
+     "https://manpages.debian.org/bookworm/at/at.1.en.html"
+    ]
+   },
+   {
+    "resumo": "Agendar no Windows",
+    "pergunta": "O comando do Windows que cria e consulta tarefas agendadas pela linha de comando é o:",
+    "opcoes": [
+     "schtasks",
+     "tasklist",
+     "crontab",
+     "sfc",
+     "netstat"
+    ],
+    "resposta": 0,
+    "porque": "O schtasks usa a mesma base do Agendador de Tarefas. O tasklist só lista os processos em execução.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, schtasks",
+     "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/schtasks"
+    ]
    }
   ]
  }

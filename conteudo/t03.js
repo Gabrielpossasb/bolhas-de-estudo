@@ -61,6 +61,34 @@ window.TOPICOS.t03 = [
   ],
   "explicacao": "<p>Pense em um prédio com um síndico. Os moradores (programas) não mexem na caixa d'água nem na rede elétrica. Pedem ao síndico, que divide os recursos e evita brigas. O <b>sistema operacional (SO)</b> é esse síndico. Ele tem dois papéis: <b>gerente de recursos</b> (processador, memória, disco, dispositivos) e <b>máquina estendida</b>, que esconde a complexidade do hardware.</p>\n\n<p>O <b>kernel</b> (núcleo) é a parte principal, sempre na memória. O <b>shell</b> é a camada que recebe seus comandos: pode ser de texto (<b>CLI</b>), como Bash e PowerShell, ou gráfica (<b>GUI</b>), como as janelas do Windows, GNOME e KDE.</p>\n\n<p>Para proteger o sistema, o processador tem dois modos. No <b>modo usuário</b>, onde rodam os programas, o acesso é limitado. No <b>modo kernel</b>, tudo é permitido. Quando um programa precisa abrir um arquivo, ele pede por uma <b>chamada de sistema</b> (syscall). O kernel faz o serviço e devolve o resultado.</p>\n<p><b>Interrupção</b> é um aviso do hardware que faz a CPU parar e atender. <b>Exceção</b> (trap) vem do próprio programa, como divisão por zero.</p>\n\n<p>Os sistemas também se classificam. Por quantas tarefas: <b>monotarefa</b> (MS-DOS) ou <b>multitarefa</b>. Por quantas pessoas: monousuário ou <b>multiusuário</b> (Linux). Por finalidade: de <b>tempo compartilhado</b>, de <b>lote</b> (batch), de <b>tempo real</b> (prazo obrigatório, como em um freio de carro), embarcados e distribuídos.</p>\n<p><b>Software básico</b> (SO, drivers) e <b>software aplicativo</b> (editor, navegador) são categorias diferentes. <b>Utilitário</b> ajuda na manutenção. <b>POSIX</b> é o padrão que torna os sistemas tipo Unix parecidos entre si.</p>\n<p>Distribuições: <b>Debian, Ubuntu e Mint</b> usam .deb. <b>Red Hat, Fedora, Rocky e CentOS</b> usam .rpm. Linux tem licença <b>GPL</b>, livre. O Windows é <b>proprietário</b>.</p>",
   "nomeCurto": "Conceitos",
+  "fontes": [
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, modo usuário, modo kernel e traps",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, pacotes .rpm",
+    "https://en.wikipedia.org/wiki/RPM_Package_Manager"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, pacotes .deb",
+    "https://en.wikipedia.org/wiki/Deb_(file_format)"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, papel do sistema operacional",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, papel do kernel",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.computer-layers.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -88,7 +116,12 @@ window.TOPICOS.t03 = [
      "paginação por demanda"
     ],
     "resposta": 2,
-    "porque": "A interrupção vem do hardware, como o teclado. A exceção nasce da instrução em execução."
+    "porque": "A interrupção vem do hardware, como o teclado. A exceção nasce da instrução em execução.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, modo usuário, modo kernel e traps",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf"
+    ]
    },
    {
     "resumo": "Distribuições e pacotes",
@@ -101,7 +134,30 @@ window.TOPICOS.t03 = [
      "Debian usa .deb e Fedora usa .rpm"
     ],
     "resposta": 4,
-    "porque": "Família Debian: .deb. Família Red Hat: .rpm."
+    "porque": "Família Debian: .deb. Família Red Hat: .rpm.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, pacotes .rpm",
+     "https://en.wikipedia.org/wiki/RPM_Package_Manager"
+    ]
+   },
+   {
+    "resumo": "Chamada de sistema",
+    "pergunta": "Um programa em modo usuário precisa ler um arquivo do disco. Para que o kernel faça essa operação por ele, o programa usa:",
+    "opcoes": [
+     "um desvio direto para o hardware",
+     "uma chamada de sistema",
+     "um shell script",
+     "a memória cache",
+     "um arquivo de lote"
+    ],
+    "resposta": 1,
+    "porque": "O modo usuário não acessa o hardware. A chamada de sistema passa o controle ao kernel, que executa e devolve o resultado.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, modo usuário, modo kernel e traps",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf"
+    ]
    }
   ]
  },
@@ -186,6 +242,39 @@ window.TOPICOS.t03 = [
   ],
   "explicacao": "<p>O <b>programa</b> é a receita guardada no livro. O <b>processo</b> é a receita sendo feita, com panela e ingredientes. A mesma receita pode ser feita duas vezes ao mesmo tempo, e são dois processos. Cada um tem um número, o <b>PID</b>, e uma ficha no kernel, o <b>PCB</b> (bloco de controle), com estado, registradores e arquivos abertos.</p>\n\n<p>Dentro do processo podem existir várias <b>threads</b>, como cozinheiros na mesma cozinha. Elas <b>dividem</b> a memória e os arquivos do processo, mas cada uma tem sua própria <b>pilha</b> e seus registradores. Criar uma thread é mais barato que criar um processo. O risco: uma pode estragar o dado da outra.</p>\n<p>Partes da memória de um processo: <b>texto</b> (código), <b>dados</b>, <b>heap</b> (alocação dinâmica) e <b>pilha</b> (chamadas de função).</p>\n\n<p>Um processo passa por <b>estados</b>. <b>Pronto</b>: quer a CPU e espera a vez. <b>Executando</b>: está com ela. <b>Bloqueado</b>: espera algo de fora, como o disco. Repare que um processo bloqueado nunca vai direto para executando: ele volta para a fila de prontos.</p>\n\n<p>Trocar um processo por outro na CPU é a <b>troca de contexto</b>: salva os registradores de um e carrega os do outro. É rápida, mas é tempo perdido, sem trabalho útil.</p>\n\n<p>No Linux, um processo cria outro com <code>fork</code>, formando uma árvore que começa no processo de PID 1 (o <b>systemd</b>, na maioria das distribuições). Processo <b>zumbi</b> já terminou, mas o pai não leu o resultado. <b>Órfão</b> perdeu o pai e é adotado pelo PID 1. <b>Daemon</b> é o que roda em segundo plano, como um servidor web. No Windows o equivalente se chama <b>serviço</b>.</p>\n<p><b>Paralelismo</b> é executar ao mesmo tempo em vários núcleos. <b>Concorrência</b> é alternar rápido, mesmo com um núcleo só. Processos conversam por <b>IPC</b>: pipes, sinais, memória compartilhada, filas de mensagens e sockets.</p>\n<p>A <b>prioridade nice</b> vai de -20 (mais prioridade) a 19 (menos). Só o root diminui o número. Em Linux, <code>systemctl</code> controla os daemons e <code>/proc</code> mostra informações dos processos.</p>",
   "nomeCurto": "Processos",
+  "fontes": [
+   [
+    "oficial",
+    "Debian, manual do nice",
+    "https://manpages.debian.org/bookworm/coreutils/nice.1.en.html"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, processos, memória e estados",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, criação de processos",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, threads",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, gerenciamento de processos",
+    "https://blog.grancursosonline.com.br/sistemas-operacionais-gerenciamento-de-processos/"
+   ],
+   [
+    "oficial",
+    "Debian, manual do sinais",
+    "https://manpages.debian.org/bookworm/manpages/signal.7.en.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "Verbena, IFS 2024, Téc. TI Infraestrutura",
@@ -206,7 +295,12 @@ window.TOPICOS.t03 = [
      "10"
     ],
     "resposta": 3,
-    "porque": "A escala vai de -20 (mais prioridade) a 19 (menos). Quanto mais \"gentil\", menos CPU o processo pede."
+    "porque": "A escala vai de -20 (mais prioridade) a 19 (menos). Quanto mais \"gentil\", menos CPU o processo pede.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do nice",
+     "https://manpages.debian.org/bookworm/coreutils/nice.1.en.html"
+    ]
    },
    {
     "resumo": "Concorrência e memória do processo",
@@ -219,7 +313,48 @@ window.TOPICOS.t03 = [
      "I, II e III"
     ],
     "resposta": 1,
-    "porque": "Quem divide memória são as threads do mesmo processo. Processos precisam de pipes, sockets e outros meios de IPC."
+    "porque": "Quem divide memória são as threads do mesmo processo. Processos precisam de pipes, sockets e outros meios de IPC.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, processos, memória e estados",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf"
+    ]
+   },
+   {
+    "resumo": "Estado do processo",
+    "pergunta": "Um processo em execução pede a leitura de um arquivo e precisa esperar o disco responder. Enquanto espera, ele passa para o estado:",
+    "opcoes": [
+     "pronto",
+     "novo",
+     "bloqueado",
+     "terminado",
+     "em execução"
+    ],
+    "resposta": 2,
+    "porque": "Bloqueado (ou em espera) é quem depende de um evento. Quando o disco termina, ele volta para pronto e espera a CPU.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, processos, memória e estados",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf"
+    ]
+   },
+   {
+    "resumo": "Encerrar processo travado",
+    "pergunta": "No Linux, um processo não responde ao pedido normal de encerramento. O sinal que ele não consegue ignorar nem tratar é o:",
+    "opcoes": [
+     "SIGTERM (15)",
+     "SIGHUP (1)",
+     "SIGINT (2)",
+     "SIGCONT",
+     "SIGKILL (9)"
+    ],
+    "resposta": 4,
+    "porque": "O kill comum envia SIGTERM, que o programa pode tratar. O kill -9 envia SIGKILL e o kernel encerra o processo direto.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do sinais",
+     "https://manpages.debian.org/bookworm/manpages/signal.7.en.html"
+    ]
    }
   ]
  },
@@ -294,6 +429,34 @@ window.TOPICOS.t03 = [
   ],
   "explicacao": "<p>Há mais processos prontos que núcleos. O <b>escalonador</b> escolhe quem vai. No modo <b>preemptivo</b>, o sistema pode tirar a CPU de alguém. No <b>não preemptivo</b>, o processo só sai quando termina ou bloqueia. Windows e Linux são preemptivos, por isso um programa travado não congela tudo.</p>\n<p>O Linux usou por muitos anos o <b>CFS</b>, que busca dividir a CPU de forma justa.</p>\n\n<p>Veja a diferença na prática. Chegam juntos A (6 ms), B (3 ms) e C (1 ms). No <b>FIFO</b>, na ordem A, B, C, as esperas são 0, 6 e 9: média 5 ms. No <b>SJF</b>, a ordem vira C, B, A, com esperas 0, 1 e 4: média cerca de 1,7 ms.</p>\n\n<p>Quando dois processos mexem no mesmo dado, a ordem pode mudar o resultado. É a <b>condição de corrida</b>. O trecho que mexe no dado se chama <b>região crítica</b>, e a regra é a <b>exclusão mútua</b>: um de cada vez. Quem garante isso é o <b>mutex</b> (uma chave única) ou o <b>semáforo</b> (um contador de vagas).</p>\n\n<p>O <b>deadlock</b> (impasse) aparece quando cada um segura algo que o outro quer. Imagine dois carros em uma rua estreita, frente a frente, e nenhum dá ré. Para existir, são precisas <b>quatro condições</b> juntas: exclusão mútua, posse e espera, não preempção e espera circular. Quebrar uma basta para evitar.</p>\n<p>Formas de lidar com deadlock: <b>ignorar</b> (algoritmo do avestruz), <b>detectar e recuperar</b>, <b>evitar</b> (algoritmo do banqueiro) e <b>prevenir</b>, quebrando uma condição. <b>SRTF</b> é o SJF preemptivo: se chega um mais curto, troca.</p>\n<p>Medidas: <b>turnaround</b> (da chegada ao fim), <b>espera</b> (na fila), <b>resposta</b> (até a primeira reação) e <b>vazão</b> (processos por tempo). Processos <b>CPU-bound</b> fazem conta. Os <b>I/O-bound</b> passam a vida esperando disco e rede.</p>",
   "nomeCurto": "Escalonamento",
+  "fontes": [
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, algoritmos de escalonamento",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, deadlock",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, filas multinível e starvation",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, semáforos",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, gerenciamento de processos",
+    "https://blog.grancursosonline.com.br/sistemas-operacionais-gerenciamento-de-processos/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -307,7 +470,12 @@ window.TOPICOS.t03 = [
      "SRTF"
     ],
     "resposta": 4,
-    "porque": "SRTF é o SJF com preempção. LRU é de substituição de páginas."
+    "porque": "SRTF é o SJF com preempção. LRU é de substituição de páginas.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, algoritmos de escalonamento",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf"
+    ]
    },
    {
     "resumo": "Tratamento de deadlock",
@@ -320,7 +488,65 @@ window.TOPICOS.t03 = [
      "recuperar o sistema encerrando processos"
     ],
     "resposta": 2,
-    "porque": "Evitar é analisar antes de conceder. Ignorar é o algoritmo do avestruz."
+    "porque": "Evitar é analisar antes de conceder. Ignorar é o algoritmo do avestruz.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, deadlock",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf"
+    ]
+   },
+   {
+    "resumo": "Tempo médio de espera no FCFS",
+    "pergunta": "Três processos chegam juntos e são atendidos por ordem de chegada (FCFS): P1 com 6 ms, P2 com 3 ms e P3 com 1 ms. O tempo médio de espera é de:",
+    "opcoes": [
+     "5 ms",
+     "3,3 ms",
+     "10 ms",
+     "1,7 ms",
+     "7,5 ms"
+    ],
+    "resposta": 0,
+    "porque": "P1 espera 0, P2 espera 6 e P3 espera 9. A média é 15 / 3 = 5 ms. Pelo SJF seria (0 + 1 + 4) / 3 = 1,7 ms.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Condições do deadlock",
+    "pergunta": "NÃO é uma das quatro condições necessárias para ocorrer deadlock:",
+    "opcoes": [
+     "exclusão mútua",
+     "posse e espera",
+     "preempção dos recursos",
+     "espera circular",
+     "não preempção"
+    ],
+    "resposta": 2,
+    "porque": "A condição é a NÃO preempção: o recurso não pode ser tomado à força. Se houvesse preempção, o impasse seria desfeito.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, deadlock",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf"
+    ]
+   },
+   {
+    "resumo": "Processo que nunca roda",
+    "pergunta": "Em um escalonador por prioridades, um processo de baixa prioridade nunca recebe a CPU, porque sempre chegam outros mais importantes. O problema e uma solução comum são, respectivamente:",
+    "opcoes": [
+     "deadlock e algoritmo do banqueiro",
+     "starvation e aumento gradual da prioridade de quem espera",
+     "thrashing e mais threads",
+     "overflow e semáforo",
+     "fragmentação e paginação"
+    ],
+    "resposta": 1,
+    "porque": "Starvation (inanição) é esperar sem fim. Elevar a prioridade com o tempo, ou de todos de vez em quando, garante que ele rode.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, filas multinível e starvation",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf"
+    ]
    }
   ]
  },
@@ -389,6 +615,34 @@ window.TOPICOS.t03 = [
   ],
   "explicacao": "<p>Se cada programa usasse o endereço real da RAM, um pisaria no outro. A solução é a <b>memória virtual</b>: cada processo recebe um espaço próprio, que começa do zero, e o sistema decide onde aquilo fica de verdade. De quebra, a soma dos programas pode ser maior que a RAM, usando um pedaço do disco.</p>\n<p>Escolha de espaço livre: <b>first fit</b> (o primeiro que serve), <b>best fit</b> (o mais justo) e <b>worst fit</b> (o maior).</p>\n\n<p>O espaço virtual é cortado em blocos iguais, as <b>páginas</b>, em geral de 4 KB. A RAM é cortada em blocos do mesmo tamanho, as <b>molduras</b> (frames). A <b>tabela de páginas</b> anota em que moldura cada página está. É como um guarda-volumes: o tíquete é o endereço virtual e a gaveta é o real.</p>\n\n<p>Quem faz a tradução é a <b>MMU</b> (unidade de gerenciamento de memória), um <b>hardware</b> dentro do processador. Consultar a tabela na RAM a cada acesso seria lento, então há um cache das traduções recentes, a <b>TLB</b> (Translation Lookaside Buffer).</p>\n\n<p>Se a página não está na RAM, ocorre a <b>falta de página</b> (page fault). O sistema para o processo, busca no disco e continua. Se a RAM está cheia, alguma página sai. Quem sai é escolhido por um <b>algoritmo de substituição</b>.</p>\n\n<p>A área do disco usada se chama <b>swap</b> no Linux (partição ou arquivo) e <b>arquivo de paginação</b> no Windows (<code>pagefile.sys</code>). Se falta RAM demais, o sistema passa mais tempo trocando páginas que trabalhando. É o <b>thrashing</b>, e o remédio é fechar programas ou pôr mais memória.</p>\n<p><b>Fragmentação interna</b>: sobra dentro do bloco, típica da paginação. <b>Externa</b>: buracos espalhados entre blocos, típica de partição variável e segmentação. <b>Segmentação</b> divide por partes lógicas de tamanhos diferentes (código, dados, pilha). <b>Paginação</b> usa tamanho fixo.</p>\n<p><b>Anomalia de Belady</b>: no FIFO, dar mais molduras pode aumentar as faltas. <b>Swapping</b> move o processo inteiro. <b>Paginação</b> move só páginas.</p>\n<p><b>OOM Killer</b> é o recurso do Linux que encerra processos quando a memória acaba.</p>",
   "nomeCurto": "Memória virtual",
+  "fontes": [
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, paginação",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, TLB",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, swap e page fault",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, substituição de páginas",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, first fit, best fit e worst fit",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -415,7 +669,11 @@ window.TOPICOS.t03 = [
      "falta de página"
     ],
     "resposta": 0,
-    "porque": "A sobra fica dentro do bloco reservado. A externa são buracos entre blocos."
+    "porque": "A sobra fica dentro do bloco reservado. A externa são buracos entre blocos.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Escolha do espaço livre",
@@ -428,7 +686,11 @@ window.TOPICOS.t03 = [
      "600 KB, 300 KB e 500 KB"
     ],
     "resposta": 0,
-    "porque": "First: o primeiro que serve (500). Best: o de menor sobra (300). Worst: o maior (600)."
+    "porque": "First: o primeiro que serve (500). Best: o de menor sobra (300). Worst: o maior (600).",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -489,6 +751,34 @@ window.TOPICOS.t03 = [
   ],
   "explicacao": "<p>Dispositivos são lentos perto da CPU. Se ela ficasse esperando a impressora, perderia milhões de instruções. Existem três formas de lidar com isso, da pior para a melhor.</p>\n\n<p>É como esperar uma encomenda. No polling você olha a janela a cada minuto. Na interrupção, a campainha toca. No <b>DMA</b>, o porteiro recebe, põe na sua sala e só então avisa. Cada linha de aviso tem um número, o <b>IRQ</b>.</p>\n\n<p>O sistema separa os dispositivos em dois grupos. Os de <b>bloco</b> guardam dados em pedaços endereçáveis, como HD e SSD: dá para ir direto ao bloco 500. Os de <b>caractere</b> mandam um fluxo, como teclado, mouse e porta serial: não dá para voltar atrás.</p>\n\n<p>Três técnicas suavizam a diferença de velocidade. <b>Buffer</b> é uma área que junta dados enquanto o outro lado se prepara (o vídeo carregando). <b>Cache</b> guarda cópia do que foi usado, para não buscar de novo. <b>Spooling</b> coloca os trabalhos em fila no disco, como na impressora: vários imprimem \"ao mesmo tempo\" e cada um sai inteiro.</p>\n<p><b>Remover com segurança</b> grava o que está no cache de escrita. Puxar o pendrive antes pode perder dados.</p>\n\n<p>No Linux, quase tudo é representado como arquivo. Os dispositivos ficam em <code>/dev</code>: <code>/dev/sda</code> é o primeiro disco, <code>/dev/sda1</code> a primeira partição, <code>/dev/null</code> descarta tudo o que recebe. No Windows, discos e unidades recebem letras, como C:.</p>\n<p>Escalonamento do braço do HD: <b>FCFS</b> (ordem de chegada), <b>SSTF</b> (o mais próximo), <b>SCAN</b> (elevador, vai e volta) e <b>C-SCAN</b> (vai e recomeça). <b>RAID</b> por software é feito pelo sistema. Veja o tema 04.</p>\n<p>Discos NVMe aparecem no Linux como <code>/dev/nvme0n1</code>, e a partição como <code>/dev/nvme0n1p1</code>. <b>Hibernar</b> grava a RAM no disco e desliga. <b>Suspender</b> mantém a RAM ligada, com pouca energia.</p>",
   "nomeCurto": "Dispositivos",
+  "fontes": [
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, escalonamento de disco",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, estados de energia",
+    "https://learn.microsoft.com/pt-br/windows/win32/power/system-power-states"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, dispositivos de E/S",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
+   ],
+   [
+    "oficial",
+    "Debian, manual do udev",
+    "https://manpages.debian.org/bookworm/udev/udev.7.en.html"
+   ],
+   [
+    "oficial",
+    "Debian, manual do /dev/null",
+    "https://manpages.debian.org/bookworm/manpages/null.4.en.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -509,7 +799,12 @@ window.TOPICOS.t03 = [
      "LRU"
     ],
     "resposta": 3,
-    "porque": "O C-SCAN, ao chegar ao fim, volta direto ao início e recomeça no mesmo sentido."
+    "porque": "O C-SCAN, ao chegar ao fim, volta direto ao início e recomeça no mesmo sentido.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, escalonamento de disco",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf"
+    ]
    },
    {
     "resumo": "Hibernar e suspender",
@@ -522,7 +817,48 @@ window.TOPICOS.t03 = [
      "suspender, porque desliga também a memória RAM"
     ],
     "resposta": 2,
-    "porque": "Suspender mantém a RAM ligada e gasta bateria. Hibernar não gasta."
+    "porque": "Suspender mantém a RAM ligada e gasta bateria. Hibernar não gasta.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, estados de energia",
+     "https://learn.microsoft.com/pt-br/windows/win32/power/system-power-states"
+    ]
+   },
+   {
+    "resumo": "Vantagem da interrupção",
+    "pergunta": "Em relação ao polling, o uso de interrupções na entrada e saída tem a vantagem de:",
+    "opcoes": [
+     "dispensar o driver do dispositivo",
+     "obrigar a CPU a perguntar o tempo todo pelo estado",
+     "eliminar a memória RAM",
+     "liberar a CPU para outro processo enquanto o dispositivo trabalha",
+     "funcionar só com teclado e mouse"
+    ],
+    "resposta": 3,
+    "porque": "Com interrupção, o dispositivo avisa quando termina. No polling, a CPU gasta tempo conferindo o estado repetidamente.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, dispositivos de E/S",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
+    ]
+   },
+   {
+    "resumo": "Arquivos de /dev",
+    "pergunta": "No Linux, ao conectar um pendrive, o arquivo correspondente aparece sozinho em /dev. O componente que gerencia esses arquivos de dispositivo é o:",
+    "opcoes": [
+     "udev",
+     "cron",
+     "GRUB",
+     "fstab",
+     "apt"
+    ],
+    "resposta": 0,
+    "porque": "O udev recebe os avisos do kernel e cria ou remove os arquivos em /dev conforme as regras. O fstab trata da montagem dos sistemas de arquivos.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do udev",
+     "https://manpages.debian.org/bookworm/udev/udev.7.en.html"
+    ]
    }
   ]
  },
@@ -615,6 +951,49 @@ window.TOPICOS.t03 = [
   ],
   "explicacao": "<p>Sem organização, o disco é só uma sequência enorme de blocos. O <b>sistema de arquivos</b> é o índice da biblioteca: diz o nome de cada arquivo, onde estão os pedaços, de quem é e quem pode ler. <b>Formatar</b> uma partição é criar esse índice.</p>\n\n<p>O menor pedaço que o sistema entrega é o <b>cluster</b> (no Windows) ou <b>bloco</b> (no Linux), em geral de 4 KB. Um arquivo de 1 KB ocupa um cluster inteiro. Essa sobra é a <b>fragmentação interna</b>, e explica a diferença entre tamanho e tamanho em disco.</p>\n\n<p>A grande melhoria dos sistemas modernos é o <b>journaling</b>. Antes de mudar algo, o sistema anota em um <b>diário</b> o que vai fazer. Se a energia cai no meio, ele lê o diário e conserta em segundos, sem varrer o disco todo.</p>\n\n<p>No Linux, os dados <b>sobre</b> o arquivo (dono, permissões, datas, tamanho e posição dos blocos) ficam no <b>inode</b>. O <b>nome não</b> fica no inode, e sim no diretório. Por isso um arquivo pode ter dois nomes: é o <b>link físico</b> (hard link). Já o <b>link simbólico</b> é um atalho que aponta para o caminho.</p>\n<p>Link físico não atravessa partições nem aponta para pasta. Link simbólico pode, e quebra se o original sumir. Comandos: <code>ln</code> e <code>ln -s</code>.</p>\n\n<p>No Windows cada unidade tem uma letra e o caminho usa barra invertida: <code>C:\\Users\\ana</code>. No Linux só há uma árvore. Para usar um disco novo, você o <b>monta</b> em uma pasta, com <code>mount</code>, e as montagens fixas ficam em <code>/etc/fstab</code>. O Linux diferencia maiúsculas de minúsculas, o Windows normalmente não.</p>\n<p>Formas de guardar os pedaços: <b>contígua</b> (rápida, difícil de crescer), <b>encadeada</b> (como a tabela FAT) e <b>indexada</b> (inode). Verificar erros: <code>chkdsk</code> no Windows e <code>fsck</code> no Linux, com a partição desmontada.</p>\n<p>Arquivos ocultos: atributo no Windows, nome começando com ponto no Linux. <b>EFS</b> criptografa arquivos no NTFS. <b>BitLocker</b> criptografa a unidade toda.</p>\n<p>Sistemas em rede: <b>NFS</b> (Linux) e <b>SMB/CIFS</b> (Windows). No Linux, o tipo do arquivo vem do <b>número mágico</b>, bytes no começo do conteúdo. A extensão é só um nome. O comando <code>file</code> lê esse número.</p>",
   "nomeCurto": "Sistemas de arquivos",
+  "fontes": [
+   [
+    "oficial",
+    "Debian, manual do ln",
+    "https://manpages.debian.org/bookworm/coreutils/ln.1.en.html"
+   ],
+   [
+    "oficial",
+    "Debian, manual do file",
+    "https://manpages.debian.org/bookworm/file/file.1.en.html"
+   ],
+   [
+    "oficial",
+    "Debian, manual do inode",
+    "https://manpages.debian.org/bookworm/manpages/inode.7.en.html"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, comparação de sistemas de arquivos",
+    "https://learn.microsoft.com/pt-br/windows/win32/fileio/filesystem-functionality-comparison"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, FAT e NTFS",
+    "https://learn.microsoft.com/en-us/troubleshoot/windows-client/backup-and-storage/fat-hpfs-and-ntfs-file-systems"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, ReFS",
+    "https://learn.microsoft.com/pt-br/windows-server/storage/refs/refs-overview"
+   ],
+   [
+    "oficial",
+    "Kernel Linux, ext4",
+    "https://docs.kernel.org/admin-guide/ext4.html"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, journaling",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/file-journaling.pdf"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -635,7 +1014,12 @@ window.TOPICOS.t03 = [
      "um erro, porque o link simbólico aponta para um nome que não existe mais"
     ],
     "resposta": 4,
-    "porque": "Com link físico (ln sem -s), o conteúdo continuaria acessível, porque o inode é o mesmo."
+    "porque": "Com link físico (ln sem -s), o conteúdo continuaria acessível, porque o inode é o mesmo.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do ln",
+     "https://manpages.debian.org/bookworm/coreutils/ln.1.en.html"
+    ]
    },
    {
     "resumo": "Tipo de arquivo no Linux",
@@ -648,7 +1032,12 @@ window.TOPICOS.t03 = [
      "ls foto.txt"
     ],
     "resposta": 1,
-    "porque": "O file lê o número mágico, no início do arquivo. A extensão é só parte do nome."
+    "porque": "O file lê o número mágico, no início do arquivo. A extensão é só parte do nome.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do file",
+     "https://manpages.debian.org/bookworm/file/file.1.en.html"
+    ]
    }
   ]
  }

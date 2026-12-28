@@ -250,6 +250,8 @@ function sequencia(s) {
 }
 /* Os exercícios do tópico em uma lista só. Cada questão traz a etiqueta "Da banca" ou "Criada". */
 const blocoTeste = n => `<div id="teste">${n.aviso ? `<p class="obs">${esc(n.aviso)}</p>` : ""}<div class="ultimo">${ultimo(n)}</div>${doTopico(n).map(htmlQuestao).join("")}<div class="navq"><button type="button" class="pri1" id="finalizar">Finalizar teste</button><button type="button" id="refazer">Limpar e refazer</button></div><div class="resultado" role="status"></div></div>`;
+const linkFonte = ([, nome, url]) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(nome)}</a>` : esc(nome);
+const blocoFontes = n => n.fontes ? secao("Fontes", `<p>Os pontos principais da explicação e os exercícios criados foram conferidos em ${n.conferido} com estas páginas. O texto é próprio, não é cópia.</p><ul class="fontes">${n.fontes.map(f => `<li><span>${esc(f[0])}</span> ${linkFonte(f)}</li>`).join("")}</ul>`, false, `${n.fontes.length} páginas`) : "";
 const etiqueta = t => `<span class="et${t.criada ? " cri" : ""}">${t.criada ? "Criada" : "Da banca"}</span>`;
 /* Encaixa cada diagrama logo depois do parágrafo que ele ilustra. */
 function explicacao(n) {
@@ -270,7 +272,7 @@ function htmlQuestao(t, i) {
 function responder(div, t, k) {
   div.querySelectorAll(".op").forEach((b, i) => { b.disabled = true; if (i === t.resposta) b.classList.add("ok"); else if (i === k) b.classList.add("no"); });
   const certo = k === t.resposta;
-  div.querySelector(".res").innerHTML = `<div class="pq"><b class="${certo ? "ok" : "no"}">${certo ? "Certo." : "Errado."} Gabarito${t.criada ? "" : " oficial"}: ${"ABCDE"[t.resposta]}.</b> ${bin(esc(t.porque))}</div>`;
+  div.querySelector(".res").innerHTML = `<div class="pq"><b class="${certo ? "ok" : "no"}">${certo ? "Certo." : "Errado."} Gabarito${t.criada ? "" : " oficial"}: ${"ABCDE"[t.resposta]}.</b> ${bin(esc(t.porque))}${t.fonte ? `<small class="fq">Fonte: ${linkFonte(t.fonte)}</small>` : ""}</div>`;
   dados.respostas[t.id] = certo; sessao[t.id] = [k, certo]; salvar();
   return certo;
 }
@@ -280,8 +282,8 @@ let sessao = {}; // respostas do teste que está aberto agora
 const data = d => new Date(d).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
 const acertos = r => r.filter(q => q[2]).length;
 const nomeQ = t => t.criada ? `Questão criada ${t.numero}` : `${t.origem}, questão ${t.numero}`;
-/* deBanca: as questões da FAPEC e parecidas ou, sem elas, as reais de outras bancas. doTopico: essas e as criadas. */
-const deBanca = n => n.teste?.length ? n.teste : n.reforco || [], doTopico = n => [...deBanca(n), ...(n.criados || [])], todasDe = n => [...doTopico(n), ...doReforco(n)];
+/* deBanca: as questões da FAPEC e parecidas ou, sem elas, as reais de outras bancas. Se a lista ficar com menos de 5, entram também as do reforço. doTopico: essas e as criadas. */
+const deBanca = n => n.teste?.length ? [...n.teste, ...(n.reforco || []).slice(0, Math.max(0, 5 - n.teste.length - (n.criados || []).length))] : n.reforco || [], doTopico = n => [...deBanca(n), ...(n.criados || [])], todasDe = n => [...doTopico(n), ...doReforco(n)];
 const doReforco = n => { const v = new Set(deBanca(n).map(t => t.id)); return [...(n.reforco || []), ...(n.reforcoDe || []).map(([o, k]) => { const t = questoes[idQ(o, k)]; if (!t) console.error("reforço não encontrado", o, k); return t; }).filter(Boolean)].filter(t => !v.has(t.id)); };
 /* Lista: primeiro as questões que ainda não foram respondidas, depois as erradas. */
 function montarReforco(n) {
@@ -372,7 +374,8 @@ function desenharPainel() {
     ${secao("Exemplo", n.exemplo)}${secao("O que decorar", `<ul>${n.decorar.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}${secao("Pegadinhas", `<ul>${n.pegadinhas.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}
     ${secao("Como já caiu", (fap.length ? `<p><b>FAPEC</b></p><ul>${fap.map(li).join("")}</ul>` : "<p>Não apareceu nas 5 provas da FAPEC analisadas.</p>") + (out.length ? `<p><b>Outras bancas</b></p><ul>${out.map(li).join("")}</ul>` : ""))}
     ${secao("Exercícios", blocoTeste(n), false, `${plural(doTopico(n).length)}${mais ? `, mais ${mais} no reforço` : ""}`)}
-    ${comum(n)}<p class="rodape">A explicação, o exemplo, as dicas e os exercícios criados foram escritos para este mapa, não são texto do edital.</p>`;
+    ${blocoFontes(n)}
+    ${comum(n)}<p class="rodape">A explicação, o exemplo, as dicas e os exercícios criados foram escritos para este mapa, não são texto do edital.${n.fontes ? "" : " Este tópico ainda não foi conferido com fontes externas."}</p>`;
   }
   sessao = {}; c.innerHTML = h; if ($("[data-geral]")) contarGeral(n); $("#painel").scrollTop = 0; rotuloSecoes(); leitor.trocou(n); surgir(c);
 }

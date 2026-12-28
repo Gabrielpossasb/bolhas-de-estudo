@@ -7,7 +7,7 @@ window.TOPICOS.t07 = [
   "importancia": 5,
   "prioridade": "alta",
   "frase": "Todo serviço de rede é um programa que fica esperando pedidos em uma porta, e a banca adora perguntar qual porta e qual camada.",
-  "explicacao": "\n<p>Imagine um prédio comercial. O <b>endereço IP</b> é o endereço do prédio, ou seja, identifica o computador. A <b>porta</b> é o número da sala, ou seja, identifica qual programa dentro daquele computador vai atender. Por isso um único servidor pode hospedar site, e-mail e DNS ao mesmo tempo: cada serviço atende em uma sala diferente.</p>\n\n<p>Esse arranjo se chama <b>cliente-servidor</b>. O servidor fica ligado, \"escutando\" em uma porta conhecida. O cliente (seu navegador, por exemplo) inicia a conversa e usa uma porta temporária qualquer. As portas de 0 a 1023 são as <b>portas conhecidas</b>, reservadas para serviços famosos.</p>\n<p>Faixas: <b>0 a 1023</b> conhecidas, <b>1024 a 49151</b> registradas, <b>49152 a 65535</b> dinâmicas. <b>P2P</b> dispensa servidor central: cada um é cliente e servidor. Exemplo: BitTorrent.</p>\n\n<p>Para levar os dados há dois \"transportadores\", que ficam na <b>camada de transporte</b>. O <b>TCP</b> é a entrega com aviso de recebimento: abre conexão, confirma, reenvia o que se perdeu e mantém a ordem. O <b>UDP</b> é o panfleto na caixa de correio: joga e segue em frente, sem confirmação, mas muito rápido. Serviços que não podem perder nada (site, e-mail, arquivo, SSH) usam TCP. Consultas curtas (DNS, DHCP, SNMP) usam UDP.</p>\n\n<p>DNS, HTTP, SMTP, POP3, IMAP, FTP, SSH, Telnet, DHCP, SNMP e SIP são todos da <b>camada de aplicação</b>. Já o <b>ICMP</b>, usado pelo ping, fica na camada de rede (também chamada de internet ou inter-redes), junto com o IP. É a pegadinha preferida nesse assunto.</p>\n<p><b>Socket</b> é IP + porta, como 10.0.0.5:443. Outras portas: MySQL 3306, PostgreSQL 5432, SQL Server 1433, NTP 123/UDP, Syslog 514/UDP, NetBIOS 137 a 139, proxy Squid 3128, HTTP alternativo 8080.</p>\n<p><b>Proxy</b> fala em nome do cliente. <b>Proxy reverso</b> fica na frente dos servidores, divide a carga e cuida do TLS.</p>",
+  "explicacao": "\n<p>Imagine um prédio comercial. O <b>endereço IP</b> é o endereço do prédio, ou seja, identifica o computador. A <b>porta</b> é o número da sala, ou seja, identifica qual programa dentro daquele computador vai atender. Por isso um único servidor pode hospedar site, e-mail e DNS ao mesmo tempo: cada serviço atende em uma sala diferente.</p>\n\n<p>Esse arranjo se chama <b>cliente-servidor</b>. O servidor fica ligado, \"escutando\" em uma porta conhecida. O cliente (seu navegador, por exemplo) inicia a conversa e usa uma porta temporária qualquer. As portas de 0 a 1023 são as <b>portas conhecidas</b>, reservadas para serviços famosos.</p>\n<p>Faixas: <b>0 a 1023</b> conhecidas, <b>1024 a 49151</b> registradas, <b>49152 a 65535</b> dinâmicas. <b>P2P</b> dispensa servidor central: cada um é cliente e servidor. Exemplo: BitTorrent.</p>\n\n<p>Para levar os dados há dois \"transportadores\", que ficam na <b>camada de transporte</b>. O <b>TCP</b> é a entrega com aviso de recebimento: abre conexão, confirma, reenvia o que se perdeu e mantém a ordem. O <b>UDP</b> é o panfleto na caixa de correio: joga e segue em frente, sem confirmação, mas muito rápido. Serviços que não podem perder nada (site, e-mail, arquivo, SSH) usam TCP. Consultas curtas (DNS, DHCP, SNMP) usam UDP.</p>\n\n<p>DNS, HTTP, SMTP, POP3, IMAP, FTP, SSH, Telnet, DHCP, SNMP e SIP são todos da <b>camada de aplicação</b>. Já o <b>ICMP</b>, usado pelo ping, fica na camada de rede (também chamada de internet ou inter-redes), junto com o IP. É a pegadinha preferida nesse assunto.</p>\n<p><b>Socket</b> é IP + porta, como 10.0.0.5:443. Outras portas: MySQL 3306, PostgreSQL 5432, SQL Server 1433, NTP 123/UDP, Syslog 514/UDP, NetBIOS 137 a 139, HTTP alternativo 8080. O proxy Squid usa a 3128 por costume.</p>\n<p><b>Proxy</b> fala em nome do cliente. <b>Proxy reverso</b> fica na frente dos servidores, divide a carga e cuida do TLS.</p>",
   "tabela": {
    "titulo": "Portas para decorar",
    "colunas": [
@@ -129,6 +129,39 @@ window.TOPICOS.t07 = [
     "<figure class=\"fig\"><figcaption>Onde mora cada protocolo no TCP/IP</figcaption><div class=\"pilha\"><div class=\"\"><b>Aplicação</b><span><em>DNS</em><em>HTTP</em><em>SMTP</em><em>POP3</em><em>IMAP</em><em>FTP</em><em>SSH</em><em>Telnet</em><em>DHCP</em><em>SNMP</em><em>SIP</em></span></div><div class=\"am\"><b>Transporte</b><span><em>TCP</em><em>UDP</em></span></div><div class=\"vd\"><b>Internet (rede)</b><span><em>IP</em><em class=\"alerta\">ICMP</em></span></div><div class=\"rx\"><b>Acesso à rede</b><span><em>Ethernet</em><em>Wi-Fi</em></span></div></div><p class=\"leg\">O ICMP em destaque é o intruso preferido da banca: parece de aplicação por causa do ping, mas é de rede.</p></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "IANA, registro de portas e serviços",
+    "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+   ],
+   [
+    "oficial",
+    "RFC 6335, faixas de portas",
+    "https://www.rfc-editor.org/rfc/rfc6335"
+   ],
+   [
+    "educação",
+    "UFPE, aula de camada de aplicação (livro Kurose e Ross)",
+    "https://www.cin.ufpe.br/~kld/slides/cap2-br.pdf"
+   ],
+   [
+    "oficial",
+    "RFC 9110, HTTP, com proxy e gateway",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, modelo TCP/IP",
+    "https://concursos.estrategia.com/portal/modelo-tcp-ip-pf/"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, protocolos de rede",
+    "https://blog.grancursosonline.com.br/protocolo-de-rede-conceito-funcao-e-exemplos/"
+   ]
+  ],
+  "conferido": "26/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -155,7 +188,12 @@ window.TOPICOS.t07 = [
      "3306 e 1521"
     ],
     "resposta": 3,
-    "porque": "1433 é SQL Server, 1521 é Oracle e 3389 é Área de Trabalho Remota."
+    "porque": "1433 é SQL Server, 1521 é Oracle e 3389 é Área de Trabalho Remota.",
+    "fonte": [
+     "oficial",
+     "IANA, registro de portas e serviços",
+     "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+    ]
    },
    {
     "resumo": "Proxy reverso",
@@ -168,7 +206,30 @@ window.TOPICOS.t07 = [
      "proxy de navegação dos usuários"
     ],
     "resposta": 1,
-    "porque": "O proxy comum fala em nome dos clientes. O reverso fala em nome dos servidores."
+    "porque": "O proxy comum fala em nome dos clientes. O reverso fala em nome dos servidores.",
+    "fonte": [
+     "oficial",
+     "RFC 9110, HTTP, com proxy e gateway",
+     "https://www.rfc-editor.org/rfc/rfc9110"
+    ]
+   },
+   {
+    "resumo": "Porta de origem do cliente",
+    "pergunta": "Ao abrir um site, o computador usou a porta de origem 51514 para falar com a porta 443 do servidor. Pela divisão da IANA, a porta 51514 pertence à faixa das portas:",
+    "opcoes": [
+     "dinâmicas ou privadas",
+     "bem conhecidas",
+     "registradas",
+     "reservadas ao HTTPS",
+     "inválidas, porque passam de 49151"
+    ],
+    "resposta": 0,
+    "porque": "Bem conhecidas: 0 a 1023. Registradas: 1024 a 49151. Dinâmicas: 49152 a 65535.",
+    "fonte": [
+     "oficial",
+     "RFC 6335, faixas de portas",
+     "https://www.rfc-editor.org/rfc/rfc6335"
+    ]
    }
   ]
  },
@@ -179,7 +240,7 @@ window.TOPICOS.t07 = [
   "importancia": 9,
   "prioridade": "alta",
   "frase": "O DNS traduz nomes fáceis de lembrar, como ufms.br, para o endereço IP que as máquinas usam.",
-  "explicacao": "\n<p>O DNS (Domain Name System) é a agenda de contatos da internet. Você procura pelo nome, ele devolve o número. Sem DNS a rede continua funcionando, mas você teria que digitar o IP de cada site. Por isso o sintoma clássico de DNS com defeito é: <b>acessa pelo IP, mas não acessa pelo nome</b>.</p>\n\n<p>Nenhum servidor guarda a agenda inteira. O DNS é um <b>banco de dados distribuído e hierárquico</b>, em forma de árvore: no topo os servidores <b>raiz</b>, abaixo os <b>TLD</b> (domínios de topo, como .br e .com), e embaixo os servidores <b>autoritativos</b>, que têm a resposta oficial de cada domínio.</p>\n\n<p>Quem faz o trabalho de pesquisa é o <b>servidor recursivo</b>, normalmente o do provedor ou da instituição. Seu computador faz um único pedido a ele (consulta <b>recursiva</b>: \"me traga a resposta pronta\"). O recursivo sai perguntando de servidor em servidor (consultas <b>iterativas</b>: cada um responde \"não sei, mas pergunte para aquele ali\"). No fim ele guarda a resposta em <b>cache</b> pelo tempo definido no <b>TTL</b>, para a próxima consulta ser imediata.</p>\n\n<p>Cada informação do domínio é um <b>registro</b>. O tipo A aponta para IPv4, o AAAA para IPv6, o MX diz qual servidor recebe os e-mails, e assim por diante. O DNS usa a porta <b>53</b>, em UDP nas consultas comuns e em TCP nas transferências de zona (cópia dos registros entre servidores) e respostas grandes.</p>\n<p>Servidor <b>primário</b> tem a zona original. O <b>secundário</b> recebe cópia: AXFR (toda) ou IXFR (só o que mudou). No <b>BIND</b>, servidor DNS do Linux, o arquivo principal é o <b>named.conf</b>. A zona do tipo <b>hint</b> aponta os servidores raiz, <b>master</b> é a primária e <b>slave</b> a secundária. O resolv.conf é do cliente.</p>\n\n<p>No Linux, o servidor DNS mais cobrado é o <b>BIND9</b>. Suas opções gerais ficam em <code>named.conf.options</code>, inclusive os <b>forwarders</b>, que são os servidores para quem ele repassa o que não sabe responder, como o 8.8.8.8 do Google.</p>\n<p><b>FQDN</b> é o nome completo, com o ponto da raiz no fim: www.ufms.br. São <b>13 identidades</b> de servidores raiz, de A a M, espalhadas em muitas cópias pelo mundo.</p>\n<p>No Brasil, quem registra .br é o <b>Registro.br</b>. No mundo, a coordenação é da <b>ICANN</b>. O arquivo <b>hosts</b> é consultado antes do DNS: /etc/hosts e C:\\Windows\\System32\\drivers\\etc\\hosts.</p>\n<p><b>DNSSEC</b> assina as respostas: garante origem e integridade, mas não esconde. <b>DoH</b> e <b>DoT</b> criptografam a consulta. <b>Envenenamento de cache</b> põe resposta falsa no servidor e leva a vítima ao site errado.</p>",
+  "explicacao": "\n<p>O DNS (Domain Name System) é a agenda de contatos da internet. Você procura pelo nome, ele devolve o número. Sem DNS a rede continua funcionando, mas você teria que digitar o IP de cada site. Por isso o sintoma clássico de DNS com defeito é: <b>acessa pelo IP, mas não acessa pelo nome</b>.</p>\n\n<p>Nenhum servidor guarda a agenda inteira. O DNS é um <b>banco de dados distribuído e hierárquico</b>, em forma de árvore: no topo os servidores <b>raiz</b>, abaixo os <b>TLD</b> (domínios de topo, como .br e .com), e embaixo os servidores <b>autoritativos</b>, que têm a resposta oficial de cada domínio.</p>\n\n<p>Quem faz o trabalho de pesquisa é o <b>servidor recursivo</b>, normalmente o do provedor ou da instituição. Seu computador faz um único pedido a ele (consulta <b>recursiva</b>: \"me traga a resposta pronta\"). O recursivo sai perguntando de servidor em servidor (consultas <b>iterativas</b>: cada um responde \"não sei, mas pergunte para aquele ali\"). No fim ele guarda a resposta em <b>cache</b> pelo tempo definido no <b>TTL</b>, para a próxima consulta ser imediata.</p>\n<p>O arquivo <b>hosts</b> normalmente é consultado antes do DNS: /etc/hosts e C:\\Windows\\System32\\drivers\\etc\\hosts.</p>\n\n<p>Cada informação do domínio é um <b>registro</b>. O tipo A aponta para IPv4, o AAAA para IPv6, o MX diz qual servidor recebe os e-mails, e assim por diante. O DNS usa a porta <b>53</b>, em UDP nas consultas comuns e em TCP nas transferências de zona (cópia dos registros entre servidores) e respostas grandes.</p>\n<p>Servidor <b>primário</b> tem a zona original. O <b>secundário</b> recebe cópia: AXFR (toda) ou IXFR (só o que mudou). No <b>BIND</b>, servidor DNS do Linux, o arquivo principal é o <b>named.conf</b>. A zona do tipo <b>hint</b> aponta os servidores raiz, <b>master</b> é a primária e <b>slave</b> a secundária. O resolv.conf é do cliente.</p>\n\n<p>No Linux, o servidor DNS mais cobrado é o <b>BIND9</b>. Suas opções gerais ficam em <code>named.conf.options</code>, inclusive os <b>forwarders</b>, que são os servidores para quem ele repassa o que não sabe responder, como o 8.8.8.8 do Google.</p>\n<p><b>FQDN</b> é o nome completo, com o ponto da raiz no fim: www.ufms.br. São <b>13 identidades</b> de servidores raiz, de A a M, espalhadas em muitas cópias pelo mundo.</p>\n<p>No Brasil, quem registra .br é o <b>Registro.br</b>. No mundo, a coordenação é da <b>ICANN</b>. <b>DNSSEC</b> assina as respostas: garante origem e integridade, mas não esconde. <b>DoH</b> e <b>DoT</b> criptografam a consulta.</p>\n<p><b>Envenenamento de cache</b> põe resposta falsa no servidor e leva a vítima ao site errado.</p>",
   "sequencia": {
    "titulo": "Como o nome vira IP",
    "atores": [
@@ -293,14 +354,52 @@ window.TOPICOS.t07 = [
     "seq"
    ],
    [
-    3,
+    4,
     "tab"
    ],
    [
-    5,
+    6,
     "<figure class=\"fig\"><figcaption>O que o BIND faz com cada pergunta</figcaption><div class=\"dec\"><div class=\"pg\"><b>1. Preciso perguntar a outro servidor?</b></div><div class=\"nao\"><span>não</span>É de uma <b>zona minha</b> ou está no <b>cache</b>: responde na hora</div><div class=\"sim\">sim</div><div class=\"fim\">Repassa ao <b>forwarder</b>, como o 8.8.8.8, e guarda a resposta em cache</div></div></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "RFC 1034, conceitos do DNS",
+    "https://www.rfc-editor.org/rfc/rfc1034"
+   ],
+   [
+    "oficial",
+    "RFC 1035, registros e porta 53",
+    "https://www.rfc-editor.org/rfc/rfc1035"
+   ],
+   [
+    "oficial",
+    "RFC 4033, DNSSEC",
+    "https://www.rfc-editor.org/rfc/rfc4033"
+   ],
+   [
+    "oficial",
+    "RFC 1995, transferência de zona incremental",
+    "https://www.rfc-editor.org/rfc/rfc1995"
+   ],
+   [
+    "oficial",
+    "IANA, servidores raiz",
+    "https://www.iana.org/domains/root/servers"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, servidor DNS",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.domain-name-servers.html"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, como o DNS funciona",
+    "https://www.estrategiaconcursos.com.br/blog/dns-que-funciona/"
+   ]
+  ],
+  "conferido": "26/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -369,7 +468,12 @@ window.TOPICOS.t07 = [
      "Acelera a resposta guardando os nomes no navegador"
     ],
     "resposta": 3,
-    "porque": "Quem esconde a consulta é o DoH ou o DoT. O DNSSEC prova que a resposta não foi alterada."
+    "porque": "Quem esconde a consulta é o DoH ou o DoT. O DNSSEC prova que a resposta não foi alterada.",
+    "fonte": [
+     "oficial",
+     "RFC 4033, DNSSEC",
+     "https://www.rfc-editor.org/rfc/rfc4033"
+    ]
    },
    {
     "resumo": "Transferência de zona",
@@ -382,7 +486,12 @@ window.TOPICOS.t07 = [
      "AXFR"
     ],
     "resposta": 1,
-    "porque": "AXFR copia a zona toda. IXFR é a incremental."
+    "porque": "AXFR copia a zona toda. IXFR é a incremental.",
+    "fonte": [
+     "oficial",
+     "RFC 1995, transferência de zona incremental",
+     "https://www.rfc-editor.org/rfc/rfc1995"
+    ]
    }
   ]
  },
@@ -393,7 +502,7 @@ window.TOPICOS.t07 = [
   "importancia": 4,
   "prioridade": "alta",
   "frase": "O DHCP entrega automaticamente IP, máscara, gateway e DNS para cada máquina que entra na rede.",
-  "explicacao": "\n<p>Pense na recepção de um hotel. Você chega sem quarto, a recepção escolhe um livre, entrega a chave e anota até quando você fica. O DHCP (Dynamic Host Configuration Protocol) faz isso com endereços IP. O período da hospedagem se chama <b>concessão</b> (lease). Quando ela termina sem renovação, o IP volta para a lista de livres.</p>\n\n<p>A conversa tem quatro mensagens, na ordem <b>DORA</b>. <b>Discover</b>: o cliente grita para a rede toda \"tem algum servidor DHCP aí?\". <b>Offer</b>: o servidor oferece um IP. <b>Request</b>: o cliente pede formalmente aquele IP. <b>ACK</b>: o servidor confirma. O Discover vai em <b>broadcast</b> (para todos da rede local) porque o cliente ainda não tem IP e não sabe quem é o servidor.</p>\n\n<p>O servidor usa a porta <b>67/UDP</b> e o cliente a <b>68/UDP</b>. Como broadcast não atravessa roteador, uma rede com várias sub-redes precisa de um <b>DHCP relay</b>, um intermediário que repassa os pedidos até o servidor central.</p>\n\n<p>Na configuração, o administrador define o <b>escopo</b> (faixa de IPs que podem ser entregues), as <b>exclusões</b> (IPs que ficam de fora, como o do servidor) e as <b>reservas</b>, que amarram um IP fixo ao endereço MAC de um equipamento, como uma impressora. Se nenhum servidor responder, o Windows escolhe sozinho um endereço <b>169.254.x.x</b>, chamado <b>APIPA</b>. Ver esse IP em uma máquina significa: o DHCP falhou.</p>\n<p>Renovação: com <b>50%</b> do tempo (T1) pede ao mesmo servidor, com <b>87,5%</b> (T2) pede a qualquer um. Outras mensagens: <b>NAK</b> (recusa), <b>Release</b> (devolve), <b>Decline</b> (IP já em uso) e <b>Inform</b> (só quer as opções).</p>\n<p>No Linux, o servidor clássico é o <b>isc-dhcp-server</b>, em /etc/dhcp/dhcpd.conf. O sucessor é o Kea. <b>DHCP falso</b> (rogue) entrega gateway malicioso. A defesa nos switches é o <b>DHCP snooping</b>.</p>\n<p>Tipos de alocação: <b>manual</b> (reserva), <b>automática</b> (permanente) e <b>dinâmica</b> (com prazo). No IPv6 há também a <b>SLAAC</b>, em que a máquina monta o próprio endereço.</p>",
+  "explicacao": "\n<p>Pense na recepção de um hotel. Você chega sem quarto, a recepção escolhe um livre, entrega a chave e anota até quando você fica. O DHCP (Dynamic Host Configuration Protocol) faz isso com endereços IP. O período da hospedagem se chama <b>concessão</b> (lease). Quando ela termina sem renovação, o IP volta para a lista de livres.</p>\n\n<p>A conversa tem quatro mensagens, na ordem <b>DORA</b>. <b>Discover</b>: o cliente grita para a rede toda \"tem algum servidor DHCP aí?\". <b>Offer</b>: o servidor oferece um IP. <b>Request</b>: o cliente pede formalmente aquele IP. <b>ACK</b>: o servidor confirma. O Discover vai em <b>broadcast</b> (para todos da rede local) porque o cliente ainda não tem IP e não sabe quem é o servidor.</p>\n\n<p>O servidor usa a porta <b>67/UDP</b> e o cliente a <b>68/UDP</b>. Como broadcast não atravessa roteador, uma rede com várias sub-redes precisa de um <b>DHCP relay</b>, um intermediário que repassa os pedidos até o servidor central.</p>\n\n<p>Na configuração, o administrador define o <b>escopo</b> (faixa de IPs que podem ser entregues), as <b>exclusões</b> (IPs que ficam de fora, como o do servidor) e as <b>reservas</b>, que amarram um IP fixo ao endereço MAC de um equipamento, como uma impressora. Se nenhum servidor responder, o Windows escolhe sozinho um endereço <b>169.254.x.x</b>, chamado <b>APIPA</b>. Ver esse IP em uma máquina significa: o DHCP falhou.</p>\n<p>Renovação: com <b>50%</b> do tempo (T1) pede ao mesmo servidor, com <b>87,5%</b> (T2) pede a qualquer um. Outras mensagens: <b>NAK</b> (recusa), <b>Release</b> (devolve), <b>Decline</b> (IP já em uso) e <b>Inform</b> (só quer as opções).</p>\n<p>No Linux, o servidor clássico é o <b>isc-dhcp-server</b>, em /etc/dhcp/dhcpd.conf. O suporte dele acabou no fim de 2022, e o sucessor é o <b>Kea</b>. <b>DHCP falso</b> (rogue) entrega gateway malicioso. A defesa nos switches é o <b>DHCP snooping</b>.</p>\n<p>Tipos de alocação: <b>manual</b> (reserva), <b>automática</b> (permanente) e <b>dinâmica</b> (com prazo). No IPv6 há também a <b>SLAAC</b>, em que a máquina monta o próprio endereço.</p>",
   "sequencia": {
    "titulo": "As 4 mensagens (DORA)",
    "atores": [
@@ -455,6 +564,44 @@ window.TOPICOS.t07 = [
     "<figure class=\"fig\"><figcaption>Lendo o IP da máquina</figcaption><div class=\"cards\"><div class=\"cd vd\"><b>10.0.0.50</b><span>Faixa da rede. O DHCP funcionou.</span></div><div class=\"cd vm\"><b>169.254.33.7</b><span>APIPA. Ninguém respondeu ao Discover. Confira cabo, serviço, escopo cheio e relay.</span></div></div></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "RFC 2131, DHCP",
+    "https://www.rfc-editor.org/rfc/rfc2131"
+   ],
+   [
+    "oficial",
+    "RFC 3927, endereços 169.254",
+    "https://www.rfc-editor.org/rfc/rfc3927"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, DHCP no Windows Server",
+    "https://learn.microsoft.com/pt-br/windows-server/networking/technologies/dhcp/dhcp-top"
+   ],
+   [
+    "oficial",
+    "RFC 7513, DHCP snooping",
+    "https://www.rfc-editor.org/rfc/rfc7513"
+   ],
+   [
+    "oficial",
+    "ISC, fim do suporte do ISC DHCP e o Kea",
+    "https://www.isc.org/dhcp/"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, servidor DHCP",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.dhcp.html"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, protocolos de rede",
+    "https://blog.grancursosonline.com.br/protocolo-de-rede-conceito-funcao-e-exemplos/"
+   ]
+  ],
+  "conferido": "26/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -495,7 +642,12 @@ window.TOPICOS.t07 = [
      "8 horas"
     ],
     "resposta": 2,
-    "porque": "T1 é 50% do prazo. Aos 87,5% (7 horas), ele passa a pedir a qualquer servidor."
+    "porque": "T1 é 50% do prazo. Aos 87,5% (7 horas), ele passa a pedir a qualquer servidor.",
+    "fonte": [
+     "oficial",
+     "RFC 2131, DHCP",
+     "https://www.rfc-editor.org/rfc/rfc2131"
+    ]
    },
    {
     "resumo": "Servidor DHCP falso",
@@ -508,7 +660,12 @@ window.TOPICOS.t07 = [
      "DHCP relay"
     ],
     "resposta": 0,
-    "porque": "O snooping só aceita respostas DHCP vindas de portas confiáveis. O relay leva pedidos a outra rede."
+    "porque": "O snooping só aceita respostas DHCP vindas de portas confiáveis. O relay leva pedidos a outra rede.",
+    "fonte": [
+     "oficial",
+     "RFC 7513, DHCP snooping",
+     "https://www.rfc-editor.org/rfc/rfc7513"
+    ]
    }
   ]
  },
@@ -604,7 +761,7 @@ window.TOPICOS.t07 = [
     ],
     [
      "401 / 403",
-     "Falta autenticar / autenticado ou não, é proibido"
+     "Falta autenticar / o servidor entendeu, mas se recusa a atender"
     ],
     [
      "404",
@@ -653,6 +810,44 @@ window.TOPICOS.t07 = [
     "seq"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "RFC 9110, métodos e códigos do HTTP",
+    "https://www.rfc-editor.org/rfc/rfc9110"
+   ],
+   [
+    "oficial",
+    "RFC 9114, HTTP/3",
+    "https://www.rfc-editor.org/rfc/rfc9114"
+   ],
+   [
+    "oficial",
+    "RFC 8446, TLS 1.3",
+    "https://www.rfc-editor.org/rfc/rfc8446"
+   ],
+   [
+    "educação",
+    "MDN, métodos HTTP",
+    "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Methods"
+   ],
+   [
+    "educação",
+    "MDN, códigos de status",
+    "https://developer.mozilla.org/pt-BR/docs/Web/HTTP/Reference/Status"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, servidor web Apache",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.http-web-server.html"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, protocolos de rede",
+    "https://blog.grancursosonline.com.br/protocolo-de-rede-conceito-funcao-e-exemplos/"
+   ]
+  ],
+  "conferido": "26/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -709,7 +904,12 @@ window.TOPICOS.t07 = [
      "502"
     ],
     "resposta": 4,
-    "porque": "502 é Bad Gateway. Se o servidor de trás apenas demorasse demais, seria 504."
+    "porque": "502 é Bad Gateway. Se o servidor de trás apenas demorasse demais, seria 504.",
+    "fonte": [
+     "oficial",
+     "RFC 9110, métodos e códigos do HTTP",
+     "https://www.rfc-editor.org/rfc/rfc9110"
+    ]
    },
    {
     "resumo": "Métodos idempotentes",
@@ -722,7 +922,12 @@ window.TOPICOS.t07 = [
      "HEAD"
     ],
     "resposta": 2,
-    "porque": "Repetir um POST pode criar dois cadastros. Os outros são idempotentes."
+    "porque": "Repetir um POST pode criar dois cadastros. Os outros são idempotentes.",
+    "fonte": [
+     "oficial",
+     "RFC 9110, métodos e códigos do HTTP",
+     "https://www.rfc-editor.org/rfc/rfc9110"
+    ]
    }
   ]
  },
@@ -733,7 +938,7 @@ window.TOPICOS.t07 = [
   "importancia": 6,
   "prioridade": "alta",
   "frase": "SMTP envia, POP3 baixa e IMAP sincroniza.",
-  "explicacao": "\n<p>O e-mail funciona como os Correios. O <b>SMTP</b> (Simple Mail Transfer Protocol) é o carteiro que leva a carta: ele <b>envia</b> a mensagem do seu programa para o servidor e também de um servidor para outro. Chegando ao destino, a carta fica na caixa postal, e para pegá-la você usa outro protocolo, <b>POP3</b> ou <b>IMAP</b>.</p>\n<p><b>Open relay</b> é o servidor que envia e-mail de qualquer um. É erro grave.</p>\n\n<p>O <b>POP3</b> é o jeito antigo: vai à caixa postal, traz as cartas para casa e, por padrão, esvazia a caixa. Bom para um único computador e pouco espaço no servidor. Ruim para quem usa vários aparelhos.</p>\n\n<p>O <b>IMAP</b> deixa tudo no servidor e mostra uma cópia sincronizada. Leu no celular, aparece lido no computador. Pastas também são sincronizadas. É o ideal para quem acessa de vários dispositivos. Quando você usa <b>webmail</b>, o navegador fala HTTPS com o site, e é o servidor de webmail que usa SMTP e IMAP por trás.</p>\n\n<p>Os programas têm siglas próprias. <b>MUA</b> é o cliente (Outlook, Thunderbird). <b>MTA</b> é o servidor que transporta (Postfix, Exchange). <b>MDA</b> entrega na caixa do usuário (Dovecot). Para o servidor remetente saber aonde levar a mensagem, ele consulta no DNS o registro <b>MX</b> do domínio de destino.</p>\n<p>Partes do endereço: usuário <b>@</b> domínio. Comandos SMTP: HELO/EHLO, MAIL FROM, RCPT TO, DATA, QUIT. Servidores: Postfix, Exim, Sendmail, Exchange, Zimbra.</p>\n\n<p>O SMTP nasceu sem verificar quem é o remetente, e por isso permite <b>spoofing</b> (remetente falso). A defesa veio depois, com três registros no DNS: <b>SPF</b> (quais servidores podem enviar pelo domínio), <b>DKIM</b> (assinatura digital da mensagem) e <b>DMARC</b> (o que fazer quando os outros falham).</p>\n<p><b>Cc</b> todos veem. <b>Cco</b> (Bcc) fica oculto dos outros. <b>MIME</b> permite anexos, acentos e HTML. O anexo cresce cerca de um terço, por causa do Base64.</p>\n<p><b>S/MIME</b> e <b>PGP</b> criptografam e assinam a mensagem de ponta a ponta. <b>Greylisting</b> recusa na primeira vez, porque spammer raramente tenta de novo. <b>Lista negra</b> (RBL) bloqueia IPs conhecidos.</p>",
+  "explicacao": "\n<p>O e-mail funciona como os Correios. O <b>SMTP</b> (Simple Mail Transfer Protocol) é o carteiro que leva a carta: ele <b>envia</b> a mensagem do seu programa para o servidor e também de um servidor para outro. Chegando ao destino, a carta fica na caixa postal, e para pegá-la você usa outro protocolo, <b>POP3</b> ou <b>IMAP</b>.</p>\n<p><b>Open relay</b> é o servidor que envia e-mail de qualquer um. É erro grave.</p>\n\n<p>O <b>POP3</b> é o jeito antigo: vai à caixa postal, traz as cartas para casa e, tradicionalmente, esvazia a caixa. Hoje muitos programas permitem deixar uma cópia no servidor, então isso depende da configuração. Bom para um único computador e pouco espaço no servidor. Ruim para quem usa vários aparelhos.</p>\n\n<p>O <b>IMAP</b> deixa tudo no servidor e mostra uma cópia sincronizada. Leu no celular, aparece lido no computador. Pastas também são sincronizadas. É o ideal para quem acessa de vários dispositivos. Quando você usa <b>webmail</b>, o navegador fala HTTPS com o site, e é o servidor de webmail que usa SMTP e IMAP por trás.</p>\n\n<p>Os programas têm siglas próprias. <b>MUA</b> é o cliente (Outlook, Thunderbird). <b>MTA</b> é o servidor que transporta (Postfix, Exchange). <b>MDA</b> entrega na caixa do usuário (Dovecot). Para o servidor remetente saber aonde levar a mensagem, ele consulta no DNS o registro <b>MX</b> do domínio de destino.</p>\n<p>Partes do endereço: usuário <b>@</b> domínio. Comandos SMTP: HELO/EHLO, MAIL FROM, RCPT TO, DATA, QUIT. Servidores: Postfix, Exim, Sendmail, Exchange, Zimbra.</p>\n\n<p>O SMTP nasceu sem verificar quem é o remetente, e por isso permite <b>spoofing</b> (remetente falso). A defesa veio depois, com três registros no DNS: <b>SPF</b> (quais servidores podem enviar pelo domínio), <b>DKIM</b> (assinatura digital da mensagem) e <b>DMARC</b> (o que fazer quando os outros falham).</p>\n<p><b>Cc</b> todos veem. <b>Cco</b> (Bcc) fica oculto dos outros. <b>MIME</b> permite anexos, acentos e HTML. O anexo cresce cerca de um terço, por causa do Base64.</p>\n<p><b>S/MIME</b> e <b>PGP</b> criptografam e assinam a mensagem de ponta a ponta. <b>Greylisting</b> recusa na primeira vez, porque spammer raramente tenta de novo. <b>Lista negra</b> (RBL) bloqueia IPs conhecidos.</p>",
   "sequencia": {
    "titulo": "O caminho de um e-mail",
    "atores": [
@@ -790,7 +995,7 @@ window.TOPICOS.t07 = [
     [
      "Mensagem fica no servidor",
      "Não se aplica",
-     "Por padrão, não",
+     "Tradicionalmente não, mas é configurável",
      "Sim"
     ],
     [
@@ -801,7 +1006,7 @@ window.TOPICOS.t07 = [
     ]
    ]
   },
-  "exemplo": "<p>Um professor configura o Thunderbird em casa por POP3 e, no dia seguinte, as mensagens sumiram do computador da universidade. Não houve ataque: o POP3 baixou e apagou do servidor. Solução: reconfigurar a conta como IMAP, porta 993. Outro caso: ele recebe normalmente, mas não consegue enviar. Como o recebimento funciona, o suspeito é o <b>SMTP</b> (servidor, porta 587 ou autenticação).</p>",
+  "exemplo": "<p>Um professor configura o Thunderbird em casa por POP3 e, no dia seguinte, as mensagens sumiram do computador da universidade. Não houve ataque: o programa estava configurado para baixar por POP3 e apagar do servidor. Solução: reconfigurar a conta como IMAP, porta 993. Outro caso: ele recebe normalmente, mas não consegue enviar. Como o recebimento funciona, o suspeito é o <b>SMTP</b> (servidor, porta 587 ou autenticação).</p>",
   "decorar": [
    "SMTP = \"Sua Mensagem Tá Partindo\". Sai, envia.",
    "POP3 110, IMAP 143, SMTP 25.",
@@ -838,6 +1043,49 @@ window.TOPICOS.t07 = [
     "<figure class=\"fig\"><figcaption>Três perguntas ao receber um e-mail</figcaption><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.5\"/><path d=\"M8 6.5h.01M8 16.5h.01M12 6.5h5M12 16.5h5\"/></svg><div><b>SPF</b><span>este servidor pode enviar por esse domínio?</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"m9.500 9 1.800 1.800L15 7.500M8.500 14 7 21.500l5-2.500 5 2.500-1.500-7.500\"/></svg><div><b>DKIM</b><span>a assinatura confere e nada mudou?</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"1.500\"/><path d=\"M3.500 6.500 12 13l8.500-6.500\"/></svg><div><b>DMARC</b><span>se falhou: aceitar, quarentena ou rejeitar?</span></div></div></div></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "RFC 5321, SMTP",
+    "https://www.rfc-editor.org/rfc/rfc5321"
+   ],
+   [
+    "oficial",
+    "RFC 1939, POP3",
+    "https://www.rfc-editor.org/rfc/rfc1939"
+   ],
+   [
+    "oficial",
+    "RFC 9051, IMAP",
+    "https://www.rfc-editor.org/rfc/rfc9051"
+   ],
+   [
+    "oficial",
+    "RFC 8314, portas com TLS",
+    "https://www.rfc-editor.org/rfc/rfc8314"
+   ],
+   [
+    "oficial",
+    "RFC 2505, repasse não autorizado de e-mail",
+    "https://www.rfc-editor.org/rfc/rfc2505"
+   ],
+   [
+    "oficial",
+    "Antispam.br (NIC.br e CERT.br), greylisting, SPF e DKIM",
+    "https://www.antispam.br/admin/"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, protocolos de e-mail",
+    "https://www.estrategiaconcursos.com.br/blog/protocolos-mail/"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, SMTP",
+    "https://blog.grancursosonline.com.br/?p=79970583"
+   ]
+  ],
+  "conferido": "26/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -882,7 +1130,12 @@ window.TOPICOS.t07 = [
      "open relay"
     ],
     "resposta": 4,
-    "porque": "O servidor deve repassar só para usuários autenticados ou para seus próprios domínios."
+    "porque": "O servidor deve repassar só para usuários autenticados ou para seus próprios domínios.",
+    "fonte": [
+     "oficial",
+     "RFC 2505, repasse não autorizado de e-mail",
+     "https://www.rfc-editor.org/rfc/rfc2505"
+    ]
    },
    {
     "resumo": "Comandos do SMTP",
@@ -895,7 +1148,12 @@ window.TOPICOS.t07 = [
      "MAIL FROM"
     ],
     "resposta": 0,
-    "porque": "RCPT vem de recipient, destinatário. MAIL FROM é o remetente e DATA inicia o conteúdo."
+    "porque": "RCPT vem de recipient, destinatário. MAIL FROM é o remetente e DATA inicia o conteúdo.",
+    "fonte": [
+     "oficial",
+     "RFC 5321, SMTP",
+     "https://www.rfc-editor.org/rfc/rfc5321"
+    ]
    }
   ]
  },
@@ -969,6 +1227,39 @@ window.TOPICOS.t07 = [
     "<figure class=\"fig\"><figcaption>Túnel: outro serviço por dentro do SSH</figcaption><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1.5\"/><path d=\"M8 20h8M12 16v4\"/></svg><div><b>Programa sem proteção</b><span>conecta na porta local 8080</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"1.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg><div><b>Túnel SSH, porta 22</b><span>tudo criptografado</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.5\"/><path d=\"M8 6.5h.01M8 16.5h.01M12 6.5h5M12 16.5h5\"/></svg><div><b>Serviço interno</b><span>recebe como se fosse local</span></div></div></div></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "RFC 4251, arquitetura do SSH",
+    "https://www.rfc-editor.org/rfc/rfc4251"
+   ],
+   [
+    "oficial",
+    "OpenSSH, manual do ssh",
+    "https://man.openbsd.org/ssh"
+   ],
+   [
+    "oficial",
+    "OpenSSH, manual do scp",
+    "https://man.openbsd.org/scp"
+   ],
+   [
+    "oficial",
+    "OpenSSH, manual do sshd_config",
+    "https://man.openbsd.org/sshd_config"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, acesso remoto",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.remote-login.html"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, protocolos de rede",
+    "https://blog.grancursosonline.com.br/protocolo-de-rede-conceito-funcao-e-exemplos/"
+   ]
+  ],
+  "conferido": "26/12/2026",
   "jaCaiu": [
    {
     "origem": "FURG 2024, Técnico de TI Serviços de Rede",
@@ -989,7 +1280,12 @@ window.TOPICOS.t07 = [
      "enviar a senha por e-mail ao administrador"
     ],
     "resposta": 1,
-    "porque": "O known_hosts guarda a identidade. A mudança pode ser reinstalação ou um homem no meio."
+    "porque": "O known_hosts guarda a identidade. A mudança pode ser reinstalação ou um homem no meio.",
+    "fonte": [
+     "oficial",
+     "OpenSSH, manual do ssh",
+     "https://man.openbsd.org/ssh"
+    ]
    },
    {
     "resumo": "Porta diferente no scp",
@@ -1002,7 +1298,48 @@ window.TOPICOS.t07 = [
      "scp dados.txt:2222 ana@servidor"
     ],
     "resposta": 3,
-    "porque": "No ssh a porta é -p minúsculo. No scp é -P maiúsculo, porque o -p preserva datas e permissões."
+    "porque": "No ssh a porta é -p minúsculo. No scp é -P maiúsculo, porque o -p preserva datas e permissões.",
+    "fonte": [
+     "oficial",
+     "OpenSSH, manual do scp",
+     "https://man.openbsd.org/scp"
+    ]
+   },
+   {
+    "resumo": "Entrar com chave",
+    "pergunta": "Um administrador quer entrar em um servidor Linux por SSH usando um par de chaves. Na configuração padrão do OpenSSH, o que deve ficar no arquivo ~/.ssh/authorized_keys do servidor é:",
+    "opcoes": [
+     "a chave privada do administrador",
+     "a senha do administrador, criptografada",
+     "a chave privada do servidor",
+     "a chave pública do administrador",
+     "o endereço MAC do cliente"
+    ],
+    "resposta": 3,
+    "porque": "A chave pública vai para o servidor. A privada nunca sai da máquina de quem se conecta.",
+    "fonte": [
+     "oficial",
+     "OpenSSH, manual do sshd_config",
+     "https://man.openbsd.org/sshd_config"
+    ]
+   },
+   {
+    "resumo": "Túnel com SSH",
+    "pergunta": "O comando <code>ssh -L 8080:intranet:80 ana@servidor</code> faz com que:",
+    "opcoes": [
+     "o servidor passe a atender SSH na porta 8080",
+     "a porta 8080 do computador local seja encaminhada, pelo servidor, à porta 80 da máquina intranet",
+     "a porta 80 do computador local seja bloqueada",
+     "o arquivo intranet seja copiado para o servidor",
+     "a máquina intranet acesse a porta 8080 da internet"
+    ],
+    "resposta": 1,
+    "porque": "A opção -L escuta em uma porta local e leva o tráfego, criptografado até o servidor, ao destino indicado.",
+    "fonte": [
+     "oficial",
+     "OpenSSH, manual do ssh",
+     "https://man.openbsd.org/ssh"
+    ]
    }
   ]
  },
@@ -1126,6 +1463,39 @@ window.TOPICOS.t07 = [
     "<figure class=\"fig\"><figcaption>O que tem dentro de cada um</figcaption><div class=\"cards\"><div class=\"cd vm\"><b>FTP</b><div class=\"pilha\"><div class=\"\"><b>FTP</b><span><em>21 e 20</em></span></div><div class=\"cz\"><b>TCP</b><span><em class=\"alerta\">sem proteção</em></span></div></div></div><div class=\"cd vd\"><b>FTPS</b><div class=\"pilha\"><div class=\"\"><b>FTP</b><span><em>mesmo protocolo</em></span></div><div class=\"vd\"><b>TLS</b><span><em>protege</em></span></div><div class=\"cz\"><b>TCP</b><span><em>21 ou 990</em></span></div></div></div><div class=\"cd vd\"><b>SFTP</b><div class=\"pilha\"><div class=\"rx\"><b>SFTP</b><span><em>outro protocolo</em></span></div><div class=\"vd\"><b>SSH</b><span><em>protege</em></span></div><div class=\"cz\"><b>TCP</b><span><em>só a 22</em></span></div></div></div></div></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "RFC 959, FTP",
+    "https://www.rfc-editor.org/rfc/rfc959"
+   ],
+   [
+    "oficial",
+    "RFC 4217, FTP com TLS",
+    "https://www.rfc-editor.org/rfc/rfc4217"
+   ],
+   [
+    "oficial",
+    "RFC 1350, TFTP",
+    "https://www.rfc-editor.org/rfc/rfc1350"
+   ],
+   [
+    "oficial",
+    "IANA, registro de portas e serviços",
+    "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+   ],
+   [
+    "oficial",
+    "OpenSSH, manual do scp",
+    "https://man.openbsd.org/scp"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, protocolos de rede",
+    "https://blog.grancursosonline.com.br/protocolo-de-rede-conceito-funcao-e-exemplos/"
+   ]
+  ],
+  "conferido": "26/12/2026",
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -1146,7 +1516,12 @@ window.TOPICOS.t07 = [
      "ASCII para um arquivo binário"
     ],
     "resposta": 4,
-    "porque": "O modo ASCII altera as quebras de linha e estraga programas e imagens."
+    "porque": "O modo ASCII altera as quebras de linha e estraga programas e imagens.",
+    "fonte": [
+     "oficial",
+     "RFC 959, FTP",
+     "https://www.rfc-editor.org/rfc/rfc959"
+    ]
    },
    {
     "resumo": "FTPS implícito",
@@ -1159,7 +1534,48 @@ window.TOPICOS.t07 = [
      "69"
     ],
     "resposta": 3,
-    "porque": "O FTPS explícito começa na 21 e pede TLS. A 22 é do SFTP e a 69 do TFTP."
+    "porque": "O FTPS explícito começa na 21 e pede TLS. A 22 é do SFTP e a 69 do TFTP.",
+    "fonte": [
+     "oficial",
+     "IANA, registro de portas e serviços",
+     "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml"
+    ]
+   },
+   {
+    "resumo": "Modo passivo",
+    "pergunta": "Um cliente atrás de um firewall entra no servidor FTP, mas a lista de arquivos não carrega, porque o servidor tenta abrir a conexão de dados até o cliente. A solução usual é:",
+    "opcoes": [
+     "usar o modo passivo, em que o cliente abre a conexão de dados",
+     "usar o modo ativo na porta 21",
+     "trocar o TCP pelo UDP",
+     "mudar a transferência de binário para ASCII",
+     "abrir a porta 69 no cliente"
+    ],
+    "resposta": 0,
+    "porque": "Com o comando PASV, o servidor informa uma porta e espera. As duas conexões saem do cliente, o que o firewall costuma permitir.",
+    "fonte": [
+     "oficial",
+     "RFC 959, FTP",
+     "https://www.rfc-editor.org/rfc/rfc959"
+    ]
+   },
+   {
+    "resumo": "Características do TFTP",
+    "pergunta": "Sobre o TFTP, usado para carregar configurações em equipamentos de rede, é correto afirmar que ele:",
+    "opcoes": [
+     "usa TCP nas portas 20 e 21",
+     "criptografa os dados com TLS",
+     "usa UDP e não pede usuário nem senha",
+     "exige certificado digital do cliente",
+     "é o FTP que passa por dentro do SSH"
+    ],
+    "resposta": 2,
+    "porque": "O TFTP é mínimo: começa na porta 69 do UDP e não tem autenticação. O que passa pelo SSH é o SFTP.",
+    "fonte": [
+     "oficial",
+     "RFC 1350, TFTP",
+     "https://www.rfc-editor.org/rfc/rfc1350"
+    ]
    }
   ]
  },
@@ -1237,6 +1653,54 @@ window.TOPICOS.t07 = [
     "<figure class=\"fig\"><figcaption>DAS, NAS e SAN</figcaption><div class=\"cards\"><div class=\"cd \"><b>DAS</b><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.5\"/><path d=\"M8 6.5h.01M8 16.5h.01M12 6.5h5M12 16.5h5\"/></svg><div><b>Um servidor</b><span>cabo direto</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"6\" rx=\"8\" ry=\"3\"/><path d=\"M4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3\"/></svg><div><b>Discos</b></div></div></div></div><div class=\"cd \"><b>NAS</b><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1.5\"/><path d=\"M8 20h8M12 16v4\"/></svg><div><b>Vários PCs</b><span>rede comum: NFS, SMB</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 6h6l2 2.500h10V19H3z\"/></svg><div><b>Entrega arquivos</b></div></div></div></div><div class=\"cd \"><b>SAN</b><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.5\"/><path d=\"M8 6.5h.01M8 16.5h.01M12 6.5h5M12 16.5h5\"/></svg><div><b>Vários servidores</b><span>rede dedicada: fibra, iSCSI</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"6\" rx=\"8\" ry=\"3\"/><path d=\"M4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3\"/></svg><div><b>Entrega blocos</b></div></div></div></div></div></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "Microsoft Learn, permissões de compartilhamento e NTFS",
+    "https://learn.microsoft.com/pt-br/previous-versions/windows/it-pro/windows-server-2003/cc780823(v=ws.10)"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, compartilhamentos ocultos",
+    "https://learn.microsoft.com/pt-br/troubleshoot/windows-server/networking/remove-administrative-shares"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, SMB",
+    "https://learn.microsoft.com/pt-br/windows-server/storage/file-server/file-server-smb-overview"
+   ],
+   [
+    "oficial",
+    "Debian, manual do fstab",
+    "https://manpages.debian.org/bookworm/mount/fstab.5.en.html"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, NFS",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.nfs-file-server.html"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, Samba",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.windows-file-server-with-samba.html"
+   ],
+   [
+    "oficial",
+    "CUPS, impressoras de rede",
+    "https://www.cups.org/doc/network.html"
+   ],
+   [
+    "oficial",
+    "CISA, alerta sobre o WannaCry",
+    "https://www.cisa.gov/news-events/alerts/2017/05/12/indicators-associated-wannacry-ransomware"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, DAS, NAS e SAN",
+    "https://blog.grancursosonline.com.br/meios-de-armazenamento-das-nas-e-san/"
+   ]
+  ],
+  "conferido": "26/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
@@ -1270,7 +1734,12 @@ window.TOPICOS.t07 = [
      "colocar o nome entre colchetes"
     ],
     "resposta": 2,
-    "porque": "É o caso de C$. Esconder não é proteger: as permissões continuam necessárias."
+    "porque": "É o caso de C$. Esconder não é proteger: as permissões continuam necessárias.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, compartilhamentos ocultos",
+     "https://learn.microsoft.com/pt-br/troubleshoot/windows-server/networking/remove-administrative-shares"
+    ]
    },
    {
     "resumo": "Montar ao ligar",
@@ -1283,7 +1752,12 @@ window.TOPICOS.t07 = [
      "/etc/exports"
     ],
     "resposta": 1,
-    "porque": "O fstab fica no cliente que monta. O exports fica no servidor que compartilha."
+    "porque": "O fstab fica no cliente que monta. O exports fica no servidor que compartilha.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do fstab",
+     "https://manpages.debian.org/bookworm/mount/fstab.5.en.html"
+    ]
    }
   ]
  },
@@ -1294,7 +1768,7 @@ window.TOPICOS.t07 = [
   "importancia": 4,
   "prioridade": "média",
   "frase": "Primeiro o sistema confirma quem você é (autenticação), depois decide o que você pode fazer (autorização).",
-  "explicacao": "\n<p>Pense em um prédio com crachá. Mostrar o crachá na portaria é <b>autenticação</b>: provar quem você é. O crachá abrir só o 3º andar é <b>autorização</b>: definir o que você pode. A câmera que registra tudo é a <b>auditoria</b> (accounting). Os três juntos formam o <b>AAA</b>. A ordem importa: não dá para autorizar alguém sem saber quem é.</p>\n\n<p>A autorização costuma seguir um modelo. No <b>DAC</b> (discricionário), o dono do arquivo decide quem acessa: é o padrão do Linux e do Windows. No <b>MAC</b> (obrigatório), quem decide é uma política do sistema, e nem o dono pode mudar: é o caso do SELinux. No <b>RBAC</b>, a permissão vem do <b>papel</b> da pessoa, como \"secretaria\" ou \"professor\". Seja qual for, aplica-se o <b>menor privilégio</b>: dar só o necessário.</p>\n\n<p>No Linux o DAC aparece como <code>rwxr-x---</code>, sempre na ordem <b>dono, grupo, outros</b>. Cada letra vale um número: r=4, w=2, x=1. Em um <b>diretório</b>, o x não é \"executar\", e sim <b>entrar</b> nele.</p>\n\n<p>Na rede, a identidade fica centralizada. O <b>LDAP</b> (porta 389) é o protocolo de consulta ao diretório de usuários, usado pelo <b>Active Directory</b>. O <b>Kerberos</b> (porta 88) autentica no domínio usando tíquetes. O <b>RADIUS</b> (portas 1812 e 1813) autentica quem quer entrar na rede, como no Wi-Fi corporativo, junto com o padrão <b>802.1X</b>.</p>\n<p><b>NAC</b> confere o estado do computador antes de deixar entrar na rede. Protocolo <b>802.1X</b>: suplicante (cliente), autenticador (switch ou ponto de acesso) e servidor (RADIUS).</p>\n\n<p>O <b>firewall</b> controla o tráfego por regras de IP, porta e protocolo. Muitos firewalls, como o iptables, leem as regras <b>de cima para baixo</b>, e vale a primeira que combinar.</p>\n<p><b>TACACS+</b> usa TCP 49, separa os três As e criptografa tudo. O <b>RADIUS</b> usa UDP e protege só a senha. <b>ACL</b> é a lista de quem pode o quê. Em roteador, há um negar tudo escondido no fim.</p>\n<p><b>Filtro por MAC</b> é defesa fraca, porque o endereço pode ser falsificado. <b>Proxy Squid</b> controla quem acessa quais sites e registra tudo.</p>",
+  "explicacao": "\n<p>Pense em um prédio com crachá. Mostrar o crachá na portaria é <b>autenticação</b>: provar quem você é. O crachá abrir só o 3º andar é <b>autorização</b>: definir o que você pode. A câmera que registra tudo é a <b>auditoria</b> (accounting). Os três juntos formam o <b>AAA</b>. A ordem importa: não dá para autorizar alguém sem saber quem é.</p>\n\n<p>A autorização costuma seguir um modelo. No <b>DAC</b> (discricionário), o dono do arquivo decide quem acessa: é o padrão do Linux e do Windows. No <b>MAC</b> (obrigatório), quem decide é uma política do sistema, e nem o dono pode mudar: é o caso do SELinux. No <b>RBAC</b>, a permissão vem do <b>papel</b> da pessoa, como \"secretaria\" ou \"professor\". Seja qual for, aplica-se o <b>menor privilégio</b>: dar só o necessário.</p>\n\n<p>No Linux o DAC aparece como <code>rwxr-x---</code>, sempre na ordem <b>dono, grupo, outros</b>. Cada letra vale um número: r=4, w=2, x=1. Em um <b>diretório</b>, o x não é \"executar\", e sim <b>entrar</b> nele.</p>\n\n<p>Na rede, a identidade fica centralizada. O <b>LDAP</b> (porta 389) é o protocolo de consulta ao diretório de usuários, usado pelo <b>Active Directory</b>. O <b>Kerberos</b> (porta 88) autentica no domínio usando tíquetes. O <b>RADIUS</b> (portas 1812 e 1813) autentica quem quer entrar na rede, como no Wi-Fi corporativo, junto com o padrão <b>802.1X</b>.</p>\n<p><b>TACACS+</b> usa TCP 49, separa os três As e protege <b>todo o corpo</b> da mensagem (o cabeçalho fica visível). O <b>RADIUS</b> usa UDP e esconde só a senha. <b>NAC</b> confere o estado do computador antes de deixar entrar na rede.</p>\n<p>Protocolo <b>802.1X</b>: suplicante (cliente), autenticador (switch ou ponto de acesso) e servidor (RADIUS).</p>\n\n<p>O <b>firewall</b> controla o tráfego por regras de IP, porta e protocolo. Muitos firewalls, como o iptables, leem as regras <b>de cima para baixo</b>, e vale a primeira que combinar.</p>\n<p><b>ACL</b> é a lista de quem pode o quê. Em roteador, há um negar tudo escondido no fim. <b>Filtro por MAC</b> é defesa fraca, porque o endereço pode ser falsificado.</p>\n<p><b>Proxy Squid</b> controla quem acessa quais sites e registra tudo.</p>",
   "tabela": {
    "titulo": "Autenticação x autorização",
    "colunas": [
@@ -1357,10 +1831,53 @@ window.TOPICOS.t07 = [
     "<figure class=\"fig\"><figcaption>Entrando no Wi-Fi corporativo</figcaption><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2\"/><path d=\"M11 18.5h2\"/></svg><div><b>Seu aparelho</b><span>envia usuário e senha</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"12\" width=\"18\" height=\"8\" rx=\"1.5\"/><path d=\"M7 16h.01M11 16h.01M8 12V6M16 12V6M5 5a4 4 0 0 1 6 0M13 5a4 4 0 0 1 6 0\"/></svg><div><b>Ponto de acesso</b><span>802.1X: segura a porta até ter resposta</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.5\"/><path d=\"M8 6.5h.01M8 16.5h.01M12 6.5h5M12 16.5h5\"/></svg><div><b>RADIUS</b><span>confere no diretório (AD, LDAP)</span></div></div></div></figure>"
    ],
    [
-    5,
+    6,
     "<figure class=\"fig\"><figcaption>O firewall lê de cima para baixo</figcaption><div class=\"regras\"><div class=\"passa\"><b>1</b> porta 443: aceitar<span>não é, próxima</span></div><div class=\"passa\"><b>2</b> porta 22 da rede interna: aceitar<span>é de fora, próxima</span></div><div class=\"bate\"><b>3</b> porta 22: descartar<span>combinou, para aqui</span></div><div class=\"nunca\"><b>4</b> tudo: aceitar<span>nem chega a ler</span></div></div><p class=\"leg\">Pacote de exemplo: SSH (porta 22) vindo da internet. Trocar a ordem das regras muda o resultado.</p></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "RFC 8907, TACACS+",
+    "https://www.rfc-editor.org/rfc/rfc8907"
+   ],
+   [
+    "oficial",
+    "RFC 2865, RADIUS",
+    "https://www.rfc-editor.org/rfc/rfc2865"
+   ],
+   [
+    "oficial",
+    "RFC 3580, 802.1X com RADIUS",
+    "https://www.rfc-editor.org/rfc/rfc3580"
+   ],
+   [
+    "oficial",
+    "NIST, controle discricionário (DAC)",
+    "https://csrc.nist.gov/glossary/term/discretionary_access_control"
+   ],
+   [
+    "oficial",
+    "NIST, controle por papéis (RBAC)",
+    "https://csrc.nist.gov/glossary/term/role_based_access_control"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, SELinux",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.selinux.html"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, permissões",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.rights-management.html"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, autenticação e autorização",
+    "https://blog.grancursosonline.com.br/autenticacao-e-autorizacao-qual-e-a-diferenca/"
+   ]
+  ],
+  "conferido": "26/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
@@ -1388,14 +1905,19 @@ window.TOPICOS.t07 = [
     "resumo": "RADIUS e TACACS+",
     "pergunta": "Assinale a alternativa que diferencia corretamente o TACACS+ do RADIUS.",
     "opcoes": [
-     "O TACACS+ usa TCP e criptografa todo o conteúdo, e o RADIUS usa UDP e protege só a senha",
+     "O TACACS+ usa TCP e protege todo o corpo da mensagem, e o RADIUS usa UDP e protege só a senha",
      "O TACACS+ usa UDP e o RADIUS usa ICMP",
      "Os dois são sistemas de arquivos de rede",
-     "O RADIUS criptografa todo o conteúdo e o TACACS+ nenhum",
+     "O RADIUS protege todo o corpo da mensagem e o TACACS+ nada",
      "O TACACS+ não faz autorização e o RADIUS não faz autenticação"
     ],
     "resposta": 0,
-    "porque": "O TACACS+ usa a porta TCP 49 e separa autenticação, autorização e auditoria."
+    "porque": "O TACACS+ usa a porta TCP 49 e separa autenticação, autorização e auditoria.",
+    "fonte": [
+     "oficial",
+     "RFC 8907, TACACS+",
+     "https://www.rfc-editor.org/rfc/rfc8907"
+    ]
    },
    {
     "resumo": "Papéis no 802.1X",
@@ -1408,7 +1930,12 @@ window.TOPICOS.t07 = [
      "suplicante"
     ],
     "resposta": 0,
-    "porque": "Suplicante é o notebook, autenticador é o switch e o servidor é o RADIUS."
+    "porque": "Suplicante é o notebook, autenticador é o switch e o servidor é o RADIUS.",
+    "fonte": [
+     "oficial",
+     "RFC 3580, 802.1X com RADIUS",
+     "https://www.rfc-editor.org/rfc/rfc3580"
+    ]
    }
   ]
  },
@@ -1498,6 +2025,44 @@ window.TOPICOS.t07 = [
     "<figure class=\"fig\"><figcaption>Roteiro de diagnóstico: o site não abre</figcaption><div class=\"dec\"><div class=\"pg\"><b>1. Tenho um IP válido?</b><code>ipconfig</code></div><div class=\"nao\"><span>não</span>169.254: falha no <b>DHCP</b></div><div class=\"sim\">sim</div><div class=\"pg\"><b>2. O gateway responde?</b><code>ping 10.0.0.1</code></div><div class=\"nao\"><span>não</span><b>cabo, Wi-Fi ou rede local</b></div><div class=\"sim\">sim</div><div class=\"pg\"><b>3. O nome vira IP?</b><code>nslookup site</code></div><div class=\"nao\"><span>não</span>falha no <b>DNS</b></div><div class=\"sim\">sim</div><div class=\"pg\"><b>4. O destino responde?</b><code>ping, tracert</code></div><div class=\"nao\"><span>não</span><b>caminho</b>, ou ping bloqueado</div><div class=\"sim\">sim</div><div class=\"fim\">O problema está no <b>serviço</b>: porta, processo e logs</div></div></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "oficial",
+    "RFC 5424, syslog",
+    "https://www.rfc-editor.org/rfc/rfc5424"
+   ],
+   [
+    "oficial",
+    "RFC 3411, arquitetura do SNMP",
+    "https://www.rfc-editor.org/rfc/rfc3411"
+   ],
+   [
+    "oficial",
+    "RFC 3414, segurança do SNMPv3",
+    "https://www.rfc-editor.org/rfc/rfc3414"
+   ],
+   [
+    "oficial",
+    "RFC 792, ICMP",
+    "https://www.rfc-editor.org/rfc/rfc792"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, tracert",
+    "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/tracert"
+   ],
+   [
+    "oficial",
+    "Debian, manual do ss",
+    "https://manpages.debian.org/bookworm/iproute2/ss.8.en.html"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, prova comentada com SNMP",
+    "https://www.estrategiaconcursos.com.br/blog/funpresp-prova-comentada-de-ti-redes-e-seguranca/"
+   ]
+  ],
+  "conferido": "26/12/2026",
   "jaCaiu": [
    {
     "origem": "FURG 2024, Técnico de TI Serviços de Rede",
@@ -1530,7 +2095,12 @@ window.TOPICOS.t07 = [
      "10"
     ],
     "resposta": 3,
-    "porque": "0 é emergência e 7 é depuração. Quanto menor, mais grave."
+    "porque": "0 é emergência e 7 é depuração. Quanto menor, mais grave.",
+    "fonte": [
+     "oficial",
+     "RFC 5424, syslog",
+     "https://www.rfc-editor.org/rfc/rfc5424"
+    ]
    },
    {
     "resumo": "Tempo fora do ar permitido",
@@ -1543,7 +2113,11 @@ window.TOPICOS.t07 = [
      "43 minutos"
     ],
     "resposta": 4,
-    "porque": "30 dias são 43.200 minutos. 0,1% disso é 43,2 minutos."
+    "porque": "30 dias são 43.200 minutos. 0,1% disso é 43,2 minutos.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  }

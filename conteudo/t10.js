@@ -71,6 +71,39 @@ window.TOPICOS.t10 = [
   ],
   "explicacao": "<p>Pense em uma biblioteca. Os livros são o <b>banco de dados</b>. O bibliotecário é o <b>SGBD</b> (sistema gerenciador de banco de dados): ninguém entra no acervo, todos pedem a ele. Exemplos de SGBD: <b>MySQL, MariaDB, PostgreSQL, Oracle, SQL Server</b> e SQLite.</p>\n<p>Portas padrão: MySQL <b>3306</b>, PostgreSQL <b>5432</b>, SQL Server <b>1433</b>, Oracle <b>1521</b>.</p>\n\n<p>Por que não usar planilhas soltas? Porque aparecem problemas que o SGBD resolve: a <b>redundância</b> (o mesmo dado em vários lugares), a <b>inconsistência</b> (um lugar atualizado e outro não), o acesso de <b>muita gente ao mesmo tempo</b>, a segurança e a recuperação após falha.</p>\n\n<p><b>Dado</b> é o valor cru: 38. <b>Informação</b> é o dado com sentido: a temperatura de Ana é 38 graus. <b>Metadado</b> é o dado sobre o dado: a coluna temperatura é numérica. Os metadados ficam no <b>dicionário de dados</b>, ou catálogo.</p>\n\n<p>A arquitetura tem <b>três níveis</b>. O <b>externo</b> é o que cada usuário vê (visões). O <b>conceitual</b> é a estrutura completa (tabelas e relações). O <b>interno</b> é como fica no disco. Separá-los traz <b>independência de dados</b>: mudar o disco não obriga a mudar o programa.</p>\n<p><b>DBA</b> é quem administra: cria contas, cuida de desempenho, backup e segurança. <b>Independência física</b>: mudar o armazenamento sem mudar o conceitual. <b>Lógica</b>: mudar o conceitual sem mudar as visões.</p>\n<p><b>OLTP</b> são as operações do dia a dia. <b>OLAP</b> é análise, com <b>data warehouse</b>. <b>ODBC</b> e <b>JDBC</b> são padrões para programas se conectarem ao SGBD.</p>",
   "nomeCurto": "BD e SGBD",
+  "fontes": [
+   [
+    "oficial",
+    "Microsoft Learn, OLTP",
+    "https://learn.microsoft.com/pt-br/azure/architecture/data-guide/relational-data/online-transaction-processing"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, independência de dados",
+    "https://en.wikipedia.org/wiki/Data_independence"
+   ],
+   [
+    "oficial",
+    "Oracle, o que é um banco de dados",
+    "https://www.oracle.com/br/database/what-is-database/"
+   ],
+   [
+    "educação",
+    "USP, introdução a bancos de dados",
+    "https://www.ime.usp.br/~jef/bd01"
+   ],
+   [
+    "oficial",
+    "IBM, banco de dados",
+    "https://www.ibm.com/br-pt/think/topics/database"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, modelos conceitual e lógico",
+    "https://www.estrategiaconcursos.com.br/blog/modelo-conceitual-logico-sefaz-sp/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -84,7 +117,12 @@ window.TOPICOS.t10 = [
      "ODBC e JDBC"
     ],
     "resposta": 3,
-    "porque": "O T é de transação, o dia a dia. O A é de análise."
+    "porque": "O T é de transação, o dia a dia. O A é de análise.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, OLTP",
+     "https://learn.microsoft.com/pt-br/azure/architecture/data-guide/relational-data/online-transaction-processing"
+    ]
    },
    {
     "resumo": "Independência de dados",
@@ -97,7 +135,66 @@ window.TOPICOS.t10 = [
      "relacional"
     ],
     "resposta": 0,
-    "porque": "Física: muda o armazenamento sem mexer no conceitual. Lógica: muda o conceitual sem mexer nas visões."
+    "porque": "Física: muda o armazenamento sem mexer no conceitual. Lógica: muda o conceitual sem mexer nas visões.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, independência de dados",
+     "https://en.wikipedia.org/wiki/Data_independence"
+    ]
+   },
+   {
+    "resumo": "Banco e SGBD",
+    "pergunta": "Assinale a alternativa que diferencia corretamente banco de dados e SGBD.",
+    "opcoes": [
+     "os dois termos são sinônimos exatos",
+     "o banco é o programa e o SGBD são os dados",
+     "o SGBD é o servidor físico",
+     "o banco são os dados organizados e o SGBD é o programa que os gerencia",
+     "o SGBD só existe em bancos NoSQL"
+    ],
+    "resposta": 3,
+    "porque": "PostgreSQL, MySQL e Oracle são SGBDs. O banco é o conjunto de dados que eles guardam e controlam.",
+    "fonte": [
+     "oficial",
+     "Oracle, o que é um banco de dados",
+     "https://www.oracle.com/br/database/what-is-database/"
+    ]
+   },
+   {
+    "resumo": "Os três níveis",
+    "pergunta": "Na arquitetura de três níveis, a parte do banco que cada grupo de usuários enxerga corresponde ao nível:",
+    "opcoes": [
+     "externo",
+     "interno",
+     "conceitual",
+     "físico",
+     "de rede"
+    ],
+    "resposta": 0,
+    "porque": "O nível externo é o das visões. O conceitual descreve o banco todo e o interno descreve como os dados são gravados.",
+    "fonte": [
+     "educação",
+     "USP, introdução a bancos de dados",
+     "https://www.ime.usp.br/~jef/bd01"
+    ]
+   },
+   {
+    "resumo": "Vantagem do SGBD",
+    "pergunta": "NÃO é uma vantagem de usar um SGBD no lugar de arquivos soltos:",
+    "opcoes": [
+     "controle de acesso por usuário",
+     "controle da gravação simultânea",
+     "aumento proposital da redundância dos dados",
+     "regras de integridade",
+     "recuperação após falhas"
+    ],
+    "resposta": 2,
+    "porque": "O SGBD ajuda a reduzir e controlar a redundância. As outras são funções típicas dele.",
+    "fonte": [
+     "educação",
+     "USP, introdução a bancos de dados",
+     "https://www.ime.usp.br/~jef/bd01"
+    ]
    }
   ]
  },
@@ -174,6 +271,34 @@ window.TOPICOS.t10 = [
   ],
   "explicacao": "<p>O modelo relacional foi proposto por <b>Codd</b> em 1970. Os dados ficam em <b>tabelas</b>, chamadas de <b>relações</b>. Cada linha é uma <b>tupla</b> (registro) e cada coluna é um <b>atributo</b> (campo). O <b>domínio</b> é o conjunto de valores aceitos na coluna. <b>Grau</b> é o número de colunas, e <b>cardinalidade</b> é o número de linhas.</p>\n\n<p>A <b>chave primária (PK)</b> identifica cada linha. Ela é <b>única</b> e <b>não pode ser nula</b>, e há <b>uma só</b> por tabela. Pode ser formada por mais de uma coluna: é a <b>chave composta</b>. Em aluno, a PK é rga.</p>\n\n<p>A <b>chave estrangeira (FK)</b> é uma coluna que aponta para a PK de outra tabela. Em aluno, <code>curso_id</code> aponta para <code>curso.id</code>. Ela <b>pode repetir</b> (vários alunos no mesmo curso) e <b>pode ser nula</b> (Duda ainda sem curso), se a regra permitir.</p>\n\n<p>A <b>integridade referencial</b> garante que a FK sempre aponte para algo que existe. Não dá para pôr um aluno no curso 99, nem apagar o curso 10 com alunos nele. Você decide o que acontece ao apagar: <b>RESTRICT</b> ou NO ACTION impede, <b>CASCADE</b> apaga junto, <b>SET NULL</b> deixa vazio.</p>\n<p><b>NULL</b> é ausência de valor. Não é zero nem texto vazio, e comparar com = não funciona: usa-se IS NULL.</p>\n\n<p>Há outras integridades: de <b>entidade</b> (PK nunca nula), de <b>domínio</b> (valor do tipo e faixa certos) e de <b>chave</b> (sem repetição).</p>\n<p>Uma FK pode apontar para a <b>própria tabela</b>: o chefe de um servidor é outro servidor. Na <b>teoria</b>, uma relação não tem linhas repetidas nem ordem entre as linhas.</p>\n<p>Operações da <b>álgebra relacional</b>: seleção (escolhe linhas), projeção (escolhe colunas), união, diferença, produto cartesiano e junção. <b>Índice</b> acelera a busca, como o de um livro, mas ocupa espaço e deixa a gravação mais lenta.</p>",
   "nomeCurto": "Chaves e integridade",
+  "fontes": [
+   [
+    "oficial",
+    "PostgreSQL, comparação com NULL",
+    "https://www.postgresql.org/docs/current/functions-comparison.html"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, álgebra relacional",
+    "https://en.wikipedia.org/wiki/Relational_algebra"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, chaves e restrições",
+    "https://www.postgresql.org/docs/current/ddl-constraints.html"
+   ],
+   [
+    "oficial",
+    "IBM, bancos relacionais",
+    "https://www.ibm.com/br-pt/think/topics/relational-databases"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, modelos conceitual e lógico",
+    "https://www.estrategiaconcursos.com.br/blog/modelo-conceitual-logico-sefaz-sp/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFGD 2021, Técnico de TI",
@@ -194,7 +319,12 @@ window.TOPICOS.t10 = [
      "WHERE telefone IS NULL"
     ],
     "resposta": 4,
-    "porque": "NULL é ausência de valor. Comparar com = não devolve verdadeiro, nem quando o campo é nulo."
+    "porque": "NULL é ausência de valor. Comparar com = não devolve verdadeiro, nem quando o campo é nulo.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, comparação com NULL",
+     "https://www.postgresql.org/docs/current/functions-comparison.html"
+    ]
    },
    {
     "resumo": "Álgebra relacional",
@@ -207,7 +337,48 @@ window.TOPICOS.t10 = [
      "união"
     ],
     "resposta": 3,
-    "porque": "Seleção escolhe linhas. Projeção escolhe colunas."
+    "porque": "Seleção escolhe linhas. Projeção escolhe colunas.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, álgebra relacional",
+     "https://en.wikipedia.org/wiki/Relational_algebra"
+    ]
+   },
+   {
+    "resumo": "Integridade referencial",
+    "pergunta": "Tentar cadastrar uma matrícula com um código de aluno que não existe na tabela aluno viola a:",
+    "opcoes": [
+     "integridade de domínio",
+     "primeira forma normal",
+     "atomicidade",
+     "independência física",
+     "integridade referencial"
+    ],
+    "resposta": 4,
+    "porque": "A chave estrangeira só aceita valores que existem na tabela referenciada, ou nulo quando ele é permitido.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, chaves e restrições",
+     "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    ]
+   },
+   {
+    "resumo": "Chave primária",
+    "pergunta": "Sobre a chave primária de uma tabela, é correto afirmar que ela:",
+    "opcoes": [
+     "aceita valores repetidos",
+     "não pode repetir nem ser nula, e pode ter mais de uma coluna",
+     "precisa ser sempre um número",
+     "pode ser nula em uma única linha",
+     "pode existir em qualquer quantidade na mesma tabela"
+    ],
+    "resposta": 1,
+    "porque": "Cada tabela tem no máximo uma chave primária, que pode ser composta por várias colunas.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, chaves e restrições",
+     "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    ]
    }
   ]
  },
@@ -276,6 +447,29 @@ window.TOPICOS.t10 = [
   ],
   "explicacao": "<p>Ninguém constrói um prédio sem planta. O projeto de banco tem três etapas. O <b>modelo conceitual</b> mostra o negócio, sem pensar em tecnologia. O <b>lógico</b> transforma em tabelas, colunas e chaves. O <b>físico</b> define tipos exatos, índices e o SGBD.</p>\n\n<p>O modelo conceitual usa o <b>Diagrama Entidade-Relacionamento (DER)</b>, de Peter Chen. <b>Entidade</b> é algo do mundo real sobre o qual guardamos dados (Aluno): retângulo. <b>Atributo</b> é uma característica (nome): elipse, com o identificador <b>sublinhado</b>. <b>Relacionamento</b> é a ligação (cursa): losango.</p>\n\n<p>A <b>cardinalidade</b> diz quantos de um lado se ligam a quantos do outro. Leia nos dois sentidos: um departamento tem quantos servidores? Vários. Um servidor é de quantos departamentos? Um. Então é <b>1:N</b>.</p>\n\n<p>Ao virar tabela, a regra mais cobrada é a do <b>N:M</b>: ele sempre cria uma <b>terceira tabela</b>, chamada associativa, com as chaves das duas. No <b>1:N</b>, a chave do lado 1 vai como FK para o lado <b>N</b>.</p>\n\n<p>Os atributos têm tipos: <b>simples</b> (idade), <b>composto</b> (endereço: rua, número, bairro), <b>multivalorado</b> (telefones, elipse dupla) e <b>derivado</b> (idade calculada do nascimento, elipse tracejada). <b>Entidade fraca</b> só existe por causa de outra, como o dependente de um servidor: retângulo duplo.</p>\n<p><b>Cardinalidade mínima</b>: (0,N) é participação opcional, (1,N) é obrigatória. Notação <b>pé de galinha</b> (crow's foot): o garfo indica muitos, o traço indica um, o círculo indica zero.</p>\n<p><b>Autorrelacionamento</b>: uma entidade ligada a ela mesma, como servidor chefia servidor. <b>Generalização e especialização</b>: Pessoa se divide em Aluno e Servidor, parecido com herança.</p>\n<p><b>Relacionamento ternário</b> liga três entidades. <b>Agregação</b> trata um relacionamento como entidade. Ferramentas: brModelo, MySQL Workbench, DBeaver, Draw.io.</p>",
   "nomeCurto": "Modelagem e DER",
+  "fontes": [
+   [
+    "educação",
+    "USP, modelo entidade-relacionamento",
+    "https://www.ime.usp.br/~jef/bd02"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, modelos conceitual e lógico",
+    "https://www.estrategiaconcursos.com.br/blog/modelo-conceitual-logico-sefaz-sp/"
+   ],
+   [
+    "educação",
+    "USP, passagem do modelo ER para tabelas",
+    "https://www.ime.usp.br/~jef/bd03"
+   ],
+   [
+    "educação",
+    "Wikipédia, notação de Chen",
+    "https://pt.wikipedia.org/wiki/Modelo_entidade_relacionamento"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFES 2024, Técnico de TI",
@@ -296,7 +490,12 @@ window.TOPICOS.t10 = [
      "participa de no máximo um projeto"
     ],
     "resposta": 0,
-    "porque": "O zero é o mínimo (opcional) e o N é o máximo (vários)."
+    "porque": "O zero é o mínimo (opcional) e o N é o máximo (vários).",
+    "fonte": [
+     "educação",
+     "USP, modelo entidade-relacionamento",
+     "https://www.ime.usp.br/~jef/bd02"
+    ]
    },
    {
     "resumo": "Autorrelacionamento",
@@ -309,7 +508,48 @@ window.TOPICOS.t10 = [
      "autorrelacionamento"
     ],
     "resposta": 4,
-    "porque": "A entidade Servidor se liga a ela mesma. Na tabela, vira uma FK que aponta para a própria tabela."
+    "porque": "A entidade Servidor se liga a ela mesma. Na tabela, vira uma FK que aponta para a própria tabela.",
+    "fonte": [
+     "educação",
+     "USP, modelo entidade-relacionamento",
+     "https://www.ime.usp.br/~jef/bd02"
+    ]
+   },
+   {
+    "resumo": "Relacionamento N:M nas tabelas",
+    "pergunta": "Na passagem do modelo conceitual para tabelas, um relacionamento N:M entre Autor e Livro é representado por:",
+    "opcoes": [
+     "uma chave estrangeira em Autor",
+     "uma chave estrangeira em Livro",
+     "uma tabela nova com as chaves de Autor e de Livro",
+     "uma coluna com a lista de autores",
+     "a junção das duas entidades em uma tabela única"
+    ],
+    "resposta": 2,
+    "porque": "A tabela nova recebe as duas chaves como estrangeiras, e juntas elas costumam formar a chave primária.",
+    "fonte": [
+     "educação",
+     "USP, passagem do modelo ER para tabelas",
+     "https://www.ime.usp.br/~jef/bd03"
+    ]
+   },
+   {
+    "resumo": "Símbolo do atributo derivado",
+    "pergunta": "Na notação de Chen, a idade, calculada pela data de nascimento, é um atributo derivado. Ele é desenhado com:",
+    "opcoes": [
+     "elipse tracejada",
+     "elipse dupla",
+     "retângulo duplo",
+     "losango",
+     "nome sublinhado"
+    ],
+    "resposta": 0,
+    "porque": "Elipse dupla é atributo multivalorado, retângulo duplo é entidade fraca, losango é relacionamento e sublinhado é a chave.",
+    "fonte": [
+     "educação",
+     "Wikipédia, notação de Chen",
+     "https://pt.wikipedia.org/wiki/Modelo_entidade_relacionamento"
+    ]
    }
   ]
  },
@@ -378,6 +618,29 @@ window.TOPICOS.t10 = [
   ],
   "explicacao": "<p>Veja uma tabela que mistura tudo. O título da disciplina se repete a cada matrícula. Se ele mudar, será preciso alterar várias linhas, e esquecer uma cria contradição. São as <b>anomalias</b> de inserção, atualização e exclusão. A <b>normalização</b> elimina isso em etapas.</p>\n<p>Anomalias: <b>inserção</b> (não dá para cadastrar disciplina sem aluno), <b>atualização</b> (mudar em vários lugares) e <b>exclusão</b> (apagar o último aluno e perder a disciplina).</p>\n\n<p><b>1FN</b>: cada campo guarda <b>um só valor</b> (atômico), sem listas nem grupos repetidos. A coluna telefones tem dois números, então está fora. Solução: criar a tabela <b>telefone</b> (rga, numero).</p>\n\n<p><b>2FN</b>: estar na 1FN e não ter <b>dependência parcial</b>. Só importa quando a chave é <b>composta</b>. Aqui a chave é (rga, cod_disc). O título depende só de cod_disc, e o nome depende só de rga: são partes da chave. Solução: tabelas <b>disciplina</b> (cod_disc, titulo) e <b>aluno</b> (rga, nome, curso, coordenador).</p>\n<p><b>Dependência funcional</b> A → B: sabendo A, sei B. RGA → nome.</p>\n\n<p><b>3FN</b>: estar na 2FN e não ter <b>dependência transitiva</b>, isto é, um campo comum que depende de outro campo comum. O coordenador depende do <b>curso</b>, e o curso depende do rga. Solução: tabela <b>curso</b> (curso, coordenador).</p>\n\n<p>Uma frase resume tudo: cada campo deve depender <b>da chave (1FN), da chave inteira (2FN) e de nada além da chave (3FN)</b>.</p>\n<p><b>FNBC</b> (Boyce-Codd): todo determinante é chave candidata. É uma 3FN mais rígida. <b>4FN</b> trata dependência multivalorada e <b>5FN</b> dependência de junção.</p>\n<p><b>Desnormalizar</b> é repetir dado de propósito para ganhar velocidade, comum em relatórios e data warehouse.</p>",
   "nomeCurto": "Normalização",
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia em inglês, FNBC",
+    "https://en.wikipedia.org/wiki/Boyce%E2%80%93Codd_normal_form"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, normalização",
+    "https://learn.microsoft.com/pt-br/troubleshoot/microsoft-365-apps/access/database-normalization-description"
+   ],
+   [
+    "educação",
+    "Wikipédia, anomalias e formas normais",
+    "https://pt.wikipedia.org/wiki/Normaliza%C3%A7%C3%A3o_de_dados"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, modelos conceitual e lógico",
+    "https://www.estrategiaconcursos.com.br/blog/modelo-conceitual-logico-sefaz-sp/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFGD 2021, Técnico de TI",
@@ -398,7 +661,12 @@ window.TOPICOS.t10 = [
      "atualização"
     ],
     "resposta": 2,
-    "porque": "De inserção seria não conseguir cadastrar uma disciplina sem aluno."
+    "porque": "De inserção seria não conseguir cadastrar uma disciplina sem aluno.",
+    "fonte": [
+     "educação",
+     "Wikipédia, anomalias e formas normais",
+     "https://pt.wikipedia.org/wiki/Normaliza%C3%A7%C3%A3o_de_dados"
+    ]
    },
    {
     "resumo": "Forma normal de Boyce-Codd",
@@ -411,7 +679,48 @@ window.TOPICOS.t10 = [
      "existe ao menos uma chave estrangeira"
     ],
     "resposta": 1,
-    "porque": "É uma 3FN mais rígida. Só evitar valores múltiplos é a 1FN."
+    "porque": "É uma 3FN mais rígida. Só evitar valores múltiplos é a 1FN.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, FNBC",
+     "https://en.wikipedia.org/wiki/Boyce%E2%80%93Codd_normal_form"
+    ]
+   },
+   {
+    "resumo": "Dependência parcial",
+    "pergunta": "Na tabela ITEM (<u>pedido</u>, <u>produto</u>, quantidade, nome_produto), o nome do produto depende só de produto, que é parte da chave. A primeira forma normal violada é a:",
+    "opcoes": [
+     "1FN",
+     "2FN",
+     "3FN",
+     "FNBC",
+     "4FN"
+    ],
+    "resposta": 1,
+    "porque": "A 2FN proíbe que um atributo dependa de apenas parte da chave composta. A solução é uma tabela PRODUTO com código e nome.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, normalização",
+     "https://learn.microsoft.com/pt-br/troubleshoot/microsoft-365-apps/access/database-normalization-description"
+    ]
+   },
+   {
+    "resumo": "Dependência transitiva",
+    "pergunta": "Na tabela SERVIDOR (<u>matricula</u>, nome, cod_setor, nome_setor), o nome_setor depende de cod_setor, que não é chave. A tabela está na 2FN, mas viola a:",
+    "opcoes": [
+     "1FN",
+     "integridade referencial",
+     "2FN",
+     "3FN",
+     "atomicidade"
+    ],
+    "resposta": 3,
+    "porque": "É uma dependência transitiva: matricula leva a cod_setor, que leva a nome_setor. A 3FN pede uma tabela SETOR separada.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, normalização",
+     "https://learn.microsoft.com/pt-br/troubleshoot/microsoft-365-apps/access/database-normalization-description"
+    ]
    }
   ]
  },
@@ -494,6 +803,34 @@ window.TOPICOS.t10 = [
   ],
   "explicacao": "<p>A <b>SQL</b> é a linguagem padrão dos bancos relacionais. Você diz <b>o que</b> quer, e o SGBD decide como fazer. Os comandos se dividem em grupos, e a classificação cai muito.</p>\n\n<p>As palavras depois do tipo são <b>restrições</b> (constraints). <b>NOT NULL</b> obriga a preencher, <b>UNIQUE</b> impede repetir, <b>CHECK</b> confere uma regra, <b>DEFAULT</b> dá um valor padrão. <code>DECIMAL(4,2)</code> tem 4 dígitos no total, sendo 2 depois da vírgula.</p>\n\n<p>O perigo está no <b>WHERE</b>. Sem ele, <code>UPDATE</code> muda <b>todas</b> as linhas e <code>DELETE</code> apaga <b>todas</b>. Hábito que salva: rode antes um SELECT com o mesmo WHERE e veja o que será atingido.</p>\n<p><b>CHAR(10)</b> sempre ocupa 10. <b>VARCHAR(10)</b> ocupa o necessário, até 10. Outros tipos: DATE, TIMESTAMP, BOOLEAN, TEXT. Número automático: <b>AUTO_INCREMENT</b> (MySQL), <b>SERIAL</b> ou IDENTITY (PostgreSQL), IDENTITY (SQL Server).</p>\n<p><b>VIEW</b> é uma consulta com nome, usada como tabela: <code>CREATE VIEW v AS SELECT ...</code>. <b>Stored procedure</b> é um programa guardado no banco. <b>Trigger</b> dispara sozinho em um INSERT, UPDATE ou DELETE.</p>\n<p><code>CREATE INDEX i ON aluno(nome);</code> acelera a busca por nome. <code>ON DELETE CASCADE</code> vai junto da FOREIGN KEY.</p>",
   "nomeCurto": "SQL: CREATE e INSERT",
+  "fontes": [
+   [
+    "oficial",
+    "PostgreSQL, triggers",
+    "https://www.postgresql.org/docs/current/sql-createtrigger.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, chave estrangeira e CASCADE",
+    "https://www.postgresql.org/docs/current/ddl-constraints.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, TRUNCATE",
+    "https://www.postgresql.org/docs/current/sql-truncate.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, UPDATE",
+    "https://www.postgresql.org/docs/current/sql-update.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, tipos de texto",
+    "https://www.postgresql.org/docs/current/datatype-character.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFGD 2021, Técnico de TI",
@@ -514,7 +851,12 @@ window.TOPICOS.t10 = [
      "sequence"
     ],
     "resposta": 0,
-    "porque": "O trigger dispara em INSERT, UPDATE ou DELETE. A stored procedure precisa ser chamada."
+    "porque": "O trigger dispara em INSERT, UPDATE ou DELETE. A stored procedure precisa ser chamada.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, triggers",
+     "https://www.postgresql.org/docs/current/sql-createtrigger.html"
+    ]
    },
    {
     "resumo": "Exclusão em cascata",
@@ -527,7 +869,48 @@ window.TOPICOS.t10 = [
      "a chave das linhas filhas vira zero"
     ],
     "resposta": 2,
-    "porque": "Só saem as linhas ligadas ao pai apagado, não a tabela inteira."
+    "porque": "Só saem as linhas ligadas ao pai apagado, não a tabela inteira.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, chave estrangeira e CASCADE",
+     "https://www.postgresql.org/docs/current/ddl-constraints.html"
+    ]
+   },
+   {
+    "resumo": "DELETE, TRUNCATE e DROP",
+    "pergunta": "Para apagar TODAS as linhas de uma tabela de forma rápida, mantendo a estrutura dela, o comando é:",
+    "opcoes": [
+     "DROP TABLE",
+     "ALTER TABLE",
+     "REVOKE",
+     "UPDATE",
+     "TRUNCATE TABLE"
+    ],
+    "resposta": 4,
+    "porque": "O TRUNCATE esvazia a tabela sem percorrer linha por linha. O DROP remove também a estrutura.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, TRUNCATE",
+     "https://www.postgresql.org/docs/current/sql-truncate.html"
+    ]
+   },
+   {
+    "resumo": "UPDATE sem WHERE",
+    "pergunta": "O comando <code>UPDATE servidor SET setor = 'TI';</code> foi executado sem WHERE. O resultado é que:",
+    "opcoes": [
+     "nada acontece",
+     "ocorre erro de sintaxe",
+     "todos os servidores passam para o setor TI",
+     "só a primeira linha é alterada",
+     "é criada uma linha nova"
+    ],
+    "resposta": 2,
+    "porque": "Sem WHERE, a alteração vale para a tabela inteira. O mesmo cuidado vale para o DELETE.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, UPDATE",
+     "https://www.postgresql.org/docs/current/sql-update.html"
+    ]
    }
   ]
  },
@@ -607,6 +990,29 @@ window.TOPICOS.t10 = [
   ],
   "explicacao": "<p>Toda consulta responde a três perguntas: <b>quais colunas</b> (SELECT), <b>de onde</b> (FROM) e <b>quais linhas</b> (WHERE). O <b>*</b> traz todas as colunas.</p>\n\n<p>O WHERE aceita comparações (= &lt;&gt; &lt; &gt; &lt;= &gt;=), os lógicos <b>AND, OR e NOT</b> e alguns operadores próprios da SQL.</p>\n\n<p>No <b>LIKE</b>, o <b>%</b> vale qualquer quantidade de caracteres, até nenhum, e o <b>_</b> vale exatamente um. <code>'A%'</code> começa com A, <code>'%a'</code> termina com a, <code>'%an%'</code> tem an em qualquer lugar e <code>'_e%'</code> tem e na segunda letra.</p>\n\n<p>Para valor vazio, use <b>IS NULL</b> ou <b>IS NOT NULL</b>. Escrever <code>= NULL</code> nunca dá verdadeiro, porque nulo é desconhecido, e não se sabe se dois desconhecidos são iguais.</p>\n\n<p>O <b>ORDER BY</b> ordena de forma crescente (<b>ASC</b>, padrão) ou decrescente (<b>DESC</b>). Com duas colunas, a segunda desempata. O <b>DISTINCT</b> remove linhas repetidas do resultado.</p>\n<p>Limitar linhas: <b>LIMIT 10</b> (MySQL, PostgreSQL), <b>TOP 10</b> (SQL Server), <b>FETCH FIRST 10 ROWS ONLY</b> (padrão e Oracle).</p>\n\n<p>Você escreve em uma ordem e o banco executa em outra. Isso explica por que um apelido criado no SELECT em geral não funciona no WHERE: ele ainda não existe nesse momento.</p>\n<p><b>AS</b> dá apelido: <code>SELECT nome AS estudante</code>. <b>Subconsulta</b>: <code>WHERE nota &gt; (SELECT AVG(nota) FROM aluno)</code>.</p>\n<p><b>EXISTS</b> confere se a subconsulta traz algo. <b>UNION</b> junta resultados sem repetir, <b>UNION ALL</b> mantém repetidos. Texto vai entre aspas simples. As palavras da SQL não diferenciam maiúsculas.</p>\n<p><b>SQL injection</b>: o atacante escreve SQL em um campo do site. Defesa: consultas parametrizadas.</p>",
   "nomeCurto": "SQL: SELECT e WHERE",
+  "fontes": [
+   [
+    "oficial",
+    "PostgreSQL, agregação e subconsulta",
+    "https://www.postgresql.org/docs/current/tutorial-agg.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, UNION",
+    "https://www.postgresql.org/docs/current/queries-union.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, LIKE",
+    "https://www.postgresql.org/docs/current/functions-matching.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, BETWEEN e NULL",
+    "https://www.postgresql.org/docs/current/functions-comparison.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FUNDEP, UFOP 2024, Técnico de TI",
@@ -639,7 +1045,12 @@ window.TOPICOS.t10 = [
      "SELECT nome FROM aluno WHERE nota > AVG(nota);"
     ],
     "resposta": 3,
-    "porque": "Função de agregação não pode ficar direto no WHERE. A subconsulta calcula a média antes."
+    "porque": "Função de agregação não pode ficar direto no WHERE. A subconsulta calcula a média antes.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, agregação e subconsulta",
+     "https://www.postgresql.org/docs/current/tutorial-agg.html"
+    ]
    },
    {
     "resumo": "UNION e UNION ALL",
@@ -652,7 +1063,11 @@ window.TOPICOS.t10 = [
      "5 e 7"
     ],
     "resposta": 4,
-    "porque": "UNION tira as repetidas: 4 + 3 - 2 = 5. UNION ALL mantém tudo: 7."
+    "porque": "UNION tira as repetidas: 4 + 3 - 2 = 5. UNION ALL mantém tudo: 7.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -726,6 +1141,19 @@ window.TOPICOS.t10 = [
   ],
   "explicacao": "<p>Às vezes você não quer a lista, quer o total. São as <b>funções de agregação</b>: <b>COUNT</b> conta, <b>SUM</b> soma, <b>AVG</b> dá a média, <b>MAX</b> o maior e <b>MIN</b> o menor.</p>\n<p>MAX e MIN servem também para texto e data.</p>\n\n<p>Há uma sutileza com o vazio. <code>COUNT(*)</code> conta <b>todas</b> as linhas. <code>COUNT(curso_id)</code> conta só as que têm valor, ignorando NULL. Na nossa tabela, o primeiro dá <b>4</b> e o segundo dá <b>3</b>, porque Duda não tem curso. AVG e SUM também ignoram NULL.</p>\n\n<p>O <b>GROUP BY</b> separa as linhas em montes antes de contar, como separar moedas por valor. Cada monte vira <b>uma linha</b> no resultado.</p>\n\n<p><b>WHERE</b> filtra <b>linhas</b>, antes de agrupar, e não aceita função de agregação. <b>HAVING</b> filtra <b>grupos</b>, depois de agrupar. Os dois podem aparecer juntos.</p>\n\n<p>Regra de ouro: toda coluna do SELECT que <b>não</b> está em uma função de agregação precisa estar no <b>GROUP BY</b>. Pedir nome junto com COUNT por cidade não faz sentido: qual dos nomes apareceria?</p>\n<p>Agrupar por duas colunas cria um grupo por <b>combinação</b>: GROUP BY cidade, curso_id. Sem GROUP BY, a agregação trata a tabela inteira como um grupo só.</p>\n<p><b>Funções de janela</b> resumem sem juntar as linhas: <code>RANK() OVER (ORDER BY nota DESC)</code>. Funções escalares agem linha a linha: UPPER, LOWER, ROUND, LENGTH, COALESCE (troca NULL por outro valor).</p>",
   "nomeCurto": "SQL: GROUP BY",
+  "fontes": [
+   [
+    "oficial",
+    "PostgreSQL, agregação, WHERE e HAVING",
+    "https://www.postgresql.org/docs/current/tutorial-agg.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, COALESCE",
+    "https://www.postgresql.org/docs/current/functions-conditional.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FUNDEP, UFOP 2024, Técnico de TI",
@@ -752,7 +1180,12 @@ window.TOPICOS.t10 = [
      "2 linhas"
     ],
     "resposta": 1,
-    "porque": "Sem GROUP BY, a tabela inteira é um grupo só, e cada grupo gera uma linha."
+    "porque": "Sem GROUP BY, a tabela inteira é um grupo só, e cada grupo gera uma linha.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, agregação, WHERE e HAVING",
+     "https://www.postgresql.org/docs/current/tutorial-agg.html"
+    ]
    },
    {
     "resumo": "Trocar NULL por valor",
@@ -765,7 +1198,30 @@ window.TOPICOS.t10 = [
      "LENGTH(falta)"
     ],
     "resposta": 2,
-    "porque": "COALESCE devolve o primeiro valor que não é nulo."
+    "porque": "COALESCE devolve o primeiro valor que não é nulo.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, COALESCE",
+     "https://www.postgresql.org/docs/current/functions-conditional.html"
+    ]
+   },
+   {
+    "resumo": "Filtro de grupos",
+    "pergunta": "Para listar só os setores com MAIS de 10 servidores, a consulta correta é:",
+    "opcoes": [
+     "SELECT setor FROM servidor WHERE COUNT(*) &gt; 10 GROUP BY setor",
+     "SELECT setor FROM servidor GROUP BY setor HAVING COUNT(*) &gt; 10",
+     "SELECT setor FROM servidor HAVING setor &gt; 10",
+     "SELECT COUNT(setor) FROM servidor WHERE setor &gt; 10",
+     "SELECT setor FROM servidor ORDER BY COUNT(*) &gt; 10"
+    ],
+    "resposta": 1,
+    "porque": "O WHERE filtra linhas antes do agrupamento e não aceita função de agregação. O HAVING filtra os grupos já formados.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, agregação, WHERE e HAVING",
+     "https://www.postgresql.org/docs/current/tutorial-agg.html"
+    ]
    }
   ]
  },
@@ -850,6 +1306,24 @@ window.TOPICOS.t10 = [
   ],
   "explicacao": "<p>Os dados foram separados na normalização. O <b>JOIN</b> os reúne na hora da consulta. A condição, depois do <b>ON</b>, quase sempre é FK = PK.</p>\n\n<p>O <b>INNER JOIN</b> traz só quem tem par dos dois lados: Ana, Beto e Caio. O <b>LEFT JOIN</b> traz <b>todos da esquerda</b>: Duda aparece com o curso NULL. O <b>RIGHT JOIN</b> traz <b>todos da direita</b>: Física aparece com o aluno NULL. O <b>FULL JOIN</b> traz os dois casos.</p>\n<p>Forma antiga da INNER: <code>FROM aluno a, curso c WHERE a.curso_id = c.id</code>. O MySQL não tem FULL JOIN. Usa-se LEFT com UNION e RIGHT.</p>\n\n<p>Um uso esperto do LEFT: achar <b>quem não tem par</b>. Basta filtrar o lado direito vazio. O <b>CROSS JOIN</b> não tem condição e combina todos com todos, o <b>produto cartesiano</b>: 4 alunos x 3 cursos = 12 linhas. Esquecer a condição da junção causa isso sem querer.</p>\n<p><b>NATURAL JOIN</b> usa as colunas de mesmo nome sozinho. É arriscado: aqui juntaria por nome. <b>USING (coluna)</b> serve quando a coluna tem o mesmo nome nas duas tabelas.</p>\n<p>Três tabelas: encadeie os JOINs. Para N:M, passa-se pela tabela do meio.</p>",
   "nomeCurto": "SQL: JOIN",
+  "fontes": [
+   [
+    "oficial",
+    "PostgreSQL, junções",
+    "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+   ],
+   [
+    "oficial",
+    "MySQL, sintaxe do JOIN",
+    "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, UNION",
+    "https://www.postgresql.org/docs/current/queries-union.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -870,7 +1344,12 @@ window.TOPICOS.t10 = [
      "juntar aluno direto com disciplina pelo nome"
     ],
     "resposta": 3,
-    "porque": "A tabela do meio tem as duas chaves estrangeiras, então são dois JOINs."
+    "porque": "A tabela do meio tem as duas chaves estrangeiras, então são dois JOINs.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, junções",
+     "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+    ]
    },
    {
     "resumo": "Junção completa no MySQL",
@@ -883,7 +1362,47 @@ window.TOPICOS.t10 = [
      "LEFT JOIN e RIGHT JOIN unidos por UNION"
     ],
     "resposta": 4,
-    "porque": "O LEFT traz todos da esquerda, o RIGHT todos da direita, e o UNION tira as repetições."
+    "porque": "O LEFT traz todos da esquerda, o RIGHT todos da direita, e o UNION tira as repetições.",
+    "fonte": [
+     "oficial",
+     "MySQL, sintaxe do JOIN",
+     "https://dev.mysql.com/doc/refman/8.4/en/join.html"
+    ]
+   },
+   {
+    "resumo": "Quantidade de linhas do CROSS JOIN",
+    "pergunta": "A tabela cor tem 4 linhas e a tabela tamanho tem 5 linhas. <code>SELECT * FROM cor CROSS JOIN tamanho;</code> devolve:",
+    "opcoes": [
+     "20 linhas",
+     "9 linhas",
+     "5 linhas",
+     "4 linhas",
+     "1 linha"
+    ],
+    "resposta": 0,
+    "porque": "O CROSS JOIN é o produto cartesiano: cada linha de uma com todas da outra, 4 x 5 = 20.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Quem não tem par",
+    "pergunta": "Para listar os clientes que NUNCA fizeram pedido, a consulta adequada é:",
+    "opcoes": [
+     "cliente INNER JOIN pedido",
+     "cliente CROSS JOIN pedido",
+     "cliente LEFT JOIN pedido, com WHERE pedido.id IS NOT NULL",
+     "cliente LEFT JOIN pedido, com WHERE pedido.id IS NULL",
+     "cliente RIGHT JOIN pedido, com WHERE cliente.id IS NULL"
+    ],
+    "resposta": 3,
+    "porque": "O LEFT JOIN mantém todos os clientes e preenche com NULL quando falta pedido. Filtrar por esse NULL deixa só quem não tem par.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, junções",
+     "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+    ]
    }
   ]
  },
@@ -957,6 +1476,29 @@ window.TOPICOS.t10 = [
   ],
   "explicacao": "<p>Transferir 100 reais tem dois passos: tirar de uma conta e pôr na outra. Se a energia cair no meio, o dinheiro some. A <b>transação</b> une os dois: ou acontecem ambos, ou nenhum.</p>\n\n<p>As garantias de uma transação formam a sigla <b>ACID</b>.</p>\n\n<p>O <b>isolamento</b> é o mais difícil, porque muita gente usa o banco ao mesmo tempo. O SGBD controla com <b>bloqueios</b> (locks): o <b>compartilhado</b> deixa vários lerem, e o <b>exclusivo</b> deixa um só gravar. Se dois esperam um pelo outro, ocorre <b>deadlock</b>, e o SGBD cancela um deles.</p>\n\n<p>Sem isolamento suficiente surgem três fenômenos. <b>Leitura suja</b>: ler o que o outro ainda não confirmou. <b>Leitura não repetível</b>: ler a mesma linha duas vezes e achar valores diferentes. <b>Leitura fantasma</b>: repetir a consulta e aparecerem linhas novas.</p>\n<p>O <b>log de transações</b> (WAL) é gravado antes dos dados. É ele que permite recuperar após uma queda. Estados: ativa, parcialmente confirmada, confirmada, falha e abortada.</p>\n<p><b>Bloqueio em duas fases</b> (2PL): primeiro só pega bloqueios, depois só solta. <b>MVCC</b> guarda versões da linha: quem lê não bloqueia quem grava. Usado no PostgreSQL.</p>\n<p>Em NoSQL fala-se em <b>BASE</b> e no <b>teorema CAP</b>: consistência, disponibilidade e tolerância a partição, sem ter as três completas ao mesmo tempo.</p>",
   "nomeCurto": "Transações",
+  "fontes": [
+   [
+    "oficial",
+    "PostgreSQL, log de escrita antecipada (WAL)",
+    "https://www.postgresql.org/docs/current/wal-intro.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, MVCC",
+    "https://www.postgresql.org/docs/current/mvcc-intro.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, níveis de isolamento",
+    "https://www.postgresql.org/docs/current/transaction-iso.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, transações",
+    "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -983,7 +1525,12 @@ window.TOPICOS.t10 = [
      "MVCC"
     ],
     "resposta": 0,
-    "porque": "Write-ahead é escrever antes. 2PL e MVCC tratam de concorrência."
+    "porque": "Write-ahead é escrever antes. 2PL e MVCC tratam de concorrência.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, log de escrita antecipada (WAL)",
+     "https://www.postgresql.org/docs/current/wal-intro.html"
+    ]
    },
    {
     "resumo": "Leitura sem bloqueio",
@@ -996,7 +1543,30 @@ window.TOPICOS.t10 = [
      "ODBC"
     ],
     "resposta": 1,
-    "porque": "MVCC é o controle por múltiplas versões, usado no PostgreSQL."
+    "porque": "MVCC é o controle por múltiplas versões, usado no PostgreSQL.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, MVCC",
+     "https://www.postgresql.org/docs/current/mvcc-intro.html"
+    ]
+   },
+   {
+    "resumo": "Leitura suja",
+    "pergunta": "Uma transação leu um valor alterado por outra que ainda não tinha dado COMMIT, e essa outra fez ROLLBACK. O problema é a:",
+    "opcoes": [
+     "leitura fantasma",
+     "leitura não repetível",
+     "atomicidade",
+     "leitura suja",
+     "durabilidade"
+    ],
+    "resposta": 3,
+    "porque": "Leitura suja é ler dado não confirmado. O nível READ COMMITTED já impede esse problema.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, níveis de isolamento",
+     "https://www.postgresql.org/docs/current/transaction-iso.html"
+    ]
    }
   ]
  },
@@ -1070,6 +1640,44 @@ window.TOPICOS.t10 = [
   ],
   "explicacao": "<p>Nem todos devem ver ou mudar tudo. O SGBD tem as próprias contas, e o DBA distribui <b>privilégios</b> sobre cada tabela. A regra é o <b>menor privilégio</b>: dar só o necessário.</p>\n\n<p>Com muita gente, cria-se um <b>papel</b> (role): dá-se a permissão ao papel e o papel às pessoas. Trocou de função? Troca-se o papel. Outra ferramenta é a <b>visão</b> (view): o usuário consulta uma visão sem a coluna salário e nunca acessa a tabela real.</p>\n\n<p>O <b>backup</b> do banco pode ser <b>lógico</b> ou <b>físico</b>. O lógico gera um arquivo com comandos SQL que recriam tudo: é portátil e mais lento. O físico copia os arquivos do banco: é rápido e preso àquela versão. Pode ser <b>a quente</b> (banco no ar) ou <b>a frio</b> (banco parado).</p>\n\n<p>Copiar a pasta do banco com ele funcionando gera cópia <b>inconsistente</b>, pois parte dos dados ainda está na memória. Use a ferramenta do SGBD.</p>\n\n<p>Para perder o mínimo, junta-se o backup completo com os <b>logs de transação</b>. Assim dá para voltar a um instante exato, como 14h32, um minuto antes de alguém apagar a tabela. É a recuperação <b>point-in-time</b>.</p>\n<p><b>Replicação</b>: o servidor primário envia as mudanças às réplicas. Serve para disponibilidade e para dividir leituras. <b>RPO</b> é quanto dado se aceita perder. <b>RTO</b> é em quanto tempo precisa voltar.</p>\n<p><b>DENY</b>, no SQL Server, proíbe de forma explícita e vence o GRANT. <b>Auditoria</b> registra quem fez o quê. Útil também para a LGPD.</p>\n<p>Criptografia: <b>em trânsito</b> (TLS na conexão) e <b>em repouso</b> (arquivos no disco). Tipos completo, incremental e diferencial estão no tema 11.</p>",
   "nomeCurto": "Acesso e backup",
+  "fontes": [
+   [
+    "oficial",
+    "PostgreSQL, cópia física de arquivos",
+    "https://www.postgresql.org/docs/current/backup-file.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, pg_dump",
+    "https://www.postgresql.org/docs/current/backup-dump.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, recuperação em um ponto no tempo",
+    "https://www.postgresql.org/docs/current/continuous-archiving.html"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, GRANT",
+    "https://www.postgresql.org/docs/current/sql-grant.html"
+   ],
+   [
+    "oficial",
+    "NIST SP 800-34, RPO e RTO",
+    "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, DENY",
+    "https://learn.microsoft.com/pt-br/sql/t-sql/statements/deny-transact-sql"
+   ],
+   [
+    "oficial",
+    "PostgreSQL, REVOKE",
+    "https://www.postgresql.org/docs/current/sql-revoke.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -1083,7 +1691,12 @@ window.TOPICOS.t10 = [
      "SLA e SLO"
     ],
     "resposta": 0,
-    "porque": "RPO é quanto dado se aceita perder. RTO é em quanto tempo precisa voltar."
+    "porque": "RPO é quanto dado se aceita perder. RTO é em quanto tempo precisa voltar.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-34, RPO e RTO",
+     "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf"
+    ]
    },
    {
     "resumo": "DENY e GRANT",
@@ -1096,7 +1709,66 @@ window.TOPICOS.t10 = [
      "terá o acesso negado, porque o DENY prevalece"
     ],
     "resposta": 4,
-    "porque": "A proibição explícita vence a permissão recebida por grupo."
+    "porque": "A proibição explícita vence a permissão recebida por grupo.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, DENY",
+     "https://learn.microsoft.com/pt-br/sql/t-sql/statements/deny-transact-sql"
+    ]
+   },
+   {
+    "resumo": "Restaurar até um instante",
+    "pergunta": "Um DELETE errado foi executado às 10h15. Para voltar o banco PostgreSQL ao estado das 10h14, é preciso ter:",
+    "opcoes": [
+     "apenas o comando EXPLAIN",
+     "um índice em cada tabela",
+     "um backup base e os arquivos de log (WAL) arquivados desde então",
+     "somente a cópia da estrutura",
+     "uma visão materializada"
+    ],
+    "resposta": 2,
+    "porque": "A recuperação em um ponto no tempo parte do backup base e reaplica o log até o instante escolhido.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, recuperação em um ponto no tempo",
+     "https://www.postgresql.org/docs/current/continuous-archiving.html"
+    ]
+   },
+   {
+    "resumo": "Retirar permissão",
+    "pergunta": "O comando SQL que retira de um usuário uma permissão concedida antes com GRANT é:",
+    "opcoes": [
+     "REVOKE",
+     "DROP USER",
+     "ROLLBACK",
+     "DELETE",
+     "TRUNCATE"
+    ],
+    "resposta": 0,
+    "porque": "GRANT concede e REVOKE retira. ROLLBACK desfaz uma transação, e não tem relação direta com permissões.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, GRANT",
+     "https://www.postgresql.org/docs/current/sql-grant.html"
+    ]
+   },
+   {
+    "resumo": "Backup lógico",
+    "pergunta": "Uma ferramenta como o pg_dump gera um arquivo com os comandos para recriar as tabelas e os dados, com o banco em uso. Esse backup é classificado como:",
+    "opcoes": [
+     "físico e a frio",
+     "lógico e a quente",
+     "incremental e a frio",
+     "físico e a quente",
+     "espelhamento"
+    ],
+    "resposta": 1,
+    "porque": "É lógico porque guarda comandos e dados, e não os arquivos do disco. É a quente porque o banco continua atendendo.",
+    "fonte": [
+     "oficial",
+     "PostgreSQL, pg_dump",
+     "https://www.postgresql.org/docs/current/backup-dump.html"
+    ]
    }
   ]
  }

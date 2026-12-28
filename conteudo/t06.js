@@ -77,6 +77,49 @@ window.TOPICOS.t06 = [
   ],
   "explicacao": "<p>O <b>IPv4</b> tem <b>32 bits</b>, escritos em 4 números de 0 a 255 separados por ponto. Cada número é um <b>octeto</b>, de 8 bits. Pense em um telefone com código de área: o começo do IP indica a <b>rede</b> e o resto indica o <b>host</b> (a máquina).</p>\n<p>Campos do cabeçalho IPv4: versão, TTL, protocolo (6 é TCP, 17 é UDP, 1 é ICMP), checksum, IP de origem e de destino. Mínimo de 20 bytes.</p>\n\n<p>No início a divisão era fixa, por <b>classes</b>, reconhecidas pelo primeiro octeto. Hoje se usa <b>CIDR</b>, em que a máscara pode ter qualquer tamanho, mas a banca ainda cobra as classes.</p>\n\n<p>Alguns endereços são <b>privados</b>: podem ser usados à vontade dentro de casa ou empresa, mas não circulam na internet. São três faixas: <b>10.0.0.0 a 10.255.255.255</b> (/8), <b>172.16.0.0 a 172.31.255.255</b> (/12) e <b>192.168.0.0 a 192.168.255.255</b> (/16). O que não está nelas nem nas faixas especiais é <b>público</b>.</p>\n<p><b>CGNAT</b> usa a faixa 100.64.0.0/10: a operadora divide um IP público entre vários clientes. Os endereços públicos do Brasil são distribuídos pelo <b>NIC.br (Registro.br)</b>. O da América Latina é o <b>LACNIC</b>.</p>\n\n<p>Faixas especiais: <b>127.0.0.0/8</b> é o <b>loopback</b>, a própria máquina (127.0.0.1). <b>169.254.0.0/16</b> é o <b>APIPA</b>, que o sistema se dá quando o DHCP não responde. <b>0.0.0.0</b> significa \"qualquer\" ou \"ainda sem IP\". <b>255.255.255.255</b> é o broadcast da rede local. <b>224 a 239</b> no primeiro octeto é multicast.</p>\n<p>O IP pode ser <b>estático</b> (digitado) ou <b>dinâmico</b> (DHCP). O adaptador já vem com MAC, mas não com IP.</p>\n\n<p>Em cada rede, dois endereços não podem ir para máquinas: o primeiro, que é o <b>endereço da rede</b> (todos os bits de host em 0), e o último, que é o <b>broadcast</b> (todos em 1).</p>\n<p>Configuração mínima da máquina: IP, máscara, gateway padrão e DNS.</p>",
   "nomeCurto": "IPv4",
+  "fontes": [
+   [
+    "oficial",
+    "RFC 791, protocolo IP",
+    "https://www.rfc-editor.org/rfc/rfc791"
+   ],
+   [
+    "oficial",
+    "RFC 1918, faixas privadas",
+    "https://www.rfc-editor.org/rfc/rfc1918"
+   ],
+   [
+    "oficial",
+    "RFC 6890, endereços especiais",
+    "https://www.rfc-editor.org/rfc/rfc6890"
+   ],
+   [
+    "oficial",
+    "RFC 6598, faixa do CGNAT",
+    "https://www.rfc-editor.org/rfc/rfc6598"
+   ],
+   [
+    "oficial",
+    "RFC 1812, classes e broadcast",
+    "https://www.rfc-editor.org/rfc/rfc1812"
+   ],
+   [
+    "oficial",
+    "IANA, números de protocolo",
+    "https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, endereço IP",
+    "https://blog.grancursosonline.com.br/endereco-ip-o-que-e-tipos-e-como-funciona/"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, protocolo IP",
+    "https://www.estrategiaconcursos.com.br/blog/protocolo-ip-resumo-ebserh-ti"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -103,7 +146,12 @@ window.TOPICOS.t06 = [
      "o cliente tem um IP público fixo e exclusivo"
     ],
     "resposta": 2,
-    "porque": "A faixa 100.64.0.0/10 vai de 100.64 a 100.127. APIPA é 169.254 e loopback é 127."
+    "porque": "A faixa 100.64.0.0/10 vai de 100.64 a 100.127. APIPA é 169.254 e loopback é 127.",
+    "fonte": [
+     "oficial",
+     "RFC 6598, faixa do CGNAT",
+     "https://www.rfc-editor.org/rfc/rfc6598"
+    ]
    },
    {
     "resumo": "Campo protocolo do IPv4",
@@ -116,7 +164,12 @@ window.TOPICOS.t06 = [
      "TCP"
     ],
     "resposta": 1,
-    "porque": "6 é TCP, 17 é UDP e 1 é ICMP."
+    "porque": "6 é TCP, 17 é UDP e 1 é ICMP.",
+    "fonte": [
+     "oficial",
+     "IANA, números de protocolo",
+     "https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml"
+    ]
    }
   ]
  },
@@ -216,6 +269,29 @@ window.TOPICOS.t06 = [
   ],
   "explicacao": "<p>A <b>máscara</b> também tem 32 bits: começa com vários <b>1</b> (rede) e termina com vários <b>0</b> (host). O <b>prefixo</b>, ou notação CIDR, é só a contagem dos 1. Por isso 255.255.255.0 é o mesmo que <b>/24</b>: três octetos de 8 bits em 1.</p>\n\n<p>Um octeto de máscara só pode ter 9 valores, porque os 1 vêm sempre da esquerda: 0, 128, 192, 224, 240, 248, 252, 254 e 255. Decore essa escada, ela resolve quase todas as questões.</p>\n<p><b>Wildcard</b> é a máscara invertida, usada em ACL e OSPF: para 255.255.255.0 é 0.0.0.255. Basta fazer 255 menos cada octeto.</p>\n\n<p>Para saber <b>quantos hosts cabem</b>, conte os bits que sobram: h = 32 - prefixo. O total de endereços é <b>2 elevado a h</b>. Tire 2, a rede e o broadcast, e tem os hosts <b>utilizáveis</b>: 2<sup>h</sup> - 2.</p>\n<p><b>/31</b> é usado em ligação entre dois roteadores (RFC 3021), sem rede nem broadcast. <b>/32</b> indica uma máquina só. O endereço da rede sai do <b>E (AND) lógico</b> entre IP e máscara, bit a bit.</p>\n\n<p>Quando a máscara vem em decimal, transforme em prefixo. Em 255.255.224.0: 8 + 8 + 3 + 0 = <b>/19</b>. Sobram 13 bits, então 2<sup>13</sup> - 2 = <b>8.190</b> hosts.</p>\n<p>Prefixos acima do /24: /23 são 510 hosts, /22 são 1.022, /21 são 2.046, /20 são 4.094, /19 são 8.190.</p>",
   "nomeCurto": "Máscara e prefixo",
+  "fontes": [
+   [
+    "oficial",
+    "RFC 4632, CIDR",
+    "https://www.rfc-editor.org/rfc/rfc4632"
+   ],
+   [
+    "oficial",
+    "RFC 1878, tabela de máscaras e prefixos",
+    "https://www.rfc-editor.org/rfc/rfc1878"
+   ],
+   [
+    "oficial",
+    "RFC 3021, prefixo /31",
+    "https://www.rfc-editor.org/rfc/rfc3021"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, protocolo IP",
+    "https://www.estrategiaconcursos.com.br/blog/protocolo-ip-resumo-ebserh-ti"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -242,7 +318,11 @@ window.TOPICOS.t06 = [
      "0.0.0.31"
     ],
     "resposta": 4,
-    "porque": "Wildcard é 255 menos cada octeto: 255 - 224 = 31."
+    "porque": "Wildcard é 255 menos cada octeto: 255 - 224 = 31.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Rede com mais de 254 máquinas",
@@ -255,7 +335,12 @@ window.TOPICOS.t06 = [
      "/21"
     ],
     "resposta": 2,
-    "porque": "/23 dá 510 hosts e não basta. /22 dá 1.022. /21 também atende, mas desperdiça."
+    "porque": "/23 dá 510 hosts e não basta. /22 dá 1.022. /21 também atende, mas desperdiça.",
+    "fonte": [
+     "oficial",
+     "RFC 1878, tabela de máscaras e prefixos",
+     "https://www.rfc-editor.org/rfc/rfc1878"
+    ]
    }
   ]
  },
@@ -291,6 +376,24 @@ window.TOPICOS.t06 = [
   ],
   "explicacao": "<p>Uma rede com centenas de máquinas tem broadcast demais e pouca segurança. A solução é cortar em <b>sub-redes</b>, como dividir um salão em salas. Para isso, bits que eram de host viram bits de rede. Cada bit emprestado <b>dobra</b> o número de sub-redes e corta pela <b>metade</b> os endereços de cada uma.</p>\n\n<p>Com n bits emprestados temos <b>2<sup>n</sup></b> sub-redes. Para 4 sub-redes a partir de um /24, precisamos de 2 bits: o prefixo vira <b>/26</b> e a máscara, 255.255.255.192. Cada uma tem 64 endereços.</p>\n\n<p>O truque do <b>pulo</b> resolve sem binário. Ache o octeto da máscara que não é 0 nem 255. O pulo é <b>256 menos esse valor</b>. As redes começam nos múltiplos do pulo. Veja em qual intervalo o IP cai: o começo é a rede, o último antes do próximo múltiplo é o broadcast, e entre eles estão os hosts.</p>\n<p>Se pedirem <b>o último host válido</b>, é o broadcast menos 1. <b>O primeiro</b> é a rede mais 1.</p>\n\n<p>Exemplo com o terceiro octeto: IP 172.33.25.145, máscara 255.255.<b>224</b>.0. Pulo: 256 - 224 = 32. No terceiro octeto as redes são 0, 32, 64 e assim por diante. O 25 está entre 0 e 31. A rede vai de <b>172.33.0.0 a 172.33.31.255</b>. O IP 172.33.31.192 é da mesma rede. O 172.33.32.192 já é de outra.</p>\n\n<p>Nem toda sub-rede precisa ter o mesmo tamanho. Com <b>VLSM</b> (máscara de tamanho variável) você dá um /26 à sala grande e um /30 ao enlace entre roteadores. Comece sempre pela maior, para não sobrar buraco. O contrário, juntar redes vizinhas em uma só rota, é a <b>sumarização</b> ou super-rede.</p>\n<p>Questões antigas descontavam a primeira e a última sub-rede (2 elevado a n, menos 2). Hoje se usam todas, a não ser que o enunciado diga outra coisa. Sumarização: 192.168.0.0/24 a 192.168.3.0/24 cabem em <b>192.168.0.0/22</b>.</p>\n<p>Se a máscara de uma máquina estiver errada, ela pode achar que um vizinho é de outra rede e mandar tudo ao gateway, ou o contrário. O sintoma é falar com alguns e não com outros.</p>",
   "nomeCurto": "Sub-redes",
+  "fontes": [
+   [
+    "oficial",
+    "RFC 4632, CIDR e sumarização",
+    "https://www.rfc-editor.org/rfc/rfc4632"
+   ],
+   [
+    "oficial",
+    "RFC 1878, tabela de sub-redes",
+    "https://www.rfc-editor.org/rfc/rfc1878"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, protocolo IP",
+    "https://www.estrategiaconcursos.com.br/blog/protocolo-ip-resumo-ebserh-ti"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -317,7 +420,11 @@ window.TOPICOS.t06 = [
      "10.1.0.0/20"
     ],
     "resposta": 0,
-    "porque": "Quatro redes /24 são 2 elevado a 2, então o prefixo diminui 2: /22."
+    "porque": "Quatro redes /24 são 2 elevado a 2, então o prefixo diminui 2: /22.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Primeiro e último host",
@@ -330,7 +437,11 @@ window.TOPICOS.t06 = [
      "172.16.5.192 e 172.16.5.255"
     ],
     "resposta": 1,
-    "porque": "Blocos de 64: 0, 64, 128, 192. O 200 está em 192 a 255. Rede 192, broadcast 255."
+    "porque": "Blocos de 64: 0, 64, 128, 192. O 200 está em 192 a 255. Rede 192, broadcast 255.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -408,8 +519,66 @@ window.TOPICOS.t06 = [
     "<figure class=\"fig\"><figcaption>Três formas de conviver</figcaption><div class=\"cards\"><div class=\"cd vd\"><b>Pilha dupla</b>a máquina fala os dois</div><div class=\"cd am\"><b>Túnel</b>um pacote IPv6 dentro de um IPv4</div><div class=\"cd \"><b>Tradução</b>NAT64 converte o endereço</div></div></figure>"
    ]
   ],
-  "explicacao": "<p>O IPv4 tem cerca de 4,3 bilhões de endereços, e eles acabaram. O <b>IPv6</b> tem <b>128 bits</b>, um número tão grande que cada aparelho pode ter o próprio endereço público. Ele é escrito em <b>8 grupos de 4 dígitos hexadecimais</b>, separados por dois-pontos. Cada grupo tem 16 bits, e às vezes é chamado de hexteto.</p>\n\n<p>Para encurtar há duas regras. Primeira: <b>zeros à esquerda</b> de cada grupo podem sumir, então 0db8 vira db8. Segunda: <b>uma única vez</b> no endereço, uma sequência de grupos zerados pode virar <b>::</b>. Só uma vez, senão não daria para saber quantos zeros há em cada lugar.</p>\n\n<p>O padrão é dividir ao meio: os primeiros <b>64 bits</b> são a rede e os outros 64 identificam a interface. Uma máquina pode se configurar sozinha pelo <b>SLAAC</b>: recebe o prefixo do roteador e cria o próprio final. Também existe <b>DHCPv6</b>.</p>\n<p><b>EUI-64</b> cria a parte da interface a partir do MAC, pondo fffe no meio e invertendo um bit.</p>\n\n<p>O que mudou em relação ao IPv4: <b>não há broadcast</b>, tudo que era para todos virou multicast. O ARP foi trocado pelo <b>NDP</b>, que usa ICMPv6. O cabeçalho tem tamanho fixo de 40 bytes e não tem checksum, o que alivia o roteador. O TTL virou <b>Hop Limit</b>. E só a origem pode fragmentar.</p>\n\n<p>Como os dois não se entendem diretamente, a transição usa três técnicas: <b>pilha dupla</b> (a máquina tem IPv4 e IPv6 ao mesmo tempo), <b>túnel</b> (IPv6 viaja dentro do IPv4) e <b>tradução</b> (NAT64 converte um no outro).</p>\n<p><b>Tipos de entrega</b> no IPv6: unicast, multicast e anycast. Para testar: <code>ping -6</code> no Windows e <code>ping -6</code> ou <code>ping6</code> no Linux. No DNS, o registro é o <b>AAAA</b>.</p>\n<p>Em URL, o IPv6 vai entre colchetes: <code>http://[2001:db8::1]:8080</code>. O IPsec foi projetado junto com o IPv6, mas o uso não é obrigatório na prática.</p>",
+  "explicacao": "<p>O IPv4 tem cerca de 4,3 bilhões de endereços, e eles acabaram. O <b>IPv6</b> tem <b>128 bits</b>, um número tão grande que cada aparelho pode ter o próprio endereço público. Ele é escrito em <b>8 grupos de 4 dígitos hexadecimais</b>, separados por dois-pontos. Cada grupo tem 16 bits, e às vezes é chamado de hexteto.</p>\n\n<p>Para encurtar há duas regras. Primeira: <b>zeros à esquerda</b> de cada grupo podem sumir, então 0db8 vira db8. Segunda: <b>uma única vez</b> no endereço, uma sequência de grupos zerados pode virar <b>::</b>. Só uma vez, senão não daria para saber quantos zeros há em cada lugar.</p>\n\n<p>O padrão é dividir ao meio: os primeiros <b>64 bits</b> são a rede e os outros 64 identificam a interface. Uma máquina pode se configurar sozinha pelo <b>SLAAC</b>: recebe o prefixo do roteador e cria o próprio final. Também existe <b>DHCPv6</b>.</p>\n<p><b>EUI-64</b> cria a parte da interface a partir do MAC, pondo fffe no meio e invertendo um bit. A banca cobra, mas hoje se recomenda um final que não revele o MAC (RFC 8064).</p>\n\n<p>O que mudou em relação ao IPv4: <b>não há broadcast</b>, tudo que era para todos virou multicast. O ARP foi trocado pelo <b>NDP</b>, que usa ICMPv6. O cabeçalho tem tamanho fixo de 40 bytes e não tem checksum, o que alivia o roteador. O TTL virou <b>Hop Limit</b>. E só a origem pode fragmentar.</p>\n\n<p>Como os dois não se entendem diretamente, a transição usa três técnicas: <b>pilha dupla</b> (a máquina tem IPv4 e IPv6 ao mesmo tempo), <b>túnel</b> (IPv6 viaja dentro do IPv4) e <b>tradução</b> (NAT64 converte um no outro).</p>\n<p><b>Tipos de entrega</b> no IPv6: unicast, multicast e anycast. Para testar: <code>ping -6</code> no Windows e <code>ping -6</code> ou <code>ping6</code> no Linux. No DNS, o registro é o <b>AAAA</b>.</p>\n<p>Em URL, o IPv6 vai entre colchetes: <code>http://[2001:db8::1]:8080</code>. O suporte ao <b>IPsec</b> já foi obrigatório no IPv6. Hoje é uma recomendação (RFC 8504), e usar ou não é escolha de quem administra.</p>",
   "nomeCurto": "IPv6",
+  "fontes": [
+   [
+    "oficial",
+    "RFC 4291, endereçamento IPv6",
+    "https://www.rfc-editor.org/rfc/rfc4291"
+   ],
+   [
+    "oficial",
+    "RFC 8200, cabeçalho do IPv6",
+    "https://www.rfc-editor.org/rfc/rfc8200"
+   ],
+   [
+    "oficial",
+    "RFC 5952, forma abreviada",
+    "https://www.rfc-editor.org/rfc/rfc5952"
+   ],
+   [
+    "oficial",
+    "RFC 4861, descoberta de vizinhos",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   [
+    "oficial",
+    "RFC 4862, autoconfiguração SLAAC",
+    "https://www.rfc-editor.org/rfc/rfc4862"
+   ],
+   [
+    "oficial",
+    "RFC 3986, IPv6 em URL",
+    "https://www.rfc-editor.org/rfc/rfc3986"
+   ],
+   [
+    "oficial",
+    "RFC 8064, identificador de interface",
+    "https://www.rfc-editor.org/rfc/rfc8064"
+   ],
+   [
+    "oficial",
+    "RFC 8504, IPsec no IPv6",
+    "https://www.rfc-editor.org/rfc/rfc8504"
+   ],
+   [
+    "educação",
+    "NIC.br, endereçamento IPv6",
+    "https://ipv6.br/post/enderecamento/"
+   ],
+   [
+    "educação",
+    "NIC.br, transição para o IPv6",
+    "https://ipv6.br/post/transicao/"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, endereço IP",
+    "https://blog.grancursosonline.com.br/endereco-ip-o-que-e-tipos-e-como-funciona/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -430,7 +599,12 @@ window.TOPICOS.t06 = [
      "http://2001:db8::5:8080"
     ],
     "resposta": 3,
-    "porque": "Os colchetes separam o endereço da porta, porque os dois usam dois-pontos."
+    "porque": "Os colchetes separam o endereço da porta, porque os dois usam dois-pontos.",
+    "fonte": [
+     "oficial",
+     "RFC 3986, IPv6 em URL",
+     "https://www.rfc-editor.org/rfc/rfc3986"
+    ]
    },
    {
     "resumo": "Recursos do IPv6",
@@ -443,7 +617,48 @@ window.TOPICOS.t06 = [
      "I, II e III"
     ],
     "resposta": 2,
-    "porque": "O IPv6 não tem broadcast. A descoberta de vizinhos (NDP) usa multicast."
+    "porque": "O IPv6 não tem broadcast. A descoberta de vizinhos (NDP) usa multicast.",
+    "fonte": [
+     "oficial",
+     "RFC 4291, endereçamento IPv6",
+     "https://www.rfc-editor.org/rfc/rfc4291"
+    ]
+   },
+   {
+    "resumo": "Abreviar um IPv6",
+    "pergunta": "A forma abreviada que representa corretamente o endereço 2001:0db8:0000:0000:0a00:0000:0000:0012 é:",
+    "opcoes": [
+     "2001:db8::a00::12",
+     "2001:db8::a00:0:0:12",
+     "2001:db8:a00::12",
+     "2001:db8::a:0:0:12",
+     "2001:db80::a00:0:0:12"
+    ],
+    "resposta": 1,
+    "porque": "Saem os zeros à esquerda de cada grupo e uma única sequência vira ::. Com dois :: não daria para saber quantos zeros há em cada lugar, e 0a00 vira a00, nunca a.",
+    "fonte": [
+     "oficial",
+     "RFC 4291, endereçamento IPv6",
+     "https://www.rfc-editor.org/rfc/rfc4291"
+    ]
+   },
+   {
+    "resumo": "Técnica de transição",
+    "pergunta": "Os servidores de uma universidade passaram a ter, ao mesmo tempo e na mesma placa, um endereço IPv4 e um IPv6, usando um ou outro conforme o destino. Essa técnica de transição é a:",
+    "opcoes": [
+     "tradução NAT64",
+     "túnel 6in4",
+     "sumarização de rotas",
+     "pilha dupla",
+     "autoconfiguração SLAAC"
+    ],
+    "resposta": 3,
+    "porque": "Pilha dupla é ter os dois protocolos ativos. O túnel leva IPv6 dentro de IPv4 e o NAT64 converte um no outro.",
+    "fonte": [
+     "educação",
+     "NIC.br, transição para o IPv6",
+     "https://ipv6.br/post/transicao/"
+    ]
    }
   ]
  },
@@ -469,7 +684,7 @@ window.TOPICOS.t06 = [
     [
      "OSPF",
      "interno, estado de enlace",
-     "menor custo, baseado na banda"
+     "menor custo, que o administrador pode definir e em geral vem da banda"
     ],
     [
      "IS-IS",
@@ -488,7 +703,7 @@ window.TOPICOS.t06 = [
     ]
    ]
   },
-  "exemplo": "<p>O caminho A tem 2 saltos em links de 10 Mb/s. O B tem 3 saltos em links de 1 Gb/s. O <b>RIP</b> escolhe A, porque só conta saltos. O <b>OSPF</b> escolhe B, porque o custo considera a velocidade.</p>",
+  "exemplo": "<p>O caminho A tem 2 saltos em links de 10 Mb/s. O B tem 3 saltos em links de 1 Gb/s. O <b>RIP</b> escolhe A, porque só conta saltos. O <b>OSPF</b> escolhe B, porque o custo, na configuração comum, vem da velocidade do link.</p>",
   "decorar": [
    "Rota padrão: 0.0.0.0/0.",
    "Vence a rota mais específica.",
@@ -518,6 +733,49 @@ window.TOPICOS.t06 = [
   ],
   "explicacao": "<p>O roteador é como uma placa de estrada. Ele não conhece o caminho inteiro, só sabe para onde mandar em seguida. Essas placas ficam na <b>tabela de rotas</b>, com três informações: rede de destino, próximo salto (ou interface) e <b>métrica</b>, que é o custo.</p>\n\n<p>Se mais de uma rota serve, vence a <b>mais específica</b>, ou seja, a de prefixo mais longo. Um pacote para 10.20.5.9 prefere 10.20.5.0/24 a 10.20.0.0/16. A <b>rota padrão</b> é a menos específica de todas, então é sempre a última opção.</p>\n\n<p>Na <b>rota estática</b>, o administrador digita tudo. É simples e segura, mas não se adapta se um link cai. No <b>roteamento dinâmico</b>, os roteadores conversam e atualizam as tabelas sozinhos, por meio de protocolos.</p>\n\n<p>Dentro de uma organização (um <b>sistema autônomo</b>) usam-se protocolos <b>internos (IGP)</b>: RIP, OSPF, IS-IS e EIGRP. Entre organizações, na internet, usa-se o <b>externo (EGP)</b>: BGP.</p>\n\n<p>Há duas lógicas nos internos. No <b>vetor de distância</b> (RIP), cada roteador só conhece o que o vizinho contou, como pedir informação na rua. No <b>estado de enlace</b> (OSPF e IS-IS), todos montam o mapa completo e calculam o melhor caminho com o algoritmo de <b>Dijkstra</b>.</p>\n<p>Ver as rotas: <code>route print</code> ou <code>Get-NetRoute</code> no Windows, <code>ip route</code> no Linux. Rota nova no Linux: <code>ip route add 10.20.0.0/16 via 192.168.1.2</code>. <b>Distância administrativa</b> é a confiança em cada origem: conectada 0, estática 1, OSPF 110, RIP 120 (valores Cisco). Menor vence.</p>\n<p><b>Convergência</b> é o tempo até todos os roteadores concordarem após uma mudança. <b>VRRP e HSRP</b> fazem dois roteadores dividirem um IP de gateway: se um cai, o outro assume.</p>\n<p>RIPv1 não envia máscara (classful). RIPv2 envia e aceita VLSM.</p>",
   "nomeCurto": "Roteamento",
+  "fontes": [
+   [
+    "oficial",
+    "RFC 2453, RIP",
+    "https://www.rfc-editor.org/rfc/rfc2453"
+   ],
+   [
+    "oficial",
+    "RFC 2328, OSPF",
+    "https://www.rfc-editor.org/rfc/rfc2328"
+   ],
+   [
+    "oficial",
+    "RFC 4271, BGP",
+    "https://www.rfc-editor.org/rfc/rfc4271"
+   ],
+   [
+    "oficial",
+    "RFC 7868, EIGRP",
+    "https://www.rfc-editor.org/rfc/rfc7868"
+   ],
+   [
+    "oficial",
+    "Cisco, distância administrativa",
+    "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"
+   ],
+   [
+    "oficial",
+    "RFC 9568, VRRP",
+    "https://www.rfc-editor.org/rfc/rfc9568"
+   ],
+   [
+    "oficial",
+    "RFC 2281, HSRP",
+    "https://www.rfc-editor.org/rfc/rfc2281"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, roteamento dinâmico",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.dynamic-routing.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -538,7 +796,12 @@ window.TOPICOS.t06 = [
      "do RIP, por ser o protocolo mais antigo"
     ],
     "resposta": 3,
-    "porque": "Estática 1, OSPF 110, RIP 120. Vence o menor valor, que indica mais confiança."
+    "porque": "Estática 1, OSPF 110, RIP 120. Vence o menor valor, que indica mais confiança.",
+    "fonte": [
+     "oficial",
+     "Cisco, distância administrativa",
+     "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html"
+    ]
    },
    {
     "resumo": "Gateway redundante",
@@ -551,7 +814,12 @@ window.TOPICOS.t06 = [
      "VRRP"
     ],
     "resposta": 4,
-    "porque": "VRRP é o padrão aberto e HSRP é o da Cisco. O STP evita laços entre switches."
+    "porque": "VRRP é o padrão aberto e HSRP é o da Cisco. O STP evita laços entre switches.",
+    "fonte": [
+     "oficial",
+     "RFC 9568, VRRP",
+     "https://www.rfc-editor.org/rfc/rfc9568"
+    ]
    }
   ]
  },
@@ -587,6 +855,34 @@ window.TOPICOS.t06 = [
   ],
   "explicacao": "<p>Imagine um escritório único com financeiro, alunos e visitantes ligados no mesmo switch. Sem VLAN, todos recebem o broadcast de todos. Com <b>VLAN</b> (Virtual LAN), você diz que as portas 1 a 8 são da VLAN 10 e as 9 a 16 da VLAN 20. É como erguer paredes invisíveis: cada VLAN vira um <b>domínio de broadcast</b> próprio, geralmente com sua sub-rede.</p>\n\n<p>As portas podem ser de dois tipos. A porta de <b>acesso</b> pertence a uma VLAN só e recebe o computador. A porta <b>tronco</b> (trunk) leva várias VLANs no mesmo cabo, entre switches ou até o roteador. Para não misturar, o quadro ganha uma etiqueta (<b>tag</b>) com o número da VLAN, definida pelo padrão <b>IEEE 802.1Q</b>.</p>\n<p><b>VLAN nativa</b> é a que passa no tronco sem etiqueta. Por padrão é a 1 em muitos fabricantes. A VLAN pode ser definida por <b>porta</b> (a mais comum), por MAC ou por autenticação 802.1X.</p>\n<p>A etiqueta 802.1Q acrescenta 4 bytes ao quadro.</p>\n\n<p>VLANs diferentes <b>não conversam sozinhas</b>, porque são redes diferentes. Para passar de uma à outra é preciso camada 3: um <b>roteador</b> (com uma subinterface por VLAN, chamado router-on-a-stick) ou um <b>switch de camada 3</b>. Nesse ponto entra o controle de quem pode falar com quem.</p>\n\n<p>Os benefícios: menos broadcast, mais <b>segurança</b>, facilidade para mudar alguém de setor (só troca a porta de VLAN, sem mexer em cabo) e economia de equipamento.</p>\n<p><b>VLAN de voz</b> separa os telefones IP para dar prioridade à voz. Um ponto de acesso pode ligar cada nome de Wi-Fi (SSID) a uma VLAN: um para servidores, outro para visitantes.</p>",
   "nomeCurto": "VLAN",
+  "fontes": [
+   [
+    "oficial",
+    "Cisco, etiqueta 802.1Q e VLAN nativa",
+    "https://www.cisco.com/c/en/us/support/docs/lan-switching/8021q/17056-741-4.html"
+   ],
+   [
+    "oficial",
+    "Juniper, VLANs, portas de acesso e tronco",
+    "https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html"
+   ],
+   [
+    "oficial",
+    "Fortinet, roteamento entre VLANs",
+    "https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/402940/vlans"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, tipos de redes",
+    "https://www.estrategiaconcursos.com.br/blog/tipos-redes-concurso-pf"
+   ],
+   [
+    "oficial",
+    "NIST SP 800-153, redes Wi-Fi separadas",
+    "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-153.pdf"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -613,7 +909,12 @@ window.TOPICOS.t06 = [
      "de gerência"
     ],
     "resposta": 1,
-    "porque": "Por padrão, em muitos fabricantes, é a VLAN 1."
+    "porque": "Por padrão, em muitos fabricantes, é a VLAN 1.",
+    "fonte": [
+     "oficial",
+     "Cisco, etiqueta 802.1Q e VLAN nativa",
+     "https://www.cisco.com/c/en/us/support/docs/lan-switching/8021q/17056-741-4.html"
+    ]
    },
    {
     "resumo": "Wi-Fi de visitantes",
@@ -626,7 +927,30 @@ window.TOPICOS.t06 = [
      "usar canais diferentes para o mesmo SSID"
     ],
     "resposta": 0,
-    "porque": "Cada nome de rede vai para uma VLAN, e o firewall controla o que passa entre elas."
+    "porque": "Cada nome de rede vai para uma VLAN, e o firewall controla o que passa entre elas.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-153, redes Wi-Fi separadas",
+     "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-153.pdf"
+    ]
+   },
+   {
+    "resumo": "Comunicação entre VLANs",
+    "pergunta": "Os computadores das VLANs 10 e 20 estão no mesmo switch de camada 2 e cada VLAN tem sua sub-rede. Para que um computador da VLAN 10 acesse um da VLAN 20, é necessário:",
+    "opcoes": [
+     "colocar os dois na mesma velocidade de porta",
+     "trocar o cabo por fibra óptica",
+     "um roteador ou um switch de camada 3",
+     "aumentar a tabela MAC do switch",
+     "desativar o 802.1Q no tronco"
+    ],
+    "resposta": 2,
+    "porque": "Cada VLAN é uma rede separada. Passar de uma para outra é rotear, tarefa de camada 3.",
+    "fonte": [
+     "oficial",
+     "Fortinet, roteamento entre VLANs",
+     "https://docs.fortinet.com/document/fortigate/7.4.0/administration-guide/402940/vlans"
+    ]
    }
   ]
  },
@@ -674,7 +998,7 @@ window.TOPICOS.t06 = [
    "NAT: privado para público. PAT: muitos em um, separados por porta.",
    "VPN: túnel com criptografia.",
    "Acesso remoto liga pessoa à rede, site a site liga rede a rede.",
-   "IPsec: AH autentica, ESP criptografa.",
+   "IPsec: AH só autentica. ESP criptografa e também pode autenticar.",
    "PPTP é inseguro."
   ],
   "pegadinhas": [
@@ -699,6 +1023,54 @@ window.TOPICOS.t06 = [
   ],
   "explicacao": "<p>IP privado não circula na internet. O <b>NAT</b> (Network Address Translation) resolve: ao sair, o roteador troca o IP privado de origem pelo <b>IP público</b>, anota a troca em uma tabela e desfaz na volta. É como a recepção de um hotel: por fora há um telefone só, e ela sabe para qual quarto transferir.</p>\n\n<p>Existem três formas. No NAT <b>estático</b>, um privado corresponde sempre ao mesmo público (bom para servidor). No <b>dinâmico</b>, há um grupo de públicos usados por quem precisar. No <b>PAT</b>, ou NAT de sobrecarga, centenas de máquinas dividem <b>um</b> IP público e são separadas pela <b>porta</b>. É o da sua casa.</p>\n\n<p>Para alguém de fora chegar a um servidor interno é preciso criar um <b>redirecionamento de porta</b> (port forwarding): o que chegar na porta 443 do IP público vai para o 192.168.0.50. O NAT esconde a rede interna, mas <b>não é um firewall</b>.</p>\n<p><b>DNAT</b> muda o destino (redirecionamento de porta) e <b>SNAT</b> muda a origem.</p>\n\n<p>A <b>VPN</b> (Virtual Private Network) resolve outro problema: usar a internet, que é pública, como se fosse um cabo particular. Ela cria um <b>túnel</b>: o pacote original é criptografado e colocado dentro de outro. Quem espiona vê que há tráfego, mas não lê o conteúdo.</p>\n<p>IPsec tem dois modos: <b>transporte</b> protege só os dados, <b>túnel</b> protege o pacote inteiro. As chaves são combinadas pelo <b>IKE</b>. A VPN esconde seu IP do site visitado, que passa a ver o IP do servidor VPN. O provedor da VPN, porém, pode ver o tráfego não criptografado.</p>\n<p><b>MPLS</b> liga filiais por uma rede privada da operadora. Separa o tráfego, mas não criptografa por padrão.</p>\n\n<p>Na VPN de <b>acesso remoto</b>, uma pessoa entra na rede da empresa. Na <b>site a site</b>, dois roteadores ligam duas redes o tempo todo, e o usuário nem percebe. Ela dá confidencialidade, integridade e autenticação. Não acelera a internet e não substitui antivírus.</p>\n<p><b>Split tunneling</b>: só o tráfego da empresa vai pela VPN e o resto sai direto. Uma VPN entrega <b>criptografia, integridade, autenticação e troca de chaves</b>. A autenticação vale para os <b>dois lados</b>, não só para quem envia.</p>\n<p>NAT no Linux (iptables), tabela <b>nat</b>: <b>PREROUTING</b> troca o destino antes de escolher a rota, <b>POSTROUTING</b> troca a origem na saída e <b>OUTPUT</b> cuida do tráfego da própria máquina.</p>",
   "nomeCurto": "NAT e VPN",
+  "fontes": [
+   [
+    "oficial",
+    "RFC 2663, tipos de NAT",
+    "https://www.rfc-editor.org/rfc/rfc2663"
+   ],
+   [
+    "oficial",
+    "RFC 4301, modos do IPsec",
+    "https://www.rfc-editor.org/rfc/rfc4301"
+   ],
+   [
+    "oficial",
+    "RFC 4303, ESP",
+    "https://www.rfc-editor.org/rfc/rfc4303"
+   ],
+   [
+    "oficial",
+    "RFC 3193, L2TP com IPsec",
+    "https://www.rfc-editor.org/rfc/rfc3193"
+   ],
+   [
+    "oficial",
+    "Debian, manual do iptables, DNAT e SNAT",
+    "https://manpages.debian.org/bookworm/iptables/iptables-extensions.8.en.html"
+   ],
+   [
+    "oficial",
+    "WireGuard",
+    "https://www.wireguard.com/"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, VPN",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.virtual-private-network.html"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, NAT",
+    "https://www.estrategiaconcursos.com.br/blog/nat-network-address-translation-concurso-pf/"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, VPN",
+    "https://www.estrategiaconcursos.com.br/blog/acesso-remoto-vpn-rdp-concurso-pf/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -719,7 +1091,12 @@ window.TOPICOS.t06 = [
      "transporte"
     ],
     "resposta": 3,
-    "porque": "O modo transporte protege só os dados e mantém o cabeçalho original."
+    "porque": "O modo transporte protege só os dados e mantém o cabeçalho original.",
+    "fonte": [
+     "oficial",
+     "RFC 4301, modos do IPsec",
+     "https://www.rfc-editor.org/rfc/rfc4301"
+    ]
    },
    {
     "resumo": "Publicar um servidor interno",
@@ -732,7 +1109,12 @@ window.TOPICOS.t06 = [
      "DNAT, que troca o endereço de destino"
     ],
     "resposta": 4,
-    "porque": "Redirecionamento de porta é DNAT. O SNAT serve para a rede interna sair para a internet."
+    "porque": "Redirecionamento de porta é DNAT. O SNAT serve para a rede interna sair para a internet.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do iptables, DNAT e SNAT",
+     "https://manpages.debian.org/bookworm/iptables/iptables-extensions.8.en.html"
+    ]
    }
   ]
  },
@@ -825,6 +1207,39 @@ window.TOPICOS.t06 = [
   ],
   "explicacao": "<p>O <b>Wi-Fi</b> é o nome comercial da família <b>IEEE 802.11</b>. Cada geração tem uma letra e, desde 2018, um número mais simples. As gerações novas são mais rápidas e, em geral, aceitam aparelhos antigos na mesma faixa.</p>\n\n<p>As faixas se comportam de forma diferente. <b>2,4 GHz</b> atravessa melhor as paredes e alcança mais, mas é lenta e disputada por Bluetooth, micro-ondas e vizinhos. <b>5 GHz</b> é mais rápida e tem mais canais, porém alcança menos. <b>6 GHz</b>, do Wi-Fi 6E em diante, é a mais livre e a de menor alcance.</p>\n\n<p>Cada faixa é dividida em <b>canais</b>. Em 2,4 GHz, no Brasil, são 13 canais separados por 5 MHz, mas cada transmissão ocupa cerca de 20 MHz. Por isso um canal invade os vizinhos, e só <b>três não se sobrepõem: 1, 6 e 11</b>. Dois pontos de acesso próximos devem usar canais diferentes entre esses.</p>\n\n<p>Na configuração aparecem alguns nomes. <b>SSID</b> é o nome da rede. <b>BSSID</b> é o MAC do ponto de acesso. No modo <b>infraestrutura</b> todos passam pelo ponto de acesso, e no <b>ad hoc</b> os aparelhos falam direto. <b>Roaming</b> é andar pelo prédio trocando de ponto de acesso sem cair, com o mesmo SSID.</p>\n\n<p>Aumentar a potência nem sempre ajuda: o celular ouve o ponto de acesso, mas o ponto de acesso pode não ouvir o celular, e ainda atrapalha os vizinhos. Melhor mudar a posição, escolher um canal livre ou pôr outro ponto de acesso. O <b>QoS</b> dá prioridade a voz e vídeo, também no Wi-Fi (padrão WMM).</p>\n<p><b>MIMO</b> usa várias antenas ao mesmo tempo. <b>MU-MIMO</b> atende vários aparelhos de uma vez. <b>OFDMA</b>, do Wi-Fi 6, divide o canal entre vários aparelhos. <b>Beamforming</b> concentra o sinal na direção do aparelho.</p>\n<p>O meio é compartilhado e half-duplex: quanto mais aparelhos, menor a fatia de cada um. <b>Repetidor</b> amplia o alcance, mas costuma cortar a velocidade. <b>Mesh</b> usa vários pontos coordenados.</p>\n<p>O sinal é medido em <b>dBm</b>, em números negativos: -40 é ótimo, -80 é ruim. <b>Handover</b> é a troca de antena sem cair. <b>Horizontal</b>: mesma tecnologia (de um AP para outro). <b>Vertical</b>: tecnologia diferente (do Wi-Fi para o 5G).</p>",
   "nomeCurto": "Wi-Fi: padrões e canais",
+  "fontes": [
+   [
+    "oficial",
+    "HPE Aruba, gerações do Wi-Fi",
+    "https://arubanetworking.hpe.com/techdocs/aos/wifi-design-deploy/generations/overview/"
+   ],
+   [
+    "educação",
+    "Wikipédia, padrões e velocidades 802.11",
+    "https://en.wikipedia.org/wiki/IEEE_802.11"
+   ],
+   [
+    "educação",
+    "Computerworld, canais 1, 6 e 11",
+    "https://www.computerworld.com/article/1336539/wi-fi-channel-planning-in-2-4-ghz.html"
+   ],
+   [
+    "oficial",
+    "Apple, ajustes recomendados do roteador",
+    "https://support.apple.com/pt-br/102766"
+   ],
+   [
+    "oficial",
+    "RFC 3753, handover horizontal e vertical",
+    "https://www.rfc-editor.org/rfc/rfc3753"
+   ],
+   [
+    "educação",
+    "NetSpot, intensidade do sinal em dBm",
+    "https://www.netspotapp.com/wifi-signal-strength/what-is-rssi-level.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -845,7 +1260,12 @@ window.TOPICOS.t06 = [
      "paralelo, porque usa as duas redes"
     ],
     "resposta": 2,
-    "porque": "Horizontal é entre pontos da mesma tecnologia, como de um AP para outro."
+    "porque": "Horizontal é entre pontos da mesma tecnologia, como de um AP para outro.",
+    "fonte": [
+     "oficial",
+     "RFC 3753, handover horizontal e vertical",
+     "https://www.rfc-editor.org/rfc/rfc3753"
+    ]
    },
    {
     "resumo": "Intensidade do sinal",
@@ -858,7 +1278,12 @@ window.TOPICOS.t06 = [
      "laboratório"
     ],
     "resposta": 0,
-    "porque": "Quanto mais perto de zero, mais forte. O sinal bom é negativo mesmo."
+    "porque": "Quanto mais perto de zero, mais forte. O sinal bom é negativo mesmo.",
+    "fonte": [
+     "educação",
+     "NetSpot, intensidade do sinal em dBm",
+     "https://www.netspotapp.com/wifi-signal-strength/what-is-rssi-level.html"
+    ]
    }
   ]
  },
@@ -922,8 +1347,61 @@ window.TOPICOS.t06 = [
     "<figure class=\"fig\"><figcaption>Pessoal e empresarial</figcaption><div class=\"cards\"><div class=\"cd \"><b>Pessoal</b><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2\"/><path d=\"M11 18.5h2\"/></svg><div><b>Todos</b><span>a mesma senha</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"12\" width=\"18\" height=\"8\" rx=\"1.5\"/><path d=\"M7 16h.01M11 16h.01M8 12V6M16 12V6M5 5a4 4 0 0 1 6 0M13 5a4 4 0 0 1 6 0\"/></svg><div><b>Ponto de acesso</b><span>confere sozinho</span></div></div></div></div><div class=\"cd \"><b>Empresarial</b><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7\"/></svg><div><b>Cada um</b><span>usuário e senha</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"12\" width=\"18\" height=\"8\" rx=\"1.5\"/><path d=\"M7 16h.01M11 16h.01M8 12V6M16 12V6M5 5a4 4 0 0 1 6 0M13 5a4 4 0 0 1 6 0\"/></svg><div><b>Ponto de acesso</b><span>repassa</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.5\"/><path d=\"M8 6.5h.01M8 16.5h.01M12 6.5h5M12 16.5h5\"/></svg><div><b>RADIUS</b><span>confere</span></div></div></div></div></div><p class=\"leg\">No empresarial, se alguém sai da empresa basta bloquear aquele usuário.</p></figure>"
    ]
   ],
-  "explicacao": "<p>No cabo, para espionar é preciso estar ligado a ele. No Wi-Fi, o sinal passa pela parede e qualquer um por perto recebe. Por isso a <b>criptografia</b> é obrigatória na prática. Ela evoluiu em quatro etapas.</p>\n\n<p>O <b>WEP</b> usava a cifra RC4 com chaves fracas e hoje é quebrado em minutos. O <b>WPA</b> foi um remendo com <b>TKIP</b>, para funcionar nos aparelhos antigos. O <b>WPA2</b> trouxe o <b>AES</b> (no modo CCMP) e virou o padrão. O <b>WPA3</b> melhora a troca de chaves com o <b>SAE</b>, que impede testar senhas fora da rede, e protege até conversas antigas se a senha vazar.</p>\n\n<p>Tanto o WPA2 quanto o WPA3 têm dois modos. No <b>Pessoal (PSK)</b>, todos usam a mesma senha, como em casa. No <b>Empresarial (Enterprise)</b>, cada pessoa entra com usuário e senha próprios, conferidos por um servidor <b>RADIUS</b> por meio do <b>802.1X</b>. É o caso da rede <b>eduroam</b> das universidades.</p>\n<p>WPA3 pessoal tem um modo de transição que aceita também aparelhos WPA2. É compatível, mas menos seguro.</p>\n\n<p>O <b>WPS</b>, aquele botão ou PIN para conectar fácil, é uma brecha: o PIN pode ser descoberto por tentativa. A recomendação é <b>desligar</b>. Também vale trocar a senha de administrador do roteador, atualizar o firmware e criar uma <b>rede de visitantes</b> isolada.</p>\n\n<p>Algumas medidas ajudam pouco. <b>Ocultar o SSID</b> e <b>filtrar por MAC</b> só atrapalham curiosos, porque o nome e o MAC aparecem no ar e podem ser copiados. Não substituem a criptografia.</p>\n<p>Ataques: <b>evil twin</b> é um ponto de acesso falso com o mesmo nome. <b>Desautenticação</b> derruba o aparelho para capturar a reconexão. <b>KRACK</b> foi uma falha do WPA2, corrigida por atualização. <b>Wardriving</b> é circular procurando redes abertas.</p>\n<p><b>OWE</b> (Enhanced Open) criptografa redes abertas, sem senha. <b>Portal cativo</b> é a página de login de hotel e aeroporto. Ela controla o acesso, mas não criptografa o sinal.</p>",
+  "explicacao": "<p>No cabo, para espionar é preciso estar ligado a ele. No Wi-Fi, o sinal passa pela parede e qualquer um por perto recebe. Por isso a <b>criptografia</b> é obrigatória na prática. Ela evoluiu em quatro etapas.</p>\n\n<p>O <b>WEP</b> usava a cifra RC4 com chaves fracas e hoje é quebrado em minutos. O <b>WPA</b> foi um remendo com <b>TKIP</b>, para funcionar nos aparelhos antigos. O <b>WPA2</b> trouxe o <b>AES</b> (no modo CCMP) e virou o padrão. O <b>WPA3</b> melhora a troca de chaves com o <b>SAE</b>, que impede testar senhas fora da rede, e protege até conversas antigas se a senha vazar.</p>\n\n<p>Tanto o WPA2 quanto o WPA3 têm dois modos. No <b>Pessoal (PSK)</b>, todos usam a mesma senha, como em casa. No <b>Empresarial (Enterprise)</b>, cada pessoa entra com usuário e senha próprios, conferidos por um servidor <b>RADIUS</b> por meio do <b>802.1X</b>. É o caso da rede <b>eduroam</b> das universidades.</p>\n<p>WPA3 pessoal tem um modo de transição que aceita também aparelhos WPA2. É compatível, mas menos seguro.</p>\n\n<p>O <b>WPS</b>, aquele botão ou PIN para conectar fácil, é uma brecha: o PIN pode ser descoberto por tentativa. A recomendação é <b>desligar</b>. Também vale trocar a senha de administrador do roteador, atualizar o firmware e criar uma <b>rede de visitantes</b> isolada.</p>\n\n<p>Algumas medidas ajudam pouco. <b>Ocultar o SSID</b> e <b>filtrar por MAC</b> só atrapalham curiosos, porque o nome e o MAC aparecem no ar e podem ser copiados. Não substituem a criptografia.</p>\n<p>Ataques: <b>evil twin</b> é um ponto de acesso falso com o mesmo nome. <b>Desautenticação</b> derruba o aparelho para capturar a reconexão. <b>KRACK</b> foi uma falha do WPA2, corrigida por atualização. <b>Wardriving</b> é circular procurando redes abertas.</p>\n<p><b>OWE</b> (Enhanced Open) criptografa redes abertas, sem senha, mas não confirma quem é o ponto de acesso. <b>Portal cativo</b> é a página de login de hotel e aeroporto. Ela controla o acesso, mas não criptografa o sinal.</p>",
   "nomeCurto": "Segurança Wi-Fi",
+  "fontes": [
+   [
+    "oficial",
+    "NIST SP 800-97, segurança 802.11 e 802.1X",
+    "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-97.pdf"
+   ],
+   [
+    "oficial",
+    "Wi-Fi Alliance, WPA3 e Enhanced Open",
+    "https://www.wi-fi.org/discover-wi-fi/security"
+   ],
+   [
+    "oficial",
+    "RFC 7664, troca de chaves usada no SAE",
+    "https://www.rfc-editor.org/rfc/rfc7664"
+   ],
+   [
+    "oficial",
+    "RFC 8110, OWE",
+    "https://www.rfc-editor.org/rfc/rfc8110"
+   ],
+   [
+    "oficial",
+    "CERT/CC, falha do PIN do WPS",
+    "https://www.kb.cert.org/vuls/id/723755"
+   ],
+   [
+    "oficial",
+    "CISA, evil twin e redes sem fio",
+    "https://www.cisa.gov/news-events/news/securing-wireless-networks"
+   ],
+   [
+    "oficial",
+    "RFC 8952, portal cativo",
+    "https://www.rfc-editor.org/rfc/rfc8952"
+   ],
+   [
+    "educação",
+    "Pesquisa original do KRACK",
+    "https://www.krackattacks.com/"
+   ],
+   [
+    "educação",
+    "CERT.br, cartilha de redes",
+    "https://cartilha.cert.br/fasciculos/redes/fasciculo-redes.pdf"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, WEP, WPA e WPA2",
+    "https://blog.grancursosonline.com.br/seguranca-de-redes-sem-fio-eap-wep-wpa-wpa2/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -944,7 +1422,12 @@ window.TOPICOS.t06 = [
      "brute force"
     ],
     "resposta": 1,
-    "porque": "Evil twin é o gêmeo do mal. Wardriving é circular procurando redes."
+    "porque": "Evil twin é o gêmeo do mal. Wardriving é circular procurando redes.",
+    "fonte": [
+     "oficial",
+     "CISA, evil twin e redes sem fio",
+     "https://www.cisa.gov/news-events/news/securing-wireless-networks"
+    ]
    },
    {
     "resumo": "Portal cativo",
@@ -957,7 +1440,30 @@ window.TOPICOS.t06 = [
      "criptografa o sinal com WPA3"
     ],
     "resposta": 0,
-    "porque": "Em rede aberta com portal, o tráfego que não usa HTTPS ou VPN pode ser lido por outros."
+    "porque": "Em rede aberta com portal, o tráfego que não usa HTTPS ou VPN pode ser lido por outros.",
+    "fonte": [
+     "oficial",
+     "RFC 8952, portal cativo",
+     "https://www.rfc-editor.org/rfc/rfc8952"
+    ]
+   },
+   {
+    "resumo": "WPA2 Empresarial",
+    "pergunta": "Uma universidade quer que cada pessoa entre no Wi-Fi com usuário e senha próprios, e que o acesso de quem saiu seja cancelado sem mudar a senha dos demais. A solução adequada é:",
+    "opcoes": [
+     "WPA2 Pessoal com senha longa",
+     "WEP com chave de 128 bits",
+     "ocultar o SSID da rede",
+     "filtrar os endereços MAC no ponto de acesso",
+     "WPA2 Empresarial, com 802.1X e servidor RADIUS"
+    ],
+    "resposta": 4,
+    "porque": "No modo Empresarial cada usuário é conferido por um servidor de autenticação. No Pessoal, todos dividem a mesma senha.",
+    "fonte": [
+     "oficial",
+     "NIST SP 800-97, segurança 802.11 e 802.1X",
+     "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-97.pdf"
+    ]
    }
   ]
  },
@@ -983,7 +1489,7 @@ window.TOPICOS.t06 = [
     [
      "Renovar IP do DHCP",
      "ipconfig /release e /renew",
-     "dhclient"
+     "dhclient (varia com a distribuição)"
     ],
     [
      "Limpar cache de DNS",
@@ -1053,6 +1559,54 @@ window.TOPICOS.t06 = [
   ],
   "explicacao": "<p>Achar defeito de rede é seguir uma ordem. Se você pinga primeiro um site distante e falha, não descobre nada. Se começa pela própria máquina e vai se afastando, o primeiro teste que falha mostra <b>onde</b> está o problema.</p>\n\n<p>O <b>ping</b> envia um ICMP e mede o tempo de volta. Se responde, há caminho. Se não responde, <b>não prova</b> que a máquina está desligada, porque muitos firewalls bloqueiam ICMP. As mensagens ajudam: \"tempo esgotado\" indica que não houve resposta, e \"host de destino inacessível\" indica que não há rota ou o vizinho não foi achado.</p>\n\n<p>O <b>tracert</b> (Windows) ou <b>traceroute</b> (Linux) mostra cada roteador do caminho e o atraso até ele. Serve para saber em que ponto a conexão para ou fica lenta.</p>\n<p><code>ping -t</code> no Windows fica sem parar. <code>ping -n 10</code> define a quantidade no Windows, e <code>ping -c 10</code> no Linux.</p>\n\n<p>Para ver <b>portas</b>, use <code>netstat -ano</code> no Windows e <code>ss -tulpn</code> no Linux. Para testar uma porta de outra máquina, use <code>Test-NetConnection servidor -Port 443</code> no PowerShell ou <code>nc -zv servidor 443</code> no Linux. Para ver o conteúdo do tráfego, use o <b>Wireshark</b> ou o <b>tcpdump</b>.</p>\n<p><b>Um usuário só</b> com problema aponta para a máquina ou o cabo. <b>Todos</b> com problema aponta para o switch, o roteador ou o link. <b>Loopback físico</b> é um plugue que liga a saída na entrada para testar a placa.</p>\n<p><code>netsh winsock reset</code> e <code>netsh int ip reset</code> reparam a pilha TCP/IP do Windows. <b>iperf</b> mede a velocidade real entre duas máquinas. <b>nmap</b> descobre máquinas e portas abertas, só com autorização.</p>\n<p>Linux novo (<b>iproute2</b>): <code>ip a</code> endereços, <code>ip r</code> rotas, <code>ip neighbor</code> vizinhos (ARP e NDP), <code>ss</code> conexões. Linux antigo (<b>net-tools</b>): <code>ifconfig</code>, <code>route</code>, <code>arp</code>, <code>netstat</code>. <b>ipconfig é só do Windows</b>. O que se configura com <code>ip</code> vale na hora, mas <b>some ao reiniciar</b>. Placa: <code>ethtool</code> (velocidade, duplex, Wake-on-LAN) e <code>lshw -class network</code> (hardware e driver).</p>",
   "nomeCurto": "Diagnóstico de rede",
+  "fontes": [
+   [
+    "oficial",
+    "Microsoft Learn, ping",
+    "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/ping"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, ipconfig",
+    "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/ipconfig"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, pathping",
+    "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/pathping"
+   ],
+   [
+    "oficial",
+    "Debian, manual do traceroute",
+    "https://manpages.debian.org/bookworm/traceroute/traceroute.1.en.html"
+   ],
+   [
+    "oficial",
+    "Debian, manual do ip route",
+    "https://manpages.debian.org/bookworm/iproute2/ip-route.8.en.html"
+   ],
+   [
+    "oficial",
+    "Ubuntu, configuração temporária e permanente de rede",
+    "https://documentation.ubuntu.com/server/explanation/networking/configuring-networks/"
+   ],
+   [
+    "oficial",
+    "RFC 792, ICMP",
+    "https://www.rfc-editor.org/rfc/rfc792"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, diagnóstico de rede",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.network-diagnosis-tools.html"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, endereço IP",
+    "https://blog.grancursosonline.com.br/endereco-ip-o-que-e-tipos-e-como-funciona/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFES 2022, Técnico de TI",
@@ -1109,7 +1663,12 @@ window.TOPICOS.t06 = [
      "netsh int ip reset"
     ],
     "resposta": 2,
-    "porque": "ipconfig, route print e netsh são do Windows. O ip neighbor mostra os vizinhos."
+    "porque": "ipconfig, route print e netsh são do Windows. O ip neighbor mostra os vizinhos.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do ip route",
+     "https://manpages.debian.org/bookworm/iproute2/ip-route.8.en.html"
+    ]
    },
    {
     "resumo": "Endereço que some",
@@ -1122,7 +1681,12 @@ window.TOPICOS.t06 = [
      "o comando vale só até reiniciar e é preciso gravar na configuração de rede"
     ],
     "resposta": 4,
-    "porque": "Para ficar permanente, grava-se no arquivo do sistema, como o Netplan no Ubuntu."
+    "porque": "Para ficar permanente, grava-se no arquivo do sistema, como o Netplan no Ubuntu.",
+    "fonte": [
+     "oficial",
+     "Ubuntu, configuração temporária e permanente de rede",
+     "https://documentation.ubuntu.com/server/explanation/networking/configuring-networks/"
+    ]
    }
   ]
  }

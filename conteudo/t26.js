@@ -109,6 +109,19 @@ window.TOPICOS.t26 = [
     "<figure class=\"fig\"><figcaption>De 10% para 12%</figcaption><div class=\"cards\"><div class=\"cd \"><b>Pontos percentuais</b>12 - 10 = <b>2 pontos</b></div><div class=\"cd am\"><b>Por cento</b>2 ÷ 10 = <b>20%</b> de aumento</div></div></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "educação",
+    "OBMEP, porcentagem",
+    "https://portaldaobmep.impa.br/uploads/material_teorico/gg1tu0jgh48os.pdf"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, porcentagem",
+    "https://blog.grancursosonline.com.br/porcentagem/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -135,7 +148,11 @@ window.TOPICOS.t26 = [
      "12%"
     ],
     "resposta": 3,
-    "porque": "Sal: 30 + 30 = 60 ml em 400 ml. 60 / 400 = 15%. Não é a média simples, 20%."
+    "porque": "Sal: 30 + 30 = 60 ml em 400 ml. 60 / 400 = 15%. Não é a média simples, 20%.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Água que evapora",
@@ -148,7 +165,28 @@ window.TOPICOS.t26 = [
      "120 kg"
     ],
     "resposta": 1,
-    "porque": "A parte seca é 10% de 200 = 20 kg e não muda. Agora ela é 20% do total: 20 / 0,2 = 100 kg."
+    "porque": "A parte seca é 10% de 200 = 20 kg e não muda. Agora ela é 20% do total: 20 / 0,2 = 100 kg.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Aumento seguido de desconto",
+    "pergunta": "Um equipamento de R$ 2.000,00 teve aumento de 20% e, depois, desconto de 20%. O preço final é:",
+    "opcoes": [
+     "R$ 2.000,00",
+     "R$ 1.980,00",
+     "R$ 1.920,00",
+     "R$ 2.080,00",
+     "R$ 1.600,00"
+    ],
+    "resposta": 2,
+    "porque": "2.000 x 1,20 x 0,80 = 1.920. O desconto incide sobre o valor já aumentado, por isso não volta aos 2.000.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -254,6 +292,19 @@ window.TOPICOS.t26 = [
     "<figure class=\"fig\"><figcaption>Uma palavra muda a conta</figcaption><div class=\"cards\"><div class=\"cd \"><b>Chegou a 300% do valor</b>100 vira <b>300</b><br>× 3</div><div class=\"cd am\"><b>Aumentou 300%</b>100 vira <b>400</b><br>× 4</div></div></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "educação",
+    "OBMEP, porcentagem",
+    "https://portaldaobmep.impa.br/uploads/material_teorico/gg1tu0jgh48os.pdf"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, porcentagem",
+    "https://blog.grancursosonline.com.br/porcentagem/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -286,7 +337,11 @@ window.TOPICOS.t26 = [
      "25% e 20%"
     ],
     "resposta": 4,
-    "porque": "Lucro de 100. Sobre o custo: 100/400 = 25%. Sobre a venda: 100/500 = 20%."
+    "porque": "Lucro de 100. Sobre o custo: 100/400 = 25%. Sobre a venda: 100/500 = 20%.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Aumento e desconto iguais",
@@ -299,7 +354,11 @@ window.TOPICOS.t26 = [
      "caiu 3%"
     ],
     "resposta": 1,
-    "porque": "1,3 x 0,7 = 0,91, ou seja, 9% a menos."
+    "porque": "1,3 x 0,7 = 0,91, ou seja, 9% a menos.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -388,6 +447,19 @@ window.TOPICOS.t26 = [
     "<figure class=\"fig\"><figcaption>A mesma questão pelo atalho</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>45 diárias</b><span>15 operários × 3 dias</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>7/3 de carro</b><span>105 ÷ 45, por diária</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><div><b>78 diárias</b><span>182 ÷ 7/3</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>13 operários</b><span>78 ÷ 6 dias</span></div></div></div></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "educação",
+    "OBMEP, regra de três",
+    "https://portaldaobmep.impa.br/uploads/material_teorico/816ggqhcjg0s0.pdf"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, regra de três",
+    "https://concursos.estrategia.com/portal/regra-tres-simples-composta/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -408,7 +480,11 @@ window.TOPICOS.t26 = [
      "2 horas"
     ],
     "resposta": 0,
-    "porque": "Por hora: 1/4 + 1/12 = 4/12 = 1/3 do tanque. Logo, 3 horas."
+    "porque": "Por hora: 1/4 + 1/12 = 4/12 = 1/3 do tanque. Logo, 3 horas.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Torneira e ralo",
@@ -421,7 +497,45 @@ window.TOPICOS.t26 = [
      "9 horas"
     ],
     "resposta": 2,
-    "porque": "Por hora: 1/3 - 1/6 = 1/6 do tanque. Logo, 6 horas."
+    "porque": "Por hora: 1/3 - 1/6 = 1/6 do tanque. Logo, 6 horas.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Impressoras trabalhando juntas",
+    "pergunta": "Se 4 impressoras iguais imprimem um lote em 6 horas, 3 dessas impressoras imprimem o mesmo lote em:",
+    "opcoes": [
+     "4,5 horas",
+     "8 horas",
+     "7 horas",
+     "9 horas",
+     "12 horas"
+    ],
+    "resposta": 1,
+    "porque": "Menos impressoras, mais tempo: grandezas inversas. 4 x 6 = 24 e 24 / 3 = 8 horas.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Técnicos, dias e computadores",
+    "pergunta": "Em 5 dias, 3 técnicos formatam 60 computadores. Mantido o ritmo, 4 técnicos formatam, em 6 dias:",
+    "opcoes": [
+     "72 computadores",
+     "80 computadores",
+     "90 computadores",
+     "120 computadores",
+     "96 computadores"
+    ],
+    "resposta": 4,
+    "porque": "Cada técnico faz 60 / (3 x 5) = 4 por dia. Então 4 técnicos x 6 dias x 4 = 96.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -469,6 +583,19 @@ window.TOPICOS.t26 = [
     "<figure class=\"fig\"><figcaption>Quando só dão a diferença</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>3 e 2 cotas</b><span>diferença de 1 cota</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>1 cota = R$ 50</b><span>o enunciado disse a diferença</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>R$ 150 e R$ 100</b><span>3 × 50 e 2 × 50</span></div></div></div></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "educação",
+    "OBMEP, grandezas proporcionais",
+    "https://portaldaobmep.impa.br/uploads/material_teorico/c89peh6e6vc44.pdf"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, razão e proporção",
+    "https://www.estrategiaconcursos.com.br/blog/razao-proporcao-resumo-completo/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
@@ -482,7 +609,11 @@ window.TOPICOS.t26 = [
      "R$ 1.000,00"
     ],
     "resposta": 3,
-    "porque": "Ana: 3000 x 8 = 24.000. Bruno: 4000 x 3 = 12.000. Proporção 2 para 1: Ana fica com 2/3 de 1.800."
+    "porque": "Ana: 3000 x 8 = 24.000. Bruno: 4000 x 3 = 12.000. Proporção 2 para 1: Ana fica com 2/3 de 1.800.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Direta e inversamente proporcional",
@@ -495,7 +626,62 @@ window.TOPICOS.t26 = [
      "R$ 500,00"
     ],
     "resposta": 3,
-    "porque": "X: 40/2 = 20. Y: 70/2 = 35. X recebe 20/55 de 1.100 = 400."
+    "porque": "X: 40/2 = 20. Y: 70/2 = 35. X recebe 20/55 de 1.100 = 400.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Divisão proporcional",
+    "pergunta": "Um total de 180 chamados será dividido entre três equipes em partes diretamente proporcionais a 2, 3 e 4. A maior parte é de:",
+    "opcoes": [
+     "80",
+     "60",
+     "40",
+     "90",
+     "72"
+    ],
+    "resposta": 0,
+    "porque": "2 + 3 + 4 = 9 partes, e 180 / 9 = 20. A maior é 4 x 20 = 80.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Divisão inversa",
+    "pergunta": "Divide-se 210 em duas partes inversamente proporcionais a 3 e 4. A parte que corresponde ao 3 é:",
+    "opcoes": [
+     "90",
+     "105",
+     "70",
+     "120",
+     "140"
+    ],
+    "resposta": 3,
+    "porque": "Os pesos são 1/3 e 1/4, o mesmo que 4 e 3. 210 / 7 = 30, então o 3 recebe 4 x 30 = 120.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Direta ou inversa",
+    "pergunta": "São grandezas INVERSAMENTE proporcionais:",
+    "opcoes": [
+     "litros abastecidos e valor pago",
+     "páginas impressas e folhas usadas",
+     "velocidade e tempo para percorrer a mesma distância",
+     "horas trabalhadas e salário por hora fixo recebido",
+     "lado e perímetro de um quadrado"
+    ],
+    "resposta": 2,
+    "porque": "Dobrando a velocidade, o tempo cai pela metade. Nas outras, quando uma dobra, a outra também dobra.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -547,6 +733,19 @@ window.TOPICOS.t26 = [
     "<figure class=\"fig\"><figcaption>A questão 17 da UFMS 2018, com cuidado</figcaption><div class=\"cards\"><div class=\"cd vm\"><b>O que o gabarito fez</b>250 × 250 = 62.500 cm²<br>= <b>6,25 m²</b></div><div class=\"cd vd\"><b>O que a matemática pede</b>250 × 250² = 15.625.000 cm²<br>= <b>1.562,5 m²</b></div></div><p class=\"leg\">O valor certo não estava nas alternativas. Guarde a conta em verde.</p></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "educação",
+    "OBMEP, razões",
+    "https://portaldaobmep.impa.br/uploads/material_teorico/bzl4vx6dr7s4c.pdf"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, razão e proporção",
+    "https://www.estrategiaconcursos.com.br/blog/razao-proporcao-resumo-completo/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -573,7 +772,11 @@ window.TOPICOS.t26 = [
      "1:500.000"
     ],
     "resposta": 2,
-    "porque": "Quanto menor o denominador, maior a escala e mais detalhe aparece."
+    "porque": "Quanto menor o denominador, maior a escala e mais detalhe aparece.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Densidade demográfica",
@@ -586,7 +789,28 @@ window.TOPICOS.t26 = [
      "400 habitantes por km²"
     ],
     "resposta": 4,
-    "porque": "180.000 / 450 = 400."
+    "porque": "180.000 / 450 = 400.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Distância no mapa",
+    "pergunta": "Em um mapa na escala 1:50.000, dois campi estão a 6 cm um do outro. A distância real é de:",
+    "opcoes": [
+     "300 m",
+     "3 km",
+     "30 km",
+     "8,3 km",
+     "0,3 km"
+    ],
+    "resposta": 1,
+    "porque": "6 x 50.000 = 300.000 cm. Como 1 km tem 100.000 cm, são 3 km.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -683,6 +907,19 @@ window.TOPICOS.t26 = [
     "<figure class=\"fig\"><figcaption>A questão 16 da UFMS 2018</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>4.320 min</b><span>2.800 + 1.520</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>259.200 s</b><span>× 60</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><div><b>1.296.000 m</b><span>× 5 m/s</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>1.296 km</b><span>÷ 1.000</span></div></div></div></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia, velocidade média",
+    "https://pt.wikipedia.org/wiki/Velocidade_m%C3%A9dia"
+   ],
+   [
+    "oficial",
+    "NIST, unidades do SI",
+    "https://physics.nist.gov/cuu/Units/index.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -703,7 +940,11 @@ window.TOPICOS.t26 = [
      "100 km/h"
     ],
     "resposta": 0,
-    "porque": "2 x 80 x 120 / (80 + 120) = 96. Ele passa mais tempo na velocidade menor, por isso não é 100."
+    "porque": "2 x 80 x 120 / (80 + 120) = 96. Ele passa mais tempo na velocidade menor, por isso não é 100.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Encontro de veículos",
@@ -716,7 +957,45 @@ window.TOPICOS.t26 = [
      "3 horas e 36 minutos"
     ],
     "resposta": 1,
-    "porque": "Em sentidos opostos, somam-se as velocidades: 360 / 180 = 2 horas."
+    "porque": "Em sentidos opostos, somam-se as velocidades: 360 / 180 = 2 horas.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Volume em litros",
+    "pergunta": "Um reservatório em forma de caixa mede 2 m por 1,5 m por 80 cm. Sua capacidade é de:",
+    "opcoes": [
+     "240 litros",
+     "24.000 litros",
+     "2.400 litros",
+     "4.300 litros",
+     "2.400.000 litros"
+    ],
+    "resposta": 2,
+    "porque": "2 x 1,5 x 0,8 = 2,4 m³. Cada metro cúbico tem 1.000 litros, então são 2.400 litros.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "De m/s para km/h",
+    "pergunta": "Um veículo a 25 m/s está a:",
+    "opcoes": [
+     "6,9 km/h",
+     "25 km/h",
+     "60 km/h",
+     "90 km/h",
+     "250 km/h"
+    ],
+    "resposta": 3,
+    "porque": "Para passar de m/s para km/h, multiplica-se por 3,6: 25 x 3,6 = 90.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -805,6 +1084,19 @@ window.TOPICOS.t26 = [
     "<figure class=\"fig\"><figcaption>Trazendo as parcelas para hoje, a 20% ao mês</figcaption><div class=\"pilha\"><div class=\"vd\"><b>No ato</b><span><em>360</em><em>vale 360 hoje</em></span></div><div class=\"\"><b>Em 1 mês</b><span><em>360 ÷ 1,2</em><em>vale 300 hoje</em></span></div><div class=\"am\"><b>Em 2 meses</b><span><em>360 ÷ 1,44</em><em>vale 250 hoje</em></span></div></div><p class=\"leg\">360 + 300 + 250 = <b>910</b>, o preço à vista. É a questão 8 da UFES 2022.</p></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "concurso",
+    "Gran Concursos, juros simples e compostos",
+    "https://blog.grancursosonline.com.br/juros-simples-e-compostos/"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, matemática financeira",
+    "https://concursos.estrategia.com/portal/tcu-resumo-matematica-financeira/"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -843,7 +1135,11 @@ window.TOPICOS.t26 = [
      "12%"
     ],
     "resposta": 3,
-    "porque": "1,21 / 1,10 = 1,10. Ganho real de 10%, e não a diferença de 11%."
+    "porque": "1,21 / 1,10 = 1,10. Ganho real de 10%, e não a diferença de 11%.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Taxas equivalentes",
@@ -856,7 +1152,11 @@ window.TOPICOS.t26 = [
      "21%"
     ],
     "resposta": 4,
-    "porque": "1,1 x 1,1 = 1,21. Os 20% seriam a taxa proporcional, de juros simples."
+    "porque": "1,1 x 1,1 = 1,21. Os 20% seriam a taxa proporcional, de juros simples.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -910,6 +1210,19 @@ window.TOPICOS.t26 = [
     "<figure class=\"fig\"><figcaption>Dois dados: de quantas formas sai cada soma</figcaption><div class=\"grade rot\" style=\"--n:6\"><i class=\"cz\">2</i><i class=\"cz\">3</i><i class=\"cz\">4</i><i class=\"cz\">5</i><i class=\"cz\">6</i><i class=\"\">7</i><i class=\"cz\">3</i><i class=\"cz\">4</i><i class=\"cz\">5</i><i class=\"cz\">6</i><i class=\"\">7</i><i class=\"cz\">8</i><i class=\"cz\">4</i><i class=\"cz\">5</i><i class=\"cz\">6</i><i class=\"\">7</i><i class=\"cz\">8</i><i class=\"cz\">9</i><i class=\"cz\">5</i><i class=\"cz\">6</i><i class=\"\">7</i><i class=\"cz\">8</i><i class=\"cz\">9</i><i class=\"cz\">10</i><i class=\"cz\">6</i><i class=\"\">7</i><i class=\"cz\">8</i><i class=\"cz\">9</i><i class=\"cz\">10</i><i class=\"cz\">11</i><i class=\"\">7</i><i class=\"cz\">8</i><i class=\"cz\">9</i><i class=\"cz\">10</i><i class=\"cz\">11</i><i class=\"cz\">12</i></div><p class=\"leg\">São 36 resultados. A soma 7 aparece 6 vezes, e a soma 2 só uma.</p></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "educação",
+    "OBMEP, probabilidade básica",
+    "https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/c2fd8cb3r7woo.pdf"
+   ],
+   [
+    "educação",
+    "OBMEP, evento complementar",
+    "https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/de1pxkmftm8sc.pdf"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -930,7 +1243,11 @@ window.TOPICOS.t26 = [
      "1/3"
     ],
     "resposta": 0,
-    "porque": "Área favorável dividida pela total: 100 / 400 = 1/4."
+    "porque": "Área favorável dividida pela total: 100 / 400 = 1/4.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Probabilidade por frequência",
@@ -943,7 +1260,45 @@ window.TOPICOS.t26 = [
      "99,7%"
     ],
     "resposta": 2,
-    "porque": "Defeito: 12 / 400 = 3%. Sem defeito: 100% - 3% = 97%."
+    "porque": "Defeito: 12 / 400 = 3%. Sem defeito: 100% - 3% = 97%.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Pelo menos uma cara",
+    "pergunta": "Uma moeda honesta é lançada 3 vezes. A probabilidade de sair PELO MENOS uma cara é:",
+    "opcoes": [
+     "1/8",
+     "3/8",
+     "1/2",
+     "3/4",
+     "7/8"
+    ],
+    "resposta": 4,
+    "porque": "É mais fácil pelo contrário: nenhuma cara tem chance 1/8. Então 1 - 1/8 = 7/8.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Soma de dois dados",
+    "pergunta": "Dois dados comuns são lançados. A probabilidade de a soma ser 7 é:",
+    "opcoes": [
+     "1/6",
+     "1/12",
+     "7/36",
+     "1/36",
+     "7/12"
+    ],
+    "resposta": 0,
+    "porque": "São 36 resultados e 6 deles somam 7: (1,6), (2,5), (3,4), (4,3), (5,2) e (6,1). 6/36 = 1/6.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -1035,6 +1390,24 @@ window.TOPICOS.t26 = [
     "<figure class=\"fig\"><figcaption>A questão 7 da UFES 2022</figcaption><div class=\"grade rot\" style=\"--n:7\"><i class=\"vm\">1º</i><i class=\"vd\">2º</i><i class=\"vd\">3º</i><i class=\"vd\">4º</i><i class=\"vd\">5º</i><i class=\"vd\">6º</i><i class=\"vm\">7º</i></div><p class=\"leg\">Alberto: 5 lugares verdes em 7. Joana: 4 em 6. 5/7 × 4/6 = 20/42 = <b>0,476</b>.</p></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "educação",
+    "OBMEP, união e interseção de eventos",
+    "https://cdnportaldaobmep.impa.br/portaldaobmep/uploads/material_teorico/zjl3d8fq528g4.pdf"
+   ],
+   [
+    "educação",
+    "Wikipédia, valor esperado",
+    "https://pt.wikipedia.org/wiki/Valor_esperado"
+   ],
+   [
+    "educação",
+    "Wikipédia, teorema de Bayes",
+    "https://pt.wikipedia.org/wiki/Teorema_de_Bayes"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFES 2022, Técnico de TI",
@@ -1061,7 +1434,11 @@ window.TOPICOS.t26 = [
      "R$ 500,00"
     ],
     "resposta": 1,
-    "porque": "500 x 1/100 + 0 x 99/100 = 5."
+    "porque": "500 x 1/100 + 0 x 99/100 = 5.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Probabilidade com tabela",
@@ -1074,7 +1451,28 @@ window.TOPICOS.t26 = [
      "81%"
     ],
     "resposta": 0,
-    "porque": "Em 1000 arquivos: 100 infectados (90 acusados) e 900 limpos (90 acusados). 90 em 180 = 50%."
+    "porque": "Em 1000 arquivos: 100 infectados (90 acusados) e 900 limpos (90 acusados). 90 em 180 = 50%.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Duas retiradas sem reposição",
+    "pergunta": "Uma caixa tem 6 cabos bons e 4 com defeito. Retiram-se 2, sem devolver o primeiro. A probabilidade de os dois serem bons é:",
+    "opcoes": [
+     "9/25",
+     "1/3",
+     "3/5",
+     "2/15",
+     "1/2"
+    ],
+    "resposta": 1,
+    "porque": "6/10 x 5/9 = 30/90 = 1/3. Sem reposição, o total e os bons diminuem na segunda retirada.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  },
@@ -1126,6 +1524,19 @@ window.TOPICOS.t26 = [
     "<figure class=\"fig\"><figcaption>Dois caminhos, mesmo resultado</figcaption><div class=\"cards\"><div class=\"cd \"><b>Combinação</b>C(4, 2) ÷ C(6, 2)<br>6 ÷ 15 = <b>2/5</b></div><div class=\"cd vd\"><b>Um por um</b>4/6 × 3/5<br>12 ÷ 30 = <b>2/5</b></div></div><p class=\"leg\">Sortear 2 técnicos de redes em um grupo de 4 de redes e 2 de suporte.</p></figure>"
    ]
   ],
+  "fontes": [
+   [
+    "educação",
+    "Portal da OBMEP, contagem",
+    "https://portaldaobmep.impa.br/index.php/modulo/ver?modulo=15"
+   ],
+   [
+    "educação",
+    "Wikipédia, distribuição binomial",
+    "https://pt.wikipedia.org/wiki/Distribui%C3%A7%C3%A3o_binomial"
+   ]
+  ],
+  "conferido": "27/12/2026",
   "jaCaiu": [
    {
     "origem": "UFGD 2021 (CPTA-2021, prova em 2022), Técnico de TI",
@@ -1152,7 +1563,11 @@ window.TOPICOS.t26 = [
      "1/4"
     ],
     "resposta": 1,
-    "porque": "C(3, 2) = 3 formas, cada uma com chance (1/2)³ = 1/8. Total: 3/8."
+    "porque": "C(3, 2) = 3 formas, cada uma com chance (1/2)³ = 1/8. Total: 3/8.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    },
    {
     "resumo": "Ordem importa",
@@ -1165,7 +1580,28 @@ window.TOPICOS.t26 = [
      "30"
     ],
     "resposta": 4,
-    "porque": "A ordem importa, é arranjo: 6 x 5 = 30. A combinação, 15, valeria para dois cargos iguais."
+    "porque": "A ordem importa, é arranjo: 6 x 5 = 30. A combinação, 15, valeria para dois cargos iguais.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Comissão com sorteio",
+    "pergunta": "De um grupo com 4 mulheres e 3 homens, sorteiam-se 2 pessoas. A probabilidade de as duas serem mulheres é:",
+    "opcoes": [
+     "4/7",
+     "16/49",
+     "1/2",
+     "2/7",
+     "3/7"
+    ],
+    "resposta": 3,
+    "porque": "C(4,2) / C(7,2) = 6 / 21 = 2/7. A ordem não importa, por isso se usa combinação.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
    }
   ]
  }
