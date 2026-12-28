@@ -888,7 +888,68 @@ window.CONTEUDO = [
     "nome": "13. Constituição Federal, arts. 37 a 41",
     "nomeCurto": "CF arts. 37 a 41",
     "edital": "Constituição de 1988: Administração Pública (arts. 37 a 41).",
-    "caiu": {}
+    "caiu": {
+     "UFMS 2018, Assistente em Administração": [
+      44,
+      48
+     ]
+    },
+    "resumo": "O edital pede os arts. 37 a 41 inteiros. As provas de TI da FAPEC não cobraram, mas a prova de Assistente em Administração da UFMS 2018 trouxe duas: mandato eletivo e acumulação de cargos. O texto mudou bastante em 2025 e 2026, então desconfie de material antigo. Esta explicação usa a Constituição como estava no Planalto em 28/12/2026.",
+    "cobertura": [
+     [
+      "Princípios e publicidade oficial (art. 37, caput e § 1º)",
+      "t13-princ"
+     ],
+     [
+      "Acesso, concurso, confiança, comissão e temporários (art. 37, I a V, VIII, IX e § 2º)",
+      "t13-ingresso"
+     ],
+     [
+      "Sindicato e greve (art. 37, VI e VII)",
+      "t13-ingresso"
+     ],
+     [
+      "Remuneração e teto (art. 37, X a XV, §§ 9º, 11 e 12)",
+      "t13-remun"
+     ],
+     [
+      "Acumulação de cargos (art. 37, XVI, XVII e § 10)",
+      "t13-acum"
+     ],
+     [
+      "Entidades, licitação e administração tributária (art. 37, XVIII a XXII)",
+      "t13-entid"
+     ],
+     [
+      "Usuário, contrato de metas, avaliação de políticas e serviços compartilhados (art. 37, §§ 3º, 7º, 8º, 16 e 19)",
+      "t13-entid"
+     ],
+     [
+      "Improbidade, prescrição e responsabilidade civil (art. 37, §§ 4º a 6º)",
+      "t13-resp"
+     ],
+     [
+      "Readaptação (art. 37, § 13)",
+      "t13-regime"
+     ],
+     [
+      "Mandato eletivo (art. 38)",
+      "t13-mandato"
+     ],
+     [
+      "Política de pessoal, subsídio e direitos (art. 39)",
+      "t13-regime"
+     ],
+     [
+      "Previdência do servidor (art. 40 e art. 37, §§ 14 e 15)",
+      "t13-prev"
+     ],
+     [
+      "Estabilidade (art. 41)",
+      "t13-estab"
+     ]
+    ],
+    "filhos": "t13"
    },
    {
     "id": "t14",

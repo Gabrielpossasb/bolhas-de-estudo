@@ -355,7 +355,7 @@ function desenharPainel() {
     <h2>Estude primeiro</h2><ul class="lista">${lista.map(t => item(t, `${t.mat.nomeCurto}, ${plural(t.q)}, ${textoPronto(t)}`)).join("")}</ul>
     <h2>O que já está pronto</h2><p>${temas.filter(t => pronto(t).nivel).length} de ${temas.length} temas têm explicação completa. Tópicos com vídeo: ${folhas(raiz).filter(f => f.video).length}.</p><ul class="lista">${temas.filter(t => pronto(t).nivel).map(t => item(t, `${t.mat.nomeCurto}, ${textoPronto(t)}`)).join("")}</ul>
     ${tabela({ titulo: "Peso de cada matéria", colunas: ["Matéria", "Pontos", "Na prova", "Já caiu"], linhas: raiz.filhos.map(m => [m.nomeCurto, m.pontos, m.questoesProva + " q.", m.q + " q."]) })}
-    <p class="rodape">A bolha cresce com os pontos do edital e com o número de vezes que o assunto caiu nas 5 provas da FAPEC analisadas (UFMS 2018, 2020 e 2022, UFGD 2025). Questões anuladas ou fora do edital atual não entram.</p>
+    <p class="rodape">A bolha cresce com os pontos do edital e com o número de vezes que o assunto caiu nas 6 provas da FAPEC analisadas (cinco de Técnico de TI, da UFMS 2018, 2020 e 2022 e da UFGD 2025, e a de Assistente em Administração da UFMS 2018). Questões anuladas ou fora do edital atual não entram.</p>
     <h2>Seu progresso</h2><p>Fica salvo neste navegador. Exporte para guardar uma cópia ou levar para o celular.</p><div class="acoes"><button type="button" id="exportar">Exportar</button><button type="button" id="importar">Importar</button></div>`;
   } else if (!n.folha) {
     h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${plural(n.q)} da FAPEC, ${Math.round(progresso(n) * 100)}% estudado</p>
@@ -365,14 +365,14 @@ function desenharPainel() {
     h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${plural(n.q)} da FAPEC</p>${botoesEstado(n)}
     <p class="obs">A explicação deste tema ainda não foi escrita. Por enquanto você tem o que o edital pede e onde o assunto já caiu.</p>
     <h2>O que o edital pede</h2><p>${esc(n.edital)}</p>${n.mat.id === "leg" ? "<p>Confira a versão atual da norma antes de estudar.</p>" : ""}
-    <h2>Como já caiu</h2>${n.q ? `<table><thead><tr><th>Prova</th><th>Questões</th></tr></thead><tbody>${listaCaiu(n.caiu)}</tbody></table>` : "<p>Não apareceu nas 5 provas da FAPEC analisadas, mas está no edital e pode cair.</p>"}${comum(n)}`;
+    <h2>Como já caiu</h2>${n.q ? `<table><thead><tr><th>Prova</th><th>Questões</th></tr></thead><tbody>${listaCaiu(n.caiu)}</tbody></table>` : "<p>Não apareceu nas 6 provas da FAPEC analisadas, mas está no edital e pode cair.</p>"}${comum(n)}`;
   } else {
     const fap = (n.jaCaiu || []).filter(t => t.fapec), out = (n.jaCaiu || []).filter(t => !t.fapec), mais = doReforco(n).length;
     const li = t => `<li>${esc(t.origem)}, questão ${t.numero}: ${esc(t.resumo)}${t.vizinha ? ` (ligada ao ${t.vizinha})` : ""}</li>`;
     h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${plural(n.q)} da FAPEC</p>${botoesEstado(n)}
     <p class="frase">${esc(n.frase)}</p>${n.video ? `<figure class="video"><video controls preload="metadata" playsinline poster="${n.video.capa}" src="${n.video.arquivo}"></video><figcaption>Vídeo da explicação, ${n.video.tempo}</figcaption></figure>` : ""}${secao("Explicação", explicacao(n), true)}
     ${secao("Exemplo", n.exemplo)}${secao("O que decorar", `<ul>${n.decorar.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}${secao("Pegadinhas", `<ul>${n.pegadinhas.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}
-    ${secao("Como já caiu", (fap.length ? `<p><b>FAPEC</b></p><ul>${fap.map(li).join("")}</ul>` : "<p>Não apareceu nas 5 provas da FAPEC analisadas.</p>") + (out.length ? `<p><b>Outras bancas</b></p><ul>${out.map(li).join("")}</ul>` : ""))}
+    ${secao("Como já caiu", (fap.length ? `<p><b>FAPEC</b></p><ul>${fap.map(li).join("")}</ul>` : "<p>Não apareceu nas 6 provas da FAPEC analisadas.</p>") + (out.length ? `<p><b>Outras bancas</b></p><ul>${out.map(li).join("")}</ul>` : ""))}
     ${secao("Exercícios", blocoTeste(n), false, `${plural(doTopico(n).length)}${mais ? `, mais ${mais} no reforço` : ""}`)}
     ${blocoFontes(n)}
     ${comum(n)}<p class="rodape">A explicação, o exemplo, as dicas e os exercícios criados foram escritos para este mapa, não são texto do edital.${n.fontes ? "" : " Este tópico ainda não foi conferido com fontes externas."}</p>`;
