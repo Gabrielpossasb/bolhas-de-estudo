@@ -100,6 +100,13 @@ window.TOPICOS.t08 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Bash",
+    "terminal e linguagem de scripts mais comum no Linux",
+    "t09-bash"
+   ]
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -294,6 +301,13 @@ window.TOPICOS.t08 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Tabela-verdade",
+    "tabela com todas as combinações de verdadeiro e falso",
+    "t20-tabela"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "UFGD 2021, Técnico de TI",
@@ -392,6 +406,239 @@ window.TOPICOS.t08 = [
   ]
  },
  {
+  "id": "t08-cbase",
+  "nome": "Linguagem C: estrutura, entrada, saída e operadores",
+  "importancia": 9,
+  "prioridade": "alta",
+  "frase": "Em C, printf escreve, scanf lê com &, e a posição do ++ muda o resultado da conta.",
+  "tabela": {
+   "titulo": "Códigos de formato e de escape",
+   "colunas": [
+    "Código",
+    "Significa"
+   ],
+   "linhas": [
+    [
+     "%d ou %i",
+     "inteiro"
+    ],
+    [
+     "%f",
+     "real, 6 casas se não disser quantas"
+    ],
+    [
+     "%lf",
+     "double no scanf"
+    ],
+    [
+     "%c",
+     "um caractere"
+    ],
+    [
+     "%s",
+     "texto"
+    ],
+    [
+     "%x, %o",
+     "hexadecimal, octal"
+    ],
+    [
+     "%e",
+     "notação científica"
+    ],
+    [
+     "%p",
+     "endereço"
+    ],
+    [
+     "%%",
+     "o sinal de porcento"
+    ],
+    [
+     "\\n, \\t, \\0",
+     "nova linha, tabulação, fim do texto"
+    ]
+   ]
+  },
+  "exemplo": "<p>Código da prova de 2020: <code>int x = 1, y, z; y = ++x; z = y++; y = 2;</code>. Passo a passo: x vira 2 e y = 2. z recebe 2 e y vira 3. y volta a 2. Então x = 2, y = 2, z = 2. O texto <code>\"%%%d, %d, %d%%\"</code> imprime <b>%2, 2, 2%</b>.</p>",
+  "decorar": [
+   "printf escreve, scanf lê e pede &.",
+   "%% imprime o porcento.",
+   "%.1f mostra 1 casa decimal.",
+   "++x soma antes, x++ soma depois.",
+   "C não é orientada a objetos."
+  ],
+  "pegadinhas": [
+   "Esquecer o & no scanf. Compila e falha ao rodar.",
+   "Trocar %d com %f. O valor sai sem sentido.",
+   "Dizer que C é orientada a objetos. É C++.",
+   "Em C, instruções terminam com ponto e vírgula, mas #include e #define não."
+  ],
+  "figuras": [
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>Um programa completo</figcaption><pre class=\"cod\">#include &lt;stdio.h&gt;          /* printf e scanf */\n\nint main() {\n    int idade;\n    printf(\"Idade: \");\n    scanf(\"%d\", &amp;idade);    /* &amp; = endereço da variável */\n    printf(\"Ano que vem: %d\\n\", idade + 1);\n    return 0;               /* 0 = terminou bem */\n}</pre></figure>"
+   ],
+   [
+    2,
+    "tab"
+   ],
+   [
+    4,
+    "<figure class=\"fig\"><figcaption>Com x = 5</figcaption><table class=\"regra\"><tr><th>Instrução</th><th>y recebe</th><th>x fica</th></tr><tr><td>y = ++x</td><td class=\"x\">6</td><td>6</td></tr><tr><td>y = x++</td><td class=\"x\">5</td><td>6</td></tr><tr><td>y = --x</td><td class=\"x\">4</td><td>4</td></tr><tr><td>y = x--</td><td class=\"x\">5</td><td>4</td></tr></table></figure>"
+   ]
+  ],
+  "explicacao": "<p>C é uma linguagem <b>compilada</b>, <b>estruturada</b> (procedural) e de uso geral. <b>Não é orientada a objetos</b>, isso é C++. Todo programa começa pela função <code>main</code>. As linhas com <b>#</b> são instruções para o <b>pré-processador</b>: <code>#include</code> traz uma biblioteca e <code>#define</code> cria uma constante.</p>\n<p>Etapas: <b>pré-processador, compilador, montador (assembler) e ligador (linker)</b>. Exemplo: <code>gcc prog.c -o prog</code>.</p>\n\n<p>O <b>printf</b> troca cada código por um valor, na ordem. Entre o % e a letra pode ir o formato: <code>%.1f</code> usa 1 casa decimal, <code>%5d</code> ocupa 5 espaços, <code>%05d</code> completa com zeros. Para imprimir o próprio sinal de porcento, escreva <b>%%</b>. O arredondamento é feito na última casa mostrada.</p>\n\n<p>O <b>scanf</b> precisa do <b>endereço</b> onde vai guardar, por isso o <b>&amp;</b>. A exceção é texto (vetor de char), cujo nome já é um endereço: <code>scanf(\"%s\", nome)</code>. Ele para no primeiro espaço. Para ler a linha toda, use <code>fgets</code>.</p>\n\n<p>O <b>++</b> soma 1, e a posição importa. Em <code>y = ++x</code> (pré), <b>soma e depois usa</b>. Em <code>y = x++</code> (pós), <b>usa e depois soma</b>.</p>\n<p>Bibliotecas: <b>stdio.h</b> entrada e saída, <b>stdlib.h</b> memória e conversão, <b>string.h</b> textos, <b>math.h</b> contas (<code>sqrt</code>, <code>pow</code>), <b>ctype.h</b> caracteres. <b>Palavras reservadas</b> não podem ser nome de variável: int, return, if, while, struct.</p>\n<p>C diferencia maiúsculas: <code>Total</code> e <code>total</code> são duas variáveis. Comentários: <code>/* várias linhas */</code> e <code>// uma linha</code>.</p>\n<p>Uma variável local não iniciada contém <b>lixo</b>, não zero.</p>",
+  "nomeCurto": "C: printf e scanf",
+  "fontes": [
+   [
+    "oficial",
+    "GCC, etapas da compilação",
+    "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"
+   ],
+   [
+    "oficial",
+    "Debian, manual do sqrt e math.h",
+    "https://manpages.debian.org/bookworm/manpages-dev/sqrt.3.en.html"
+   ],
+   [
+    "oficial",
+    "Debian, manual do printf",
+    "https://manpages.debian.org/bookworm/manpages-dev/printf.3.en.html"
+   ],
+   [
+    "educação",
+    "USP, entrada e saída (Feofiloff)",
+    "https://www.ime.usp.br/~pf/algoritmos/aulas/io.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Vetor",
+    "lista de valores do mesmo tipo, acessados pela posição",
+    "t08-vetores"
+   ],
+   [
+    "struct",
+    "em C, junta vários campos em um tipo só",
+    "t08-listas"
+   ]
+  ],
+  "jaCaiu": [
+   {
+    "origem": "FAPEC, UFMS 2018, Técnico de TI",
+    "numero": 48,
+    "resumo": "Características da linguagem C",
+    "fapec": true
+   },
+   {
+    "origem": "FAPEC, UFMS 2018, Técnico de TI",
+    "numero": 49,
+    "resumo": "printf com uma casa decimal",
+    "fapec": true
+   },
+   {
+    "origem": "FAPEC, UFMS 2020, Técnico de TI",
+    "numero": 35,
+    "resumo": "Pré e pós-incremento com %%",
+    "fapec": true
+   }
+  ],
+  "criados": [
+   {
+    "resumo": "Etapas da compilação",
+    "pergunta": "Ao gerar um executável em C, a etapa que junta o código objeto do programa com o das bibliotecas é a do:",
+    "opcoes": [
+     "pré-processador",
+     "montador (assembler)",
+     "ligador (linker)",
+     "interpretador",
+     "depurador"
+    ],
+    "resposta": 2,
+    "porque": "O pré-processador trata #include e #define. O montador gera o código objeto.",
+    "fonte": [
+     "oficial",
+     "GCC, etapas da compilação",
+     "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"
+    ]
+   },
+   {
+    "resumo": "Biblioteca da função",
+    "pergunta": "Para usar as funções sqrt e pow em C, o programa deve incluir o cabeçalho:",
+    "opcoes": [
+     "stdlib.h",
+     "stdio.h",
+     "ctype.h",
+     "string.h",
+     "math.h"
+    ],
+    "resposta": 4,
+    "porque": "math.h traz as funções matemáticas. stdio.h é entrada e saída, string.h é texto.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do sqrt e math.h",
+     "https://manpages.debian.org/bookworm/manpages-dev/sqrt.3.en.html"
+    ]
+   },
+   {
+    "resumo": "Decimal e hexadecimal",
+    "pergunta": "O que o comando em C imprime?<pre class=\"cod\">printf(\"%d %x\", 26, 26);</pre>",
+    "opcoes": [
+     "1a 26",
+     "26 26",
+     "26 32",
+     "26 A1",
+     "26 1a"
+    ],
+    "resposta": 4,
+    "porque": "O %d mostra em decimal e o %x em hexadecimal: 26 = 1 x 16 + 10, e 10 é a.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do printf",
+     "https://manpages.debian.org/bookworm/manpages-dev/printf.3.en.html"
+    ]
+   },
+   {
+    "resumo": "Ler um inteiro",
+    "pergunta": "Dada a variável int n;, o comando correto em C para ler um número inteiro do teclado é:",
+    "opcoes": [
+     "scanf(\"%d\", n);",
+     "scanf(\"%f\", &n);",
+     "scanf(\"%d\", &n);",
+     "printf(\"%d\", &n);",
+     "scanf(n, \"%d\");"
+    ],
+    "resposta": 2,
+    "porque": "O scanf precisa do endereço da variável, por isso o &. O %f é para número real.",
+    "fonte": [
+     "educação",
+     "USP, entrada e saída (Feofiloff)",
+     "https://www.ime.usp.br/~pf/algoritmos/aulas/io.html"
+    ]
+   },
+   {
+    "resumo": "Zeros à esquerda",
+    "pergunta": "O que o comando em C imprime?<pre class=\"cod\">printf(\"%03d\", 7);</pre>",
+    "opcoes": [
+     "007",
+     "7",
+     "03",
+     "0007",
+     "7.000"
+    ],
+    "resposta": 0,
+    "porque": "O 3 é a largura mínima e o 0 manda completar com zeros. O número 7 vira 007.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do printf",
+     "https://manpages.debian.org/bookworm/manpages-dev/printf.3.en.html"
+    ]
+   }
+  ]
+ },
+ {
   "id": "t08-controle",
   "nome": "Condicionais e repetição",
   "importancia": 8,
@@ -478,6 +725,13 @@ window.TOPICOS.t08 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Vetor",
+    "lista de valores do mesmo tipo, acessados pela posição",
+    "t08-vetores"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -633,6 +887,18 @@ window.TOPICOS.t08 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Pilha",
+    "estrutura em que o último a entrar é o primeiro a sair",
+    "t08-listas"
+   ],
+   [
+    "Ponteiro",
+    "variável que guarda um endereço de memória",
+    "t08-ponteiros"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -951,6 +1217,204 @@ window.TOPICOS.t08 = [
     ],
     "resposta": 4,
     "porque": "A cada passo sobra no máximo metade: 1000, 500, 250, 125, 62, 31, 15, 7, 3, 1. São 10 passos.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t08-ponteiros",
+  "nome": "Linguagem C: ponteiros, vetores e textos",
+  "importancia": 8,
+  "prioridade": "alta",
+  "frase": "Ponteiro guarda um endereço. & pega o endereço de uma variável e * vai até o que está nele.",
+  "tabela": {
+   "titulo": "Funções de texto (string.h)",
+   "colunas": [
+    "Função",
+    "O que faz"
+   ],
+   "linhas": [
+    [
+     "strlen(s)",
+     "tamanho, sem contar o \\0"
+    ],
+    [
+     "strcpy(destino, origem)",
+     "copia"
+    ],
+    [
+     "strcat(destino, origem)",
+     "junta no fim"
+    ],
+    [
+     "strcmp(a, b)",
+     "compara: 0 se iguais, negativo se a vem antes, positivo se depois"
+    ],
+    [
+     "strchr(s, c)",
+     "acha um caractere"
+    ]
+   ]
+  },
+  "exemplo": "<p>Com <code>int v[4] = {10, 20, 30, 40}; int *p = v;</code>: <code>*p</code> é 10. <code>*(p + 2)</code> é <b>30</b>. Já <code>*p + 2</code> é <b>12</b>, porque sem parênteses o * age primeiro e depois soma 2 ao valor.</p>",
+  "decorar": [
+   "& endereço, * conteúdo.",
+   "v[i] é igual a *(v + i).",
+   "Texto termina em \\0 e ocupa uma posição a mais.",
+   "strcmp devolve 0 quando são iguais.",
+   "malloc pede, free devolve."
+  ],
+  "pegadinhas": [
+   "Confundir *(p + 2) com *p + 2.",
+   "strlen(\"UFMS\") é 4, mas o vetor precisa de 5.",
+   "Usar == para comparar textos.",
+   "Usar um ponteiro sem apontar para nada (NULL ou lixo) derruba o programa."
+  ],
+  "figuras": [
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>p aponta para x</figcaption><div class=\"lig\"><div class=\"no\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"></svg><b>p</b><span>guarda 1000</span></div><div class=\"setas\"><div class=\"lin d vd\"><span>*p chega em x</span></div><div class=\"meio \">*p = 9 muda x para 9</div></div><div class=\"no\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"></svg><b>x</b><span>endereço 1000, vale 5</span></div></div></figure>"
+   ],
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>Acompanhe os valores</figcaption><pre class=\"cod\">int x = 5;\nint *p = &amp;x;\nprintf(\"%d\", *p);    /* 5: o conteúdo apontado */\n*p = 9;              /* x agora vale 9 */\nprintf(\"%d\", x);     /* 9 */</pre></figure>"
+   ],
+   [
+    1,
+    "<figure class=\"fig\"><figcaption>char a[] = \"UFMS\"; p = a; p++;</figcaption><table class=\"regra\"><tr><th>a[0]</th><th>a[1]</th><th>a[2]</th><th>a[3]</th><th>a[4]</th></tr><tr><td>U</td><td class=\"x\">F</td><td>M</td><td>S</td><td>\\0</td></tr><tr><td></td><td class=\"x\">p</td><td>p + 1</td><td>p + 2</td><td></td></tr></table><p class=\"leg\">Depois de p++, *(p + 2) é o S.</p></figure>"
+   ],
+   [
+    2,
+    "tab"
+   ]
+  ],
+  "explicacao": "<p>Cada variável mora em um endereço da memória, como uma casa na rua. O <b>ponteiro</b> é um papel com o endereço anotado. <code>int *p;</code> cria o papel, <code>p = &amp;x;</code> anota o endereço de x e <code>*p</code> vai até lá ver ou mudar o conteúdo.</p>\n\n<p>O nome de um <b>vetor</b> já funciona como o endereço do primeiro elemento. Por isso <code>p = v</code> dispensa o &amp;, e <code>v[i]</code> é o mesmo que <code>*(v + i)</code>. Somar 1 a um ponteiro avança <b>um elemento</b>, não um byte: em int, pula 4 bytes.</p>\n\n<p>Texto em C é um <b>vetor de char</b> terminado pelo caractere <b>\\0</b>. Então \"UFMS\" ocupa <b>5</b> posições. Não se compara texto com ==, que compararia endereços. Use as funções de <code>string.h</code>.</p>\n<p>Na questão de 2022, <code>char a[4] = \"UFMS\"</code> compila em C porque cabe sem o \\0. Só não pode ser usado como texto com %s.</p>\n\n<p>A <b>alocação dinâmica</b> pede memória enquanto o programa roda: <code>int *v = malloc(10 * sizeof(int));</code>. Quem pede precisa devolver com <code>free(v)</code>. Esquecer causa <b>vazamento de memória</b>.</p>\n<p><code>sizeof</code> dá o tamanho em bytes de um tipo ou variável. <b>struct</b> com ponteiro usa seta: <code>p-&gt;nota</code> é o mesmo que <code>(*p).nota</code>.</p>\n<p><b>Ponteiro para ponteiro</b>: <code>int **pp</code>. <code>calloc</code> aloca e zera, <code>realloc</code> muda o tamanho.</p>\n<p><b>Buffer overflow</b> é escrever além do vetor. <code>gets</code> não confere o limite e por isso foi removida da linguagem.</p>",
+  "nomeCurto": "C: ponteiros",
+  "fontes": [
+   [
+    "educação",
+    "cppreference, acesso a membros e ponteiros",
+    "https://en.cppreference.com/w/c/language/operator_member_access"
+   ],
+   [
+    "oficial",
+    "Debian, manual do malloc, calloc e free",
+    "https://manpages.debian.org/bookworm/manpages-dev/malloc.3.en.html"
+   ],
+   [
+    "educação",
+    "USP, ponteiros (Feofiloff)",
+    "https://www.ime.usp.br/~pf/algoritmos/aulas/pont.html"
+   ],
+   [
+    "educação",
+    "USP, alocação dinâmica (Feofiloff)",
+    "https://www.ime.usp.br/~pf/algoritmos/aulas/aloca.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "termos": [
+   [
+    "struct",
+    "em C, junta vários campos em um tipo só",
+    "t08-listas"
+   ]
+  ],
+  "jaCaiu": [
+   {
+    "origem": "FAPEC, UFMS 2022, Técnico de TI",
+    "numero": 52,
+    "resumo": "Aritmética de ponteiros",
+    "fapec": true
+   }
+  ],
+  "criados": [
+   {
+    "resumo": "Acesso por seta",
+    "pergunta": "Em C, p é um ponteiro para uma struct que tem o campo nota. A expressão p-&gt;nota é equivalente a:",
+    "opcoes": [
+     "(*p).nota",
+     "*p.nota",
+     "(&p)->nota",
+     "p.nota",
+     "&p.nota"
+    ],
+    "resposta": 0,
+    "porque": "Os parênteses são necessários, porque o ponto tem prioridade sobre o asterisco.",
+    "fonte": [
+     "educação",
+     "cppreference, acesso a membros e ponteiros",
+     "https://en.cppreference.com/w/c/language/operator_member_access"
+    ]
+   },
+   {
+    "resumo": "Alocação zerada",
+    "pergunta": "Assinale a alternativa com a função de C que reserva memória para 10 inteiros e já preenche tudo com zeros.",
+    "opcoes": [
+     "sizeof(int[10])",
+     "realloc(10, sizeof(int))",
+     "malloc(10 * sizeof(int))",
+     "calloc(10, sizeof(int))",
+     "free(10 * sizeof(int))"
+    ],
+    "resposta": 3,
+    "porque": "malloc deixa lixo na memória. realloc muda o tamanho e free libera.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do malloc, calloc e free",
+     "https://manpages.debian.org/bookworm/manpages-dev/malloc.3.en.html"
+    ]
+   },
+   {
+    "resumo": "Alterar pelo endereço",
+    "pergunta": "Após o trecho <code>int x = 10; int *p = &amp;x; *p = *p + 5;</code>, em C, o valor de x é:",
+    "opcoes": [
+     "10",
+     "o endereço de p",
+     "15",
+     "5",
+     "indefinido"
+    ],
+    "resposta": 2,
+    "porque": "p guarda o endereço de x, e *p é o próprio x. Somar 5 em *p muda x para 15.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Memória não liberada",
+    "pergunta": "Um programa em C chama malloc dentro de um laço e nunca chama free. O problema causado é:",
+    "opcoes": [
+     "erro de compilação",
+     "vazamento de memória",
+     "divisão por zero",
+     "estouro de vetor",
+     "conversão automática de tipo"
+    ],
+    "resposta": 1,
+    "porque": "A memória reservada continua ocupada até o programa acabar. O free devolve o bloco quando ele não é mais necessário.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do malloc, calloc e free",
+     "https://manpages.debian.org/bookworm/manpages-dev/malloc.3.en.html"
+    ]
+   },
+   {
+    "resumo": "Tamanho do texto",
+    "pergunta": "Após char s[] = \"REDES\";, em C, os valores de strlen(s) e sizeof(s) são, respectivamente:",
+    "opcoes": [
+     "5 e 5",
+     "6 e 5",
+     "6 e 6",
+     "5 e 6",
+     "5 e 8"
+    ],
+    "resposta": 3,
+    "porque": "O strlen conta só as letras. O vetor ocupa um byte a mais, para o \\0 que marca o fim do texto.",
     "fonte": [
      "conta",
      "resultado conferido por cálculo"
@@ -1343,418 +1807,6 @@ window.TOPICOS.t08 = [
     ],
     "resposta": 1,
     "porque": "Cada aresta conta uma vez em cada ponta, então a soma é sempre o dobro do número de arestas.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   }
-  ]
- },
- {
-  "id": "t08-cbase",
-  "nome": "Linguagem C: estrutura, entrada, saída e operadores",
-  "importancia": 9,
-  "prioridade": "alta",
-  "frase": "Em C, printf escreve, scanf lê com &, e a posição do ++ muda o resultado da conta.",
-  "tabela": {
-   "titulo": "Códigos de formato e de escape",
-   "colunas": [
-    "Código",
-    "Significa"
-   ],
-   "linhas": [
-    [
-     "%d ou %i",
-     "inteiro"
-    ],
-    [
-     "%f",
-     "real, 6 casas se não disser quantas"
-    ],
-    [
-     "%lf",
-     "double no scanf"
-    ],
-    [
-     "%c",
-     "um caractere"
-    ],
-    [
-     "%s",
-     "texto"
-    ],
-    [
-     "%x, %o",
-     "hexadecimal, octal"
-    ],
-    [
-     "%e",
-     "notação científica"
-    ],
-    [
-     "%p",
-     "endereço"
-    ],
-    [
-     "%%",
-     "o sinal de porcento"
-    ],
-    [
-     "\\n, \\t, \\0",
-     "nova linha, tabulação, fim do texto"
-    ]
-   ]
-  },
-  "exemplo": "<p>Código da prova de 2020: <code>int x = 1, y, z; y = ++x; z = y++; y = 2;</code>. Passo a passo: x vira 2 e y = 2. z recebe 2 e y vira 3. y volta a 2. Então x = 2, y = 2, z = 2. O texto <code>\"%%%d, %d, %d%%\"</code> imprime <b>%2, 2, 2%</b>.</p>",
-  "decorar": [
-   "printf escreve, scanf lê e pede &.",
-   "%% imprime o porcento.",
-   "%.1f mostra 1 casa decimal.",
-   "++x soma antes, x++ soma depois.",
-   "C não é orientada a objetos."
-  ],
-  "pegadinhas": [
-   "Esquecer o & no scanf. Compila e falha ao rodar.",
-   "Trocar %d com %f. O valor sai sem sentido.",
-   "Dizer que C é orientada a objetos. É C++.",
-   "Em C, instruções terminam com ponto e vírgula, mas #include e #define não."
-  ],
-  "figuras": [
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>Um programa completo</figcaption><pre class=\"cod\">#include &lt;stdio.h&gt;          /* printf e scanf */\n\nint main() {\n    int idade;\n    printf(\"Idade: \");\n    scanf(\"%d\", &amp;idade);    /* &amp; = endereço da variável */\n    printf(\"Ano que vem: %d\\n\", idade + 1);\n    return 0;               /* 0 = terminou bem */\n}</pre></figure>"
-   ],
-   [
-    2,
-    "tab"
-   ],
-   [
-    4,
-    "<figure class=\"fig\"><figcaption>Com x = 5</figcaption><table class=\"regra\"><tr><th>Instrução</th><th>y recebe</th><th>x fica</th></tr><tr><td>y = ++x</td><td class=\"x\">6</td><td>6</td></tr><tr><td>y = x++</td><td class=\"x\">5</td><td>6</td></tr><tr><td>y = --x</td><td class=\"x\">4</td><td>4</td></tr><tr><td>y = x--</td><td class=\"x\">5</td><td>4</td></tr></table></figure>"
-   ]
-  ],
-  "explicacao": "<p>C é uma linguagem <b>compilada</b>, <b>estruturada</b> (procedural) e de uso geral. <b>Não é orientada a objetos</b>, isso é C++. Todo programa começa pela função <code>main</code>. As linhas com <b>#</b> são instruções para o <b>pré-processador</b>: <code>#include</code> traz uma biblioteca e <code>#define</code> cria uma constante.</p>\n<p>Etapas: <b>pré-processador, compilador, montador (assembler) e ligador (linker)</b>. Exemplo: <code>gcc prog.c -o prog</code>.</p>\n\n<p>O <b>printf</b> troca cada código por um valor, na ordem. Entre o % e a letra pode ir o formato: <code>%.1f</code> usa 1 casa decimal, <code>%5d</code> ocupa 5 espaços, <code>%05d</code> completa com zeros. Para imprimir o próprio sinal de porcento, escreva <b>%%</b>. O arredondamento é feito na última casa mostrada.</p>\n\n<p>O <b>scanf</b> precisa do <b>endereço</b> onde vai guardar, por isso o <b>&amp;</b>. A exceção é texto (vetor de char), cujo nome já é um endereço: <code>scanf(\"%s\", nome)</code>. Ele para no primeiro espaço. Para ler a linha toda, use <code>fgets</code>.</p>\n\n<p>O <b>++</b> soma 1, e a posição importa. Em <code>y = ++x</code> (pré), <b>soma e depois usa</b>. Em <code>y = x++</code> (pós), <b>usa e depois soma</b>.</p>\n<p>Bibliotecas: <b>stdio.h</b> entrada e saída, <b>stdlib.h</b> memória e conversão, <b>string.h</b> textos, <b>math.h</b> contas (<code>sqrt</code>, <code>pow</code>), <b>ctype.h</b> caracteres. <b>Palavras reservadas</b> não podem ser nome de variável: int, return, if, while, struct.</p>\n<p>C diferencia maiúsculas: <code>Total</code> e <code>total</code> são duas variáveis. Comentários: <code>/* várias linhas */</code> e <code>// uma linha</code>.</p>\n<p>Uma variável local não iniciada contém <b>lixo</b>, não zero.</p>",
-  "nomeCurto": "C: printf e scanf",
-  "fontes": [
-   [
-    "oficial",
-    "GCC, etapas da compilação",
-    "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"
-   ],
-   [
-    "oficial",
-    "Debian, manual do sqrt e math.h",
-    "https://manpages.debian.org/bookworm/manpages-dev/sqrt.3.en.html"
-   ],
-   [
-    "oficial",
-    "Debian, manual do printf",
-    "https://manpages.debian.org/bookworm/manpages-dev/printf.3.en.html"
-   ],
-   [
-    "educação",
-    "USP, entrada e saída (Feofiloff)",
-    "https://www.ime.usp.br/~pf/algoritmos/aulas/io.html"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [
-   {
-    "origem": "FAPEC, UFMS 2018, Técnico de TI",
-    "numero": 48,
-    "resumo": "Características da linguagem C",
-    "fapec": true
-   },
-   {
-    "origem": "FAPEC, UFMS 2018, Técnico de TI",
-    "numero": 49,
-    "resumo": "printf com uma casa decimal",
-    "fapec": true
-   },
-   {
-    "origem": "FAPEC, UFMS 2020, Técnico de TI",
-    "numero": 35,
-    "resumo": "Pré e pós-incremento com %%",
-    "fapec": true
-   }
-  ],
-  "criados": [
-   {
-    "resumo": "Etapas da compilação",
-    "pergunta": "Ao gerar um executável em C, a etapa que junta o código objeto do programa com o das bibliotecas é a do:",
-    "opcoes": [
-     "pré-processador",
-     "montador (assembler)",
-     "ligador (linker)",
-     "interpretador",
-     "depurador"
-    ],
-    "resposta": 2,
-    "porque": "O pré-processador trata #include e #define. O montador gera o código objeto.",
-    "fonte": [
-     "oficial",
-     "GCC, etapas da compilação",
-     "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"
-    ]
-   },
-   {
-    "resumo": "Biblioteca da função",
-    "pergunta": "Para usar as funções sqrt e pow em C, o programa deve incluir o cabeçalho:",
-    "opcoes": [
-     "stdlib.h",
-     "stdio.h",
-     "ctype.h",
-     "string.h",
-     "math.h"
-    ],
-    "resposta": 4,
-    "porque": "math.h traz as funções matemáticas. stdio.h é entrada e saída, string.h é texto.",
-    "fonte": [
-     "oficial",
-     "Debian, manual do sqrt e math.h",
-     "https://manpages.debian.org/bookworm/manpages-dev/sqrt.3.en.html"
-    ]
-   },
-   {
-    "resumo": "Decimal e hexadecimal",
-    "pergunta": "O que o comando em C imprime?<pre class=\"cod\">printf(\"%d %x\", 26, 26);</pre>",
-    "opcoes": [
-     "1a 26",
-     "26 26",
-     "26 32",
-     "26 A1",
-     "26 1a"
-    ],
-    "resposta": 4,
-    "porque": "O %d mostra em decimal e o %x em hexadecimal: 26 = 1 x 16 + 10, e 10 é a.",
-    "fonte": [
-     "oficial",
-     "Debian, manual do printf",
-     "https://manpages.debian.org/bookworm/manpages-dev/printf.3.en.html"
-    ]
-   },
-   {
-    "resumo": "Ler um inteiro",
-    "pergunta": "Dada a variável int n;, o comando correto em C para ler um número inteiro do teclado é:",
-    "opcoes": [
-     "scanf(\"%d\", n);",
-     "scanf(\"%f\", &n);",
-     "scanf(\"%d\", &n);",
-     "printf(\"%d\", &n);",
-     "scanf(n, \"%d\");"
-    ],
-    "resposta": 2,
-    "porque": "O scanf precisa do endereço da variável, por isso o &. O %f é para número real.",
-    "fonte": [
-     "educação",
-     "USP, entrada e saída (Feofiloff)",
-     "https://www.ime.usp.br/~pf/algoritmos/aulas/io.html"
-    ]
-   },
-   {
-    "resumo": "Zeros à esquerda",
-    "pergunta": "O que o comando em C imprime?<pre class=\"cod\">printf(\"%03d\", 7);</pre>",
-    "opcoes": [
-     "007",
-     "7",
-     "03",
-     "0007",
-     "7.000"
-    ],
-    "resposta": 0,
-    "porque": "O 3 é a largura mínima e o 0 manda completar com zeros. O número 7 vira 007.",
-    "fonte": [
-     "oficial",
-     "Debian, manual do printf",
-     "https://manpages.debian.org/bookworm/manpages-dev/printf.3.en.html"
-    ]
-   }
-  ]
- },
- {
-  "id": "t08-ponteiros",
-  "nome": "Linguagem C: ponteiros, vetores e textos",
-  "importancia": 8,
-  "prioridade": "alta",
-  "frase": "Ponteiro guarda um endereço. & pega o endereço de uma variável e * vai até o que está nele.",
-  "tabela": {
-   "titulo": "Funções de texto (string.h)",
-   "colunas": [
-    "Função",
-    "O que faz"
-   ],
-   "linhas": [
-    [
-     "strlen(s)",
-     "tamanho, sem contar o \\0"
-    ],
-    [
-     "strcpy(destino, origem)",
-     "copia"
-    ],
-    [
-     "strcat(destino, origem)",
-     "junta no fim"
-    ],
-    [
-     "strcmp(a, b)",
-     "compara: 0 se iguais, negativo se a vem antes, positivo se depois"
-    ],
-    [
-     "strchr(s, c)",
-     "acha um caractere"
-    ]
-   ]
-  },
-  "exemplo": "<p>Com <code>int v[4] = {10, 20, 30, 40}; int *p = v;</code>: <code>*p</code> é 10. <code>*(p + 2)</code> é <b>30</b>. Já <code>*p + 2</code> é <b>12</b>, porque sem parênteses o * age primeiro e depois soma 2 ao valor.</p>",
-  "decorar": [
-   "& endereço, * conteúdo.",
-   "v[i] é igual a *(v + i).",
-   "Texto termina em \\0 e ocupa uma posição a mais.",
-   "strcmp devolve 0 quando são iguais.",
-   "malloc pede, free devolve."
-  ],
-  "pegadinhas": [
-   "Confundir *(p + 2) com *p + 2.",
-   "strlen(\"UFMS\") é 4, mas o vetor precisa de 5.",
-   "Usar == para comparar textos.",
-   "Usar um ponteiro sem apontar para nada (NULL ou lixo) derruba o programa."
-  ],
-  "figuras": [
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>p aponta para x</figcaption><div class=\"lig\"><div class=\"no\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"></svg><b>p</b><span>guarda 1000</span></div><div class=\"setas\"><div class=\"lin d vd\"><span>*p chega em x</span></div><div class=\"meio \">*p = 9 muda x para 9</div></div><div class=\"no\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"></svg><b>x</b><span>endereço 1000, vale 5</span></div></div></figure>"
-   ],
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>Acompanhe os valores</figcaption><pre class=\"cod\">int x = 5;\nint *p = &amp;x;\nprintf(\"%d\", *p);    /* 5: o conteúdo apontado */\n*p = 9;              /* x agora vale 9 */\nprintf(\"%d\", x);     /* 9 */</pre></figure>"
-   ],
-   [
-    1,
-    "<figure class=\"fig\"><figcaption>char a[] = \"UFMS\"; p = a; p++;</figcaption><table class=\"regra\"><tr><th>a[0]</th><th>a[1]</th><th>a[2]</th><th>a[3]</th><th>a[4]</th></tr><tr><td>U</td><td class=\"x\">F</td><td>M</td><td>S</td><td>\\0</td></tr><tr><td></td><td class=\"x\">p</td><td>p + 1</td><td>p + 2</td><td></td></tr></table><p class=\"leg\">Depois de p++, *(p + 2) é o S.</p></figure>"
-   ],
-   [
-    2,
-    "tab"
-   ]
-  ],
-  "explicacao": "<p>Cada variável mora em um endereço da memória, como uma casa na rua. O <b>ponteiro</b> é um papel com o endereço anotado. <code>int *p;</code> cria o papel, <code>p = &amp;x;</code> anota o endereço de x e <code>*p</code> vai até lá ver ou mudar o conteúdo.</p>\n\n<p>O nome de um <b>vetor</b> já funciona como o endereço do primeiro elemento. Por isso <code>p = v</code> dispensa o &amp;, e <code>v[i]</code> é o mesmo que <code>*(v + i)</code>. Somar 1 a um ponteiro avança <b>um elemento</b>, não um byte: em int, pula 4 bytes.</p>\n\n<p>Texto em C é um <b>vetor de char</b> terminado pelo caractere <b>\\0</b>. Então \"UFMS\" ocupa <b>5</b> posições. Não se compara texto com ==, que compararia endereços. Use as funções de <code>string.h</code>.</p>\n<p>Na questão de 2022, <code>char a[4] = \"UFMS\"</code> compila em C porque cabe sem o \\0. Só não pode ser usado como texto com %s.</p>\n\n<p>A <b>alocação dinâmica</b> pede memória enquanto o programa roda: <code>int *v = malloc(10 * sizeof(int));</code>. Quem pede precisa devolver com <code>free(v)</code>. Esquecer causa <b>vazamento de memória</b>.</p>\n<p><code>sizeof</code> dá o tamanho em bytes de um tipo ou variável. <b>struct</b> com ponteiro usa seta: <code>p-&gt;nota</code> é o mesmo que <code>(*p).nota</code>.</p>\n<p><b>Ponteiro para ponteiro</b>: <code>int **pp</code>. <code>calloc</code> aloca e zera, <code>realloc</code> muda o tamanho.</p>\n<p><b>Buffer overflow</b> é escrever além do vetor. <code>gets</code> não confere o limite e por isso foi removida da linguagem.</p>",
-  "nomeCurto": "C: ponteiros",
-  "fontes": [
-   [
-    "educação",
-    "cppreference, acesso a membros e ponteiros",
-    "https://en.cppreference.com/w/c/language/operator_member_access"
-   ],
-   [
-    "oficial",
-    "Debian, manual do malloc, calloc e free",
-    "https://manpages.debian.org/bookworm/manpages-dev/malloc.3.en.html"
-   ],
-   [
-    "educação",
-    "USP, ponteiros (Feofiloff)",
-    "https://www.ime.usp.br/~pf/algoritmos/aulas/pont.html"
-   ],
-   [
-    "educação",
-    "USP, alocação dinâmica (Feofiloff)",
-    "https://www.ime.usp.br/~pf/algoritmos/aulas/aloca.html"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [
-   {
-    "origem": "FAPEC, UFMS 2022, Técnico de TI",
-    "numero": 52,
-    "resumo": "Aritmética de ponteiros",
-    "fapec": true
-   }
-  ],
-  "criados": [
-   {
-    "resumo": "Acesso por seta",
-    "pergunta": "Em C, p é um ponteiro para uma struct que tem o campo nota. A expressão p-&gt;nota é equivalente a:",
-    "opcoes": [
-     "(*p).nota",
-     "*p.nota",
-     "(&p)->nota",
-     "p.nota",
-     "&p.nota"
-    ],
-    "resposta": 0,
-    "porque": "Os parênteses são necessários, porque o ponto tem prioridade sobre o asterisco.",
-    "fonte": [
-     "educação",
-     "cppreference, acesso a membros e ponteiros",
-     "https://en.cppreference.com/w/c/language/operator_member_access"
-    ]
-   },
-   {
-    "resumo": "Alocação zerada",
-    "pergunta": "Assinale a alternativa com a função de C que reserva memória para 10 inteiros e já preenche tudo com zeros.",
-    "opcoes": [
-     "sizeof(int[10])",
-     "realloc(10, sizeof(int))",
-     "malloc(10 * sizeof(int))",
-     "calloc(10, sizeof(int))",
-     "free(10 * sizeof(int))"
-    ],
-    "resposta": 3,
-    "porque": "malloc deixa lixo na memória. realloc muda o tamanho e free libera.",
-    "fonte": [
-     "oficial",
-     "Debian, manual do malloc, calloc e free",
-     "https://manpages.debian.org/bookworm/manpages-dev/malloc.3.en.html"
-    ]
-   },
-   {
-    "resumo": "Alterar pelo endereço",
-    "pergunta": "Após o trecho <code>int x = 10; int *p = &amp;x; *p = *p + 5;</code>, em C, o valor de x é:",
-    "opcoes": [
-     "10",
-     "o endereço de p",
-     "15",
-     "5",
-     "indefinido"
-    ],
-    "resposta": 2,
-    "porque": "p guarda o endereço de x, e *p é o próprio x. Somar 5 em *p muda x para 15.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Memória não liberada",
-    "pergunta": "Um programa em C chama malloc dentro de um laço e nunca chama free. O problema causado é:",
-    "opcoes": [
-     "erro de compilação",
-     "vazamento de memória",
-     "divisão por zero",
-     "estouro de vetor",
-     "conversão automática de tipo"
-    ],
-    "resposta": 1,
-    "porque": "A memória reservada continua ocupada até o programa acabar. O free devolve o bloco quando ele não é mais necessário.",
-    "fonte": [
-     "oficial",
-     "Debian, manual do malloc, calloc e free",
-     "https://manpages.debian.org/bookworm/manpages-dev/malloc.3.en.html"
-    ]
-   },
-   {
-    "resumo": "Tamanho do texto",
-    "pergunta": "Após char s[] = \"REDES\";, em C, os valores de strlen(s) e sizeof(s) são, respectivamente:",
-    "opcoes": [
-     "5 e 5",
-     "6 e 5",
-     "6 e 6",
-     "5 e 6",
-     "5 e 8"
-    ],
-    "resposta": 3,
-    "porque": "O strlen conta só as letras. O vetor ocupa um byte a mais, para o \\0 que marca o fim do texto.",
     "fonte": [
      "conta",
      "resultado conferido por cálculo"

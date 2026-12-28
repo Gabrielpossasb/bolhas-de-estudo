@@ -20,6 +20,8 @@ const porId = {}, questoes = {}, idQ = (origem, numero) => norm(origem + "-" + n
   n.cor = n.cor || (n.mat && n.mat.cor);
   (n.filhos || []).forEach(f => indexar(f, n, n.mat));
   n.folha = !(n.filhos && n.filhos.length);
+  const num = /^(\d\d)\. (.+)/.exec(n.nome); if (num) [, n.num, n.nome] = num; // o número do tema sai do nome, para não brigar com o passo da trilha
+  (n.filhos || []).forEach((f, i) => f.passo = i + 1);
   n.tema = /^t\d\d$/.test(n.id);
   if (n.caiu) n.q = Object.values(n.caiu).flat().length;
   else if (n.teste) n.q = (n.jaCaiu || n.teste).filter(t => t.fapec && !t.vizinha).length;
@@ -28,6 +30,8 @@ const porId = {}, questoes = {}, idQ = (origem, numero) => norm(origem + "-" + n
 })(raiz, null, null);
 const folhas = n => n.folha ? [n] : n.filhos.flatMap(folhas);
 const temas = Object.values(porId).filter(n => n.tema);
+/* Trilha: todos os tópicos com explicação, na ordem de estudo definida em conteudo/trilha.js. */
+const rota = folhas(raiz).filter(n => n.frase), vizinho = (n, d) => rota[rota.indexOf(n) + d];
 /* Peso de cada tema = metade dos pontos da matéria dividida por igual + metade pela frequência nas provas. */
 raiz.filhos.forEach(m => {
   const ts = temas.filter(t => t.mat === m), tot = ts.reduce((s, t) => s + t.q + 1, 0);
@@ -68,6 +72,9 @@ const progresso = n => {
   const fs = folhas(n), t = fs.reduce((s, f) => s + f.peso, 0);
   return fs.reduce((s, f) => s + f.peso * (estado(f) === "novo" ? 0 : 1), 0) / t;
 };
+/* Próximo passo: o primeiro tópico da trilha que ainda não foi marcado como estudado. */
+const seguir = (n = raiz) => rota.find(f => estado(f) === "novo" && (n === raiz || folhas(n).includes(f)));
+const contem = (n, f) => { for (; f; f = f.pai) if (f === n) return true; return false; };
 let tAviso;
 function avisar(m) { const a = $("#aviso"); a.textContent = m; a.hidden = false; clearTimeout(tAviso); tAviso = setTimeout(() => a.hidden = true, 3500); }
 
@@ -114,7 +121,7 @@ function posicionar(nos, W, H, raioCentro) {
   nos.forEach((n, i) => {
     n.r = Math.max(W < 600 ? 52 : 44, // no celular a bolha mínima é maior, para a letra não sumir
       Math.min(max, k * Math.sqrt(n.valor)));
-    const a = (i / nos.length) * 2 * Math.PI - 1.2;
+    const a = (i / nos.length) * 2 * Math.PI - Math.PI / 2 - (nos.length > 2 ? .35 : 0); // o passo 1 fica no alto e os outros seguem no sentido do relógio
     n.x = W / 2 + Math.cos(a) * W * 0.32;
     n.y = H / 2 + Math.sin(a) * H * 0.32;
   });
@@ -169,14 +176,14 @@ function encaixar(nome, sub, r) {
 const passa = f => filtro === "tudo" || (filtro === "importantes" ? f.prioridade === "alta" : estado(f) === "novo");
 const visivel = n => filtro === "importantes" && !n.folha ? n.prioridade === "alta" : n.folha ? passa(n) : folhas(n).some(passa);
 
-function bolha(n, p, centro) {
-  const b = document.createElement("button"), r = p.r;
+function bolha(n, p, centro, proximo) {
+  const b = document.createElement("button"), r = p.r, feito = progresso(n) > .999;
   b.type = "button"; const pt = pronto(n), selo = !centro && pt.v && (n.folha || n.tema) ? (n.folha ? "▶" : `▶ ${pt.v}/${pt.total}`) : "";
-  b.className = "bolha" + (centro ? " centro" : pt.nivel ? "" : " falta"); b.dataset.id = n.id;
+  b.className = "bolha" + (centro ? " centro" : (pt.nivel ? "" : " falta") + (proximo ? " segue" : "")); b.dataset.id = n.id;
   b.style.cssText = `left:${p.x - r}px;top:${p.y - r}px;width:${2 * r}px;height:${2 * r}px;--c:${n.cor}`;
   const ex = totalEx(n), sub = ex ? ex + " exercícios" : "em breve", curto = r < 62 && ex ? ex + " q." : sub, t = encaixar(n.nomeCurto, curto, r), pr = progresso(n), c = 2 * Math.PI * (r - 2);
-  b.setAttribute("aria-label", `${n.nome}, ${sub}, ${Math.round(pr * 100)}% estudado${centro ? "" : ", " + textoPronto(n)}${centro && n.pai ? ", voltar um nível" : ""}`);
-  b.innerHTML = `<span class="disco"></span><svg class="anel" viewBox="0 0 ${2 * r} ${2 * r}"><circle class="t" cx="${r}" cy="${r}" r="${r - 2}"/>${pr > 0 ? `<circle class="p" cx="${r}" cy="${r}" r="${r - 2}" stroke-dasharray="${c * pr} ${c}"/>` : ""}</svg><span class="rot" style="font-size:${t.fs}px">${t.linhas.map(l => `<span>${esc(l)}</span>`).join("")}<small style="font-size:${t.fsub}px">${curto}</small></span>${selo ? `<span class="selo">${selo}</span>` : ""}`;
+  b.setAttribute("aria-label", `${centro ? "" : `Passo ${n.passo}${proximo ? ", continue por aqui" : ""}: `}${n.nome}, ${sub}, ${Math.round(pr * 100)}% estudado${centro ? "" : ", " + textoPronto(n)}${centro && n.pai ? ", voltar um nível" : ""}`);
+  b.innerHTML = `<span class="disco"></span><svg class="anel" viewBox="0 0 ${2 * r} ${2 * r}"><circle class="t" cx="${r}" cy="${r}" r="${r - 2}"/>${pr > 0 ? `<circle class="p" cx="${r}" cy="${r}" r="${r - 2}" stroke-dasharray="${c * pr} ${c}"/>` : ""}</svg><span class="rot" style="font-size:${t.fs}px">${t.linhas.map(l => `<span>${esc(l)}</span>`).join("")}<small style="font-size:${t.fsub}px">${curto}</small></span>${selo ? `<span class="selo">${selo}</span>` : ""}${centro ? "" : `<span class="passo${feito ? " feito" : ""}">${n.passo}</span>`}`;
   b.onclick = () => centro ? (n.pai ? ir(n.pai.id) : abrirPainel()) : ir(n.id);
   return b;
 }
@@ -208,16 +215,17 @@ function desenharMapa(animar) {
     if (!sobrepoe(pos)) break;
   }
   palco.style.height = H > H0 ? H + "px" : "100%";
-  palco.innerHTML = `<svg class="linhas" width="${W}" height="${H}">${pos.nos.map(p => `<line x1="${pos.centro.x}" y1="${pos.centro.y}" x2="${p.x}" y2="${p.y}"/>`).join("")}</svg>`;
+  palco.innerHTML = `<svg class="linhas" width="${W}" height="${H}">${pos.nos.slice(1).map((p, i) => `<line x1="${pos.nos[i].x}" y1="${pos.nos[i].y}" x2="${p.x}" y2="${p.y}"/>`).join("")}</svg>`;
+  const prox = seguir(no);
   if (mexe) palco.firstChild.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 180, easing: "ease-out", fill: "backwards" });
   pos.nos.forEach((p, i) => {
-    const b = bolha(p.n, p, false); palco.append(b);
+    const b = bolha(p.n, p, false, contem(p.n, prox)); palco.append(b);
     if (mexe) b.animate([{ transform: `translate(${(pos.centro.x - p.x) * .45}px,${(pos.centro.y - p.y) * .45}px) scale(.55)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 700, delay: 130 + i * 28, easing: CURVA, fill: "backwards" });
   });
   const meio = bolha(no, pos.centro, true); palco.append(meio);
   if (mexe) meio.animate([{ transform: "scale(.8)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 600, delay: 110, easing: CURVA, fill: "backwards" });
   if (!vis.length) palco.insertAdjacentHTML("beforeend", `<p class="vazio">Nenhum tópico aqui com esse filtro. Escolha "Tudo" para ver todos.</p>`);
-  if (vis.length) palco.insertAdjacentHTML("beforeend", `<p class="legenda" aria-hidden="true"><span class="lg1">Com explicação</span><span class="lg2">Com vídeo</span><span class="lg0">Só o roteiro</span></p>`);
+  if (vis.length) palco.insertAdjacentHTML("beforeend", `<p class="legenda" aria-hidden="true">${vis.some(n => contem(n, prox)) ? `<span class="lg1">Continue por aqui</span>` : ""}${vis.some(n => pronto(n).v) ? `<span class="lg2">Com vídeo</span>` : ""}${vis.some(n => !pronto(n).nivel) ? `<span class="lg0">Ainda sem explicação</span>` : ""}</p>`);
   marcarSel();
   if (antes.size) deslizar(palco, antes, pos);
 }
@@ -235,8 +243,7 @@ function deslizar(palco, antes, pos) {
   const meio = bs[bs.length - 1];
   (function passo() {
     if (!meio.isConnected) return;
-    const [cx, cy] = no(meio);
-    ls.forEach((l, i) => { const [x, y] = no(bs[i]); l.setAttribute("x1", cx); l.setAttribute("y1", cy); l.setAttribute("x2", x); l.setAttribute("y2", y); });
+    ls.forEach((l, i) => { const [cx, cy] = no(bs[i]), [x, y] = no(bs[i + 1]); l.setAttribute("x1", cx); l.setAttribute("y1", cy); l.setAttribute("x2", x); l.setAttribute("y2", y); });
     if (performance.now() < fim) quadro = requestAnimationFrame(passo);
   })();
 }
@@ -246,6 +253,12 @@ function marcarSel() { document.querySelectorAll("#palco .bolha").forEach(b => b
 function abrirPainel() { document.body.classList.add("painel"); $("#painel").scrollTop = 0; }
 const pri = p => `<span class="pri ${p}">${p}</span>`;
 const item = (n, extra) => `<li><button type="button" data-ir="${n.id}"><b>${esc(n.nome)}</b>${pri(n.prioridade)}<small>${extra || `${contagem(n)}, ${n.folha ? NOME_ESTADO[estado(n)].toLowerCase() : Math.round(progresso(n) * 100) + "% estudado"}, ${textoPronto(n)}`}</small></button></li>`;
+/* Lista na ordem da trilha: número, nome e situação. */
+const passos = (l, extra) => { const prox = seguir(l === temas ? raiz : l[0].pai); return `<ol class="lista passos">${l.map((n, i) => `<li${contem(n, prox) ? ' class="segue"' : ""}><button type="button" data-ir="${n.id}"><i class="passo${progresso(n) > .999 ? " feito" : ""}">${i + 1}</i><b>${esc(n.nome)}</b>${pri(n.prioridade)}<small>${extra(n)}</small></button></li>`).join("")}</ol>`; };
+const situacao = n => !pronto(n).nivel ? "ainda sem explicação" : `${n.folha ? NOME_ESTADO[estado(n)].toLowerCase() : Math.round(progresso(n) * 100) + "% estudado"}, ${contagem(n)}`;
+const botaoSeguir = n => { const f = seguir(n); return f ? `<div class="navq"><button type="button" class="pri1 seguir" data-ir="${f.id}">${folhas(n).some(x => x.frase && estado(x) !== "novo") ? "Continuar" : "Começar"}: ${esc(f.nomeCurto)}</button></div>` : ""; };
+const navTopico = n => { const a = vizinho(n, -1), d = vizinho(n, 1), rot = f => `${esc(f.nomeCurto)}${f.pai !== n.pai ? `<small>${esc(f.pai.nomeCurto)}</small>` : ""}`; return `<nav class="vai" aria-label="Trilha de estudo">${a ? `<button type="button" data-ir="${a.id}"><small>‹ Anterior</small>${rot(a)}</button>` : "<span></span>"}${d ? `<button type="button" class="dep" data-ir="${d.id}"><small>Próximo ›</small>${rot(d)}</button>` : ""}</nav>`; };
+const blocoTermos = n => n.termos ? secao("Palavras que você ainda vai estudar", `<p>Aparecem aqui, mas são explicadas mais à frente. Por enquanto, basta isto:</p><ul class="termos">${n.termos.map(([t, d, id]) => `<li><b>${esc(t)}</b>: ${esc(d)}. <button type="button" class="link" data-ir="${id}">Ver tópico</button></li>`).join("")}</ul>`, false, n.termos.length === 1 ? "1 palavra" : `${n.termos.length} palavras`) : "";
 const tabela = t => `<div class="rolar"><table><caption>${esc(t.titulo)}</caption><thead><tr>${t.colunas.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.linhas.map(l => `<tr>${l.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 function sequencia(s) {
   const n = s.atores.length, x = i => (i + .5) / n * 100;
@@ -309,7 +322,7 @@ function finalizar() {
   if (!feitas) { avisar("Responda pelo menos uma questão antes de finalizar."); return; }
   guardarTeste(atual, "teste", r); bloco.querySelector(".ultimo").innerHTML = ultimo(atual);
   bloco.querySelectorAll(".q .op").forEach(b => b.disabled = true); $("#finalizar").disabled = true;
-  const caixa = bloco.querySelector(".resultado"); caixa.innerHTML = `<h3>Você acertou ${acertos(r)} de ${r.length}</h3><p>${divisao(r)}. Salvo em Resultados.</p>${linhasTeste(r)}${acertos(r) < r.length || montarReforco(atual).novas.length ? `<p>${textoReforco(atual)}</p>` : ""}<div class="navq">${estudado(atual) ? "" : `<button type="button" id="marcarFeito">Marcar como já estudado</button>`}${botoesReforco(atual)}</div>`;
+  const caixa = bloco.querySelector(".resultado"); caixa.innerHTML = `<h3>Você acertou ${acertos(r)} de ${r.length}</h3><p>${divisao(r)}. Salvo em Resultados.</p>${linhasTeste(r)}${acertos(r) < r.length || montarReforco(atual).novas.length ? `<p>${textoReforco(atual)}</p>` : ""}<div class="navq">${estudado(atual) ? "" : `<button type="button" id="marcarFeito">Marcar como já estudado</button>`}${botoesReforco(atual)}${botaoCopiar(atual)}</div>${navTopico(atual)}`;
   surgir(caixa); caixa.scrollIntoView({ block: "start", behavior: semMov.matches ? "auto" : "smooth" });
 }
 /* Situação atual de cada tópico: vale a última resposta de cada questão. */
@@ -328,21 +341,46 @@ function mostrarResultados(id) {
   if (id) {
     const n = porId[id], hist = dados.testes.filter(x => x.n === id).reverse(), errou = todasDe(n).filter(t => dados.respostas[t.id] === false);
     c.innerHTML = `<h1>${esc(n.nome)}</h1><p class="meta">Relatório deste tópico</p>${errou.length ? `<h2>Para reforçar</h2><ul class="gab">${errou.map(t => `<li class="errada"><b>Errada</b><span>${esc(t.resumo)}<small>${esc(nomeQ(t))}</small></span></li>`).join("")}</ul>` : `<p class="frase">Nenhum erro pendente neste tópico.</p>`}<p>${textoReforco(n)}</p><div class="navq">${botoesReforco(n)}</div>
-    <h2>Testes feitos</h2>${hist.length ? hist.map((x, i) => secao(`${data(x.d)}, ${NOME_TESTE[x.tipo]}`, corpoTeste(x.r), i === 0, `${acertos(x.r)} de ${x.r.length}`)).join("") : "<p>Nenhum teste finalizado ainda.</p>"}<div class="navq"><button type="button" id="verResultados">Todos os resultados</button><button type="button" data-ir="${n.id}">Ir para a explicação</button></div>`;
+    <h2>Testes feitos</h2>${hist.length ? hist.map((x, i) => secao(`${data(x.d)}, ${NOME_TESTE[x.tipo]}`, corpoTeste(x.r), i === 0, `${acertos(x.r)} de ${x.r.length}`)).join("") : "<p>Nenhum teste finalizado ainda.</p>"}<div class="navq">${botaoCopiar(n)}<button type="button" id="verResultados">Todos os resultados</button><button type="button" data-ir="${n.id}">Ir para a explicação</button></div>`;
   } else {
     const l = resumoTopicos(), tot = l.reduce((s, x) => s + x.ts.length, 0), ok = l.reduce((s, x) => s + x.ok, 0), baterias = dados.testes.filter(x => x.tipo === "bateria" || x.tipo === "geral").reverse();
     c.innerHTML = `<h1>Meus resultados</h1>${!l.length ? `<p>Você ainda não respondeu nenhuma questão. Abra um tópico e faça os exercícios.</p><div class="navq">${sair}</div>` : `<p class="frase">${ok} certas de ${tot} respondidas, ${Math.round(ok / tot * 100)}%.</p><p class="meta">${separado(l.flatMap(x => x.ts))}. Vale a última resposta de cada questão. Os tópicos com mais erros vêm primeiro.</p>
     <ul class="lista placar">${l.map(({ n, ts, ok }) => `<li><button type="button" data-relatorio="${n.id}"><b>${esc(n.nome)}</b><em>${ok} de ${ts.length}</em><small>${ok === ts.length ? "Sem erros pendentes" : `${plural(ts.length - ok)} para reforçar`}. ${separado(ts)}</small><i class="barra"><i style="width:${ok / ts.length * 100}%"></i></i></button></li>`).join("")}</ul>
-    ${baterias.length ? `<h2>Baterias e testes gerais</h2>${baterias.map(x => secao(data(x.d) + (x.tipo === "geral" ? `, teste geral de ${esc(porId[x.n].nomeCurto)}` : ", bateria"), corpoTeste(x.r), false, `${acertos(x.r)} de ${x.r.length}`)).join("")}` : ""}<div class="navq"><button type="button" class="pri1" id="copiarRelatorio">Copiar relatório</button>${sair}</div>`}`;
+    ${baterias.length ? `<h2>Baterias e testes gerais</h2>${baterias.map(x => secao(data(x.d) + (x.tipo === "geral" ? `, teste geral de ${esc(porId[x.n].nomeCurto)}` : ", bateria"), corpoTeste(x.r), false, `${acertos(x.r)} de ${x.r.length}`)).join("")}` : ""}<div class="navq">${botaoCopiar(raiz)}${sair}</div>`}`;
   }
   surgir(c);
 }
 const copiarTexto = (t, msg) => leitor.copiarTexto(t).then(ok => avisar(ok ? msg : "Não consegui copiar. Verifique a permissão do navegador."));
-function relatorioTexto() {
-  return "Meus resultados no mapa mental, " + data(new Date()) + `\n\nProgresso: ${Math.round(progresso(raiz) * 100)}% do conteúdo\nJá estudei:\n` + (folhas(raiz).filter(estudado).map(f => `- ${f.nome} (${f.id})${dados.quando[f.id] ? ", " + data(dados.quando[f.id]) : ""}${estado(f) === "sei" ? ", já domino" : ""}`).join("\n") || "nada marcado") + "\n\nQuestões:\n" + resumoTopicos().map(({ n, ts, ok }) => `${n.nome} (${n.id}): ${ok} de ${ts.length} (${separado(ts)})` + ts.filter(t => !dados.respostas[t.id]).map(t => `\n  - Errei: ${nomeQ(t)}, ${t.resumo}`).join("")).join("\n") + "\n\nTestes feitos:\n" + (dados.testes.map(x => `${data(x.d)}, ${x.tipo === "bateria" ? "Bateria" : porId[x.n].nomeCurto + ", " + NOME_TESTE[x.tipo]}: ${acertos(x.r)} de ${x.r.length} (${divisao(x.r)})`).join("\n") || "nenhum finalizado");
+/* Copiar resultados: o mesmo texto serve para um tópico, um tema, uma matéria ou tudo. Traz cada erro de todos os testes, com a opção marcada, mesmo que depois a questão tenha sido acertada. */
+const nivelDe = n => n === raiz ? "tudo" : n.tema ? "deste tema" : n.folha ? "deste tópico" : n.mat === n ? "desta matéria" : "deste grupo";
+const botaoCopiar = n => `<button type="button" data-copiar="${n.id}">${n === raiz ? "Copiar todos os meus resultados" : `Copiar resultados ${nivelDe(n)}`}</button>`;
+function resultadosTexto(n) {
+  const fs = folhas(n), tent = new Map(), vistas = new Set();
+  dados.testes.forEach(x => x.r.forEach(([id, k, ok]) => { if (!tent.has(id)) tent.set(id, []); tent.get(id).push({ x, k, ok }); }));
+  const nomeTeste = x => x.tipo === "bateria" ? "bateria" : NOME_TESTE[x.tipo], dia = x => data(x.d);
+  const blocos = fs.map(f => {
+    const ts = (n.folha ? todasDe(f) : questoesDe(f)).filter(t => !vistas.has(t.id) && (t.id in dados.respostas || tent.has(t.id))); ts.forEach(t => vistas.add(t.id));
+    if (!ts.length) return "";
+    const resp = ts.filter(t => t.id in dados.respostas), certas = resp.filter(t => dados.respostas[t.id]).length;
+    const erros = ts.map(t => {
+      const l = tent.get(t.id) || [], e = l.filter(a => !a.ok);
+      if (!e.length && dados.respostas[t.id] !== false) return "";
+      const como = e.map(a => `${dia(a.x)} (${nomeTeste(a.x)}) ${a.k < 0 ? "deixei em branco" : a.k === t.resposta ? "acertei no chute" : `marquei ${"ABCDE"[a.k]}`}`);
+      if (!e.length) como.push("errei fora de um teste finalizado");
+      return `- ${t.resumo} [${t.id}]: ${como.join("; ")}. Certa: ${"ABCDE"[t.resposta]}. ${dados.respostas[t.id] ? "Depois acertei." : "Ainda não acertei."}`;
+    }).filter(Boolean);
+    return `${f.nome} (${f.id}): ${certas} certas de ${resp.length} respondidas${resp.length ? ` (${separado(resp)})` : ""}\n${erros.length ? erros.join("\n") : "- Nenhum erro"}`;
+  }).filter(Boolean);
+  if (!blocos.length) return "";
+  const testes = dados.testes.filter(x => n === raiz || (x.n !== raiz.id && contem(n, porId[x.n])));
+  return `Meus resultados no mapa mental, ${data(new Date())}\n${n === raiz ? "Tudo" : `${n.nome} (${n.id})`}\nEstudei ${fs.filter(estudado).length} de ${fs.length} tópicos, ${Math.round(progresso(n) * 100)}% do conteúdo.\n\n${blocos.join("\n\n")}\n\nTestes finalizados:\n${testes.map(x => `- ${dia(x)}, ${x.n === raiz.id ? "" : porId[x.n].nomeCurto + ", "}${nomeTeste(x)}: ${acertos(x.r)} de ${x.r.length}`).join("\n") || "- nenhum"}\n\nJá estudei:\n${fs.filter(estudado).map(f => `- ${f.nome} (${f.id})${dados.quando[f.id] ? ", " + data(dados.quando[f.id]) : ""}${estado(f) === "sei" ? ", já domino" : ""}`).join("\n") || "- nada marcado"}`;
+}
+function copiarResultados(n) {
+  const t = resultadosTexto(n); if (!t) { avisar("Você ainda não respondeu questões aqui."); return; }
+  copiarTexto(t, `${n === raiz ? "Todos os resultados copiados" : `Resultados de ${n.nomeCurto} copiados`}. Cole no chat.`);
 }
 const leitor = window.criarLeitor({ avisar });
-const ligacao = window.criarLigacao({ avisar, chave: CHAVE, ler: () => dados, resumo: () => relatorioTexto(),
+const ligacao = window.criarLigacao({ avisar, chave: CHAVE, ler: () => dados, resumo: () => resultadosTexto(raiz) || "Nenhuma questão respondida.",
   aplicar: d => { dados = limpar(d); guardarLocal(); desenharMapa(false); if ($("#ligacao")) mostrarEstudos(true); else if (!modoRevisao && !Object.keys(sessao).length) desenharPainel(); },
   mudou: () => { if ($("#ligacao")) $("#ligacao").innerHTML = ligacao.html(); } });
 function surgir(c) { if (!semMov.matches) c.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: CURVA }); }
@@ -351,34 +389,32 @@ function desenharPainel() {
   c.style.setProperty("--cor", n.cor);
   if (n === raiz) {
     const p = Math.round(progresso(raiz) * 100), r = Object.values(dados.respostas), ok = r.filter(Boolean).length;
-    const lista = temas.filter(t => progresso(t) < 1).sort((a, b) => b.peso - a.peso).slice(0, 7);
     const dias = Math.ceil((new Date(2027, 0, 17) - new Date()) / 864e5);
     h = `<h1>Técnico em Tecnologia da Informação, UFMS</h1><p class="meta">Edital PROGEP/UFMS nº 152/2026, banca FAPEC. Prova em 17/01/2027${dias > 0 ? `, faltam ${dias} dias` : ""}.</p>
-    <b>Progresso geral: ${p}%</b><div class="barra"><i style="width:${p}%"></i></div><p class="meta">${r.length ? `Questões respondidas no mapa: ${r.length}, com ${ok} acerto${ok === 1 ? "" : "s"}.` : "Nenhuma questão respondida ainda."}</p>${r.length ? `<div class="acoes"><button type="button" id="verResultados">Ver meus resultados</button><button type="button" id="irEstudos">Meus estudos</button></div>` : `<div class="acoes"><button type="button" id="irEstudos">Meus estudos</button></div>`}
-    <h2>Estude primeiro</h2><ul class="lista">${lista.map(t => item(t, `${t.mat.nomeCurto}, ${plural(t.q)}, ${textoPronto(t)}`)).join("")}</ul>
-    <h2>O que já está pronto</h2><p>${temas.filter(t => pronto(t).nivel).length} de ${temas.length} temas têm explicação completa. Tópicos com vídeo: ${folhas(raiz).filter(f => f.video).length}.</p><ul class="lista">${temas.filter(t => pronto(t).nivel).map(t => item(t, `${t.mat.nomeCurto}, ${textoPronto(t)}`)).join("")}</ul>
+    <b>Progresso geral: ${p}%</b><div class="barra"><i style="width:${p}%"></i></div><p class="meta">${r.length ? `Questões respondidas no mapa: ${r.length}, com ${ok} acerto${ok === 1 ? "" : "s"}.` : "Nenhuma questão respondida ainda."}</p>${r.length ? `<div class="acoes"><button type="button" id="verResultados">Ver meus resultados</button><button type="button" id="irEstudos">Meus estudos</button>${botaoCopiar(raiz)}</div>` : `<div class="acoes"><button type="button" id="irEstudos">Meus estudos</button></div>`}
+    <h2>Trilha de estudo</h2><p>Siga os números, do básico ao que depende dele. ${temas.filter(t => pronto(t).nivel).length} de ${temas.length} temas já têm explicação completa.</p>${botaoSeguir(raiz)}${passos(temas, t => `${t.mat.nomeCurto}, ${pronto(t).nivel ? Math.round(progresso(t) * 100) + "% estudado" : "ainda sem explicação"}`)}
     ${tabela({ titulo: "Peso de cada matéria", colunas: ["Matéria", "Pontos", "Na prova", "Já caiu"], linhas: raiz.filhos.map(m => [m.nomeCurto, m.pontos, m.questoesProva + " q.", m.q + " q."]) })}
     <p class="rodape">A bolha cresce com os pontos do edital e com o número de vezes que o assunto caiu nas 6 provas da FAPEC analisadas (cinco de Técnico de TI, da UFMS 2018, 2020 e 2022 e da UFGD 2025, e a de Assistente em Administração da UFMS 2018). Questões anuladas ou fora do edital atual não entram.</p>
     <h2>Seu progresso</h2><p>Fica salvo neste navegador. Exporte para guardar uma cópia ou levar para o celular.</p><div class="acoes"><button type="button" id="exportar">Exportar</button><button type="button" id="importar">Importar</button></div>`;
   } else if (!n.folha) {
-    h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${contagem(n)}, ${Math.round(progresso(n) * 100)}% estudado</p>
-    ${n.resumo ? `<p>${esc(n.resumo)}</p>` : ""}${n.edital ? secao("O que o edital pede", `<p>${esc(n.edital)}</p>`) : ""}${n.cobertura ? secao("Cobertura do edital", `<p>Cada item que o edital pede neste tema e onde ele é explicado.</p><ul class="lista cob">${n.cobertura.map(([t, ...ids]) => `<li><b>${esc(t)}</b><span>${ids.map(i => `<button type="button" data-ir="${i}">${esc(porId[i].nomeCurto)}</button>`).join("")}</span></li>`).join("")}</ul>`, false, plural(n.cobertura.length).replace("questões", "itens").replace("questão", "item")) : ""}${n.caiu ? secao("Questões por prova", `<table>${listaCaiu(n.caiu)}</table>`) : ""}
-    ${n.tema && folhas(n).some(f => questoesDe(f).length) ? blocoGeral(n) : ""}<h2>Tópicos por prioridade</h2><ul class="lista">${[...n.filhos].sort((a, b) => ordem[a.prioridade] - ordem[b.prioridade] || b.peso - a.peso).map(f => item(f)).join("")}</ul>`;
+    h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${n.num ? `Tema ${n.num}, ` : ""}${contagem(n)}, ${Math.round(progresso(n) * 100)}% estudado</p>
+    ${botaoSeguir(n)}${folhas(n).some(f => questoesDe(f).length) ? `<div class="acoes">${botaoCopiar(n)}</div>` : ""}${n.resumo ? `<p>${esc(n.resumo)}</p>` : ""}${n.edital ? secao("O que o edital pede", `<p>${esc(n.edital)}</p>`) : ""}${n.cobertura ? secao("Cobertura do edital", `<p>Cada item que o edital pede neste tema e onde ele é explicado.</p><ul class="lista cob">${n.cobertura.map(([t, ...ids]) => `<li><b>${esc(t)}</b><span>${ids.map(i => `<button type="button" data-ir="${i}">${esc(porId[i].nomeCurto)}</button>`).join("")}</span></li>`).join("")}</ul>`, false, plural(n.cobertura.length).replace("questões", "itens").replace("questão", "item")) : ""}${n.caiu ? secao("Questões por prova", `<table>${listaCaiu(n.caiu)}</table>`) : ""}
+    <h2>Ordem de estudo</h2>${passos(n.filhos, situacao)}${n.tema && folhas(n).some(f => questoesDe(f).length) ? blocoGeral(n) : ""}`;
   } else if (!n.frase) {
-    h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${contagem(n)}</p>${botoesEstado(n)}
+    h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${n.num ? `Tema ${n.num}, ` : ""}${contagem(n)}</p>${botoesEstado(n)}
     <p class="obs">A explicação deste tema ainda não foi escrita. Por enquanto você tem o que o edital pede e onde o assunto já caiu.</p>
     <h2>O que o edital pede</h2><p>${esc(n.edital)}</p>${n.mat.id === "leg" ? "<p>Confira a versão atual da norma antes de estudar.</p>" : ""}
     <h2>Como já caiu</h2>${n.q ? `<table><thead><tr><th>Prova</th><th>Questões</th></tr></thead><tbody>${listaCaiu(n.caiu)}</tbody></table>` : "<p>Não apareceu nas 6 provas da FAPEC analisadas, mas está no edital e pode cair.</p>"}${comum(n)}`;
   } else {
     const fap = (n.jaCaiu || []).filter(t => t.fapec), out = (n.jaCaiu || []).filter(t => !t.fapec), mais = doReforco(n).length;
     const li = t => `<li>${esc(t.origem)}, questão ${t.numero}: ${esc(t.resumo)}${t.vizinha ? ` (ligada ao ${t.vizinha})` : ""}</li>`;
-    h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${contagem(n)}</p>${botoesEstado(n)}
-    <p class="frase">${esc(n.frase)}</p>${n.video ? `<figure class="video"><video controls preload="metadata" playsinline poster="${n.video.capa}" src="${n.video.arquivo}"></video><figcaption>Vídeo da explicação, ${n.video.tempo}</figcaption></figure>` : ""}${secao("Explicação", explicacao(n), true)}
+    h = `<h1>${esc(n.nome)}</h1><p class="meta">Passo ${n.passo} de ${n.pai.filhos.length} em ${esc(n.pai.nomeCurto)}. ${pri(n.prioridade)} ${contagem(n)}</p>${botoesEstado(n)}
+    <p class="frase">${esc(n.frase)}</p>${n.video ? `<figure class="video"><video controls preload="metadata" playsinline poster="${n.video.capa}" src="${n.video.arquivo}"></video><figcaption>Vídeo da explicação, ${n.video.tempo}</figcaption></figure>` : ""}${blocoTermos(n)}${secao("Explicação", explicacao(n), true)}
     ${secao("Exemplo", n.exemplo)}${secao("O que decorar", `<ul>${n.decorar.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}${secao("Pegadinhas", `<ul>${n.pegadinhas.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}
     ${secao("Como já caiu", (fap.length ? `<p><b>FAPEC</b></p><ul>${fap.map(li).join("")}</ul>` : "<p>Não apareceu nas 6 provas da FAPEC analisadas.</p>") + (out.length ? `<p><b>Outras bancas</b></p><ul>${out.map(li).join("")}</ul>` : ""))}
     ${secao("Exercícios", blocoTeste(n), false, `${plural(doTopico(n).length)}${mais ? `, mais ${mais} no reforço` : ""}`)}
     ${blocoFontes(n)}
-    ${comum(n)}<p class="rodape">A explicação, o exemplo, as dicas e os exercícios criados foram escritos para este mapa, não são texto do edital.${n.fontes ? "" : " Este tópico ainda não foi conferido com fontes externas."}</p>`;
+    ${questoesDe(n).length ? `<div class="acoes">${botaoCopiar(n)}</div>` : ""}${navTopico(n)}${comum(n)}<p class="rodape">A explicação, o exemplo, as dicas e os exercícios criados foram escritos para este mapa, não são texto do edital.${n.fontes ? "" : " Este tópico ainda não foi conferido com fontes externas."}</p>`;
   }
   sessao = {}; c.innerHTML = h; if ($("[data-geral]")) contarGeral(n); $("#painel").scrollTop = 0; rotuloSecoes(); leitor.trocou(n); surgir(c);
 }
@@ -440,7 +476,7 @@ function mostrarEstudos(manter) {
     <div class="navq"><select id="tamanho" aria-label="Quantidade de questões">${[5, 10, 20, 30].map(q => `<option value="${q}">${q} questões</option>`).join("")}<option value="999">Todas</option></select><button type="button" class="pri1" id="comecarBateria"></button></div>` : `<p>Marque abaixo o que você já estudou para liberar a bateria.</p>`}${semQ ? `<p class="obs">${semQ === 1 ? "1 item marcado ainda não tem" : `${semQ} itens marcados ainda não têm`} exercícios.</p>` : ""}
   <h2>O que já estudei</h2>${feitos.length ? `<ul class="lista placar">${feitos.map(linha).join("")}</ul>` : "<p>Nada marcado ainda.</p>"}
   <h2>Marcar temas</h2>${raiz.filhos.map(m => { const ts = temas.filter(t => t.mat === m); return bloco(m.id, esc(m.nomeCurto), ts.map(t => caixinha(t) + (t.folha ? "" : `<div class="dentro">${t.filhos.map(caixinha).join("")}</div>`)).join(""), `${contaTemas(ts)} de ${ts.length}`); }).join("")}
-  <div class="navq"><button type="button" id="copiarRelatorio">Copiar relatório</button><button type="button" id="sairRev">Voltar</button></div>`;
+  <div class="navq">${botaoCopiar(raiz)}<button type="button" id="sairRev">Voltar</button></div>`;
   c.querySelectorAll("[data-meio]").forEach(i => i.indeterminate = true);
   if ($("#tamanho")) { $("#tamanho").value = tamanho; contarBateria(); }
   if (manter) { $("#painel").scrollTop = topo; if (foco) c.querySelector(`[data-marca="${foco}"]`)?.focus({ preventScroll: true }); } else surgir(c);
@@ -457,7 +493,7 @@ function mostrarRevisao() {
   }
   if (iq >= fila.length) {
     const r = feitas, por = porTopicoDe(fila.map(({ f }, i) => [f, r[i][2]])); fecharBateria();
-    c.innerHTML = `<h1>${geralDe ? "Teste geral concluído" : "Bateria concluída"}</h1>${geralDe ? `<p class="meta">${esc(geralDe.nome)}</p>` : ""}<p class="frase">Você acertou ${placar} de ${r.length}, ${Math.round(placar / r.length * 100)}%.</p><h2>Por tópico</h2>${placarTopicos(por)}<h2>Questões</h2>${corpoTeste(r)}<div class="navq">${geralDe ? `<button type="button" class="pri1" data-geral="${geralDe.id}">Outro teste geral</button>` : `<button type="button" class="pri1" id="irEstudos">Nova bateria</button>`}<button type="button" id="sairRev">Sair</button></div>`; surgir(c); return;
+    c.innerHTML = `<h1>${geralDe ? "Teste geral concluído" : "Bateria concluída"}</h1>${geralDe ? `<p class="meta">${esc(geralDe.nome)}</p>` : ""}<p class="frase">Você acertou ${placar} de ${r.length}, ${Math.round(placar / r.length * 100)}%.</p><h2>Por tópico</h2>${placarTopicos(por)}<h2>Questões</h2>${corpoTeste(r)}<div class="navq">${geralDe ? `<button type="button" class="pri1" data-geral="${geralDe.id}">Outro teste geral</button>` : `<button type="button" class="pri1" id="irEstudos">Nova bateria</button>`}${botaoCopiar(geralDe || raiz)}<button type="button" id="sairRev">Sair</button></div>`; surgir(c); return;
   }
   const { t, f } = fila[iq];
   c.innerHTML = `<h1>${reforcoDe ? "Lista de reforço" : geralDe ? `Teste geral, ${esc(geralDe.nomeCurto)}` : "Bateria de exercícios"}</h1><p class="meta">Questão ${iq + 1} de ${fila.length}, tópico ${esc(f.nomeCurto)}. Acertos: ${placar}${reforcoDe ? (t.id in dados.respostas ? ". Você errou esta antes" : ". Questão nova") : ""}</p>${htmlQuestao(t, 0)}<div class="navq">${sair}</div>`; surgir(c);
@@ -470,6 +506,7 @@ document.addEventListener("click", e => {
   if (!alvo) return;
   if (alvo.dataset.ir) { $("#resultados").hidden = true; if (modoRevisao && alvo.dataset.ir === atual.id) { modoRevisao = false; desenharPainel(); } else ir(alvo.dataset.ir); return; }
   if (alvo.dataset.relatorio) { mostrarResultados(alvo.dataset.relatorio); return; }
+  if (alvo.dataset.copiar) { copiarResultados(porId[alvo.dataset.copiar]); return; }
   if (alvo.dataset.geral) { iniciarGeral(porId[alvo.dataset.geral]); return; }
   if (alvo.dataset.reforco) { iniciarReforco(porId[alvo.dataset.reforco]); return; }
   if (alvo.dataset.ficha) { const id = alvo.dataset.ficha, tirar = !foraDaBateria.has(id); foraDaBateria[tirar ? "add" : "delete"](id); alvo.setAttribute("aria-pressed", !tirar); contarBateria(); return; }
@@ -505,7 +542,6 @@ document.addEventListener("click", e => {
     case "marcarFeito": marcarEstado(atual, "revendo"); salvar(); alvo.remove(); document.querySelectorAll("[data-estado]").forEach(b => b.setAttribute("aria-pressed", b.dataset.estado === "revendo")); desenharMapa(false); avisar("Marcado como já estudado."); break;
     case "sairRev": fecharBateria(); modoRevisao = false; desenharPainel(); if (!atual.folha && atual !== geralDe) document.body.classList.remove("painel"); break;
     case "resultadosBt": case "verResultados": mostrarResultados(); break;
-    case "copiarRelatorio": copiarTexto(relatorioTexto(), "Relatório copiado. Cole no chat para eu registrar no seu controle."); break;
     case "exportar": {
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: CHAVE, ...dados }, null, 2)], { type: "application/json" }));
       a.download = "progresso-mapa-ufms.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); avisar("Progresso exportado."); break; }
@@ -539,7 +575,7 @@ $("#conteudo").addEventListener("play", () => leitor.trocou(atual), true);
 $("#conteudo").addEventListener("input", e => { if (e.target.id === "nota") { dados.notas[atual.id] = e.target.value; salvar(); } });
 function marcarFiltro() { document.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filtro)); }
 
-const indice = folhas(raiz).concat(temas.filter(t => !t.folha)).map(n => ({ n, nome: norm(n.nome + " " + n.nomeCurto),
+const indice = folhas(raiz).concat(temas.filter(t => !t.folha)).map(n => ({ n, nome: norm(`${n.num ? `tema ${n.num} ` : ""}${n.nome} ${n.nomeCurto}`),
   texto: semTag([n.frase, n.edital, n.explicacao, n.exemplo, ...(n.decorar || []), ...(n.pegadinhas || []), ...(n.tabela ? n.tabela.linhas.map(l => l.join(" ")) : [])].filter(Boolean).join(" ")) }));
 indice.forEach(i => i.t = i.texto.normalize("NFC").replace(/./gu, c => norm(c) || c));
 $("#busca").addEventListener("input", e => {

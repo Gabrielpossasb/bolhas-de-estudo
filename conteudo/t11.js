@@ -95,6 +95,33 @@ window.TOPICOS.t11 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Ransomware",
+    "código malicioso que bloqueia os dados e pede resgate",
+    "t11-malware"
+   ],
+   [
+    "Malware",
+    "qualquer programa malicioso",
+    "t11-malware"
+   ],
+   [
+    "MFA",
+    "entrar com mais de um tipo de prova, como senha e celular",
+    "t11-acesso"
+   ],
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ],
+   [
+    "Hash",
+    "resumo de tamanho fixo que não permite voltar ao original",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -323,6 +350,13 @@ window.TOPICOS.t11 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "UFES 2024, Técnico de TI",
@@ -544,6 +578,18 @@ window.TOPICOS.t11 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Firewall",
+    "filtro que libera ou bloqueia o tráfego de rede",
+    "t11-defesa"
+   ],
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "UFES 2023, Técnico em TI",
@@ -777,6 +823,13 @@ window.TOPICOS.t11 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "UFES 2024, Técnico de TI",
@@ -979,6 +1032,13 @@ window.TOPICOS.t11 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Hash",
+    "resumo de tamanho fixo que não permite voltar ao original",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
@@ -1412,6 +1472,13 @@ window.TOPICOS.t11 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "LGPD",
+    "lei brasileira de proteção de dados pessoais",
+    "t11-lgpd1"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FURG 2024, Técnico de TI Serviços de Rede",

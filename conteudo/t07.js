@@ -162,6 +162,53 @@ window.TOPICOS.t07 = [
    ]
   ],
   "conferido": "26/12/2026",
+  "termos": [
+   [
+    "DNS",
+    "transforma nomes de sites em endereços IP",
+    "t07-dns"
+   ],
+   [
+    "DHCP",
+    "entrega o endereço IP aos aparelhos de forma automática",
+    "t07-dhcp"
+   ],
+   [
+    "HTTP e HTTPS",
+    "protocolos das páginas da web. O HTTPS é o protegido",
+    "t07-http"
+   ],
+   [
+    "TLS",
+    "camada que protege a conexão, usada no HTTPS",
+    "t07-http"
+   ],
+   [
+    "SMTP",
+    "protocolo que envia e-mail",
+    "t07-email"
+   ],
+   [
+    "SSH",
+    "acesso protegido ao terminal de outro computador",
+    "t07-ssh"
+   ],
+   [
+    "FTP",
+    "protocolo de transferência de arquivos",
+    "t07-ftp"
+   ],
+   [
+    "SMB",
+    "protocolo de compartilhamento de arquivos do Windows",
+    "t07-compart"
+   ],
+   [
+    "SNMP",
+    "protocolo que coleta dados dos equipamentos de rede",
+    "t07-monitor"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -436,6 +483,13 @@ window.TOPICOS.t07 = [
    ]
   ],
   "conferido": "26/12/2026",
+  "termos": [
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -992,6 +1046,18 @@ window.TOPICOS.t07 = [
    ]
   ],
   "conferido": "26/12/2026",
+  "termos": [
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ],
+   [
+    "Certificado digital",
+    "documento eletrônico que liga uma chave ao seu dono",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -1284,6 +1350,13 @@ window.TOPICOS.t07 = [
    ]
   ],
   "conferido": "26/12/2026",
+  "termos": [
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -1512,6 +1585,18 @@ window.TOPICOS.t07 = [
    ]
   ],
   "conferido": "26/12/2026",
+  "termos": [
+   [
+    "FTP",
+    "protocolo de transferência de arquivos",
+    "t07-ftp"
+   ],
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FURG 2024, Técnico de TI Serviços de Rede",
@@ -1766,6 +1851,18 @@ window.TOPICOS.t07 = [
    ]
   ],
   "conferido": "26/12/2026",
+  "termos": [
+   [
+    "Firewall",
+    "filtro que libera ou bloqueia o tráfego de rede",
+    "t11-defesa"
+   ],
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -2220,6 +2317,13 @@ window.TOPICOS.t07 = [
    ]
   ],
   "conferido": "26/12/2026",
+  "termos": [
+   [
+    "Firewall",
+    "filtro que libera ou bloqueia o tráfego de rede",
+    "t11-defesa"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
@@ -2459,6 +2563,13 @@ window.TOPICOS.t07 = [
    ]
   ],
   "conferido": "26/12/2026",
+  "termos": [
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FURG 2024, Técnico de TI Serviços de Rede",

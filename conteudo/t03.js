@@ -89,6 +89,13 @@ window.TOPICOS.t03 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Bash",
+    "terminal e linguagem de scripts mais comum no Linux",
+    "t09-bash"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -311,6 +318,18 @@ window.TOPICOS.t03 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "systemd",
+    "programa que inicia e controla os serviços do Linux",
+    "t04-prog"
+   ],
+   [
+    "Pilha",
+    "estrutura em que o último a entrar é o primeiro a sair",
+    "t08-listas"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "Verbena, IFS 2024, Téc. TI Infraestrutura",
@@ -697,6 +716,13 @@ window.TOPICOS.t03 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Pilha",
+    "estrutura em que o último a entrar é o primeiro a sair",
+    "t08-listas"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -885,6 +911,13 @@ window.TOPICOS.t03 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "RAID",
+    "vários discos trabalhando como um só, para ganhar velocidade ou segurança",
+    "t04-discos"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -1118,6 +1151,23 @@ window.TOPICOS.t03 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "SMB",
+    "protocolo de compartilhamento de arquivos do Windows",
+    "t07-compart"
+   ],
+   [
+    "NFS",
+    "protocolo de compartilhamento de arquivos comum no Linux",
+    "t07-compart"
+   ],
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",

@@ -155,134 +155,48 @@ window.CONTEUDO = [
     ]
    },
    {
-    "id": "ti-so",
-    "nome": "Sistemas Operacionais e Administração",
-    "nomeCurto": "Sistemas operacionais",
-    "filhos": [
-     {
-      "id": "t03",
-      "nome": "03. SO: Processos, Memória e Sistemas de Arquivos",
-      "nomeCurto": "Conceitos de SO",
-      "edital": "Conceitos de sistemas operacionais; gerenciamento de processos, memória, dispositivos e sistemas de arquivos.",
-      "caiu": {
-       "UFMS 2020": [
-        42
-       ],
-       "UFMS 2022": [
-        42,
-        58
-       ],
-       "UFGD 2025 Infra": [
-        45,
-        50
-       ]
-      },
-      "resumo": "É a primeira parte do item 2 do edital. A FAPEC cobrou 5 questões, com memória virtual em duas provas seguidas. Escalonamento, deadlock, estados do processo e E/S são o miolo clássico de sistemas operacionais e ainda não caíram.",
-      "cobertura": [
-       [
-        "Conceitos de sistemas operacionais",
-        "t03-conceitos"
-       ],
-       [
-        "Gerenciamento de processos",
-        "t03-processos",
-        "t03-escalon"
-       ],
-       [
-        "Gerenciamento de memória",
-        "t03-memoria"
-       ],
-       [
-        "Gerenciamento de dispositivos",
-        "t03-disp"
-       ],
-       [
-        "Gerenciamento de sistemas de arquivos",
-        "t03-arquivos"
-       ]
-      ],
-      "filhos": "t03"
-     },
-     {
-      "id": "t04",
-      "nome": "04. Administração Windows/Linux, Diretórios, Virtualização e Nuvem",
-      "nomeCurto": "Windows, Linux e nuvem",
-      "edital": "Instalação e configuração de Windows e Linux; particionamento e formatação; usuários, grupos, permissões e compartilhamentos; serviços e registros de eventos; domínio, serviços de diretório e políticas; acesso remoto; virtualização; IaaS, PaaS e SaaS.",
-      "caiu": {
-       "UFMS 2018": [
-        59
-       ],
-       "UFMS 2020": [
-        37,
-        53,
-        55
-       ],
-       "UFMS 2022": [
-        59
-       ],
-       "UFGD 2025 Infra": [
-        27,
-        29,
-        39
-       ],
-       "UFGD 2025 Sup": [
-        29,
-        48,
-        50
-       ]
-      },
-      "resumo": "É a segunda parte do item 2 do edital e a mais extensa de TI. A FAPEC cobrou 10 questões, com permissões do Linux na frente. Permissões NTFS, acesso remoto, virtualização e nuvem são citados pelo nome no edital e ainda não caíram, então são fortes candidatos.",
-      "cobertura": [
-       [
-        "Instalação e configuração de Windows e Linux, em estações e servidores",
-        "t04-inst",
-        "t04-terminal"
-       ],
-       [
-        "Particionamento, formatação e gerenciamento de armazenamento",
-        "t04-discos"
-       ],
-       [
-        "Usuários, grupos e permissões",
-        "t04-permlinux",
-        "t04-permwin"
-       ],
-       [
-        "Compartilhamentos",
-        "t04-permwin"
-       ],
-       [
-        "Instalação e atualização de programas",
-        "t04-prog"
-       ],
-       [
-        "Serviços e registros de eventos",
-        "t04-prog"
-       ],
-       [
-        "Domínio e serviços de diretório",
-        "t04-dominio"
-       ],
-       [
-        "Autenticação centralizada e políticas de acesso",
-        "t04-dominio"
-       ],
-       [
-        "Acesso remoto",
-        "t04-remoto"
-       ],
-       [
-        "Virtualização",
-        "t04-virt"
-       ],
-       [
-        "Computação em nuvem: IaaS, PaaS e SaaS",
-        "t04-nuvem"
-       ]
-      ],
-      "filhos": "t04"
-     }
-    ]
+    "id": "t03",
+    "nome": "03. SO: Processos, Memória e Sistemas de Arquivos",
+    "nomeCurto": "Conceitos de SO",
+    "edital": "Conceitos de sistemas operacionais; gerenciamento de processos, memória, dispositivos e sistemas de arquivos.",
+    "caiu": {
+     "UFMS 2020": [
+      42
+     ],
+     "UFMS 2022": [
+      42,
+      58
+     ],
+     "UFGD 2025 Infra": [
+      45,
+      50
+     ]
+    },
+    "resumo": "É a primeira parte do item 2 do edital. A FAPEC cobrou 5 questões, com memória virtual em duas provas seguidas. Escalonamento, deadlock, estados do processo e E/S são o miolo clássico de sistemas operacionais e ainda não caíram.",
+    "cobertura": [
+     [
+      "Conceitos de sistemas operacionais",
+      "t03-conceitos"
+     ],
+     [
+      "Gerenciamento de processos",
+      "t03-processos",
+      "t03-escalon"
+     ],
+     [
+      "Gerenciamento de memória",
+      "t03-memoria"
+     ],
+     [
+      "Gerenciamento de dispositivos",
+      "t03-disp"
+     ],
+     [
+      "Gerenciamento de sistemas de arquivos",
+      "t03-arquivos"
+     ]
+    ],
+    "filhos": "t03"
    },
    {
     "id": "ti-redes",
@@ -437,6 +351,85 @@ window.CONTEUDO = [
       "filhos": "t06"
      }
     ]
+   },
+   {
+    "id": "t04",
+    "nome": "04. Administração Windows/Linux, Diretórios, Virtualização e Nuvem",
+    "nomeCurto": "Windows, Linux e nuvem",
+    "edital": "Instalação e configuração de Windows e Linux; particionamento e formatação; usuários, grupos, permissões e compartilhamentos; serviços e registros de eventos; domínio, serviços de diretório e políticas; acesso remoto; virtualização; IaaS, PaaS e SaaS.",
+    "caiu": {
+     "UFMS 2018": [
+      59
+     ],
+     "UFMS 2020": [
+      37,
+      53,
+      55
+     ],
+     "UFMS 2022": [
+      59
+     ],
+     "UFGD 2025 Infra": [
+      27,
+      29,
+      39
+     ],
+     "UFGD 2025 Sup": [
+      29,
+      48,
+      50
+     ]
+    },
+    "resumo": "É a segunda parte do item 2 do edital e a mais extensa de TI. A FAPEC cobrou 10 questões, com permissões do Linux na frente. Permissões NTFS, acesso remoto, virtualização e nuvem são citados pelo nome no edital e ainda não caíram, então são fortes candidatos.",
+    "cobertura": [
+     [
+      "Instalação e configuração de Windows e Linux, em estações e servidores",
+      "t04-inst",
+      "t04-terminal"
+     ],
+     [
+      "Particionamento, formatação e gerenciamento de armazenamento",
+      "t04-discos"
+     ],
+     [
+      "Usuários, grupos e permissões",
+      "t04-permlinux",
+      "t04-permwin"
+     ],
+     [
+      "Compartilhamentos",
+      "t04-permwin"
+     ],
+     [
+      "Instalação e atualização de programas",
+      "t04-prog"
+     ],
+     [
+      "Serviços e registros de eventos",
+      "t04-prog"
+     ],
+     [
+      "Domínio e serviços de diretório",
+      "t04-dominio"
+     ],
+     [
+      "Autenticação centralizada e políticas de acesso",
+      "t04-dominio"
+     ],
+     [
+      "Acesso remoto",
+      "t04-remoto"
+     ],
+     [
+      "Virtualização",
+      "t04-virt"
+     ],
+     [
+      "Computação em nuvem: IaaS, PaaS e SaaS",
+      "t04-nuvem"
+     ]
+    ],
+    "filhos": "t04"
    },
    {
     "id": "t07",
@@ -875,6 +868,212 @@ window.CONTEUDO = [
   ]
  },
  {
+  "id": "rl",
+  "nome": "Raciocínio Lógico",
+  "nomeCurto": "Raciocínio lógico",
+  "pontos": 20,
+  "questoesProva": 10,
+  "cor": "#6b5c94",
+  "resumo": "São 10 questões de 2 pontos. Só as provas da UFMS de 2018 e 2022 tiveram essa área. Porcentagem, proporção e sequências dominaram, e lógica proposicional cresceu em 2022.",
+  "filhos": [
+   {
+    "id": "t20",
+    "nome": "20. Lógica Proposicional e Tabelas-Verdade",
+    "nomeCurto": "Tabela-verdade",
+    "edital": "Proposições, valores lógicos, sentenças abertas, conectivos, tabelas-verdade, tautologia, contradição e contingência.",
+    "caiu": {
+     "UFMS 2022": [
+      32,
+      35,
+      36
+     ]
+    },
+    "resumo": "Este tema é a base de Raciocínio Lógico: negação, equivalências e argumentos usam tudo daqui. Na FAPEC, a UFMS 2022 trouxe 3 questões: quantificadores, tabela-verdade e valor de proposições compostas. Se o tempo for curto, comece pelo condicional e por montar a tabela.",
+    "cobertura": [
+     [
+      "Proposições e valores lógicos",
+      "t20-prop"
+     ],
+     [
+      "Sentenças abertas",
+      "t20-aberta"
+     ],
+     [
+      "Conectivos lógicos, símbolos e tradução",
+      "t20-simples"
+     ],
+     [
+      "Negação, conjunção e disjunções",
+      "t20-eou"
+     ],
+     [
+      "Condicional",
+      "t20-cond"
+     ],
+     [
+      "Bicondicional",
+      "t20-bic"
+     ],
+     [
+      "Tabelas-verdade",
+      "t20-tabela"
+     ],
+     [
+      "Valor lógico de proposições compostas",
+      "t20-valor"
+     ],
+     [
+      "Tautologia, contradição e contingência",
+      "t20-tauto"
+     ]
+    ],
+    "filhos": "t20"
+   },
+   {
+    "id": "t21",
+    "nome": "21. Negação, Equivalências e Implicações",
+    "nomeCurto": "Negação e equivalência",
+    "edital": "Negação de proposições. Equivalências e implicações lógicas.",
+    "caiu": {
+     "UFMS 2018": [
+      23
+     ]
+    },
+    "resumo": "Aqui se aprende a dizer o contrário de uma frase (negação) e a dizer o mesmo com outras palavras (equivalência). Na FAPEC, a UFMS 2018 cobrou a negação de um \"e\". Se o tempo for curto, decore três coisas: De Morgan, a negação do \"se, então\" e a contrapositiva.",
+    "cobertura": [
+     [
+      "Negação de proposições simples",
+      "t21-simples"
+     ],
+     [
+      "Negação de proposições compostas com e, ou",
+      "t21-morgan"
+     ],
+     [
+      "Negação do condicional",
+      "t21-cond"
+     ],
+     [
+      "Negação do bicondicional e do ou exclusivo",
+      "t21-bic"
+     ],
+     [
+      "Negação de proposições com quantificadores",
+      "t21-quant"
+     ],
+     [
+      "Equivalências lógicas, definição e propriedades",
+      "t21-equiv"
+     ],
+     [
+      "Equivalências do condicional",
+      "t21-contra"
+     ],
+     [
+      "Demais equivalências",
+      "t21-outras"
+     ],
+     [
+      "Implicações lógicas",
+      "t21-impl"
+     ]
+    ],
+    "filhos": "t21"
+   },
+   {
+    "id": "t22",
+    "nome": "22. Argumentação Lógica e Inferências",
+    "nomeCurto": "Argumentos",
+    "edital": "Validade de argumentos, inferências e conclusões.",
+    "caiu": {}
+   },
+   {
+    "id": "t23",
+    "nome": "23. Diagramas Lógicos e Conjuntos",
+    "nomeCurto": "Conjuntos",
+    "edital": "Diagramas lógicos e operações com conjuntos.",
+    "caiu": {
+     "UFMS 2018": [
+      24
+     ]
+    }
+   },
+   {
+    "id": "t24",
+    "nome": "24. Sequências, Orientação e Associação",
+    "nomeCurto": "Sequências",
+    "edital": "Sequências numéricas, alfabéticas e figurais. Orientação espacial e temporal. Relações entre pessoas, objetos, lugares e situações.",
+    "caiu": {
+     "UFMS 2018": [
+      19,
+      20,
+      22
+     ],
+     "UFMS 2022": [
+      33
+     ]
+    }
+   },
+   {
+    "id": "t25",
+    "nome": "25. Contagem e Análise Combinatória",
+    "nomeCurto": "Combinatória",
+    "edital": "Princípio fundamental da contagem. Arranjos, permutações e combinações.",
+    "caiu": {
+     "UFMS 2022": [
+      34
+     ]
+    }
+   },
+   {
+    "id": "t26",
+    "nome": "26. Probabilidade, Proporção e Porcentagem",
+    "nomeCurto": "Porcentagem e proporção",
+    "resumo": "É o tema de Raciocínio Lógico que mais caiu: 8 questões da FAPEC em 2 provas, 5 em 2018 e 3 em 2022. Comece por aumentos e descontos, porcentagem e regra de três. Probabilidade caiu uma vez, com conjuntos, e as outras regras dela estão no edital. Aqui também há 10 questões de outras federais para treinar.",
+    "edital": "Probabilidade. Razões, proporções e porcentagem.",
+    "caiu": {
+     "UFMS 2018": [
+      16,
+      17,
+      18,
+      21,
+      25
+     ],
+     "UFMS 2022": [
+      37,
+      39,
+      40
+     ]
+    },
+    "cobertura": [
+     [
+      "Porcentagem",
+      "t26-porc",
+      "t26-var",
+      "t26-juros"
+     ],
+     [
+      "Razões",
+      "t26-razao",
+      "t26-unid"
+     ],
+     [
+      "Proporções",
+      "t26-prop",
+      "t26-regra"
+     ],
+     [
+      "Probabilidade",
+      "t26-prob",
+      "t26-eou",
+      "t26-comb"
+     ]
+    ],
+    "filhos": "t26"
+   }
+  ]
+ },
+ {
   "id": "leg",
   "nome": "Legislação",
   "nomeCurto": "Legislação",
@@ -1051,172 +1250,6 @@ window.CONTEUDO = [
       25
      ]
     }
-   }
-  ]
- },
- {
-  "id": "rl",
-  "nome": "Raciocínio Lógico",
-  "nomeCurto": "Raciocínio lógico",
-  "pontos": 20,
-  "questoesProva": 10,
-  "cor": "#6b5c94",
-  "resumo": "São 10 questões de 2 pontos. Só as provas da UFMS de 2018 e 2022 tiveram essa área. Porcentagem, proporção e sequências dominaram, e lógica proposicional cresceu em 2022.",
-  "filhos": [
-   {
-    "id": "t20",
-    "nome": "20. Lógica Proposicional e Tabelas-Verdade",
-    "nomeCurto": "Tabela-verdade",
-    "edital": "Proposições, valores lógicos, sentenças abertas, conectivos, tabelas-verdade, tautologia, contradição e contingência.",
-    "caiu": {
-     "UFMS 2022": [
-      32,
-      35,
-      36
-     ]
-    },
-    "resumo": "Este tema é a base de Raciocínio Lógico: negação, equivalências e argumentos usam tudo daqui. Na FAPEC, a UFMS 2022 trouxe 3 questões: quantificadores, tabela-verdade e valor de proposições compostas. Se o tempo for curto, comece pelo condicional e por montar a tabela.",
-    "cobertura": [
-     [
-      "Proposições e valores lógicos",
-      "t20-prop"
-     ],
-     [
-      "Sentenças abertas",
-      "t20-aberta"
-     ],
-     [
-      "Conectivos lógicos, símbolos e tradução",
-      "t20-simples"
-     ],
-     [
-      "Negação, conjunção e disjunções",
-      "t20-eou"
-     ],
-     [
-      "Condicional",
-      "t20-cond"
-     ],
-     [
-      "Bicondicional",
-      "t20-bic"
-     ],
-     [
-      "Tabelas-verdade",
-      "t20-tabela"
-     ],
-     [
-      "Valor lógico de proposições compostas",
-      "t20-valor"
-     ],
-     [
-      "Tautologia, contradição e contingência",
-      "t20-tauto"
-     ]
-    ],
-    "filhos": "t20"
-   },
-   {
-    "id": "t21",
-    "nome": "21. Negação, Equivalências e Implicações",
-    "nomeCurto": "Negação e equivalência",
-    "edital": "Negação de proposições. Equivalências e implicações lógicas.",
-    "caiu": {
-     "UFMS 2018": [
-      23
-     ]
-    }
-   },
-   {
-    "id": "t22",
-    "nome": "22. Argumentação Lógica e Inferências",
-    "nomeCurto": "Argumentos",
-    "edital": "Validade de argumentos, inferências e conclusões.",
-    "caiu": {}
-   },
-   {
-    "id": "t23",
-    "nome": "23. Diagramas Lógicos e Conjuntos",
-    "nomeCurto": "Conjuntos",
-    "edital": "Diagramas lógicos e operações com conjuntos.",
-    "caiu": {
-     "UFMS 2018": [
-      24
-     ]
-    }
-   },
-   {
-    "id": "t24",
-    "nome": "24. Sequências, Orientação e Associação",
-    "nomeCurto": "Sequências",
-    "edital": "Sequências numéricas, alfabéticas e figurais. Orientação espacial e temporal. Relações entre pessoas, objetos, lugares e situações.",
-    "caiu": {
-     "UFMS 2018": [
-      19,
-      20,
-      22
-     ],
-     "UFMS 2022": [
-      33
-     ]
-    }
-   },
-   {
-    "id": "t25",
-    "nome": "25. Contagem e Análise Combinatória",
-    "nomeCurto": "Combinatória",
-    "edital": "Princípio fundamental da contagem. Arranjos, permutações e combinações.",
-    "caiu": {
-     "UFMS 2022": [
-      34
-     ]
-    }
-   },
-   {
-    "id": "t26",
-    "nome": "26. Probabilidade, Proporção e Porcentagem",
-    "nomeCurto": "Porcentagem e proporção",
-    "resumo": "É o tema de Raciocínio Lógico que mais caiu: 8 questões da FAPEC em 2 provas, 5 em 2018 e 3 em 2022. Comece por aumentos e descontos, porcentagem e regra de três. Probabilidade caiu uma vez, com conjuntos, e as outras regras dela estão no edital. Aqui também há 10 questões de outras federais para treinar.",
-    "edital": "Probabilidade. Razões, proporções e porcentagem.",
-    "caiu": {
-     "UFMS 2018": [
-      16,
-      17,
-      18,
-      21,
-      25
-     ],
-     "UFMS 2022": [
-      37,
-      39,
-      40
-     ]
-    },
-    "cobertura": [
-     [
-      "Porcentagem",
-      "t26-porc",
-      "t26-var",
-      "t26-juros"
-     ],
-     [
-      "Razões",
-      "t26-razao",
-      "t26-unid"
-     ],
-     [
-      "Proporções",
-      "t26-prop",
-      "t26-regra"
-     ],
-     [
-      "Probabilidade",
-      "t26-prob",
-      "t26-eou",
-      "t26-comb"
-     ]
-    ],
-    "filhos": "t26"
    }
   ]
  },

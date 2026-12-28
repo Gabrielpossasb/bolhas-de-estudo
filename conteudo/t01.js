@@ -655,6 +655,13 @@ window.TOPICOS.t01 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Máscara de rede",
+    "diz qual parte do endereço IP é a rede e qual é o aparelho",
+    "t06-mascara"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "IFPB 2019 (Edital 147/2018), Técnico em TI",
@@ -855,6 +862,28 @@ window.TOPICOS.t01 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Registrador",
+    "memória minúscula dentro do processador, a mais rápida de todas",
+    "t01-cpu"
+   ],
+   [
+    "Cache",
+    "memória rápida que guarda cópias do que é mais usado",
+    "t01-mem"
+   ],
+   [
+    "RAM",
+    "memória de trabalho, que se apaga sem energia",
+    "t01-mem"
+   ],
+   [
+    "PCI Express",
+    "conexão da placa-mãe para placas de vídeo, de rede e SSDs rápidos",
+    "t01-placa"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -1101,6 +1130,13 @@ window.TOPICOS.t01 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Thread",
+    "linha de execução dentro de um programa",
+    "t03-processos"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -1353,6 +1389,18 @@ window.TOPICOS.t01 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "SSD",
+    "disco sem partes móveis, feito de memória flash",
+    "t01-disco"
+   ],
+   [
+    "BIOS",
+    "programa gravado na placa-mãe que testa as peças e inicia o computador",
+    "t02-firmware"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -1589,6 +1637,13 @@ window.TOPICOS.t01 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Driver",
+    "programa que ensina o sistema a usar uma peça",
+    "t02-drivers"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FGV, DPE-RJ 2014, Técnico Superior Especializado em Suporte",
@@ -1686,6 +1741,249 @@ window.TOPICOS.t01 = [
      "oficial",
      "Microsoft Learn, requisitos do Windows 11",
      "https://learn.microsoft.com/pt-br/windows/whats-new/windows-11-requirements"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t01-disco",
+  "nome": "Unidades de armazenamento: HD, SSD e NVMe",
+  "nomeCurto": "Armazenamento",
+  "importancia": 6,
+  "prioridade": "média",
+  "frase": "HD grava em discos que giram, SSD grava em chips de memória flash, e NVMe é o protocolo que deixa o SSD usar toda a velocidade do PCI Express.",
+  "explicacao": "\n<p>O armazenamento é <b>não volátil</b>: guarda o sistema, os programas e os arquivos com a máquina desligada. Por ser mais lento que a RAM, o que vai ser usado é copiado do disco para a memória, e é por isso que o tipo de disco pesa tanto no tempo de <b>ligar o computador</b> e abrir programas.</p>\n\n<p>O <b>HD</b> (disco rígido) tem pratos magnéticos que giram, em geral a 5400 ou 7200 <b>rpm</b> (rotações por minuto), e um braço com cabeças de leitura. Para ler, o braço precisa ir até a <b>trilha</b> certa (tempo de busca, ou seek) e esperar o <b>setor</b> passar embaixo da cabeça (latência rotacional). É um toca-discos: pular de música em música demora. A vantagem é o <b>baixo custo por gigabyte</b>.</p>\n<p>HD: trilhas, setores e cilindros. Tempo de acesso = busca + latência rotacional + transferência.</p>\n\n<p>O <b>SSD</b> (unidade de estado sólido) usa memória <b>flash</b>, sem peças móveis. Acessa qualquer posição quase no mesmo tempo, é silencioso, resiste a quedas e gasta menos energia. Em troca, custa mais por gigabyte e cada célula aguenta um número limitado de gravações. O controlador espalha as gravações para gastar por igual, o que se chama <b>wear leveling</b>. Por isso <b>não se desfragmenta SSD</b>: não ajuda e ainda desgasta. O comando adequado é o <b>TRIM</b>, que informa quais blocos estão livres.</p>\n<p>Células de SSD: <b>SLC</b> (1 bit), <b>MLC</b> (2), <b>TLC</b> (3), <b>QLC</b> (4). Mais bits, mais barato e menos durável. <b>TBW</b> é quanto se pode gravar no SSD ao longo da vida. <b>Wear leveling</b> espalha o desgaste.</p>\n\n<p>Agora separe três palavras. <b>SATA</b> é a interface antiga, feita pensando em HD, que limita o SSD a cerca de 550 MB/s. <b>NVMe</b> é um protocolo criado para flash, que fala direto pelo <b>PCI Express</b> e passa de vários milhares de MB/s. <b>M.2</b> é só o formato físico, parecido com um pente pequeno, e pode ser SATA ou NVMe.</p>\n<p><b>M.2</b> é o formato. Dentro dele o SSD pode ser SATA ou NVMe.</p>\n\n<p>Restam as mídias removíveis. O <b>pendrive</b> e os cartões de memória usam flash. As mídias <b>ópticas</b> são lidas com laser: CD com 700 MB, DVD com 4,7 GB (8,5 GB em camada dupla) e <b>Blu-ray</b> com 25 GB (50 GB em camada dupla). A <b>fita magnética</b> (LTO) ainda é usada em cópia de segurança de grandes volumes, porque é barata e durável, mas o acesso é sequencial.</p>\n<p><b>SAS</b> é o padrão de servidor. Uma controladora SAS aceita disco SATA, o contrário não. <b>IOPS</b> é quantas operações por segundo. Importa mais que MB/s em banco de dados.</p>\n<p><b>Fita LTO</b> ainda é usada em backup: barata por terabyte, durável e lenta para achar um arquivo.</p>",
+  "tabela": {
+   "titulo": "HD, SSD SATA e SSD NVMe",
+   "colunas": [
+    "Ponto",
+    "HD",
+    "SSD SATA",
+    "SSD NVMe"
+   ],
+   "linhas": [
+    [
+     "Tecnologia",
+     "Pratos magnéticos",
+     "Flash",
+     "Flash"
+    ],
+    [
+     "Conexão",
+     "SATA",
+     "SATA ou M.2",
+     "PCIe, em geral por M.2"
+    ],
+    [
+     "Leitura típica",
+     "100 a 200 MB/s",
+     "Cerca de 550 MB/s",
+     "3.000 a 7.000 MB/s ou mais"
+    ],
+    [
+     "Peças móveis",
+     "Sim",
+     "Não",
+     "Não"
+    ],
+    [
+     "Custo por GB",
+     "Menor",
+     "Médio",
+     "Maior"
+    ],
+    [
+     "Desfragmentar?",
+     "Pode ajudar",
+     "Não",
+     "Não"
+    ]
+   ]
+  },
+  "exemplo": "\n<p><b>Quanto tempo leva, em média, para o HD de 7200 rpm achar o setor?</b></p>\n<p>7200 rotações por minuto são 120 por segundo. Uma volta leva 1 ÷ 120 = 8,33 ms. Em média espera-se <b>meia volta</b>: cerca de <b>4,17 ms</b>, fora o tempo de mover o braço.</p>\n<p>Um SSD responde em cerca de 0,1 ms ou menos. Ao ligar o Windows, são milhares de arquivos pequenos espalhados, e essa espera se repete a cada um. Por isso trocar HD por SSD costuma melhorar mais o uso diário do que trocar o processador.</p>",
+  "decorar": [
+   "HD é magnético e mecânico. SSD é flash e eletrônico. Os dois são não voláteis.",
+   "Ordem de velocidade: NVMe, SSD SATA, HD.",
+   "M.2 é formato, NVMe é protocolo, PCIe é o barramento.",
+   "SSD: usar TRIM, não desfragmentar.",
+   "CD 700 MB. DVD 4,7 e 8,5 GB. Blu-ray 25 e 50 GB.",
+   "Latência média do HD é meia volta."
+  ],
+  "pegadinhas": [
+   "Dizer que SSD é volátil por usar chips. Flash mantém os dados sem energia.",
+   "Escolher o computador que inicia mais rápido pelo processador ou pela capacidade do disco. O que manda é o tipo de armazenamento.",
+   "Achar que M.2 é sempre NVMe.",
+   "SSHD é um disco híbrido, HD com um pouco de flash, não é um SSD.",
+   "RAID não é tipo de disco, é um jeito de combinar vários (assunto do tema 04)."
+  ],
+  "figuras": [
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>Por que o disco pesa ao ligar</figcaption><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"6\" rx=\"8\" ry=\"3\"/><path d=\"M4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3\"/></svg><div><b>Disco</b><span>sistema e programas guardados</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2.500 7h19v9h-19zM6 16v3M9 16v3M12 16v3M15 16v3M18 16v3\"/><path d=\"M6 10h2.500v3H6zM10.800 10h2.500v3h-2.500zM15.500 10H18v3h-2.500z\"/></svg><div><b>RAM</b><span>cópia do que vai ser usado</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"1.5\"/><rect x=\"9.500\" y=\"9.500\" width=\"5\" height=\"5\"/><path d=\"M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3\"/></svg><div><b>CPU</b><span>executa a partir da RAM</span></div></div></div><p class=\"leg\">A primeira seta é a mais lenta de todas. É ela que o SSD acelera.</p></figure>"
+   ],
+   [
+    1,
+    "<figure class=\"fig\"><figcaption>Tempo de um acesso no HD</figcaption><div class=\"faixa\"><div class=\"vm\" style=\"flex-grow:4\"><b>Busca</b><span>mover o braço até a trilha</span></div><div class=\"am\" style=\"flex-grow:2\"><b>Rotação</b><span>esperar o setor, meia volta em média</span></div><div class=\"vd\" style=\"flex-grow:1\"><b>Leitura</b><span>ler de fato</span></div></div><p class=\"leg\">A maior parte do tempo é espera mecânica, que no SSD não existe.</p></figure>"
+   ],
+   [
+    5,
+    "<figure class=\"fig\"><figcaption>Velocidade de leitura típica</figcaption><div class=\"pilha\"><div class=\"vm\"><b>HD</b><span><em>150 MB/s</em></span></div><div class=\"am\"><b>SSD SATA</b><span><em>550 MB/s</em></span></div><div class=\"vd\"><b>SSD NVMe</b><span><em>3.000 a 7.000 MB/s</em></span></div></div></figure>"
+   ],
+   [
+    5,
+    "<figure class=\"fig\"><figcaption>Três palavras, três coisas</figcaption><div class=\"cards\"><div class=\"cd \"><b>M.2</b>o <b>formato</b> do encaixe</div><div class=\"cd am\"><b>PCIe ou SATA</b>o <b>caminho</b> por onde os dados passam</div><div class=\"cd vd\"><b>NVMe</b>o <b>protocolo</b>, a língua falada no caminho PCIe</div></div></figure>"
+   ],
+   [
+    5,
+    "tab"
+   ],
+   [
+    7,
+    "<figure class=\"fig\"><figcaption>Capacidade das mídias ópticas</figcaption><div class=\"faixa\"><div class=\"cz\" style=\"flex-grow:1\"><b>CD</b><span>700 MB</span></div><div class=\"am\" style=\"flex-grow:2\"><b>DVD</b><span>4,7 ou 8,5 GB</span></div><div class=\"\" style=\"flex-grow:4\"><b>Blu-ray</b><span>25 ou 50 GB</span></div></div><p class=\"leg\">O segundo valor é sempre o de camada dupla. A barra é ilustrativa.</p></figure>"
+   ]
+  ],
+  "fontes": [
+   [
+    "oficial",
+    "Kingston, células SLC, MLC, TLC e QLC",
+    "https://www.kingston.com/br/blog/pc-performance/difference-between-slc-mlc-tlc-3d-nand"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, IOPS",
+    "https://en.wikipedia.org/wiki/IOPS"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, discos rígidos",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf"
+   ],
+   [
+    "educação",
+    "Universidade de Wisconsin, livro OSTEP, SSDs",
+    "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf"
+   ],
+   [
+    "oficial",
+    "Kingston, NVMe e SATA",
+    "https://www.kingston.com/br/blog/pc-performance/nvme-vs-sata"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, NVMe e PCI Express",
+    "https://en.wikipedia.org/wiki/NVM_Express"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "termos": [
+   [
+    "PCI Express",
+    "conexão da placa-mãe para placas de vídeo, de rede e SSDs rápidos",
+    "t01-placa"
+   ]
+  ],
+  "jaCaiu": [
+   {
+    "origem": "UFV 2023, Técnico de TI",
+    "numero": 1,
+    "resumo": "qual computador inicia o sistema mais rápido",
+    "fapec": false
+   },
+   {
+    "origem": "IFPB 2019 (Edital 147/2018), Técnico em TI",
+    "numero": 31,
+    "resumo": "capacidade do Blu-ray de duas camadas",
+    "fapec": false
+   }
+  ],
+  "criados": [
+   {
+    "resumo": "Células de SSD",
+    "pergunta": "Entre os tipos de célula de memória usados em SSDs, o que grava apenas 1 bit por célula, com maior durabilidade e maior custo, é o:",
+    "opcoes": [
+     "MLC",
+     "NVMe",
+     "QLC",
+     "TLC",
+     "SLC"
+    ],
+    "resposta": 4,
+    "porque": "Quanto mais bits por célula, mais barato e menos durável. NVMe é protocolo, não tipo de célula.",
+    "fonte": [
+     "oficial",
+     "Kingston, células SLC, MLC, TLC e QLC",
+     "https://www.kingston.com/br/blog/pc-performance/difference-between-slc-mlc-tlc-3d-nand"
+    ]
+   },
+   {
+    "resumo": "Disco para banco de dados",
+    "pergunta": "Ao escolher o disco de um servidor de banco de dados, que faz muitas leituras e gravações pequenas e aleatórias, o indicador mais importante a comparar é:",
+    "opcoes": [
+     "RPM do cooler",
+     "TDP",
+     "IOPS",
+     "DPI",
+     "resolução"
+    ],
+    "resposta": 2,
+    "porque": "IOPS é o número de operações por segundo. A taxa em MB/s importa mais para arquivos grandes.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, IOPS",
+     "https://en.wikipedia.org/wiki/IOPS"
+    ]
+   },
+   {
+    "resumo": "Atraso de rotação do HD",
+    "pergunta": "Um HD gira a 7.200 rotações por minuto. O tempo médio de espera pela rotação, que equivale a meia volta, é de cerca de:",
+    "opcoes": [
+     "8,33 ms",
+     "4,17 ms",
+     "0,42 ms",
+     "7,2 ms",
+     "41,7 ms"
+    ],
+    "resposta": 1,
+    "porque": "São 7.200 / 60 = 120 voltas por segundo, ou 8,33 ms por volta. Meia volta leva 4,17 ms.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Comando TRIM",
+    "pergunta": "Em um SSD, o comando TRIM serve para o sistema operacional:",
+    "opcoes": [
+     "desfragmentar os arquivos gravados",
+     "informar quais blocos não estão mais em uso",
+     "aumentar a rotação do disco",
+     "criptografar os dados apagados",
+     "criar uma cópia de segurança"
+    ],
+    "resposta": 1,
+    "porque": "Sabendo o que é lixo, o SSD não precisa preservar esses blocos na limpeza interna. SSD não tem peça que gira.",
+    "fonte": [
+     "educação",
+     "Universidade de Wisconsin, livro OSTEP, SSDs",
+     "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf"
+    ]
+   },
+   {
+    "resumo": "NVMe e SATA",
+    "pergunta": "A principal razão de um SSD NVMe ser mais rápido que um SSD SATA é que o NVMe:",
+    "opcoes": [
+     "usa pratos magnéticos mais finos",
+     "tem memória volátil",
+     "gira em rotação mais alta",
+     "dispensa memória flash",
+     "usa o barramento PCI Express"
+    ],
+    "resposta": 4,
+    "porque": "Os dois usam flash. O NVMe foi criado para esse tipo de memória e conversa pelo PCIe, bem mais rápido que o SATA.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, NVMe e PCI Express",
+     "https://en.wikipedia.org/wiki/NVM_Express"
     ]
    }
   ]
@@ -1830,6 +2128,13 @@ window.TOPICOS.t01 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "BIOS",
+    "programa gravado na placa-mãe que testa as peças e inicia o computador",
+    "t02-firmware"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Informática (comum aos dois cadernos)",
@@ -2057,6 +2362,13 @@ window.TOPICOS.t01 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Driver",
+    "programa que ensina o sistema a usar uma peça",
+    "t02-drivers"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -2160,242 +2472,6 @@ window.TOPICOS.t01 = [
      "educação",
      "Universidade de Wisconsin, livro OSTEP, polling, interrupções e DMA",
      "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
-    ]
-   }
-  ]
- },
- {
-  "id": "t01-disco",
-  "nome": "Unidades de armazenamento: HD, SSD e NVMe",
-  "nomeCurto": "Armazenamento",
-  "importancia": 6,
-  "prioridade": "média",
-  "frase": "HD grava em discos que giram, SSD grava em chips de memória flash, e NVMe é o protocolo que deixa o SSD usar toda a velocidade do PCI Express.",
-  "explicacao": "\n<p>O armazenamento é <b>não volátil</b>: guarda o sistema, os programas e os arquivos com a máquina desligada. Por ser mais lento que a RAM, o que vai ser usado é copiado do disco para a memória, e é por isso que o tipo de disco pesa tanto no tempo de <b>ligar o computador</b> e abrir programas.</p>\n\n<p>O <b>HD</b> (disco rígido) tem pratos magnéticos que giram, em geral a 5400 ou 7200 <b>rpm</b> (rotações por minuto), e um braço com cabeças de leitura. Para ler, o braço precisa ir até a <b>trilha</b> certa (tempo de busca, ou seek) e esperar o <b>setor</b> passar embaixo da cabeça (latência rotacional). É um toca-discos: pular de música em música demora. A vantagem é o <b>baixo custo por gigabyte</b>.</p>\n<p>HD: trilhas, setores e cilindros. Tempo de acesso = busca + latência rotacional + transferência.</p>\n\n<p>O <b>SSD</b> (unidade de estado sólido) usa memória <b>flash</b>, sem peças móveis. Acessa qualquer posição quase no mesmo tempo, é silencioso, resiste a quedas e gasta menos energia. Em troca, custa mais por gigabyte e cada célula aguenta um número limitado de gravações. O controlador espalha as gravações para gastar por igual, o que se chama <b>wear leveling</b>. Por isso <b>não se desfragmenta SSD</b>: não ajuda e ainda desgasta. O comando adequado é o <b>TRIM</b>, que informa quais blocos estão livres.</p>\n<p>Células de SSD: <b>SLC</b> (1 bit), <b>MLC</b> (2), <b>TLC</b> (3), <b>QLC</b> (4). Mais bits, mais barato e menos durável. <b>TBW</b> é quanto se pode gravar no SSD ao longo da vida. <b>Wear leveling</b> espalha o desgaste.</p>\n\n<p>Agora separe três palavras. <b>SATA</b> é a interface antiga, feita pensando em HD, que limita o SSD a cerca de 550 MB/s. <b>NVMe</b> é um protocolo criado para flash, que fala direto pelo <b>PCI Express</b> e passa de vários milhares de MB/s. <b>M.2</b> é só o formato físico, parecido com um pente pequeno, e pode ser SATA ou NVMe.</p>\n<p><b>M.2</b> é o formato. Dentro dele o SSD pode ser SATA ou NVMe.</p>\n\n<p>Restam as mídias removíveis. O <b>pendrive</b> e os cartões de memória usam flash. As mídias <b>ópticas</b> são lidas com laser: CD com 700 MB, DVD com 4,7 GB (8,5 GB em camada dupla) e <b>Blu-ray</b> com 25 GB (50 GB em camada dupla). A <b>fita magnética</b> (LTO) ainda é usada em cópia de segurança de grandes volumes, porque é barata e durável, mas o acesso é sequencial.</p>\n<p><b>SAS</b> é o padrão de servidor. Uma controladora SAS aceita disco SATA, o contrário não. <b>IOPS</b> é quantas operações por segundo. Importa mais que MB/s em banco de dados.</p>\n<p><b>Fita LTO</b> ainda é usada em backup: barata por terabyte, durável e lenta para achar um arquivo.</p>",
-  "tabela": {
-   "titulo": "HD, SSD SATA e SSD NVMe",
-   "colunas": [
-    "Ponto",
-    "HD",
-    "SSD SATA",
-    "SSD NVMe"
-   ],
-   "linhas": [
-    [
-     "Tecnologia",
-     "Pratos magnéticos",
-     "Flash",
-     "Flash"
-    ],
-    [
-     "Conexão",
-     "SATA",
-     "SATA ou M.2",
-     "PCIe, em geral por M.2"
-    ],
-    [
-     "Leitura típica",
-     "100 a 200 MB/s",
-     "Cerca de 550 MB/s",
-     "3.000 a 7.000 MB/s ou mais"
-    ],
-    [
-     "Peças móveis",
-     "Sim",
-     "Não",
-     "Não"
-    ],
-    [
-     "Custo por GB",
-     "Menor",
-     "Médio",
-     "Maior"
-    ],
-    [
-     "Desfragmentar?",
-     "Pode ajudar",
-     "Não",
-     "Não"
-    ]
-   ]
-  },
-  "exemplo": "\n<p><b>Quanto tempo leva, em média, para o HD de 7200 rpm achar o setor?</b></p>\n<p>7200 rotações por minuto são 120 por segundo. Uma volta leva 1 ÷ 120 = 8,33 ms. Em média espera-se <b>meia volta</b>: cerca de <b>4,17 ms</b>, fora o tempo de mover o braço.</p>\n<p>Um SSD responde em cerca de 0,1 ms ou menos. Ao ligar o Windows, são milhares de arquivos pequenos espalhados, e essa espera se repete a cada um. Por isso trocar HD por SSD costuma melhorar mais o uso diário do que trocar o processador.</p>",
-  "decorar": [
-   "HD é magnético e mecânico. SSD é flash e eletrônico. Os dois são não voláteis.",
-   "Ordem de velocidade: NVMe, SSD SATA, HD.",
-   "M.2 é formato, NVMe é protocolo, PCIe é o barramento.",
-   "SSD: usar TRIM, não desfragmentar.",
-   "CD 700 MB. DVD 4,7 e 8,5 GB. Blu-ray 25 e 50 GB.",
-   "Latência média do HD é meia volta."
-  ],
-  "pegadinhas": [
-   "Dizer que SSD é volátil por usar chips. Flash mantém os dados sem energia.",
-   "Escolher o computador que inicia mais rápido pelo processador ou pela capacidade do disco. O que manda é o tipo de armazenamento.",
-   "Achar que M.2 é sempre NVMe.",
-   "SSHD é um disco híbrido, HD com um pouco de flash, não é um SSD.",
-   "RAID não é tipo de disco, é um jeito de combinar vários (assunto do tema 09)."
-  ],
-  "figuras": [
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>Por que o disco pesa ao ligar</figcaption><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"6\" rx=\"8\" ry=\"3\"/><path d=\"M4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3\"/></svg><div><b>Disco</b><span>sistema e programas guardados</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2.500 7h19v9h-19zM6 16v3M9 16v3M12 16v3M15 16v3M18 16v3\"/><path d=\"M6 10h2.500v3H6zM10.800 10h2.500v3h-2.500zM15.500 10H18v3h-2.500z\"/></svg><div><b>RAM</b><span>cópia do que vai ser usado</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"1.5\"/><rect x=\"9.500\" y=\"9.500\" width=\"5\" height=\"5\"/><path d=\"M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3\"/></svg><div><b>CPU</b><span>executa a partir da RAM</span></div></div></div><p class=\"leg\">A primeira seta é a mais lenta de todas. É ela que o SSD acelera.</p></figure>"
-   ],
-   [
-    1,
-    "<figure class=\"fig\"><figcaption>Tempo de um acesso no HD</figcaption><div class=\"faixa\"><div class=\"vm\" style=\"flex-grow:4\"><b>Busca</b><span>mover o braço até a trilha</span></div><div class=\"am\" style=\"flex-grow:2\"><b>Rotação</b><span>esperar o setor, meia volta em média</span></div><div class=\"vd\" style=\"flex-grow:1\"><b>Leitura</b><span>ler de fato</span></div></div><p class=\"leg\">A maior parte do tempo é espera mecânica, que no SSD não existe.</p></figure>"
-   ],
-   [
-    5,
-    "<figure class=\"fig\"><figcaption>Velocidade de leitura típica</figcaption><div class=\"pilha\"><div class=\"vm\"><b>HD</b><span><em>150 MB/s</em></span></div><div class=\"am\"><b>SSD SATA</b><span><em>550 MB/s</em></span></div><div class=\"vd\"><b>SSD NVMe</b><span><em>3.000 a 7.000 MB/s</em></span></div></div></figure>"
-   ],
-   [
-    5,
-    "<figure class=\"fig\"><figcaption>Três palavras, três coisas</figcaption><div class=\"cards\"><div class=\"cd \"><b>M.2</b>o <b>formato</b> do encaixe</div><div class=\"cd am\"><b>PCIe ou SATA</b>o <b>caminho</b> por onde os dados passam</div><div class=\"cd vd\"><b>NVMe</b>o <b>protocolo</b>, a língua falada no caminho PCIe</div></div></figure>"
-   ],
-   [
-    5,
-    "tab"
-   ],
-   [
-    7,
-    "<figure class=\"fig\"><figcaption>Capacidade das mídias ópticas</figcaption><div class=\"faixa\"><div class=\"cz\" style=\"flex-grow:1\"><b>CD</b><span>700 MB</span></div><div class=\"am\" style=\"flex-grow:2\"><b>DVD</b><span>4,7 ou 8,5 GB</span></div><div class=\"\" style=\"flex-grow:4\"><b>Blu-ray</b><span>25 ou 50 GB</span></div></div><p class=\"leg\">O segundo valor é sempre o de camada dupla. A barra é ilustrativa.</p></figure>"
-   ]
-  ],
-  "fontes": [
-   [
-    "oficial",
-    "Kingston, células SLC, MLC, TLC e QLC",
-    "https://www.kingston.com/br/blog/pc-performance/difference-between-slc-mlc-tlc-3d-nand"
-   ],
-   [
-    "educação",
-    "Wikipédia em inglês, IOPS",
-    "https://en.wikipedia.org/wiki/IOPS"
-   ],
-   [
-    "educação",
-    "Universidade de Wisconsin, livro OSTEP, discos rígidos",
-    "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf"
-   ],
-   [
-    "educação",
-    "Universidade de Wisconsin, livro OSTEP, SSDs",
-    "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf"
-   ],
-   [
-    "oficial",
-    "Kingston, NVMe e SATA",
-    "https://www.kingston.com/br/blog/pc-performance/nvme-vs-sata"
-   ],
-   [
-    "educação",
-    "Wikipédia em inglês, NVMe e PCI Express",
-    "https://en.wikipedia.org/wiki/NVM_Express"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [
-   {
-    "origem": "UFV 2023, Técnico de TI",
-    "numero": 1,
-    "resumo": "qual computador inicia o sistema mais rápido",
-    "fapec": false
-   },
-   {
-    "origem": "IFPB 2019 (Edital 147/2018), Técnico em TI",
-    "numero": 31,
-    "resumo": "capacidade do Blu-ray de duas camadas",
-    "fapec": false
-   }
-  ],
-  "criados": [
-   {
-    "resumo": "Células de SSD",
-    "pergunta": "Entre os tipos de célula de memória usados em SSDs, o que grava apenas 1 bit por célula, com maior durabilidade e maior custo, é o:",
-    "opcoes": [
-     "MLC",
-     "NVMe",
-     "QLC",
-     "TLC",
-     "SLC"
-    ],
-    "resposta": 4,
-    "porque": "Quanto mais bits por célula, mais barato e menos durável. NVMe é protocolo, não tipo de célula.",
-    "fonte": [
-     "oficial",
-     "Kingston, células SLC, MLC, TLC e QLC",
-     "https://www.kingston.com/br/blog/pc-performance/difference-between-slc-mlc-tlc-3d-nand"
-    ]
-   },
-   {
-    "resumo": "Disco para banco de dados",
-    "pergunta": "Ao escolher o disco de um servidor de banco de dados, que faz muitas leituras e gravações pequenas e aleatórias, o indicador mais importante a comparar é:",
-    "opcoes": [
-     "RPM do cooler",
-     "TDP",
-     "IOPS",
-     "DPI",
-     "resolução"
-    ],
-    "resposta": 2,
-    "porque": "IOPS é o número de operações por segundo. A taxa em MB/s importa mais para arquivos grandes.",
-    "fonte": [
-     "educação",
-     "Wikipédia em inglês, IOPS",
-     "https://en.wikipedia.org/wiki/IOPS"
-    ]
-   },
-   {
-    "resumo": "Atraso de rotação do HD",
-    "pergunta": "Um HD gira a 7.200 rotações por minuto. O tempo médio de espera pela rotação, que equivale a meia volta, é de cerca de:",
-    "opcoes": [
-     "8,33 ms",
-     "4,17 ms",
-     "0,42 ms",
-     "7,2 ms",
-     "41,7 ms"
-    ],
-    "resposta": 1,
-    "porque": "São 7.200 / 60 = 120 voltas por segundo, ou 8,33 ms por volta. Meia volta leva 4,17 ms.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Comando TRIM",
-    "pergunta": "Em um SSD, o comando TRIM serve para o sistema operacional:",
-    "opcoes": [
-     "desfragmentar os arquivos gravados",
-     "informar quais blocos não estão mais em uso",
-     "aumentar a rotação do disco",
-     "criptografar os dados apagados",
-     "criar uma cópia de segurança"
-    ],
-    "resposta": 1,
-    "porque": "Sabendo o que é lixo, o SSD não precisa preservar esses blocos na limpeza interna. SSD não tem peça que gira.",
-    "fonte": [
-     "educação",
-     "Universidade de Wisconsin, livro OSTEP, SSDs",
-     "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf"
-    ]
-   },
-   {
-    "resumo": "NVMe e SATA",
-    "pergunta": "A principal razão de um SSD NVMe ser mais rápido que um SSD SATA é que o NVMe:",
-    "opcoes": [
-     "usa pratos magnéticos mais finos",
-     "tem memória volátil",
-     "gira em rotação mais alta",
-     "dispensa memória flash",
-     "usa o barramento PCI Express"
-    ],
-    "resposta": 4,
-    "porque": "Os dois usam flash. O NVMe foi criado para esse tipo de memória e conversa pelo PCIe, bem mais rápido que o SATA.",
-    "fonte": [
-     "educação",
-     "Wikipédia em inglês, NVMe e PCI Express",
-     "https://en.wikipedia.org/wiki/NVM_Express"
     ]
    }
   ]

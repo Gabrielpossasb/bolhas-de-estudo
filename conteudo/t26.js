@@ -1,6 +1,643 @@
 // 26. Probabilidade, Proporção e Porcentagem
 window.TOPICOS.t26 = [
  {
+  "id": "t26-razao",
+  "nome": "Razão, escala e razão entre áreas",
+  "nomeCurto": "Razão e escala",
+  "importancia": 7,
+  "prioridade": "alta",
+  "frase": "Razão é uma divisão que compara duas quantidades, e quando a comparação é de área o número entra ao quadrado.",
+  "explicacao": "\n<p><b>Razão</b> entre a e b é a divisão a/b, também escrita a:b. Ela responde \"quantas vezes um cabe no outro\". A <b>ordem importa</b>: a razão de 10 para 5 é 2, e a de 5 para 10 é 1/2. Antes de dividir, deixe as duas medidas na mesma unidade.</p>\n\n<p>A <b>escala</b> é uma razão especial: o tamanho no desenho dividido pelo tamanho real, na mesma unidade. Escala 1:200 quer dizer que 1 cm no papel representa 200 cm de verdade, ou seja, 2 metros. Se a escala vier como 2:500, <b>simplifique</b> primeiro: dividindo os dois por 2, fica 1:250.</p>\n\n<p>Para comprimentos, basta multiplicar pelo número da escala. Já para <b>áreas</b>, a escala entra <b>ao quadrado</b>, porque a área tem duas dimensões e as duas aumentam. Pense em um quadradinho de 1 por 1: se cada lado fica 3 vezes maior, ele vira 3 por 3 e cabem 9 quadradinhos dentro. Para <b>volumes</b>, a escala entra ao cubo.</p>\n<p><b>Densidade demográfica</b> = habitantes ÷ área. <b>Densidade</b> = massa ÷ volume. <b>Renda per capita</b> = renda ÷ pessoas. Escala maior mostra mais detalhe: 1:100 é maior que 1:1000.</p>\n\n<p>A mesma regra vale para <b>figuras semelhantes</b>, que têm a mesma forma e tamanhos diferentes. Se a razão entre os lados é k, a razão entre as áreas é k². Dois triângulos com lados na razão 3 têm áreas na razão 9. Não é preciso saber a fórmula da área para responder.</p>\n\n<p>Cuidado com a troca de unidade no final. Um metro tem 100 centímetros, mas um metro quadrado tem 100 × 100 = <b>10.000 centímetros quadrados</b>. Para passar de cm² para m², divida por 10.000, e não por 100.</p>",
+  "exemplo": "\n<p><b>Uma planta está na escala 1:200. Uma parede mede 4 cm e a sala ocupa 12 cm² no papel. Quais são as medidas reais?</b></p>\n<p>Parede: 4 × 200 = 800 cm = <b>8 m</b>.</p>\n<p>Sala: 12 × 200² = 12 × 40.000 = 480.000 cm². Dividindo por 10.000: <b>48 m²</b>.</p>",
+  "decorar": [
+   "Escala = desenho ÷ real, na mesma unidade.",
+   "Comprimento: multiplica por E. Área: multiplica por E ao quadrado. Volume: E ao cubo.",
+   "1 m = 100 cm. 1 m² = 10.000 cm². 1 m³ = 1.000.000 cm³.",
+   "Lados na razão k, áreas na razão k².",
+   "Simplifique a escala antes de usar: 2:500 é 1:250."
+  ],
+  "pegadinhas": [
+   "Usar a escala sem elevar ao quadrado quando a pergunta é de área.",
+   "Passar de cm² para m² dividindo por 100.",
+   "Inverter a razão: maior em relação ao menor é 9, menor em relação ao maior é 1/9. As duas costumam aparecer nas alternativas.",
+   "Comparar medidas em unidades diferentes."
+  ],
+  "figuras": [
+   [
+    1,
+    "<figure class=\"fig\"><figcaption>Lendo a escala 1:200</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>1 cm</b><span>no papel</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>200 cm</b><span>na realidade</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>2 m</b><span>dividindo por 100</span></div></div></div><p class=\"leg\">Escala 2:500 é a mesma coisa que 1:250.</p></figure>"
+   ],
+   [
+    2,
+    "<figure class=\"fig\"><figcaption>Lado 3 vezes maior, área 9 vezes maior</figcaption><div class=\"quads\"><div><div class=\"grade\" style=\"--n:1;width:34px\"><i></i></div><span>lado 1, área <b>1</b></span></div><div><div class=\"grade\" style=\"--n:2;width:68px\"><i></i><i></i><i></i><i></i></div><span>lado 2, área <b>4</b></span></div><div><div class=\"grade\" style=\"--n:3;width:102px\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>lado 3, área <b>9</b></span></div></div><p class=\"leg\">A área cresce com o <b>quadrado</b> do lado.</p></figure>"
+   ],
+   [
+    2,
+    "<figure class=\"fig\"><figcaption>O que fazer com a escala E</figcaption><div class=\"pilha\"><div class=\"\"><b>Comprimento</b><span><em>× E</em></span></div><div class=\"am\"><b>Área</b><span><em>× E × E</em></span></div><div class=\"vm\"><b>Volume</b><span><em>× E × E × E</em></span></div></div></figure>"
+   ],
+   [
+    4,
+    "<figure class=\"fig\"><figcaption>A questão 21 da UFGD 2021</figcaption><svg class=\"geo\" viewBox=\"0 0 240 212\" role=\"img\" aria-label=\"Triângulo grande dividido em 9 triângulos pequenos iguais, 3 em cada lado\"><path class=\"ch\" d=\"M120 6 156 68H84z\"/><path d=\"M120 6 228 192H12zM84 68H156M48 130H192M84 68 156 192M48 130 84 192M156 68 84 192M192 130 156 192\"/></svg><p class=\"leg\">O lado do grande mede 3 pequenos, e cabem <b>9</b> pequenos dentro dele.</p></figure>"
+   ],
+   [
+    5,
+    "<figure class=\"fig\"><figcaption>Um metro quadrado por dentro</figcaption><div class=\"cards\"><div class=\"cd \"><b>Comprimento</b>1 m = <b>100</b> cm</div><div class=\"cd am\"><b>Área</b>1 m² = 100 × 100 = <b>10.000</b> cm²</div></div></figure>"
+   ],
+   [
+    5,
+    "<figure class=\"fig\"><figcaption>A questão 17 da UFMS 2018, com cuidado</figcaption><div class=\"cards\"><div class=\"cd vm\"><b>O que o gabarito fez</b>250 × 250 = 62.500 cm²<br>= <b>6,25 m²</b></div><div class=\"cd vd\"><b>O que a matemática pede</b>250 × 250² = 15.625.000 cm²<br>= <b>1.562,5 m²</b></div></div><p class=\"leg\">O valor certo não estava nas alternativas. Guarde a conta em verde.</p></figure>"
+   ]
+  ],
+  "fontes": [
+   [
+    "educação",
+    "OBMEP, razões",
+    "https://portaldaobmep.impa.br/uploads/material_teorico/bzl4vx6dr7s4c.pdf"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, razão e proporção",
+    "https://www.estrategiaconcursos.com.br/blog/razao-proporcao-resumo-completo/"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "jaCaiu": [
+   {
+    "origem": "FAPEC, UFMS 2018, Técnico de TI",
+    "numero": 17,
+    "resumo": "área real a partir de maquete na escala 2:500",
+    "fapec": true
+   },
+   {
+    "origem": "UFGD 2021 (CPTA-2021, prova em 2022), Técnico de TI",
+    "numero": 21,
+    "resumo": "razão entre as áreas de dois triângulos regulares",
+    "fapec": false
+   }
+  ],
+  "criados": [
+   {
+    "resumo": "Escala maior",
+    "pergunta": "Entre as escalas de mapa a seguir, a que mostra MAIS detalhes de um terreno é:",
+    "opcoes": [
+     "1:50.000",
+     "1:5.000",
+     "1:500",
+     "1:1.000.000",
+     "1:500.000"
+    ],
+    "resposta": 2,
+    "porque": "Quanto menor o denominador, maior a escala e mais detalhe aparece.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Densidade demográfica",
+    "pergunta": "Uma cidade tem 180.000 habitantes e área de 450 km². A densidade demográfica é de:",
+    "opcoes": [
+     "4.000 habitantes por km²",
+     "40 habitantes por km²",
+     "810 habitantes por km²",
+     "250 habitantes por km²",
+     "400 habitantes por km²"
+    ],
+    "resposta": 4,
+    "porque": "180.000 / 450 = 400.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Distância no mapa",
+    "pergunta": "Em um mapa na escala 1:50.000, dois campi estão a 6 cm um do outro. A distância real é de:",
+    "opcoes": [
+     "300 m",
+     "3 km",
+     "30 km",
+     "8,3 km",
+     "0,3 km"
+    ],
+    "resposta": 1,
+    "porque": "6 x 50.000 = 300.000 cm. Como 1 km tem 100.000 cm, são 3 km.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t26-prop",
+  "nome": "Proporção e divisão em partes proporcionais",
+  "nomeCurto": "Proporção",
+  "importancia": 6,
+  "prioridade": "média",
+  "frase": "Proporção é a igualdade entre duas razões, e dividir em partes proporcionais é descobrir quanto vale cada pedaço igual.",
+  "explicacao": "\n<p>Quando duas razões dão o mesmo resultado, elas formam uma <b>proporção</b>. Por exemplo, 2/3 = 10/15. Lê-se \"2 está para 3 assim como 10 está para 15\". Os números das pontas (2 e 15) são os <b>extremos</b> e os do meio (3 e 10) são os <b>meios</b>.</p>\n\n<p>A propriedade principal é que o <b>produto dos meios é igual ao produto dos extremos</b>: 3 × 10 = 2 × 15 = 30. É daí que vem a famosa multiplicação em cruz, e é ela que permite achar um termo que falta. Se x/8 = 15/20, então 20x = 120 e x = 6.</p>\n\n<p>Para <b>dividir em partes diretamente proporcionais</b>, pense em cotas iguais. Dividir R$ 600,00 em partes proporcionais a 1, 2 e 3 é cortar o dinheiro em 1 + 2 + 3 = 6 cotas. Cada cota vale 600 ÷ 6 = 100. Esse valor é a <b>constante de proporcionalidade</b>, chamada de k. As partes são 100, 200 e 300.</p>\n\n<p>Para <b>dividir em partes inversamente proporcionais</b>, quem tem o número maior recebe menos. Troque cada número pelo seu inverso e depois divida como antes. Inversamente a 2, 3 e 6 é o mesmo que diretamente a 1/2, 1/3 e 1/6. Para fugir das frações, multiplique tudo pelo MMC (o menor múltiplo comum), que é 6: fica 3, 2 e 1.</p>\n\n<p>Às vezes o enunciado não dá o total, e sim a <b>diferença</b> entre duas partes. O raciocínio é igual: se as cotas são 3 e 2, a diferença é de 1 cota. Se essa diferença vale R$ 50,00, cada cota vale R$ 50,00, e o resto sai por multiplicação.</p>\n<p><b>Regra de sociedade</b>: o lucro se divide pelo capital x tempo. 1000 por 6 meses e 2000 por 3 meses recebem igual. Direta a um e inversa a outro: a cota é o primeiro dividido pelo segundo.</p>\n<p>Se a/b = c/d, então (a + c)/(b + d) dá o mesmo valor.</p>",
+  "exemplo": "\n<p><b>Uma gratificação de R$ 1.100,00 será dividida entre três técnicos em partes inversamente proporcionais às faltas: 1, 2 e 3. Quanto cada um recebe?</b></p>\n<p>Inversos: 1/1, 1/2 e 1/3. O MMC de 1, 2 e 3 é 6. Multiplicando por 6: 6, 3 e 2 cotas, em um total de 11.</p>\n<p>Cada cota: 1.100 ÷ 11 = 100. As partes são <b>R$ 600,00, R$ 300,00 e R$ 200,00</b>. Confira: soma 1.100, e quem faltou menos recebeu mais.</p>",
+  "decorar": [
+   "Produto dos meios = produto dos extremos.",
+   "k = total ÷ soma das cotas.",
+   "Inversamente proporcional: use os inversos e multiplique pelo MMC.",
+   "Se der a diferença, divida pela diferença de cotas.",
+   "Confira sempre se a soma das partes dá o total."
+  ],
+  "pegadinhas": [
+   "Na divisão inversa, dar a maior parte para o maior número.",
+   "Na inversa com 1, 2 e 3, apenas trocar a ordem para 3, 2 e 1. O certo é 6, 3 e 2.",
+   "Dividir o total pelo número de pessoas, e não pela soma das cotas.",
+   "Confundir razão com quantidade: homens e mulheres na razão 2 para 3 não significa 2 homens e 3 mulheres, e sim 2 cotas e 3 cotas."
+  ],
+  "figuras": [
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>Meios e extremos</figcaption><div class=\"partes\"><div class=\"vd\"><code>2</code><span>extremo</span></div><div class=\"cz\"><code>:</code><span> </span></div><div class=\"am\"><code>3</code><span>meio</span></div><div class=\"cz\"><code>=</code><span> </span></div><div class=\"am\"><code>10</code><span>meio</span></div><div class=\"cz\"><code>:</code><span> </span></div><div class=\"vd\"><code>15</code><span>extremo</span></div></div><p class=\"leg\">Extremos: 2 × 15 = 30. Meios: 3 × 10 = 30.</p></figure>"
+   ],
+   [
+    2,
+    "<figure class=\"fig\"><figcaption>R$ 600,00 proporcionais a 1, 2 e 3</figcaption><div class=\"grade rot\" style=\"--n:6\"><i class=\"\">100</i><i class=\"vd\">100</i><i class=\"vd\">100</i><i class=\"am\">100</i><i class=\"am\">100</i><i class=\"am\">100</i></div><p class=\"leg\">Seis cotas de 100. Partes: <b>100</b>, <b>200</b> e <b>300</b>.</p></figure>"
+   ],
+   [
+    3,
+    "<figure class=\"fig\"><figcaption>Inversamente a 2, 3 e 6</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>2, 3 e 6</b><span>os números dados</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>½, ⅓ e ⅙</b><span>os inversos</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>3, 2 e 1</b><span>vezes o MMC, que é 6</span></div></div></div><p class=\"leg\">O 2, que é o menor, ficou com a maior parte.</p></figure>"
+   ],
+   [
+    3,
+    "<figure class=\"fig\"><figcaption>R$ 600,00 nos dois jeitos</figcaption><table class=\"regra\"><tr><th>Número</th><th>Direta</th><th>Inversa</th></tr><tr><td>1</td><td>R$ 100,00</td><td>R$ 327,27</td></tr><tr><td>2</td><td>R$ 200,00</td><td>R$ 163,64</td></tr><tr><td>3</td><td>R$ 300,00</td><td>R$ 109,09</td></tr></table><p class=\"leg\">Na inversa com 1, 2 e 3 as cotas são 6, 3 e 2, total 11. Não basta virar a lista ao contrário.</p></figure>"
+   ],
+   [
+    4,
+    "<figure class=\"fig\"><figcaption>Quando só dão a diferença</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>3 e 2 cotas</b><span>diferença de 1 cota</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>1 cota = R$ 50</b><span>o enunciado disse a diferença</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>R$ 150 e R$ 100</b><span>3 × 50 e 2 × 50</span></div></div></div></figure>"
+   ]
+  ],
+  "fontes": [
+   [
+    "educação",
+    "OBMEP, grandezas proporcionais",
+    "https://portaldaobmep.impa.br/uploads/material_teorico/c89peh6e6vc44.pdf"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, razão e proporção",
+    "https://www.estrategiaconcursos.com.br/blog/razao-proporcao-resumo-completo/"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "jaCaiu": [],
+  "criados": [
+   {
+    "resumo": "Divisão de lucro",
+    "pergunta": "Ana investiu R$ 3.000,00 por 8 meses e Bruno investiu R$ 4.000,00 por 3 meses no mesmo negócio. O lucro de R$ 1.800,00 foi dividido em proporção ao capital e ao tempo. Ana recebeu:",
+    "opcoes": [
+     "R$ 900,00",
+     "R$ 1.350,00",
+     "R$ 600,00",
+     "R$ 1.200,00",
+     "R$ 1.000,00"
+    ],
+    "resposta": 3,
+    "porque": "Ana: 3000 x 8 = 24.000. Bruno: 4000 x 3 = 12.000. Proporção 2 para 1: Ana fica com 2/3 de 1.800.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Direta e inversamente proporcional",
+    "pergunta": "Um bônus de R$ 1.100,00 será dividido entre dois técnicos, em proporção direta aos chamados resolvidos e inversa às faltas. X resolveu 40 e teve 2 faltas. Y resolveu 70 e teve 2 faltas. X recebe:",
+    "opcoes": [
+     "R$ 700,00",
+     "R$ 550,00",
+     "R$ 440,00",
+     "R$ 400,00",
+     "R$ 500,00"
+    ],
+    "resposta": 3,
+    "porque": "X: 40/2 = 20. Y: 70/2 = 35. X recebe 20/55 de 1.100 = 400.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Divisão proporcional",
+    "pergunta": "Um total de 180 chamados será dividido entre três equipes em partes diretamente proporcionais a 2, 3 e 4. A maior parte é de:",
+    "opcoes": [
+     "80",
+     "60",
+     "40",
+     "90",
+     "72"
+    ],
+    "resposta": 0,
+    "porque": "2 + 3 + 4 = 9 partes, e 180 / 9 = 20. A maior é 4 x 20 = 80.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Divisão inversa",
+    "pergunta": "Divide-se 210 em duas partes inversamente proporcionais a 3 e 4. A parte que corresponde ao 3 é:",
+    "opcoes": [
+     "90",
+     "105",
+     "70",
+     "120",
+     "140"
+    ],
+    "resposta": 3,
+    "porque": "Os pesos são 1/3 e 1/4, o mesmo que 4 e 3. 210 / 7 = 30, então o 3 recebe 4 x 30 = 120.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Direta ou inversa",
+    "pergunta": "São grandezas INVERSAMENTE proporcionais:",
+    "opcoes": [
+     "litros abastecidos e valor pago",
+     "páginas impressas e folhas usadas",
+     "velocidade e tempo para percorrer a mesma distância",
+     "horas trabalhadas e salário por hora fixo recebido",
+     "lado e perímetro de um quadrado"
+    ],
+    "resposta": 2,
+    "porque": "Dobrando a velocidade, o tempo cai pela metade. Nas outras, quando uma dobra, a outra também dobra.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t26-regra",
+  "nome": "Regra de três simples e composta",
+  "nomeCurto": "Regra de três",
+  "importancia": 8,
+  "prioridade": "alta",
+  "frase": "Antes de fazer a conta, descubra se cada grandeza anda junto ou ao contrário da que você procura.",
+  "explicacao": "\n<p><b>Grandeza</b> é tudo que se pode medir ou contar: horas, operários, carros, quilômetros. Duas grandezas são <b>diretamente proporcionais</b> quando dobrar uma faz a outra dobrar. Exemplo: mais horas de impressão, mais páginas impressas. São <b>inversamente proporcionais</b> quando dobrar uma faz a outra cair pela metade. Exemplo: mais técnicos no mesmo serviço, menos dias para terminar.</p>\n\n<p>A <b>regra de três simples</b> envolve duas grandezas: você tem três valores e procura o quarto. Monte uma tabela com cada grandeza em sua coluna. Se forem <b>diretas</b>, multiplique em cruz. Se forem <b>inversas</b>, multiplique em linha reta, porque o que se mantém igual é o <b>produto</b>, e não a divisão.</p>\n\n<p>Para decidir, faça sempre a mesma pergunta: \"se esta aumenta, a outra precisa aumentar ou diminuir, com o resto parado?\". Não confie na aparência dos números, confie na situação. Se a resposta final não fizer sentido (mais gente demorando mais), você inverteu alguma coisa.</p>\n\n<p>A <b>regra de três composta</b> tem três ou mais grandezas, como operários, dias e carros. O jeito tradicional é comparar cada coluna, sozinha, com a coluna do x, e inverter a fração das que forem inversas. O valor procurado é o valor conhecido multiplicado por todas essas frações.</p>\n\n<p>Existe um atalho mais seguro: descubra quanto rende <b>uma unidade</b>. Se 15 operários fazem 105 carros em 3 dias, então são 15 × 3 = 45 diárias de trabalho para 105 carros, ou 105 ÷ 45 = 7/3 de carro por diária. Daí em diante é só ver quantas diárias o novo serviço pede e dividir pelos dias. Esse caminho dispensa pensar em direta e inversa.</p>\n<p><b>Torneiras</b>: uma enche em 3 h e outra em 6 h. Juntas: 1/3 + 1/6 = 1/2 por hora, então 2 horas. Um ralo entra subtraindo. <b>Consumo</b>: litros, pessoas e dias. Mais pessoas, menos dias com a mesma água.</p>",
+  "tabela": {
+   "titulo": "Direta ou inversa?",
+   "colunas": [
+    "Situação",
+    "Se uma dobra, a outra",
+    "Tipo"
+   ],
+   "linhas": [
+    [
+     "Produtos e preço total",
+     "dobra",
+     "direta"
+    ],
+    [
+     "Tempo e distância, mesma velocidade",
+     "dobra",
+     "direta"
+    ],
+    [
+     "Velocidade e tempo, mesmo percurso",
+     "cai pela metade",
+     "inversa"
+    ],
+    [
+     "Trabalhadores e dias, mesmo serviço",
+     "cai pela metade",
+     "inversa"
+    ],
+    [
+     "Trabalhadores e produção, mesmos dias",
+     "dobra",
+     "direta"
+    ],
+    [
+     "Taxa de download e tempo, mesmo arquivo",
+     "cai pela metade",
+     "inversa"
+    ]
+   ]
+  },
+  "exemplo": "\n<p><b>4 técnicos formatam 60 computadores em 5 dias. Quantos dias 6 técnicos levam para formatar 108 computadores?</b></p>\n<p>Diárias da primeira situação: 4 × 5 = 20 diárias para 60 computadores, ou 3 computadores por diária.</p>\n<p>O novo serviço pede 108 ÷ 3 = 36 diárias. Com 6 técnicos: 36 ÷ 6 = <b>6 dias</b>.</p>\n<p>Pelo método das frações: 5 × (4/6) × (108/60) = 6. Técnicos entrou invertido, porque é inverso aos dias.</p>",
+  "decorar": [
+   "Direta: multiplica em cruz. Inversa: multiplica em linha.",
+   "Na direta a divisão é constante, na inversa o produto é constante.",
+   "Na composta, compare cada coluna somente com a do x.",
+   "Atalho: calcule a produção de 1 pessoa em 1 dia.",
+   "Trabalhadores e dias são inversos. Trabalho e dias são diretos."
+  ],
+  "pegadinhas": [
+   "Multiplicar em cruz sem checar se é inversa.",
+   "Na composta, comparar duas colunas que não são a do x.",
+   "Ignorar que os dias também mudaram. Na questão 25 de 2018 os dias dobram, e isso corta os operários pela metade.",
+   "Achar que mais carros sempre pede mais operários. Se os dias também aumentam, pode pedir menos.",
+   "\"Mesma eficiência\" só avisa que o rendimento por pessoa não muda."
+  ],
+  "figuras": [
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>Andam juntas ou ao contrário</figcaption><div class=\"cards\"><div class=\"cd \"><b>Direta</b><div class=\"barras\"><div class=\"\"><span>1 hora</span><div><i style=\"width:25%\"></i></div><b>20 páginas</b></div><div class=\"\"><span>2 horas</span><div><i style=\"width:50%\"></i></div><b>40 páginas</b></div><div class=\"\"><span>4 horas</span><div><i style=\"width:100%\"></i></div><b>80 páginas</b></div></div>a divisão é sempre igual: 20 por hora</div><div class=\"cd am\"><b>Inversa</b><div class=\"barras\"><div class=\"am\"><span>1 técnico</span><div><i style=\"width:100%\"></i></div><b>12 dias</b></div><div class=\"am\"><span>2 técnicos</span><div><i style=\"width:50%\"></i></div><b>6 dias</b></div><div class=\"am\"><span>4 técnicos</span><div><i style=\"width:25%\"></i></div><b>3 dias</b></div></div>o produto é sempre igual: 12</div></div></figure>"
+   ],
+   [
+    1,
+    "<figure class=\"fig\"><figcaption>Como multiplicar</figcaption><div class=\"cards\"><div class=\"cd \"><b>Direta: em cruz</b><table class=\"regra\"><tr><th>Horas</th><th>Páginas</th></tr><tr><td>2</td><td>40</td></tr><tr><td>5</td><td class=\"x\">x</td></tr></table>2 × x = 5 × 40<br>x = <b>100 páginas</b></div><div class=\"cd am\"><b>Inversa: em linha</b><table class=\"regra\"><tr><th>Técnicos</th><th>Dias</th></tr><tr><td>2</td><td>6</td></tr><tr><td>3</td><td class=\"x\">x</td></tr></table>2 × 6 = 3 × x<br>x = <b>4 dias</b></div></div></figure>"
+   ],
+   [
+    2,
+    "tab"
+   ],
+   [
+    3,
+    "<figure class=\"fig\"><figcaption>Questão 25 da UFMS 2018, pelas frações</figcaption><table class=\"regra\"><tr><th>Operários</th><th>Dias</th><th>Carros</th></tr><tr><td>15</td><td>3</td><td>105</td></tr><tr><td class=\"x\">x</td><td>6</td><td>182</td></tr><tr><td>é o que procuro</td><td>inversa</td><td>direta</td></tr></table><p class=\"leg\">x = 15 × <b>3/6</b> (invertida) × <b>182/105</b> (normal) = <b>13</b></p></figure>"
+   ],
+   [
+    4,
+    "<figure class=\"fig\"><figcaption>A mesma questão pelo atalho</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>45 diárias</b><span>15 operários × 3 dias</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>7/3 de carro</b><span>105 ÷ 45, por diária</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><div><b>78 diárias</b><span>182 ÷ 7/3</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>13 operários</b><span>78 ÷ 6 dias</span></div></div></div></figure>"
+   ]
+  ],
+  "fontes": [
+   [
+    "educação",
+    "OBMEP, regra de três",
+    "https://portaldaobmep.impa.br/uploads/material_teorico/816ggqhcjg0s0.pdf"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, regra de três",
+    "https://concursos.estrategia.com/portal/regra-tres-simples-composta/"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "jaCaiu": [
+   {
+    "origem": "FAPEC, UFMS 2018, Técnico de TI",
+    "numero": 25,
+    "resumo": "operários, dias e carros (regra de três composta)",
+    "fapec": true
+   }
+  ],
+  "criados": [
+   {
+    "resumo": "Duas torneiras",
+    "pergunta": "Uma torneira enche um tanque em 4 horas e outra enche o mesmo tanque em 12 horas. Abertas juntas, elas enchem o tanque em:",
+    "opcoes": [
+     "3 horas",
+     "4 horas",
+     "16 horas",
+     "8 horas",
+     "2 horas"
+    ],
+    "resposta": 0,
+    "porque": "Por hora: 1/4 + 1/12 = 4/12 = 1/3 do tanque. Logo, 3 horas.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Torneira e ralo",
+    "pergunta": "Uma torneira enche um tanque em 3 horas, e um ralo aberto esvazia o tanque cheio em 6 horas. Com os dois abertos e o tanque vazio, ele ficará cheio em:",
+    "opcoes": [
+     "4 horas e 30 minutos",
+     "3 horas",
+     "6 horas",
+     "2 horas",
+     "9 horas"
+    ],
+    "resposta": 2,
+    "porque": "Por hora: 1/3 - 1/6 = 1/6 do tanque. Logo, 6 horas.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Impressoras trabalhando juntas",
+    "pergunta": "Se 4 impressoras iguais imprimem um lote em 6 horas, 3 dessas impressoras imprimem o mesmo lote em:",
+    "opcoes": [
+     "4,5 horas",
+     "8 horas",
+     "7 horas",
+     "9 horas",
+     "12 horas"
+    ],
+    "resposta": 1,
+    "porque": "Menos impressoras, mais tempo: grandezas inversas. 4 x 6 = 24 e 24 / 3 = 8 horas.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Técnicos, dias e computadores",
+    "pergunta": "Em 5 dias, 3 técnicos formatam 60 computadores. Mantido o ritmo, 4 técnicos formatam, em 6 dias:",
+    "opcoes": [
+     "72 computadores",
+     "80 computadores",
+     "90 computadores",
+     "120 computadores",
+     "96 computadores"
+    ],
+    "resposta": 4,
+    "porque": "Cada técnico faz 60 / (3 x 5) = 4 por dia. Então 4 técnicos x 6 dias x 4 = 96.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t26-unid",
+  "nome": "Unidades, tempo e velocidade média",
+  "nomeCurto": "Unidades e tempo",
+  "importancia": 6,
+  "prioridade": "média",
+  "frase": "Velocidade é a razão entre distância e tempo, e a conta só funciona com todas as unidades combinando.",
+  "explicacao": "\n<p><b>Velocidade média</b> é a distância percorrida dividida pelo tempo gasto. Se a velocidade é de 5 metros por segundo, a cada segundo são 5 metros. Então a <b>distância é a velocidade vezes o tempo</b>, e o <b>tempo é a distância dividida pela velocidade</b>.</p>\n<p><b>Velocidade média</b> de ida e volta não é a média das duas. Ida a 60 e volta a 40, mesma distância: 48 km/h.</p>\n\n<p>O cuidado é a <b>unidade</b>. Se a velocidade está em metros por <b>segundo</b>, o tempo tem que entrar em segundos. Uma hora tem 60 minutos, e cada minuto tem 60 segundos, logo uma hora tem <b>3.600 segundos</b>.</p>\n\n<p>Para trocar entre metros por segundo e quilômetros por hora, use <b>3,6</b>. De m/s para km/h, multiplique. De km/h para m/s, divida. Vem de 3.600 segundos divididos por 1.000 metros. Assim, 5 m/s são 18 km/h.</p>\n\n<p>Tempo <b>não é decimal</b>. 2,5 horas são 2 horas e 30 minutos, e 2 horas e 20 minutos não são 2,20 horas, são 2 mais 20/60, que dá 2,333. Para não errar, passe tudo para <b>minutos</b>, some, e só no fim converta.</p>\n\n<p>Em problemas de calendário, lembre que <b>28 dias são exatamente 4 semanas</b>. Portanto, fevereiro de um ano comum sempre tem 20 dias de segunda a sexta e 8 dias de fim de semana, não importa em que dia ele começa.</p>\n<p><b>Encontro</b>: em sentidos opostos, somam-se as velocidades. No mesmo sentido, subtraem-se. 1 hectare = 10.000 m². 1 litro = 1 dm³ = 1.000 cm³. 1 tonelada = 1.000 kg.</p>",
+  "tabela": {
+   "titulo": "Conversões úteis",
+   "colunas": [
+    "De",
+    "Para",
+    "Conta"
+   ],
+   "linhas": [
+    [
+     "horas",
+     "minutos",
+     "× 60"
+    ],
+    [
+     "horas",
+     "segundos",
+     "× 3.600"
+    ],
+    [
+     "m/s",
+     "km/h",
+     "× 3,6"
+    ],
+    [
+     "km/h",
+     "m/s",
+     "÷ 3,6"
+    ],
+    [
+     "km",
+     "m",
+     "× 1.000"
+    ],
+    [
+     "m²",
+     "cm²",
+     "× 10.000"
+    ],
+    [
+     "m³",
+     "litros",
+     "× 1.000"
+    ]
+   ]
+  },
+  "exemplo": "\n<p><b>Correndo a 18 km/h durante 2 horas e 20 minutos, qual é a distância?</b></p>\n<p>Em metros por segundo: 18 ÷ 3,6 = 5 m/s. Tempo: 140 minutos × 60 = 8.400 segundos. Distância: 5 × 8.400 = 42.000 m = <b>42 km</b>.</p>\n<p>Em horas dá igual: 18 × 140/60 = 42 km. O que não pode é fazer 18 × 2,20.</p>",
+  "decorar": [
+   "Distância = velocidade × tempo.",
+   "1 hora = 60 minutos = 3.600 segundos.",
+   "m/s para km/h: multiplica por 3,6.",
+   "Fevereiro com 28 dias: 20 dias úteis de calendário e 8 de fim de semana.",
+   "Minutos para horas: divide por 60, não por 100."
+  ],
+  "pegadinhas": [
+   "Escrever 2h20 como 2,20 horas.",
+   "Multiplicar metros por segundo por minutos, sem converter.",
+   "Parar antes do fim: a alternativa costuma trazer só a distância dos dias de semana, ou só a do fim de semana.",
+   "Usar 30 dias para fevereiro."
+  ],
+  "figuras": [
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>As três contas da velocidade</figcaption><div class=\"cards\"><div class=\"cd \"><b>Distância</b>velocidade × tempo</div><div class=\"cd vd\"><b>Velocidade</b>distância ÷ tempo</div><div class=\"cd am\"><b>Tempo</b>distância ÷ velocidade</div></div></figure>"
+   ],
+   [
+    3,
+    "<figure class=\"fig\"><figcaption>Trocar de m/s para km/h</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>5 m/s</b><span>metros por segundo</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>× 3,6</b><span>para voltar, divida</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>18 km/h</b><span>quilômetros por hora</span></div></div></div></figure>"
+   ],
+   [
+    3,
+    "tab"
+   ],
+   [
+    4,
+    "<figure class=\"fig\"><figcaption>2 horas e 20 minutos não são 2,20 horas</figcaption><div class=\"cards\"><div class=\"cd vm\"><b>Errado</b>2,20 h seriam 2 h e <b>12</b> min</div><div class=\"cd vd\"><b>Certo</b>2 h 20 min = <b>140 min</b> = 2,333 h</div></div></figure>"
+   ],
+   [
+    5,
+    "<figure class=\"fig\"><figcaption>Fevereiro de 28 dias</figcaption><div class=\"grade rot\" style=\"--n:7\"><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"am\">190</i><i class=\"am\">190</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"am\">190</i><i class=\"am\">190</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"am\">190</i><i class=\"am\">190</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"am\">190</i><i class=\"am\">190</i></div><p class=\"leg\">4 semanas completas. Roxo: 20 dias de 140 minutos. Amarelo: 8 dias de 190 minutos.</p></figure>"
+   ],
+   [
+    5,
+    "<figure class=\"fig\"><figcaption>A questão 16 da UFMS 2018</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>4.320 min</b><span>2.800 + 1.520</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>259.200 s</b><span>× 60</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><div><b>1.296.000 m</b><span>× 5 m/s</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>1.296 km</b><span>÷ 1.000</span></div></div></div></figure>"
+   ]
+  ],
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia, velocidade média",
+    "https://pt.wikipedia.org/wiki/Velocidade_m%C3%A9dia"
+   ],
+   [
+    "oficial",
+    "NIST, unidades do SI",
+    "https://physics.nist.gov/cuu/Units/index.html"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "jaCaiu": [
+   {
+    "origem": "FAPEC, UFMS 2018, Técnico de TI",
+    "numero": 16,
+    "resumo": "distância percorrida por um atleta em fevereiro de 2017",
+    "fapec": true
+   }
+  ],
+  "criados": [
+   {
+    "resumo": "Velocidade média de ida e volta",
+    "pergunta": "Um servidor foi de um campus a outro a 80 km/h e voltou pelo mesmo caminho a 120 km/h. A velocidade média do percurso total foi de:",
+    "opcoes": [
+     "96 km/h",
+     "98 km/h",
+     "90 km/h",
+     "110 km/h",
+     "100 km/h"
+    ],
+    "resposta": 0,
+    "porque": "2 x 80 x 120 / (80 + 120) = 96. Ele passa mais tempo na velocidade menor, por isso não é 100.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Encontro de veículos",
+    "pergunta": "Dois carros saem ao mesmo tempo de cidades distantes 360 km, um em direção ao outro, a 80 km/h e 100 km/h. Eles se encontram após:",
+    "opcoes": [
+     "4 horas e 30 minutos",
+     "2 horas",
+     "18 horas",
+     "1 hora e 30 minutos",
+     "3 horas e 36 minutos"
+    ],
+    "resposta": 1,
+    "porque": "Em sentidos opostos, somam-se as velocidades: 360 / 180 = 2 horas.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Volume em litros",
+    "pergunta": "Um reservatório em forma de caixa mede 2 m por 1,5 m por 80 cm. Sua capacidade é de:",
+    "opcoes": [
+     "240 litros",
+     "24.000 litros",
+     "2.400 litros",
+     "4.300 litros",
+     "2.400.000 litros"
+    ],
+    "resposta": 2,
+    "porque": "2 x 1,5 x 0,8 = 2,4 m³. Cada metro cúbico tem 1.000 litros, então são 2.400 litros.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "De m/s para km/h",
+    "pergunta": "Um veículo a 25 m/s está a:",
+    "opcoes": [
+     "6,9 km/h",
+     "25 km/h",
+     "60 km/h",
+     "90 km/h",
+     "250 km/h"
+    ],
+    "resposta": 3,
+    "porque": "Para passar de m/s para km/h, multiplica-se por 3,6: 25 x 3,6 = 90.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   }
+  ]
+ },
+ {
   "id": "t26-porc",
   "nome": "Porcentagem: parte, todo e taxa",
   "nomeCurto": "Porcentagem",
@@ -355,643 +992,6 @@ window.TOPICOS.t26 = [
     ],
     "resposta": 1,
     "porque": "1,3 x 0,7 = 0,91, ou seja, 9% a menos.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   }
-  ]
- },
- {
-  "id": "t26-regra",
-  "nome": "Regra de três simples e composta",
-  "nomeCurto": "Regra de três",
-  "importancia": 8,
-  "prioridade": "alta",
-  "frase": "Antes de fazer a conta, descubra se cada grandeza anda junto ou ao contrário da que você procura.",
-  "explicacao": "\n<p><b>Grandeza</b> é tudo que se pode medir ou contar: horas, operários, carros, quilômetros. Duas grandezas são <b>diretamente proporcionais</b> quando dobrar uma faz a outra dobrar. Exemplo: mais horas de impressão, mais páginas impressas. São <b>inversamente proporcionais</b> quando dobrar uma faz a outra cair pela metade. Exemplo: mais técnicos no mesmo serviço, menos dias para terminar.</p>\n\n<p>A <b>regra de três simples</b> envolve duas grandezas: você tem três valores e procura o quarto. Monte uma tabela com cada grandeza em sua coluna. Se forem <b>diretas</b>, multiplique em cruz. Se forem <b>inversas</b>, multiplique em linha reta, porque o que se mantém igual é o <b>produto</b>, e não a divisão.</p>\n\n<p>Para decidir, faça sempre a mesma pergunta: \"se esta aumenta, a outra precisa aumentar ou diminuir, com o resto parado?\". Não confie na aparência dos números, confie na situação. Se a resposta final não fizer sentido (mais gente demorando mais), você inverteu alguma coisa.</p>\n\n<p>A <b>regra de três composta</b> tem três ou mais grandezas, como operários, dias e carros. O jeito tradicional é comparar cada coluna, sozinha, com a coluna do x, e inverter a fração das que forem inversas. O valor procurado é o valor conhecido multiplicado por todas essas frações.</p>\n\n<p>Existe um atalho mais seguro: descubra quanto rende <b>uma unidade</b>. Se 15 operários fazem 105 carros em 3 dias, então são 15 × 3 = 45 diárias de trabalho para 105 carros, ou 105 ÷ 45 = 7/3 de carro por diária. Daí em diante é só ver quantas diárias o novo serviço pede e dividir pelos dias. Esse caminho dispensa pensar em direta e inversa.</p>\n<p><b>Torneiras</b>: uma enche em 3 h e outra em 6 h. Juntas: 1/3 + 1/6 = 1/2 por hora, então 2 horas. Um ralo entra subtraindo. <b>Consumo</b>: litros, pessoas e dias. Mais pessoas, menos dias com a mesma água.</p>",
-  "tabela": {
-   "titulo": "Direta ou inversa?",
-   "colunas": [
-    "Situação",
-    "Se uma dobra, a outra",
-    "Tipo"
-   ],
-   "linhas": [
-    [
-     "Produtos e preço total",
-     "dobra",
-     "direta"
-    ],
-    [
-     "Tempo e distância, mesma velocidade",
-     "dobra",
-     "direta"
-    ],
-    [
-     "Velocidade e tempo, mesmo percurso",
-     "cai pela metade",
-     "inversa"
-    ],
-    [
-     "Trabalhadores e dias, mesmo serviço",
-     "cai pela metade",
-     "inversa"
-    ],
-    [
-     "Trabalhadores e produção, mesmos dias",
-     "dobra",
-     "direta"
-    ],
-    [
-     "Taxa de download e tempo, mesmo arquivo",
-     "cai pela metade",
-     "inversa"
-    ]
-   ]
-  },
-  "exemplo": "\n<p><b>4 técnicos formatam 60 computadores em 5 dias. Quantos dias 6 técnicos levam para formatar 108 computadores?</b></p>\n<p>Diárias da primeira situação: 4 × 5 = 20 diárias para 60 computadores, ou 3 computadores por diária.</p>\n<p>O novo serviço pede 108 ÷ 3 = 36 diárias. Com 6 técnicos: 36 ÷ 6 = <b>6 dias</b>.</p>\n<p>Pelo método das frações: 5 × (4/6) × (108/60) = 6. Técnicos entrou invertido, porque é inverso aos dias.</p>",
-  "decorar": [
-   "Direta: multiplica em cruz. Inversa: multiplica em linha.",
-   "Na direta a divisão é constante, na inversa o produto é constante.",
-   "Na composta, compare cada coluna somente com a do x.",
-   "Atalho: calcule a produção de 1 pessoa em 1 dia.",
-   "Trabalhadores e dias são inversos. Trabalho e dias são diretos."
-  ],
-  "pegadinhas": [
-   "Multiplicar em cruz sem checar se é inversa.",
-   "Na composta, comparar duas colunas que não são a do x.",
-   "Ignorar que os dias também mudaram. Na questão 25 de 2018 os dias dobram, e isso corta os operários pela metade.",
-   "Achar que mais carros sempre pede mais operários. Se os dias também aumentam, pode pedir menos.",
-   "\"Mesma eficiência\" só avisa que o rendimento por pessoa não muda."
-  ],
-  "figuras": [
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>Andam juntas ou ao contrário</figcaption><div class=\"cards\"><div class=\"cd \"><b>Direta</b><div class=\"barras\"><div class=\"\"><span>1 hora</span><div><i style=\"width:25%\"></i></div><b>20 páginas</b></div><div class=\"\"><span>2 horas</span><div><i style=\"width:50%\"></i></div><b>40 páginas</b></div><div class=\"\"><span>4 horas</span><div><i style=\"width:100%\"></i></div><b>80 páginas</b></div></div>a divisão é sempre igual: 20 por hora</div><div class=\"cd am\"><b>Inversa</b><div class=\"barras\"><div class=\"am\"><span>1 técnico</span><div><i style=\"width:100%\"></i></div><b>12 dias</b></div><div class=\"am\"><span>2 técnicos</span><div><i style=\"width:50%\"></i></div><b>6 dias</b></div><div class=\"am\"><span>4 técnicos</span><div><i style=\"width:25%\"></i></div><b>3 dias</b></div></div>o produto é sempre igual: 12</div></div></figure>"
-   ],
-   [
-    1,
-    "<figure class=\"fig\"><figcaption>Como multiplicar</figcaption><div class=\"cards\"><div class=\"cd \"><b>Direta: em cruz</b><table class=\"regra\"><tr><th>Horas</th><th>Páginas</th></tr><tr><td>2</td><td>40</td></tr><tr><td>5</td><td class=\"x\">x</td></tr></table>2 × x = 5 × 40<br>x = <b>100 páginas</b></div><div class=\"cd am\"><b>Inversa: em linha</b><table class=\"regra\"><tr><th>Técnicos</th><th>Dias</th></tr><tr><td>2</td><td>6</td></tr><tr><td>3</td><td class=\"x\">x</td></tr></table>2 × 6 = 3 × x<br>x = <b>4 dias</b></div></div></figure>"
-   ],
-   [
-    2,
-    "tab"
-   ],
-   [
-    3,
-    "<figure class=\"fig\"><figcaption>Questão 25 da UFMS 2018, pelas frações</figcaption><table class=\"regra\"><tr><th>Operários</th><th>Dias</th><th>Carros</th></tr><tr><td>15</td><td>3</td><td>105</td></tr><tr><td class=\"x\">x</td><td>6</td><td>182</td></tr><tr><td>é o que procuro</td><td>inversa</td><td>direta</td></tr></table><p class=\"leg\">x = 15 × <b>3/6</b> (invertida) × <b>182/105</b> (normal) = <b>13</b></p></figure>"
-   ],
-   [
-    4,
-    "<figure class=\"fig\"><figcaption>A mesma questão pelo atalho</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>45 diárias</b><span>15 operários × 3 dias</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>7/3 de carro</b><span>105 ÷ 45, por diária</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><div><b>78 diárias</b><span>182 ÷ 7/3</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>13 operários</b><span>78 ÷ 6 dias</span></div></div></div></figure>"
-   ]
-  ],
-  "fontes": [
-   [
-    "educação",
-    "OBMEP, regra de três",
-    "https://portaldaobmep.impa.br/uploads/material_teorico/816ggqhcjg0s0.pdf"
-   ],
-   [
-    "concurso",
-    "Estratégia Concursos, regra de três",
-    "https://concursos.estrategia.com/portal/regra-tres-simples-composta/"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [
-   {
-    "origem": "FAPEC, UFMS 2018, Técnico de TI",
-    "numero": 25,
-    "resumo": "operários, dias e carros (regra de três composta)",
-    "fapec": true
-   }
-  ],
-  "criados": [
-   {
-    "resumo": "Duas torneiras",
-    "pergunta": "Uma torneira enche um tanque em 4 horas e outra enche o mesmo tanque em 12 horas. Abertas juntas, elas enchem o tanque em:",
-    "opcoes": [
-     "3 horas",
-     "4 horas",
-     "16 horas",
-     "8 horas",
-     "2 horas"
-    ],
-    "resposta": 0,
-    "porque": "Por hora: 1/4 + 1/12 = 4/12 = 1/3 do tanque. Logo, 3 horas.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Torneira e ralo",
-    "pergunta": "Uma torneira enche um tanque em 3 horas, e um ralo aberto esvazia o tanque cheio em 6 horas. Com os dois abertos e o tanque vazio, ele ficará cheio em:",
-    "opcoes": [
-     "4 horas e 30 minutos",
-     "3 horas",
-     "6 horas",
-     "2 horas",
-     "9 horas"
-    ],
-    "resposta": 2,
-    "porque": "Por hora: 1/3 - 1/6 = 1/6 do tanque. Logo, 6 horas.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Impressoras trabalhando juntas",
-    "pergunta": "Se 4 impressoras iguais imprimem um lote em 6 horas, 3 dessas impressoras imprimem o mesmo lote em:",
-    "opcoes": [
-     "4,5 horas",
-     "8 horas",
-     "7 horas",
-     "9 horas",
-     "12 horas"
-    ],
-    "resposta": 1,
-    "porque": "Menos impressoras, mais tempo: grandezas inversas. 4 x 6 = 24 e 24 / 3 = 8 horas.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Técnicos, dias e computadores",
-    "pergunta": "Em 5 dias, 3 técnicos formatam 60 computadores. Mantido o ritmo, 4 técnicos formatam, em 6 dias:",
-    "opcoes": [
-     "72 computadores",
-     "80 computadores",
-     "90 computadores",
-     "120 computadores",
-     "96 computadores"
-    ],
-    "resposta": 4,
-    "porque": "Cada técnico faz 60 / (3 x 5) = 4 por dia. Então 4 técnicos x 6 dias x 4 = 96.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   }
-  ]
- },
- {
-  "id": "t26-prop",
-  "nome": "Proporção e divisão em partes proporcionais",
-  "nomeCurto": "Proporção",
-  "importancia": 6,
-  "prioridade": "média",
-  "frase": "Proporção é a igualdade entre duas razões, e dividir em partes proporcionais é descobrir quanto vale cada pedaço igual.",
-  "explicacao": "\n<p>Quando duas razões dão o mesmo resultado, elas formam uma <b>proporção</b>. Por exemplo, 2/3 = 10/15. Lê-se \"2 está para 3 assim como 10 está para 15\". Os números das pontas (2 e 15) são os <b>extremos</b> e os do meio (3 e 10) são os <b>meios</b>.</p>\n\n<p>A propriedade principal é que o <b>produto dos meios é igual ao produto dos extremos</b>: 3 × 10 = 2 × 15 = 30. É daí que vem a famosa multiplicação em cruz, e é ela que permite achar um termo que falta. Se x/8 = 15/20, então 20x = 120 e x = 6.</p>\n\n<p>Para <b>dividir em partes diretamente proporcionais</b>, pense em cotas iguais. Dividir R$ 600,00 em partes proporcionais a 1, 2 e 3 é cortar o dinheiro em 1 + 2 + 3 = 6 cotas. Cada cota vale 600 ÷ 6 = 100. Esse valor é a <b>constante de proporcionalidade</b>, chamada de k. As partes são 100, 200 e 300.</p>\n\n<p>Para <b>dividir em partes inversamente proporcionais</b>, quem tem o número maior recebe menos. Troque cada número pelo seu inverso e depois divida como antes. Inversamente a 2, 3 e 6 é o mesmo que diretamente a 1/2, 1/3 e 1/6. Para fugir das frações, multiplique tudo pelo MMC (o menor múltiplo comum), que é 6: fica 3, 2 e 1.</p>\n\n<p>Às vezes o enunciado não dá o total, e sim a <b>diferença</b> entre duas partes. O raciocínio é igual: se as cotas são 3 e 2, a diferença é de 1 cota. Se essa diferença vale R$ 50,00, cada cota vale R$ 50,00, e o resto sai por multiplicação.</p>\n<p><b>Regra de sociedade</b>: o lucro se divide pelo capital x tempo. 1000 por 6 meses e 2000 por 3 meses recebem igual. Direta a um e inversa a outro: a cota é o primeiro dividido pelo segundo.</p>\n<p>Se a/b = c/d, então (a + c)/(b + d) dá o mesmo valor.</p>",
-  "exemplo": "\n<p><b>Uma gratificação de R$ 1.100,00 será dividida entre três técnicos em partes inversamente proporcionais às faltas: 1, 2 e 3. Quanto cada um recebe?</b></p>\n<p>Inversos: 1/1, 1/2 e 1/3. O MMC de 1, 2 e 3 é 6. Multiplicando por 6: 6, 3 e 2 cotas, em um total de 11.</p>\n<p>Cada cota: 1.100 ÷ 11 = 100. As partes são <b>R$ 600,00, R$ 300,00 e R$ 200,00</b>. Confira: soma 1.100, e quem faltou menos recebeu mais.</p>",
-  "decorar": [
-   "Produto dos meios = produto dos extremos.",
-   "k = total ÷ soma das cotas.",
-   "Inversamente proporcional: use os inversos e multiplique pelo MMC.",
-   "Se der a diferença, divida pela diferença de cotas.",
-   "Confira sempre se a soma das partes dá o total."
-  ],
-  "pegadinhas": [
-   "Na divisão inversa, dar a maior parte para o maior número.",
-   "Na inversa com 1, 2 e 3, apenas trocar a ordem para 3, 2 e 1. O certo é 6, 3 e 2.",
-   "Dividir o total pelo número de pessoas, e não pela soma das cotas.",
-   "Confundir razão com quantidade: homens e mulheres na razão 2 para 3 não significa 2 homens e 3 mulheres, e sim 2 cotas e 3 cotas."
-  ],
-  "figuras": [
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>Meios e extremos</figcaption><div class=\"partes\"><div class=\"vd\"><code>2</code><span>extremo</span></div><div class=\"cz\"><code>:</code><span> </span></div><div class=\"am\"><code>3</code><span>meio</span></div><div class=\"cz\"><code>=</code><span> </span></div><div class=\"am\"><code>10</code><span>meio</span></div><div class=\"cz\"><code>:</code><span> </span></div><div class=\"vd\"><code>15</code><span>extremo</span></div></div><p class=\"leg\">Extremos: 2 × 15 = 30. Meios: 3 × 10 = 30.</p></figure>"
-   ],
-   [
-    2,
-    "<figure class=\"fig\"><figcaption>R$ 600,00 proporcionais a 1, 2 e 3</figcaption><div class=\"grade rot\" style=\"--n:6\"><i class=\"\">100</i><i class=\"vd\">100</i><i class=\"vd\">100</i><i class=\"am\">100</i><i class=\"am\">100</i><i class=\"am\">100</i></div><p class=\"leg\">Seis cotas de 100. Partes: <b>100</b>, <b>200</b> e <b>300</b>.</p></figure>"
-   ],
-   [
-    3,
-    "<figure class=\"fig\"><figcaption>Inversamente a 2, 3 e 6</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>2, 3 e 6</b><span>os números dados</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>½, ⅓ e ⅙</b><span>os inversos</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>3, 2 e 1</b><span>vezes o MMC, que é 6</span></div></div></div><p class=\"leg\">O 2, que é o menor, ficou com a maior parte.</p></figure>"
-   ],
-   [
-    3,
-    "<figure class=\"fig\"><figcaption>R$ 600,00 nos dois jeitos</figcaption><table class=\"regra\"><tr><th>Número</th><th>Direta</th><th>Inversa</th></tr><tr><td>1</td><td>R$ 100,00</td><td>R$ 327,27</td></tr><tr><td>2</td><td>R$ 200,00</td><td>R$ 163,64</td></tr><tr><td>3</td><td>R$ 300,00</td><td>R$ 109,09</td></tr></table><p class=\"leg\">Na inversa com 1, 2 e 3 as cotas são 6, 3 e 2, total 11. Não basta virar a lista ao contrário.</p></figure>"
-   ],
-   [
-    4,
-    "<figure class=\"fig\"><figcaption>Quando só dão a diferença</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>3 e 2 cotas</b><span>diferença de 1 cota</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>1 cota = R$ 50</b><span>o enunciado disse a diferença</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>R$ 150 e R$ 100</b><span>3 × 50 e 2 × 50</span></div></div></div></figure>"
-   ]
-  ],
-  "fontes": [
-   [
-    "educação",
-    "OBMEP, grandezas proporcionais",
-    "https://portaldaobmep.impa.br/uploads/material_teorico/c89peh6e6vc44.pdf"
-   ],
-   [
-    "concurso",
-    "Estratégia Concursos, razão e proporção",
-    "https://www.estrategiaconcursos.com.br/blog/razao-proporcao-resumo-completo/"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [],
-  "criados": [
-   {
-    "resumo": "Divisão de lucro",
-    "pergunta": "Ana investiu R$ 3.000,00 por 8 meses e Bruno investiu R$ 4.000,00 por 3 meses no mesmo negócio. O lucro de R$ 1.800,00 foi dividido em proporção ao capital e ao tempo. Ana recebeu:",
-    "opcoes": [
-     "R$ 900,00",
-     "R$ 1.350,00",
-     "R$ 600,00",
-     "R$ 1.200,00",
-     "R$ 1.000,00"
-    ],
-    "resposta": 3,
-    "porque": "Ana: 3000 x 8 = 24.000. Bruno: 4000 x 3 = 12.000. Proporção 2 para 1: Ana fica com 2/3 de 1.800.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Direta e inversamente proporcional",
-    "pergunta": "Um bônus de R$ 1.100,00 será dividido entre dois técnicos, em proporção direta aos chamados resolvidos e inversa às faltas. X resolveu 40 e teve 2 faltas. Y resolveu 70 e teve 2 faltas. X recebe:",
-    "opcoes": [
-     "R$ 700,00",
-     "R$ 550,00",
-     "R$ 440,00",
-     "R$ 400,00",
-     "R$ 500,00"
-    ],
-    "resposta": 3,
-    "porque": "X: 40/2 = 20. Y: 70/2 = 35. X recebe 20/55 de 1.100 = 400.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Divisão proporcional",
-    "pergunta": "Um total de 180 chamados será dividido entre três equipes em partes diretamente proporcionais a 2, 3 e 4. A maior parte é de:",
-    "opcoes": [
-     "80",
-     "60",
-     "40",
-     "90",
-     "72"
-    ],
-    "resposta": 0,
-    "porque": "2 + 3 + 4 = 9 partes, e 180 / 9 = 20. A maior é 4 x 20 = 80.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Divisão inversa",
-    "pergunta": "Divide-se 210 em duas partes inversamente proporcionais a 3 e 4. A parte que corresponde ao 3 é:",
-    "opcoes": [
-     "90",
-     "105",
-     "70",
-     "120",
-     "140"
-    ],
-    "resposta": 3,
-    "porque": "Os pesos são 1/3 e 1/4, o mesmo que 4 e 3. 210 / 7 = 30, então o 3 recebe 4 x 30 = 120.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Direta ou inversa",
-    "pergunta": "São grandezas INVERSAMENTE proporcionais:",
-    "opcoes": [
-     "litros abastecidos e valor pago",
-     "páginas impressas e folhas usadas",
-     "velocidade e tempo para percorrer a mesma distância",
-     "horas trabalhadas e salário por hora fixo recebido",
-     "lado e perímetro de um quadrado"
-    ],
-    "resposta": 2,
-    "porque": "Dobrando a velocidade, o tempo cai pela metade. Nas outras, quando uma dobra, a outra também dobra.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   }
-  ]
- },
- {
-  "id": "t26-razao",
-  "nome": "Razão, escala e razão entre áreas",
-  "nomeCurto": "Razão e escala",
-  "importancia": 7,
-  "prioridade": "alta",
-  "frase": "Razão é uma divisão que compara duas quantidades, e quando a comparação é de área o número entra ao quadrado.",
-  "explicacao": "\n<p><b>Razão</b> entre a e b é a divisão a/b, também escrita a:b. Ela responde \"quantas vezes um cabe no outro\". A <b>ordem importa</b>: a razão de 10 para 5 é 2, e a de 5 para 10 é 1/2. Antes de dividir, deixe as duas medidas na mesma unidade.</p>\n\n<p>A <b>escala</b> é uma razão especial: o tamanho no desenho dividido pelo tamanho real, na mesma unidade. Escala 1:200 quer dizer que 1 cm no papel representa 200 cm de verdade, ou seja, 2 metros. Se a escala vier como 2:500, <b>simplifique</b> primeiro: dividindo os dois por 2, fica 1:250.</p>\n\n<p>Para comprimentos, basta multiplicar pelo número da escala. Já para <b>áreas</b>, a escala entra <b>ao quadrado</b>, porque a área tem duas dimensões e as duas aumentam. Pense em um quadradinho de 1 por 1: se cada lado fica 3 vezes maior, ele vira 3 por 3 e cabem 9 quadradinhos dentro. Para <b>volumes</b>, a escala entra ao cubo.</p>\n<p><b>Densidade demográfica</b> = habitantes ÷ área. <b>Densidade</b> = massa ÷ volume. <b>Renda per capita</b> = renda ÷ pessoas. Escala maior mostra mais detalhe: 1:100 é maior que 1:1000.</p>\n\n<p>A mesma regra vale para <b>figuras semelhantes</b>, que têm a mesma forma e tamanhos diferentes. Se a razão entre os lados é k, a razão entre as áreas é k². Dois triângulos com lados na razão 3 têm áreas na razão 9. Não é preciso saber a fórmula da área para responder.</p>\n\n<p>Cuidado com a troca de unidade no final. Um metro tem 100 centímetros, mas um metro quadrado tem 100 × 100 = <b>10.000 centímetros quadrados</b>. Para passar de cm² para m², divida por 10.000, e não por 100.</p>",
-  "exemplo": "\n<p><b>Uma planta está na escala 1:200. Uma parede mede 4 cm e a sala ocupa 12 cm² no papel. Quais são as medidas reais?</b></p>\n<p>Parede: 4 × 200 = 800 cm = <b>8 m</b>.</p>\n<p>Sala: 12 × 200² = 12 × 40.000 = 480.000 cm². Dividindo por 10.000: <b>48 m²</b>.</p>",
-  "decorar": [
-   "Escala = desenho ÷ real, na mesma unidade.",
-   "Comprimento: multiplica por E. Área: multiplica por E ao quadrado. Volume: E ao cubo.",
-   "1 m = 100 cm. 1 m² = 10.000 cm². 1 m³ = 1.000.000 cm³.",
-   "Lados na razão k, áreas na razão k².",
-   "Simplifique a escala antes de usar: 2:500 é 1:250."
-  ],
-  "pegadinhas": [
-   "Usar a escala sem elevar ao quadrado quando a pergunta é de área.",
-   "Passar de cm² para m² dividindo por 100.",
-   "Inverter a razão: maior em relação ao menor é 9, menor em relação ao maior é 1/9. As duas costumam aparecer nas alternativas.",
-   "Comparar medidas em unidades diferentes."
-  ],
-  "figuras": [
-   [
-    1,
-    "<figure class=\"fig\"><figcaption>Lendo a escala 1:200</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>1 cm</b><span>no papel</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>200 cm</b><span>na realidade</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>2 m</b><span>dividindo por 100</span></div></div></div><p class=\"leg\">Escala 2:500 é a mesma coisa que 1:250.</p></figure>"
-   ],
-   [
-    2,
-    "<figure class=\"fig\"><figcaption>Lado 3 vezes maior, área 9 vezes maior</figcaption><div class=\"quads\"><div><div class=\"grade\" style=\"--n:1;width:34px\"><i></i></div><span>lado 1, área <b>1</b></span></div><div><div class=\"grade\" style=\"--n:2;width:68px\"><i></i><i></i><i></i><i></i></div><span>lado 2, área <b>4</b></span></div><div><div class=\"grade\" style=\"--n:3;width:102px\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>lado 3, área <b>9</b></span></div></div><p class=\"leg\">A área cresce com o <b>quadrado</b> do lado.</p></figure>"
-   ],
-   [
-    2,
-    "<figure class=\"fig\"><figcaption>O que fazer com a escala E</figcaption><div class=\"pilha\"><div class=\"\"><b>Comprimento</b><span><em>× E</em></span></div><div class=\"am\"><b>Área</b><span><em>× E × E</em></span></div><div class=\"vm\"><b>Volume</b><span><em>× E × E × E</em></span></div></div></figure>"
-   ],
-   [
-    4,
-    "<figure class=\"fig\"><figcaption>A questão 21 da UFGD 2021</figcaption><svg class=\"geo\" viewBox=\"0 0 240 212\" role=\"img\" aria-label=\"Triângulo grande dividido em 9 triângulos pequenos iguais, 3 em cada lado\"><path class=\"ch\" d=\"M120 6 156 68H84z\"/><path d=\"M120 6 228 192H12zM84 68H156M48 130H192M84 68 156 192M48 130 84 192M156 68 84 192M192 130 156 192\"/></svg><p class=\"leg\">O lado do grande mede 3 pequenos, e cabem <b>9</b> pequenos dentro dele.</p></figure>"
-   ],
-   [
-    5,
-    "<figure class=\"fig\"><figcaption>Um metro quadrado por dentro</figcaption><div class=\"cards\"><div class=\"cd \"><b>Comprimento</b>1 m = <b>100</b> cm</div><div class=\"cd am\"><b>Área</b>1 m² = 100 × 100 = <b>10.000</b> cm²</div></div></figure>"
-   ],
-   [
-    5,
-    "<figure class=\"fig\"><figcaption>A questão 17 da UFMS 2018, com cuidado</figcaption><div class=\"cards\"><div class=\"cd vm\"><b>O que o gabarito fez</b>250 × 250 = 62.500 cm²<br>= <b>6,25 m²</b></div><div class=\"cd vd\"><b>O que a matemática pede</b>250 × 250² = 15.625.000 cm²<br>= <b>1.562,5 m²</b></div></div><p class=\"leg\">O valor certo não estava nas alternativas. Guarde a conta em verde.</p></figure>"
-   ]
-  ],
-  "fontes": [
-   [
-    "educação",
-    "OBMEP, razões",
-    "https://portaldaobmep.impa.br/uploads/material_teorico/bzl4vx6dr7s4c.pdf"
-   ],
-   [
-    "concurso",
-    "Estratégia Concursos, razão e proporção",
-    "https://www.estrategiaconcursos.com.br/blog/razao-proporcao-resumo-completo/"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [
-   {
-    "origem": "FAPEC, UFMS 2018, Técnico de TI",
-    "numero": 17,
-    "resumo": "área real a partir de maquete na escala 2:500",
-    "fapec": true
-   },
-   {
-    "origem": "UFGD 2021 (CPTA-2021, prova em 2022), Técnico de TI",
-    "numero": 21,
-    "resumo": "razão entre as áreas de dois triângulos regulares",
-    "fapec": false
-   }
-  ],
-  "criados": [
-   {
-    "resumo": "Escala maior",
-    "pergunta": "Entre as escalas de mapa a seguir, a que mostra MAIS detalhes de um terreno é:",
-    "opcoes": [
-     "1:50.000",
-     "1:5.000",
-     "1:500",
-     "1:1.000.000",
-     "1:500.000"
-    ],
-    "resposta": 2,
-    "porque": "Quanto menor o denominador, maior a escala e mais detalhe aparece.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Densidade demográfica",
-    "pergunta": "Uma cidade tem 180.000 habitantes e área de 450 km². A densidade demográfica é de:",
-    "opcoes": [
-     "4.000 habitantes por km²",
-     "40 habitantes por km²",
-     "810 habitantes por km²",
-     "250 habitantes por km²",
-     "400 habitantes por km²"
-    ],
-    "resposta": 4,
-    "porque": "180.000 / 450 = 400.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Distância no mapa",
-    "pergunta": "Em um mapa na escala 1:50.000, dois campi estão a 6 cm um do outro. A distância real é de:",
-    "opcoes": [
-     "300 m",
-     "3 km",
-     "30 km",
-     "8,3 km",
-     "0,3 km"
-    ],
-    "resposta": 1,
-    "porque": "6 x 50.000 = 300.000 cm. Como 1 km tem 100.000 cm, são 3 km.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   }
-  ]
- },
- {
-  "id": "t26-unid",
-  "nome": "Unidades, tempo e velocidade média",
-  "nomeCurto": "Unidades e tempo",
-  "importancia": 6,
-  "prioridade": "média",
-  "frase": "Velocidade é a razão entre distância e tempo, e a conta só funciona com todas as unidades combinando.",
-  "explicacao": "\n<p><b>Velocidade média</b> é a distância percorrida dividida pelo tempo gasto. Se a velocidade é de 5 metros por segundo, a cada segundo são 5 metros. Então a <b>distância é a velocidade vezes o tempo</b>, e o <b>tempo é a distância dividida pela velocidade</b>.</p>\n<p><b>Velocidade média</b> de ida e volta não é a média das duas. Ida a 60 e volta a 40, mesma distância: 48 km/h.</p>\n\n<p>O cuidado é a <b>unidade</b>. Se a velocidade está em metros por <b>segundo</b>, o tempo tem que entrar em segundos. Uma hora tem 60 minutos, e cada minuto tem 60 segundos, logo uma hora tem <b>3.600 segundos</b>.</p>\n\n<p>Para trocar entre metros por segundo e quilômetros por hora, use <b>3,6</b>. De m/s para km/h, multiplique. De km/h para m/s, divida. Vem de 3.600 segundos divididos por 1.000 metros. Assim, 5 m/s são 18 km/h.</p>\n\n<p>Tempo <b>não é decimal</b>. 2,5 horas são 2 horas e 30 minutos, e 2 horas e 20 minutos não são 2,20 horas, são 2 mais 20/60, que dá 2,333. Para não errar, passe tudo para <b>minutos</b>, some, e só no fim converta.</p>\n\n<p>Em problemas de calendário, lembre que <b>28 dias são exatamente 4 semanas</b>. Portanto, fevereiro de um ano comum sempre tem 20 dias de segunda a sexta e 8 dias de fim de semana, não importa em que dia ele começa.</p>\n<p><b>Encontro</b>: em sentidos opostos, somam-se as velocidades. No mesmo sentido, subtraem-se. 1 hectare = 10.000 m². 1 litro = 1 dm³ = 1.000 cm³. 1 tonelada = 1.000 kg.</p>",
-  "tabela": {
-   "titulo": "Conversões úteis",
-   "colunas": [
-    "De",
-    "Para",
-    "Conta"
-   ],
-   "linhas": [
-    [
-     "horas",
-     "minutos",
-     "× 60"
-    ],
-    [
-     "horas",
-     "segundos",
-     "× 3.600"
-    ],
-    [
-     "m/s",
-     "km/h",
-     "× 3,6"
-    ],
-    [
-     "km/h",
-     "m/s",
-     "÷ 3,6"
-    ],
-    [
-     "km",
-     "m",
-     "× 1.000"
-    ],
-    [
-     "m²",
-     "cm²",
-     "× 10.000"
-    ],
-    [
-     "m³",
-     "litros",
-     "× 1.000"
-    ]
-   ]
-  },
-  "exemplo": "\n<p><b>Correndo a 18 km/h durante 2 horas e 20 minutos, qual é a distância?</b></p>\n<p>Em metros por segundo: 18 ÷ 3,6 = 5 m/s. Tempo: 140 minutos × 60 = 8.400 segundos. Distância: 5 × 8.400 = 42.000 m = <b>42 km</b>.</p>\n<p>Em horas dá igual: 18 × 140/60 = 42 km. O que não pode é fazer 18 × 2,20.</p>",
-  "decorar": [
-   "Distância = velocidade × tempo.",
-   "1 hora = 60 minutos = 3.600 segundos.",
-   "m/s para km/h: multiplica por 3,6.",
-   "Fevereiro com 28 dias: 20 dias úteis de calendário e 8 de fim de semana.",
-   "Minutos para horas: divide por 60, não por 100."
-  ],
-  "pegadinhas": [
-   "Escrever 2h20 como 2,20 horas.",
-   "Multiplicar metros por segundo por minutos, sem converter.",
-   "Parar antes do fim: a alternativa costuma trazer só a distância dos dias de semana, ou só a do fim de semana.",
-   "Usar 30 dias para fevereiro."
-  ],
-  "figuras": [
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>As três contas da velocidade</figcaption><div class=\"cards\"><div class=\"cd \"><b>Distância</b>velocidade × tempo</div><div class=\"cd vd\"><b>Velocidade</b>distância ÷ tempo</div><div class=\"cd am\"><b>Tempo</b>distância ÷ velocidade</div></div></figure>"
-   ],
-   [
-    3,
-    "<figure class=\"fig\"><figcaption>Trocar de m/s para km/h</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>5 m/s</b><span>metros por segundo</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>× 3,6</b><span>para voltar, divida</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>18 km/h</b><span>quilômetros por hora</span></div></div></div></figure>"
-   ],
-   [
-    3,
-    "tab"
-   ],
-   [
-    4,
-    "<figure class=\"fig\"><figcaption>2 horas e 20 minutos não são 2,20 horas</figcaption><div class=\"cards\"><div class=\"cd vm\"><b>Errado</b>2,20 h seriam 2 h e <b>12</b> min</div><div class=\"cd vd\"><b>Certo</b>2 h 20 min = <b>140 min</b> = 2,333 h</div></div></figure>"
-   ],
-   [
-    5,
-    "<figure class=\"fig\"><figcaption>Fevereiro de 28 dias</figcaption><div class=\"grade rot\" style=\"--n:7\"><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"am\">190</i><i class=\"am\">190</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"am\">190</i><i class=\"am\">190</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"am\">190</i><i class=\"am\">190</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"\">140</i><i class=\"am\">190</i><i class=\"am\">190</i></div><p class=\"leg\">4 semanas completas. Roxo: 20 dias de 140 minutos. Amarelo: 8 dias de 190 minutos.</p></figure>"
-   ],
-   [
-    5,
-    "<figure class=\"fig\"><figcaption>A questão 16 da UFMS 2018</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>4.320 min</b><span>2.800 + 1.520</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>259.200 s</b><span>× 60</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><div><b>1.296.000 m</b><span>× 5 m/s</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>1.296 km</b><span>÷ 1.000</span></div></div></div></figure>"
-   ]
-  ],
-  "fontes": [
-   [
-    "educação",
-    "Wikipédia, velocidade média",
-    "https://pt.wikipedia.org/wiki/Velocidade_m%C3%A9dia"
-   ],
-   [
-    "oficial",
-    "NIST, unidades do SI",
-    "https://physics.nist.gov/cuu/Units/index.html"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [
-   {
-    "origem": "FAPEC, UFMS 2018, Técnico de TI",
-    "numero": 16,
-    "resumo": "distância percorrida por um atleta em fevereiro de 2017",
-    "fapec": true
-   }
-  ],
-  "criados": [
-   {
-    "resumo": "Velocidade média de ida e volta",
-    "pergunta": "Um servidor foi de um campus a outro a 80 km/h e voltou pelo mesmo caminho a 120 km/h. A velocidade média do percurso total foi de:",
-    "opcoes": [
-     "96 km/h",
-     "98 km/h",
-     "90 km/h",
-     "110 km/h",
-     "100 km/h"
-    ],
-    "resposta": 0,
-    "porque": "2 x 80 x 120 / (80 + 120) = 96. Ele passa mais tempo na velocidade menor, por isso não é 100.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Encontro de veículos",
-    "pergunta": "Dois carros saem ao mesmo tempo de cidades distantes 360 km, um em direção ao outro, a 80 km/h e 100 km/h. Eles se encontram após:",
-    "opcoes": [
-     "4 horas e 30 minutos",
-     "2 horas",
-     "18 horas",
-     "1 hora e 30 minutos",
-     "3 horas e 36 minutos"
-    ],
-    "resposta": 1,
-    "porque": "Em sentidos opostos, somam-se as velocidades: 360 / 180 = 2 horas.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Volume em litros",
-    "pergunta": "Um reservatório em forma de caixa mede 2 m por 1,5 m por 80 cm. Sua capacidade é de:",
-    "opcoes": [
-     "240 litros",
-     "24.000 litros",
-     "2.400 litros",
-     "4.300 litros",
-     "2.400.000 litros"
-    ],
-    "resposta": 2,
-    "porque": "2 x 1,5 x 0,8 = 2,4 m³. Cada metro cúbico tem 1.000 litros, então são 2.400 litros.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "De m/s para km/h",
-    "pergunta": "Um veículo a 25 m/s está a:",
-    "opcoes": [
-     "6,9 km/h",
-     "25 km/h",
-     "60 km/h",
-     "90 km/h",
-     "250 km/h"
-    ],
-    "resposta": 3,
-    "porque": "Para passar de m/s para km/h, multiplica-se por 3,6: 25 x 3,6 = 90.",
     "fonte": [
      "conta",
      "resultado conferido por cálculo"

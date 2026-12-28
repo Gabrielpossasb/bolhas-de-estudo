@@ -607,204 +607,583 @@ window.TOPICOS.t12 = [
   ]
  },
  {
-  "id": "t12-ferr",
-  "nome": "Ferramentas de suporte e diagnóstico",
-  "importancia": 7,
-  "prioridade": "média",
-  "frase": "Primeiro descubra se o defeito é de hardware, software ou rede, e só depois escolha a ferramenta.",
+  "id": "t12-sla",
+  "nome": "Níveis de serviço e indicadores",
+  "importancia": 8,
+  "prioridade": "alta",
+  "frase": "SLA é o combinado com o cliente, OLA é o combinado entre equipes internas e o contrato de apoio é com o fornecedor.",
   "tabela": {
-   "titulo": "Ferramenta para cada suspeita",
+   "titulo": "Exemplo de SLA por prioridade",
    "colunas": [
-    "Suspeita",
-    "Windows",
-    "Linux"
+    "Prioridade",
+    "Resposta",
+    "Solução"
    ],
    "linhas": [
     [
-     "Processo travado",
-     "Gerenciador de Tarefas",
-     "top, htop"
+     "1, crítica",
+     "15 minutos",
+     "4 horas"
     ],
     [
-     "Disco com erro",
-     "chkdsk /f, CrystalDiskInfo",
-     "fsck, smartctl"
+     "2, alta",
+     "1 hora",
+     "8 horas"
     ],
     [
-     "Disco cheio",
-     "Limpeza de Disco, cleanmgr",
-     "df -h, du -sh"
+     "3, média",
+     "4 horas",
+     "2 dias úteis"
     ],
     [
-     "Memória ruim",
-     "mdsched",
-     "memtest86+"
-    ],
-    [
-     "Arquivo do sistema",
-     "sfc /scannow, DISM",
-     "reinstalar o pacote"
-    ],
-    [
-     "Rede",
-     "ping, tracert, ipconfig",
-     "ping, traceroute, ip"
-    ],
-    [
-     "O que falhou",
-     "eventvwr",
-     "journalctl, dmesg"
-    ],
-    [
-     "Informação da máquina",
-     "msinfo32, dxdiag",
-     "lshw, inxi"
+     "4, baixa",
+     "8 horas",
+     "5 dias úteis"
     ]
    ]
   },
-  "exemplo": "<p>O Word de uma pessoa fecha sozinho. Em outro computador, com a conta dela, funciona. No dela, os outros programas vão bem. Então é o Word local. Abrir com <code>winword /safe</code> funciona: a causa é um <b>suplemento</b>. Desativou, resolveu. Reinstalar o Windows teria levado a tarde toda.</p>",
+  "exemplo": "<p>Serviço combinado: 200 horas no mês. Ficou 4 horas parado. Disponibilidade = (200 - 4) / 200 = <b>98%</b>. Se o SLA era de 99%, foi <b>descumprido</b>. Se essas 4 horas vieram de 2 falhas, o <b>MTTR</b> é 2 horas e o <b>MTBF</b> é 196 / 2 = 98 horas.</p>",
   "decorar": [
-   "Isolar: usuário, máquina, programa, rede ou serviço.",
-   "sfc repara arquivos do sistema, DISM repara a imagem.",
-   "chkdsk é disco, mdsched é memória.",
-   "Acesso remoto só com autorização.",
-   "Reinstalar é o último recurso."
+   "SLA com o cliente, OLA interno, UC com fornecedor.",
+   "Resposta é o primeiro atendimento, solução é resolver.",
+   "Disponibilidade = (acordado - parado) / acordado.",
+   "MTBF alto é bom, MTTR baixo é bom.",
+   "SLA usa prioridade para definir prazo."
   ],
   "pegadinhas": [
-   "Trocar chkdsk (disco) com sfc (arquivos do sistema).",
-   "Pedir a senha do usuário para agilizar.",
-   "Entrar no computador sem avisar, mesmo tendo permissão técnica.",
-   "Dar o caso por encerrado sem o usuário testar."
+   "Trocar SLA com OLA.",
+   "Trocar tempo de resposta com tempo de solução.",
+   "Confundir MTBF com MTTR.",
+   "Dizer que SLA é só com empresa externa. Vale para o setor de TI com os outros setores."
   ],
   "figuras": [
    [
     0,
-    "<figure class=\"fig\"><figcaption>De quem é a culpa?</figcaption><div class=\"dec\"><div class=\"pg\"><b>1. Só acontece com este usuário?</b></div><div class=\"nao\"><span>não</span>falha no <b>serviço</b> ou na <b>rede</b>: avise e escale</div><div class=\"sim\">sim</div><div class=\"pg\"><b>2. Em outro computador, com a mesma conta, funciona?</b></div><div class=\"nao\"><span>não</span>problema na <b>conta</b> ou permissão</div><div class=\"sim\">sim</div><div class=\"pg\"><b>3. Os outros programas funcionam bem?</b></div><div class=\"nao\"><span>não</span>suspeite de <b>hardware</b>, sistema ou malware</div><div class=\"sim\">sim</div><div class=\"fim\">Problema no programa ou no perfil local</div></div></figure>"
+    "<figure class=\"fig\"><figcaption>Três acordos que se sustentam</figcaption><div class=\"pilha\"><div class=\"am\"><b>SLA</b><span><em>TI e cliente: resolver em 8 horas</em></span></div><div class=\"vd\"><b>OLA</b><span><em>entre equipes internas: redes responde em 2 horas</em></span></div><div class=\"rx\"><b>UC, contrato de apoio</b><span><em>com fornecedor externo: peça em 4 horas</em></span></div></div><p class=\"leg\">Os de baixo precisam ser mais curtos, senão o SLA não se cumpre.</p></figure>"
    ],
    [
-    0,
+    2,
     "tab"
    ],
    [
     4,
-    "<figure class=\"fig\"><figcaption>Do leve ao pesado</figcaption><div class=\"fluxo\"><div class=\"cx vd\"><div><b>Reiniciar</b></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>Modo de segurança</b><span>isola drivers</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>sfc e DISM</b><span>repara arquivos</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Restaurar</b><span>volta o sistema</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vm\"><div><b>Reinstalar</b><span>só com backup</span></div></div></div></figure>"
+    "<figure class=\"fig\"><figcaption>Quanto um serviço 24x7 pode parar por ano</figcaption><table class=\"regra\"><tr><th>Disponibilidade</th><th>Parada por ano</th></tr><tr><td>99%</td><td>3 dias e 15 horas</td></tr><tr><td>99,9%</td><td>8 horas e 46 minutos</td></tr><tr><td class=\"x\">99,99%</td><td class=\"x\">53 minutos</td></tr><tr><td>99,999%</td><td>5 minutos</td></tr></table></figure>"
+   ],
+   [
+    5,
+    "<figure class=\"fig\"><figcaption>MTBF e MTTR</figcaption><div class=\"faixa\"><div class=\"vd\" style=\"flex-grow:6\"><b>funcionando</b><span>MTBF</span></div><div class=\"vm\" style=\"flex-grow:1\"><b>parado</b><span>MTTR</span></div><div class=\"vd\" style=\"flex-grow:6\"><b>funcionando</b><span>MTBF</span></div><div class=\"vm\" style=\"flex-grow:1\"><b>parado</b><span>MTTR</span></div></div></figure>"
    ]
   ],
-  "explicacao": "<p>O mesmo sintoma, \"não abre o sistema\", pode vir de três lugares. Três testes rápidos separam: outro programa abre (software)? Outro site abre (rede)? Outra pessoa consegue (serviço)? Isolar vem antes de consertar.</p>\n<p>Perfil do Windows corrompido: criar outro perfil e testar é mais rápido que consertar.</p>\n\n<p>O <b>acesso remoto</b> resolve a maioria dos casos sem deslocamento. Regras de boa conduta: <b>pedir autorização</b>, dizer o que vai fazer, pedir que feche o que é pessoal, não pegar senha, encerrar a sessão na frente do usuário e registrar. Ferramentas: Assistência Rápida, RDP, AnyDesk, RustDesk, VNC, SSH.</p>\n\n<p>No Windows, quatro lugares respondem quase tudo: <b>Gerenciador de Tarefas</b> (o que consome), <b>Visualizador de Eventos</b> (o que falhou), <b>Gerenciador de Dispositivos</b> (driver) e <b>Monitor de Confiabilidade</b> (linha do tempo de erros, <code>perfmon /rel</code>).</p>\n\n<p>Para sistema corrompido, a ordem é do leve ao pesado: reiniciar, <b>modo de segurança</b>, <code>sfc /scannow</code> (repara arquivos do sistema), <code>DISM /Online /Cleanup-Image /RestoreHealth</code> (repara a base usada pelo sfc), <b>restauração do sistema</b> e, por último, reinstalar com backup.</p>\n<p><b>Restauração do Sistema</b> não apaga documentos, mas remove programas instalados depois do ponto. <b>Sysinternals</b>: Process Explorer (processos), Autoruns (o que inicia junto) e Process Monitor.</p>\n<p><b>Live USB</b> e <b>Clonezilla</b> ajudam a recuperar e copiar discos. <b>RMM</b> é a ferramenta que monitora, atualiza e acessa muitos computadores de um painel.</p>\n<p>Problema que some ao reiniciar volta. Registre, para virar um <b>problema</b> se repetir.</p>",
-  "nomeCurto": "Ferramentas e diagnóstico",
+  "explicacao": "<p>\"Resolver logo\" significa coisas diferentes para cada um. O <b>SLA</b> (acordo de nível de serviço) põe no papel: que serviço, em que horário, em quanto tempo, com que disponibilidade e o que acontece se não cumprir.</p>\n<p><b>SLR</b> é o requisito de nível de serviço, o que o cliente pede antes do acordo.</p>\n\n<p>Um SLA de chamados tem <b>dois relógios</b>. <b>Tempo de resposta</b>: até o primeiro atendimento. <b>Tempo de solução</b>: até resolver. Em geral o relógio <b>pausa</b> quando o chamado está pendente com o usuário, e só conta o horário de funcionamento.</p>\n<p>Outros indicadores: chamados por técnico, % dentro do prazo, % reabertos, resolução no primeiro contato.</p>\n\n<p>A <b>disponibilidade</b> é o percentual do tempo combinado em que o serviço funcionou: (tempo acordado - tempo parado) / tempo acordado. Os \"noves\" impressionam mais do que parecem.</p>\n\n<p>O que não se mede não melhora. <b>Indicador</b> (KPI) é a medida escolhida para acompanhar um objetivo. O <b>MTBF</b> é o tempo médio entre falhas, e queremos <b>alto</b>. O <b>MTTR</b> é o tempo médio para reparar, e queremos <b>baixo</b>.</p>\n<p><b>SLI</b> é a medida real (99,2%), <b>SLO</b> é a meta interna (99,5%) e <b>SLA</b> é o compromisso formal, com consequência. Meta boa é <b>SMART</b>: específica, mensurável, atingível, relevante e com prazo.</p>\n<p><b>Efeito melancia</b>: indicador verde por fora e usuário insatisfeito por dentro. Por isso se mede também a satisfação. No serviço público, a contratação de TI segue a <b>Lei 14.133/2021</b> e a <b>IN SGD/ME 94/2022</b>, que pedem níveis mínimos de serviço.</p>",
+  "nomeCurto": "SLA e indicadores",
   "fontes": [
    [
     "oficial",
-    "Microsoft Learn, Autoruns",
-    "https://learn.microsoft.com/pt-br/sysinternals/downloads/autoruns"
+    "Atlassian, SLA, SLO e SLI",
+    "https://www.atlassian.com/br/incident-management/kpis/sla-vs-slo-vs-sli"
+   ],
+   [
+    "educação",
+    "Computer Weekly, SLA melancia (em inglês)",
+    "https://www.computerweekly.com/opinion/Watermelon-SLAs-making-sense-of-green-and-red-alerts"
    ],
    [
     "oficial",
-    "Microsoft, Restauração do Sistema",
-    "https://support.microsoft.com/pt-br/windows/restaura%C3%A7%C3%A3o-do-sistema-a5ae3ed9-07c4-fd56-45ee-096777ecd14e"
+    "Atlassian, MTTR e MTBF",
+    "https://www.atlassian.com/br/incident-management/kpis/common-metrics"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "jaCaiu": [
+   {
+    "origem": "UFES 2024, Técnico de TI",
+    "numero": 38,
+    "resumo": "Fiscalizar contrato de impressão",
+    "fapec": false
+   }
+  ],
+  "criados": [
+   {
+    "resumo": "SLI, SLO e SLA",
+    "pergunta": "Um serviço teve 99,2% de disponibilidade medida no mês, e a meta interna da equipe era 99,5%. Esses valores são, respectivamente:",
+    "opcoes": [
+     "SLA e SLR",
+     "RPO e RTO",
+     "SLO e SLI",
+     "SLR e SLI",
+     "SLI e SLO"
+    ],
+    "resposta": 4,
+    "porque": "SLI é a medida real, SLO é a meta e SLA é o compromisso formal com o cliente.",
+    "fonte": [
+     "oficial",
+     "Atlassian, SLA, SLO e SLI",
+     "https://www.atlassian.com/br/incident-management/kpis/sla-vs-slo-vs-sli"
+    ]
+   },
+   {
+    "resumo": "Indicador verde, usuário insatisfeito",
+    "pergunta": "Os relatórios mostram todos os prazos cumpridos, mas os usuários reclamam muito do serviço. Esse descompasso é conhecido como efeito:",
+    "opcoes": [
+     "pipeline",
+     "manada",
+     "melancia",
+     "cascata",
+     "dominó"
+    ],
+    "resposta": 2,
+    "porque": "Verde por fora, vermelho por dentro. Por isso se mede também a satisfação.",
+    "fonte": [
+     "educação",
+     "Computer Weekly, SLA melancia (em inglês)",
+     "https://www.computerweekly.com/opinion/Watermelon-SLAs-making-sense-of-green-and-red-alerts"
+    ]
+   },
+   {
+    "resumo": "Tempo parado permitido",
+    "pergunta": "Um SLA promete 99,5% de disponibilidade em um mês de 30 dias, com serviço 24 horas. O tempo MÁXIMO parado no mês é de:",
+    "opcoes": [
+     "36 minutos",
+     "3 horas e 36 minutos",
+     "5 horas",
+     "7 horas e 12 minutos",
+     "21 horas e 36 minutos"
+    ],
+    "resposta": 1,
+    "porque": "O mês tem 720 horas. 0,5% de 720 = 3,6 horas, ou 3 horas e 36 minutos.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Tempo médio de reparo",
+    "pergunta": "Em um mês, um serviço parou 3 vezes, por 2 horas, 1 hora e 3 horas. O MTTR (tempo médio de reparo) foi de:",
+    "opcoes": [
+     "6 horas",
+     "1 hora",
+     "3 horas",
+     "2 horas",
+     "30 minutos"
+    ],
+    "resposta": 3,
+    "porque": "MTTR é o tempo total de reparo dividido pelo número de falhas: 6 / 3 = 2 horas.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Tempo entre falhas",
+    "pergunta": "Em um mês de 720 horas, um servidor falhou 3 vezes e ficou parado 6 horas no total. O MTBF, tempo médio entre falhas, foi de:",
+    "opcoes": [
+     "2 horas",
+     "180 horas",
+     "240 horas",
+     "238 horas",
+     "714 horas"
+    ],
+    "resposta": 3,
+    "porque": "Tempo funcionando: 720 - 6 = 714 horas. 714 / 3 = 238. O MTTR seria 6 / 3 = 2 horas.",
+    "fonte": [
+     "oficial",
+     "Atlassian, MTTR e MTBF",
+     "https://www.atlassian.com/br/incident-management/kpis/common-metrics"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t12-probmud",
+  "nome": "Gestão de problemas e de mudanças",
+  "importancia": 8,
+  "prioridade": "alta",
+  "frase": "A gestão de problemas procura a causa. A gestão de mudanças altera o ambiente sem causar novos incidentes.",
+  "tabela": {
+   "titulo": "Tipos de mudança",
+   "colunas": [
+    "Tipo",
+    "Como é tratada",
+    "Exemplo"
+   ],
+   "linhas": [
+    [
+     "Padrão",
+     "baixo risco, já pré-aprovada, segue procedimento",
+     "trocar memória de um PC"
+    ],
+    [
+     "Normal",
+     "avaliada e aprovada antes, pelo CAB ou por quem tem autoridade",
+     "atualizar o banco de dados"
+    ],
+    [
+     "Emergencial",
+     "aprovação rápida (ECAB), documentada depois",
+     "corrigir falha que está sendo explorada"
+    ]
+   ]
+  },
+  "exemplo": "<p>Troca do servidor de e-mail. Plano: avisar os usuários, fazer no <b>sábado à noite</b> (janela de mudança), backup antes, testar envio e recebimento, e <b>rollback</b> religando o servidor antigo se não funcionar até as 3h. Na segunda, uma <b>revisão</b> avalia o que ocorreu.</p>",
+  "decorar": [
+   "Incidente restaura, problema acha a causa.",
+   "Contorno alivia, não cura.",
+   "Erro conhecido: causa identificada e contorno documentado.",
+   "Mudança padrão já é pré-aprovada.",
+   "Toda mudança precisa de plano de retorno.",
+   "CAB é o comitê que avalia mudanças."
+  ],
+  "pegadinhas": [
+   "Dizer que um problema se encerra com a solução de contorno.",
+   "Dizer que mudança emergencial dispensa registro.",
+   "Dizer que toda mudança passa pelo comitê. A padrão não passa.",
+   "Dizer que vários incidentes graves se transformam em problema. O problema é outro registro, ligado a eles."
+  ],
+  "figuras": [
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>Do incidente à solução definitiva</figcaption><div class=\"fluxo\"><div class=\"cx vm\"><div><b>Incidentes repetidos</b><span>o site cai toda sexta</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Problema</b><span>investigar a causa</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><div><b>Erro conhecido</b><span>causa achada, com contorno</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Mudança</b><span>corrigir de vez</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>Fim</b><span>não volta mais</span></div></div></div></figure>"
+   ],
+   [
+    2,
+    "<figure class=\"fig\"><figcaption>5 porquês na prática</figcaption><div class=\"pilha\"><div class=\"vm\"><b>O site caiu</b><span><em>por quê?</em></span></div><div class=\"am\"><b>O disco encheu</b><span><em>por quê?</em></span></div><div class=\"am\"><b>Os logs cresceram</b><span><em>por quê?</em></span></div><div class=\"am\"><b>Não há rotina de limpeza</b><span><em>por quê?</em></span></div><div class=\"vd\"><b>Ninguém documentou a instalação</b><span><em class=\"alerta\">causa raiz</em></span></div></div></figure>"
+   ],
+   [
+    4,
+    "tab"
+   ]
+  ],
+  "explicacao": "<p>Apagar incêndio e descobrir por que pega fogo são trabalhos diferentes. A gestão de <b>incidentes</b> apaga. A gestão de <b>problemas</b> investiga a <b>causa raiz</b>, para que não volte.</p>\n\n<p><b>Solução de contorno</b> (workaround) alivia sem curar, como reiniciar o serviço. Quando a causa é conhecida e já há contorno, temos um <b>erro conhecido</b>, guardado em uma base (<b>BDEC</b> ou KEDB) para o atendimento usar.</p>\n\n<p>Duas técnicas ajudam a achar a causa. Os <b>5 porquês</b>: pergunte por quê até chegar à raiz. O <b>diagrama de Ishikawa</b> (espinha de peixe, ou causa e efeito) organiza as causas por grupo: método, máquina, mão de obra, material, medida e meio ambiente.</p>\n\n<p>A gestão pode ser <b>reativa</b>, depois dos incidentes, ou <b>proativa</b>, que analisa tendências e age antes.</p>\n\n<p><b>Mudança</b> é adicionar, alterar ou remover algo que possa afetar os serviços. Muitos incidentes nascem de mudança malfeita. Por isso ela é registrada, avaliada, aprovada, testada, agendada e tem <b>plano de retorno</b> (rollback): se der errado, como voltar?</p>\n<p>Na ITIL 4 a prática se chama <b>habilitação de mudança</b> (change enablement). <b>Gestão de liberação</b> (release) planeja e entrega versões novas.</p>\n<p><b>Gestão de configuração</b> mantém o CMDB, usado para medir o impacto da mudança. <b>Princípio de Pareto</b>: 80% dos chamados costumam vir de 20% das causas. Ataque essas primeiro.</p>\n<p><b>PDCA</b>: planejar, fazer, checar, agir. Base da melhoria contínua. <b>Post-mortem</b> é a análise após um incidente grave, sem procurar culpados.</p>",
+  "nomeCurto": "Problemas e mudanças",
+  "fontes": [
+   [
+    "oficial",
+    "ASQ, diagrama de Pareto",
+    "https://asq.org/quality-resources/pareto"
    ],
    [
     "oficial",
-    "Microsoft Learn, DISM",
-    "https://learn.microsoft.com/pt-br/windows-hardware/manufacture/desktop/repair-a-windows-image"
+    "ASQ, ciclo PDCA",
+    "https://asq.org/quality-resources/pdca-cycle"
    ],
    [
     "oficial",
-    "Microsoft, Office em modo de segurança",
-    "https://support.microsoft.com/pt-br/office/abrir-aplicativos-do-office-no-modo-de-seguran%C3%A7a-em-um-computador-windows-dedf944a-5f4b-4afb-a453-528af4f7ac72"
+    "Atlassian, cinco porquês",
+    "https://www.atlassian.com/br/team-playbook/plays/5-whys"
+   ],
+   [
+    "oficial",
+    "Atlassian, tipos de mudança",
+    "https://www.atlassian.com/br/itsm/change-management/types"
+   ],
+   [
+    "oficial",
+    "Atlassian, gerenciamento de problemas",
+    "https://www.atlassian.com/br/itsm/problem-management"
+   ],
+   [
+    "oficial",
+    "ASQ, diagrama de causa e efeito",
+    "https://asq.org/quality-resources/fishbone"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, ITIL 4",
+    "https://blog.grancursosonline.com.br/revisao-itil-4-para-o-concurso-da-sefaz-mt/"
    ]
   ],
   "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
-    "resumo": "O que inicia com o Windows",
-    "pergunta": "Um técnico quer ver, em detalhes, tudo o que inicia junto com o Windows, com uma ferramenta do pacote Sysinternals. A ferramenta é o:",
+    "resumo": "Regra 80/20",
+    "pergunta": "Um relatório mostrou que poucas causas geram a maior parte dos chamados, e a equipe decidiu atacá-las primeiro. O princípio usado é o de:",
     "opcoes": [
-     "Autoruns",
-     "Clonezilla",
-     "Wireshark",
-     "iperf",
-     "Process Explorer"
+     "Flynn",
+     "Belady",
+     "Kerckhoffs",
+     "Boyce-Codd",
+     "Pareto"
     ],
-    "resposta": 0,
-    "porque": "O Process Explorer mostra os processos em execução. O Clonezilla copia discos.",
+    "resposta": 4,
+    "porque": "Cerca de 80% dos efeitos vêm de 20% das causas.",
     "fonte": [
      "oficial",
-     "Microsoft Learn, Autoruns",
-     "https://learn.microsoft.com/pt-br/sysinternals/downloads/autoruns"
+     "ASQ, diagrama de Pareto",
+     "https://asq.org/quality-resources/pareto"
     ]
    },
    {
-    "resumo": "Restauração do Sistema",
-    "pergunta": "Após usar a Restauração do Sistema do Windows para voltar três dias, é correto afirmar que:",
+    "resumo": "Ciclo PDCA",
+    "pergunta": "No ciclo PDCA, a etapa em que se comparam os resultados obtidos com as metas planejadas é a:",
     "opcoes": [
-     "as senhas dos usuários são apagadas",
-     "o disco é formatado e o Windows reinstalado",
-     "os documentos continuam e programas instalados depois do ponto são removidos",
-     "os documentos criados nesses três dias são apagados",
-     "nada muda no Registro do Windows"
+     "Check",
+     "Plan",
+     "Do",
+     "Act",
+     "Close"
+    ],
+    "resposta": 0,
+    "porque": "Planejar, fazer, checar e agir. Em Act, corrige-se ou padroniza-se.",
+    "fonte": [
+     "oficial",
+     "ASQ, ciclo PDCA",
+     "https://asq.org/quality-resources/pdca-cycle"
+    ]
+   },
+   {
+    "resumo": "Causa raiz com perguntas",
+    "pergunta": "Uma equipe pergunta \"por quê?\" várias vezes seguidas até chegar à origem de uma falha. A técnica é:",
+    "opcoes": [
+     "5W2H",
+     "GUT",
+     "cinco porquês",
+     "brainstorming",
+     "SWOT"
     ],
     "resposta": 2,
-    "porque": "Ela volta arquivos do sistema, programas e Registro, sem mexer nos documentos.",
+    "porque": "Cada resposta vira a próxima pergunta. O 5W2H é outra ferramenta, usada para montar plano de ação.",
     "fonte": [
      "oficial",
-     "Microsoft, Restauração do Sistema",
-     "https://support.microsoft.com/pt-br/windows/restaura%C3%A7%C3%A3o-do-sistema-a5ae3ed9-07c4-fd56-45ee-096777ecd14e"
+     "Atlassian, cinco porquês",
+     "https://www.atlassian.com/br/team-playbook/plays/5-whys"
     ]
    },
    {
-    "resumo": "Reparo da imagem do Windows",
-    "pergunta": "O sfc /scannow encontrou arquivos corrompidos, mas não conseguiu repará-los. O comando que repara a imagem usada pelo sfc é:",
+    "resumo": "Mudança pré-aprovada",
+    "pergunta": "A troca de um teclado segue um roteiro conhecido, tem baixo risco e não precisa de aprovação a cada vez. No ITIL, é uma mudança:",
     "opcoes": [
-     "ipconfig /flushdns",
-     "chkdsk /f",
-     "format C:",
-     "DISM /Online /Cleanup-Image /RestoreHealth",
-     "gpresult /r"
-    ],
-    "resposta": 3,
-    "porque": "O sfc copia os arquivos bons da imagem do Windows. Se ela também está danificada, o DISM a repara e depois se roda o sfc de novo.",
-    "fonte": [
-     "oficial",
-     "Microsoft Learn, DISM",
-     "https://learn.microsoft.com/pt-br/windows-hardware/manufacture/desktop/repair-a-windows-image"
-    ]
-   },
-   {
-    "resumo": "Word que fecha sozinho",
-    "pergunta": "O Word fecha ao abrir qualquer documento, e a suspeita é um suplemento. Para abrir o Word sem os suplementos, o técnico usa:",
-    "opcoes": [
-     "winword /safe",
-     "winword /format",
-     "sfc /word",
-     "msconfig /word",
-     "winword /update"
+     "padrão",
+     "emergencial",
+     "normal",
+     "corretiva",
+     "proibida"
     ],
     "resposta": 0,
-    "porque": "O modo de segurança do Office abre o programa sem suplementos. Se ele funcionar assim, o defeito está em um deles.",
+    "porque": "A mudança padrão já foi avaliada e aprovada antes. A normal passa por avaliação e a emergencial é acelerada pela gravidade.",
     "fonte": [
      "oficial",
-     "Microsoft, Office em modo de segurança",
-     "https://support.microsoft.com/pt-br/office/abrir-aplicativos-do-office-no-modo-de-seguran%C3%A7a-em-um-computador-windows-dedf944a-5f4b-4afb-a453-528af4f7ac72"
+     "Atlassian, tipos de mudança",
+     "https://www.atlassian.com/br/itsm/change-management/types"
     ]
    },
    {
-    "resumo": "Ponto de restauração e documentos",
-    "pergunta": "Um usuário apagou um documento de texto por engano. Sobre usar a Restauração do Sistema para recuperá-lo, é correto afirmar que ela:",
+    "resumo": "Incidente e problema",
+    "pergunta": "Todo dia um serviço cai e é reiniciado. A equipe abre uma investigação para achar a causa e evitar novas quedas. Essa investigação faz parte do gerenciamento de:",
     "opcoes": [
-     "recupera qualquer arquivo pessoal",
-     "não serve para isso, porque trata de arquivos e configurações do sistema",
-     "formata o disco antes de restaurar",
-     "só funciona com internet",
-     "recupera apenas fotos"
+     "incidentes",
+     "requisições",
+     "ativos",
+     "níveis de serviço",
+     "problemas"
     ],
-    "resposta": 1,
-    "porque": "Ela desfaz mudanças em programas, drivers e registro. Documento perdido se recupera do backup ou da lixeira.",
+    "resposta": 4,
+    "porque": "Reiniciar o serviço trata o incidente. Procurar a causa para que não se repita é tratar o problema.",
     "fonte": [
      "oficial",
-     "Microsoft, Restauração do Sistema",
-     "https://support.microsoft.com/pt-br/windows/restaura%C3%A7%C3%A3o-do-sistema-a5ae3ed9-07c4-fd56-45ee-096777ecd14e"
+     "Atlassian, gerenciamento de problemas",
+     "https://www.atlassian.com/br/itsm/problem-management"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t12-doc",
+  "nome": "Documentação técnica e base de conhecimento",
+  "importancia": 7,
+  "prioridade": "alta",
+  "frase": "Documentar é permitir que outra pessoa faça o mesmo sem perguntar. A base de conhecimento junta essas soluções.",
+  "tabela": {
+   "titulo": "Tipos de documento",
+   "colunas": [
+    "Documento",
+    "Para quê"
+   ],
+   "linhas": [
+    [
+     "POP",
+     "fazer uma tarefa sempre do mesmo jeito"
+    ],
+    [
+     "Manual do usuário",
+     "ensinar a usar"
+    ],
+    [
+     "FAQ",
+     "responder dúvidas comuns"
+    ],
+    [
+     "Topologia ou diagrama de rede",
+     "ver ligações, IPs e VLANs"
+    ],
+    [
+     "Relatório técnico ou laudo",
+     "registrar análise e conclusão"
+    ],
+    [
+     "Registro de manutenção",
+     "histórico de cada equipamento"
+    ],
+    [
+     "Termo de responsabilidade",
+     "quem recebeu o equipamento"
+    ],
+    [
+     "Plano de recuperação",
+     "o que fazer em desastre"
+    ]
+   ]
+  },
+  "exemplo": "<p>Toda volta às aulas chegam 200 chamados de Wi-Fi. A equipe publica um passo a passo com telas, põe o QR Code nos murais e no portal. No semestre seguinte são 60. O artigo levou uma hora para escrever e economizou dias de atendimento.</p>",
+  "decorar": [
+   "POP padroniza, FAQ responde o comum.",
+   "Base de conhecimento reduz chamados repetidos.",
+   "Histórico de manutenção ajuda a avaliar desempenho.",
+   "Controle de versão, responsável e revisão.",
+   "Senha nunca vai na documentação."
+  ],
+  "pegadinhas": [
+   "Dizer que basta resolver rápido e não é preciso documentar.",
+   "Dizer que o histórico serve só como registro formal.",
+   "Dizer que o desempenho deve ser avaliado só pela opinião dos usuários.",
+   "Dizer que grandes organizações dispensam sistema estruturado."
+  ],
+  "figuras": [
+   [
+    0,
+    "tab"
+   ],
+   [
+    1,
+    "<figure class=\"fig\"><figcaption>Partes de um artigo de solução</figcaption><div class=\"partes\"><div class=\"am\"><code>Título</code><span>como o usuário descreveria: impressora imprime em branco</span></div><div class=\"rx\"><code>Sintoma</code><span>o que aparece</span></div><div class=\"vm\"><code>Causa</code><span>por que acontece</span></div><div class=\"vd\"><code>Solução</code><span>passos numerados, com telas</span></div><div class=\"cz\"><code>Dados</code><span>versão, autor, data, palavras-chave</span></div></div></figure>"
+   ],
+   [
+    2,
+    "<figure class=\"fig\"><figcaption>Como o chamado vira conhecimento</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>Chamado resolvido</b><span>solução nova</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Artigo</b><span>escrito na hora</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Revisão</b><span>outro técnico testa</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>Publicação</b><span>com palavras-chave</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7\"/></svg><div><b>Reuso</b><span>resolve em minutos</span></div></div></div></figure>"
+   ]
+  ],
+  "explicacao": "<p>Se só uma pessoa sabe reiniciar o servidor, as férias dela viram um risco. A <b>documentação</b> tira o conhecimento da cabeça e põe em um lugar acessível. Também evita refazer o diagnóstico, padroniza e ajuda quem chega.</p>\n\n<p>Um <b>POP</b> (procedimento operacional padrão) descreve o passo a passo de uma tarefa. Um bom POP tem: objetivo, quando usar, pré-requisitos, passos numerados, resultado esperado, o que fazer se der errado, autor, data e versão. Teste: peça a alguém que nunca fez para seguir. Onde travar, o texto está ruim.</p>\n\n<p>A <b>base de conhecimento</b> reúne esses artigos com busca. Pode ser <b>interna</b>, só para técnicos, ou <b>pública</b>, para o usuário se resolver, como um <b>FAQ</b>. O efeito é direto: menos chamados repetidos e atendimento mais rápido.</p>\n<p>Conhecimento <b>tácito</b> está na experiência da pessoa. <b>Explícito</b> está escrito. A base transforma um em outro. <b>KCS</b> é a prática de escrever e melhorar artigos durante o próprio atendimento.</p>\n\n<p>Documento desatualizado pode ser pior que nenhum. Defina um responsável, revise de tempos em tempos, <b>controle versões</b> e retire o que não vale mais. E <b>nunca</b> escreva senhas nele: elas ficam em um cofre próprio.</p>\n<p>Modelo <b>DIKW</b>: dado, informação, conhecimento e sabedoria. Ferramentas: wiki (MediaWiki, DokuWiki, BookStack), GLPI, Confluence.</p>\n<p><b>5W2H</b> organiza um plano: o quê, por quê, onde, quando, quem, como e quanto. <b>SLA e documentação</b> se ligam: relatórios vêm do que foi registrado.</p>",
+  "nomeCurto": "Documentação",
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia, conhecimento tácito",
+    "https://pt.wikipedia.org/wiki/Conhecimento_t%C3%A1cito"
+   ],
+   [
+    "educação",
+    "Wikipédia, 5W2H",
+    "https://pt.wikipedia.org/wiki/5W2H"
+   ],
+   [
+    "educação",
+    "Wikipédia, procedimento operacional padrão",
+    "https://pt.wikipedia.org/wiki/Procedimento_operacional_padr%C3%A3o"
+   ],
+   [
+    "oficial",
+    "Atlassian, base de conhecimento",
+    "https://www.atlassian.com/br/itsm/knowledge-management/what-is-a-knowledge-base"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "jaCaiu": [
+   {
+    "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
+    "numero": 40,
+    "resumo": "Boas práticas com chamados e registros",
+    "fapec": true
+   }
+  ],
+  "criados": [
+   {
+    "resumo": "Conhecimento tácito",
+    "pergunta": "Um técnico antigo sabe resolver uma falha rara, mas nunca escreveu o procedimento. Esse conhecimento é chamado de:",
+    "opcoes": [
+     "público",
+     "tácito",
+     "normativo",
+     "estruturado",
+     "explícito"
+    ],
+    "resposta": 1,
+    "porque": "Tácito está na experiência da pessoa. Ao virar artigo na base, torna-se explícito.",
+    "fonte": [
+     "educação",
+     "Wikipédia, conhecimento tácito",
+     "https://pt.wikipedia.org/wiki/Conhecimento_t%C3%A1cito"
+    ]
+   },
+   {
+    "resumo": "Plano com 5W2H",
+    "pergunta": "Na ferramenta 5W2H, usada para montar um plano de ação, os dois \"H\" representam:",
+    "opcoes": [
+     "o quê e como",
+     "onde e por quê",
+     "como e quanto custa",
+     "quando e quanto dura",
+     "quem e quando"
+    ],
+    "resposta": 2,
+    "porque": "How é como e how much é quanto custa. Os cinco W: o quê, por quê, onde, quando e quem.",
+    "fonte": [
+     "educação",
+     "Wikipédia, 5W2H",
+     "https://pt.wikipedia.org/wiki/5W2H"
+    ]
+   },
+   {
+    "resumo": "Procedimento padrão",
+    "pergunta": "O documento que descreve, passo a passo, como executar uma rotina para que todos façam do mesmo jeito é o:",
+    "opcoes": [
+     "SLA",
+     "organograma",
+     "contrato",
+     "POP (procedimento operacional padrão)",
+     "edital"
+    ],
+    "resposta": 3,
+    "porque": "O POP padroniza a execução. O SLA trata dos níveis combinados de serviço.",
+    "fonte": [
+     "educação",
+     "Wikipédia, procedimento operacional padrão",
+     "https://pt.wikipedia.org/wiki/Procedimento_operacional_padr%C3%A3o"
+    ]
+   },
+   {
+    "resumo": "Base de conhecimento",
+    "pergunta": "O principal ganho de manter uma base de conhecimento com soluções já testadas é:",
+    "opcoes": [
+     "eliminar a necessidade de backup",
+     "resolver casos repetidos mais rápido e permitir o autoatendimento",
+     "substituir o antivírus",
+     "aumentar o número de chamados",
+     "guardar as senhas dos usuários"
+    ],
+    "resposta": 1,
+    "porque": "A equipe não precisa descobrir de novo a solução, e o próprio usuário pode consultar artigos simples.",
+    "fonte": [
+     "oficial",
+     "Atlassian, base de conhecimento",
+     "https://www.atlassian.com/br/itsm/knowledge-management/what-is-a-knowledge-base"
+    ]
+   },
+   {
+    "resumo": "Artigo desatualizado",
+    "pergunta": "Um técnico segue um artigo da base de conhecimento e percebe que uma tela do sistema mudou. A atitude adequada é:",
+    "opcoes": [
+     "corrigir o artigo ou avisar o responsável por ele",
+     "ignorar, porque resolveu mesmo assim",
+     "apagar toda a base de conhecimento",
+     "anotar a mudança só em um papel próprio",
+     "proibir o uso da base pelos colegas"
+    ],
+    "resposta": 0,
+    "porque": "A base só ajuda se estiver atualizada. Revisar os artigos durante o uso faz parte do atendimento.",
+    "fonte": [
+     "oficial",
+     "Atlassian, base de conhecimento",
+     "https://www.atlassian.com/br/itsm/knowledge-management/what-is-a-knowledge-base"
     ]
    }
   ]
@@ -1027,583 +1406,204 @@ window.TOPICOS.t12 = [
   ]
  },
  {
-  "id": "t12-doc",
-  "nome": "Documentação técnica e base de conhecimento",
+  "id": "t12-ferr",
+  "nome": "Ferramentas de suporte e diagnóstico",
   "importancia": 7,
-  "prioridade": "alta",
-  "frase": "Documentar é permitir que outra pessoa faça o mesmo sem perguntar. A base de conhecimento junta essas soluções.",
+  "prioridade": "média",
+  "frase": "Primeiro descubra se o defeito é de hardware, software ou rede, e só depois escolha a ferramenta.",
   "tabela": {
-   "titulo": "Tipos de documento",
+   "titulo": "Ferramenta para cada suspeita",
    "colunas": [
-    "Documento",
-    "Para quê"
+    "Suspeita",
+    "Windows",
+    "Linux"
    ],
    "linhas": [
     [
-     "POP",
-     "fazer uma tarefa sempre do mesmo jeito"
+     "Processo travado",
+     "Gerenciador de Tarefas",
+     "top, htop"
     ],
     [
-     "Manual do usuário",
-     "ensinar a usar"
+     "Disco com erro",
+     "chkdsk /f, CrystalDiskInfo",
+     "fsck, smartctl"
     ],
     [
-     "FAQ",
-     "responder dúvidas comuns"
+     "Disco cheio",
+     "Limpeza de Disco, cleanmgr",
+     "df -h, du -sh"
     ],
     [
-     "Topologia ou diagrama de rede",
-     "ver ligações, IPs e VLANs"
+     "Memória ruim",
+     "mdsched",
+     "memtest86+"
     ],
     [
-     "Relatório técnico ou laudo",
-     "registrar análise e conclusão"
+     "Arquivo do sistema",
+     "sfc /scannow, DISM",
+     "reinstalar o pacote"
     ],
     [
-     "Registro de manutenção",
-     "histórico de cada equipamento"
+     "Rede",
+     "ping, tracert, ipconfig",
+     "ping, traceroute, ip"
     ],
     [
-     "Termo de responsabilidade",
-     "quem recebeu o equipamento"
+     "O que falhou",
+     "eventvwr",
+     "journalctl, dmesg"
     ],
     [
-     "Plano de recuperação",
-     "o que fazer em desastre"
+     "Informação da máquina",
+     "msinfo32, dxdiag",
+     "lshw, inxi"
     ]
    ]
   },
-  "exemplo": "<p>Toda volta às aulas chegam 200 chamados de Wi-Fi. A equipe publica um passo a passo com telas, põe o QR Code nos murais e no portal. No semestre seguinte são 60. O artigo levou uma hora para escrever e economizou dias de atendimento.</p>",
+  "exemplo": "<p>O Word de uma pessoa fecha sozinho. Em outro computador, com a conta dela, funciona. No dela, os outros programas vão bem. Então é o Word local. Abrir com <code>winword /safe</code> funciona: a causa é um <b>suplemento</b>. Desativou, resolveu. Reinstalar o Windows teria levado a tarde toda.</p>",
   "decorar": [
-   "POP padroniza, FAQ responde o comum.",
-   "Base de conhecimento reduz chamados repetidos.",
-   "Histórico de manutenção ajuda a avaliar desempenho.",
-   "Controle de versão, responsável e revisão.",
-   "Senha nunca vai na documentação."
+   "Isolar: usuário, máquina, programa, rede ou serviço.",
+   "sfc repara arquivos do sistema, DISM repara a imagem.",
+   "chkdsk é disco, mdsched é memória.",
+   "Acesso remoto só com autorização.",
+   "Reinstalar é o último recurso."
   ],
   "pegadinhas": [
-   "Dizer que basta resolver rápido e não é preciso documentar.",
-   "Dizer que o histórico serve só como registro formal.",
-   "Dizer que o desempenho deve ser avaliado só pela opinião dos usuários.",
-   "Dizer que grandes organizações dispensam sistema estruturado."
+   "Trocar chkdsk (disco) com sfc (arquivos do sistema).",
+   "Pedir a senha do usuário para agilizar.",
+   "Entrar no computador sem avisar, mesmo tendo permissão técnica.",
+   "Dar o caso por encerrado sem o usuário testar."
   ],
   "figuras": [
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>De quem é a culpa?</figcaption><div class=\"dec\"><div class=\"pg\"><b>1. Só acontece com este usuário?</b></div><div class=\"nao\"><span>não</span>falha no <b>serviço</b> ou na <b>rede</b>: avise e escale</div><div class=\"sim\">sim</div><div class=\"pg\"><b>2. Em outro computador, com a mesma conta, funciona?</b></div><div class=\"nao\"><span>não</span>problema na <b>conta</b> ou permissão</div><div class=\"sim\">sim</div><div class=\"pg\"><b>3. Os outros programas funcionam bem?</b></div><div class=\"nao\"><span>não</span>suspeite de <b>hardware</b>, sistema ou malware</div><div class=\"sim\">sim</div><div class=\"fim\">Problema no programa ou no perfil local</div></div></figure>"
+   ],
    [
     0,
     "tab"
-   ],
-   [
-    1,
-    "<figure class=\"fig\"><figcaption>Partes de um artigo de solução</figcaption><div class=\"partes\"><div class=\"am\"><code>Título</code><span>como o usuário descreveria: impressora imprime em branco</span></div><div class=\"rx\"><code>Sintoma</code><span>o que aparece</span></div><div class=\"vm\"><code>Causa</code><span>por que acontece</span></div><div class=\"vd\"><code>Solução</code><span>passos numerados, com telas</span></div><div class=\"cz\"><code>Dados</code><span>versão, autor, data, palavras-chave</span></div></div></figure>"
-   ],
-   [
-    2,
-    "<figure class=\"fig\"><figcaption>Como o chamado vira conhecimento</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>Chamado resolvido</b><span>solução nova</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Artigo</b><span>escrito na hora</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Revisão</b><span>outro técnico testa</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>Publicação</b><span>com palavras-chave</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7\"/></svg><div><b>Reuso</b><span>resolve em minutos</span></div></div></div></figure>"
-   ]
-  ],
-  "explicacao": "<p>Se só uma pessoa sabe reiniciar o servidor, as férias dela viram um risco. A <b>documentação</b> tira o conhecimento da cabeça e põe em um lugar acessível. Também evita refazer o diagnóstico, padroniza e ajuda quem chega.</p>\n\n<p>Um <b>POP</b> (procedimento operacional padrão) descreve o passo a passo de uma tarefa. Um bom POP tem: objetivo, quando usar, pré-requisitos, passos numerados, resultado esperado, o que fazer se der errado, autor, data e versão. Teste: peça a alguém que nunca fez para seguir. Onde travar, o texto está ruim.</p>\n\n<p>A <b>base de conhecimento</b> reúne esses artigos com busca. Pode ser <b>interna</b>, só para técnicos, ou <b>pública</b>, para o usuário se resolver, como um <b>FAQ</b>. O efeito é direto: menos chamados repetidos e atendimento mais rápido.</p>\n<p>Conhecimento <b>tácito</b> está na experiência da pessoa. <b>Explícito</b> está escrito. A base transforma um em outro. <b>KCS</b> é a prática de escrever e melhorar artigos durante o próprio atendimento.</p>\n\n<p>Documento desatualizado pode ser pior que nenhum. Defina um responsável, revise de tempos em tempos, <b>controle versões</b> e retire o que não vale mais. E <b>nunca</b> escreva senhas nele: elas ficam em um cofre próprio.</p>\n<p>Modelo <b>DIKW</b>: dado, informação, conhecimento e sabedoria. Ferramentas: wiki (MediaWiki, DokuWiki, BookStack), GLPI, Confluence.</p>\n<p><b>5W2H</b> organiza um plano: o quê, por quê, onde, quando, quem, como e quanto. <b>SLA e documentação</b> se ligam: relatórios vêm do que foi registrado.</p>",
-  "nomeCurto": "Documentação",
-  "fontes": [
-   [
-    "educação",
-    "Wikipédia, conhecimento tácito",
-    "https://pt.wikipedia.org/wiki/Conhecimento_t%C3%A1cito"
-   ],
-   [
-    "educação",
-    "Wikipédia, 5W2H",
-    "https://pt.wikipedia.org/wiki/5W2H"
-   ],
-   [
-    "educação",
-    "Wikipédia, procedimento operacional padrão",
-    "https://pt.wikipedia.org/wiki/Procedimento_operacional_padr%C3%A3o"
-   ],
-   [
-    "oficial",
-    "Atlassian, base de conhecimento",
-    "https://www.atlassian.com/br/itsm/knowledge-management/what-is-a-knowledge-base"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [
-   {
-    "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
-    "numero": 40,
-    "resumo": "Boas práticas com chamados e registros",
-    "fapec": true
-   }
-  ],
-  "criados": [
-   {
-    "resumo": "Conhecimento tácito",
-    "pergunta": "Um técnico antigo sabe resolver uma falha rara, mas nunca escreveu o procedimento. Esse conhecimento é chamado de:",
-    "opcoes": [
-     "público",
-     "tácito",
-     "normativo",
-     "estruturado",
-     "explícito"
-    ],
-    "resposta": 1,
-    "porque": "Tácito está na experiência da pessoa. Ao virar artigo na base, torna-se explícito.",
-    "fonte": [
-     "educação",
-     "Wikipédia, conhecimento tácito",
-     "https://pt.wikipedia.org/wiki/Conhecimento_t%C3%A1cito"
-    ]
-   },
-   {
-    "resumo": "Plano com 5W2H",
-    "pergunta": "Na ferramenta 5W2H, usada para montar um plano de ação, os dois \"H\" representam:",
-    "opcoes": [
-     "o quê e como",
-     "onde e por quê",
-     "como e quanto custa",
-     "quando e quanto dura",
-     "quem e quando"
-    ],
-    "resposta": 2,
-    "porque": "How é como e how much é quanto custa. Os cinco W: o quê, por quê, onde, quando e quem.",
-    "fonte": [
-     "educação",
-     "Wikipédia, 5W2H",
-     "https://pt.wikipedia.org/wiki/5W2H"
-    ]
-   },
-   {
-    "resumo": "Procedimento padrão",
-    "pergunta": "O documento que descreve, passo a passo, como executar uma rotina para que todos façam do mesmo jeito é o:",
-    "opcoes": [
-     "SLA",
-     "organograma",
-     "contrato",
-     "POP (procedimento operacional padrão)",
-     "edital"
-    ],
-    "resposta": 3,
-    "porque": "O POP padroniza a execução. O SLA trata dos níveis combinados de serviço.",
-    "fonte": [
-     "educação",
-     "Wikipédia, procedimento operacional padrão",
-     "https://pt.wikipedia.org/wiki/Procedimento_operacional_padr%C3%A3o"
-    ]
-   },
-   {
-    "resumo": "Base de conhecimento",
-    "pergunta": "O principal ganho de manter uma base de conhecimento com soluções já testadas é:",
-    "opcoes": [
-     "eliminar a necessidade de backup",
-     "resolver casos repetidos mais rápido e permitir o autoatendimento",
-     "substituir o antivírus",
-     "aumentar o número de chamados",
-     "guardar as senhas dos usuários"
-    ],
-    "resposta": 1,
-    "porque": "A equipe não precisa descobrir de novo a solução, e o próprio usuário pode consultar artigos simples.",
-    "fonte": [
-     "oficial",
-     "Atlassian, base de conhecimento",
-     "https://www.atlassian.com/br/itsm/knowledge-management/what-is-a-knowledge-base"
-    ]
-   },
-   {
-    "resumo": "Artigo desatualizado",
-    "pergunta": "Um técnico segue um artigo da base de conhecimento e percebe que uma tela do sistema mudou. A atitude adequada é:",
-    "opcoes": [
-     "corrigir o artigo ou avisar o responsável por ele",
-     "ignorar, porque resolveu mesmo assim",
-     "apagar toda a base de conhecimento",
-     "anotar a mudança só em um papel próprio",
-     "proibir o uso da base pelos colegas"
-    ],
-    "resposta": 0,
-    "porque": "A base só ajuda se estiver atualizada. Revisar os artigos durante o uso faz parte do atendimento.",
-    "fonte": [
-     "oficial",
-     "Atlassian, base de conhecimento",
-     "https://www.atlassian.com/br/itsm/knowledge-management/what-is-a-knowledge-base"
-    ]
-   }
-  ]
- },
- {
-  "id": "t12-probmud",
-  "nome": "Gestão de problemas e de mudanças",
-  "importancia": 8,
-  "prioridade": "alta",
-  "frase": "A gestão de problemas procura a causa. A gestão de mudanças altera o ambiente sem causar novos incidentes.",
-  "tabela": {
-   "titulo": "Tipos de mudança",
-   "colunas": [
-    "Tipo",
-    "Como é tratada",
-    "Exemplo"
-   ],
-   "linhas": [
-    [
-     "Padrão",
-     "baixo risco, já pré-aprovada, segue procedimento",
-     "trocar memória de um PC"
-    ],
-    [
-     "Normal",
-     "avaliada e aprovada antes, pelo CAB ou por quem tem autoridade",
-     "atualizar o banco de dados"
-    ],
-    [
-     "Emergencial",
-     "aprovação rápida (ECAB), documentada depois",
-     "corrigir falha que está sendo explorada"
-    ]
-   ]
-  },
-  "exemplo": "<p>Troca do servidor de e-mail. Plano: avisar os usuários, fazer no <b>sábado à noite</b> (janela de mudança), backup antes, testar envio e recebimento, e <b>rollback</b> religando o servidor antigo se não funcionar até as 3h. Na segunda, uma <b>revisão</b> avalia o que ocorreu.</p>",
-  "decorar": [
-   "Incidente restaura, problema acha a causa.",
-   "Contorno alivia, não cura.",
-   "Erro conhecido: causa identificada e contorno documentado.",
-   "Mudança padrão já é pré-aprovada.",
-   "Toda mudança precisa de plano de retorno.",
-   "CAB é o comitê que avalia mudanças."
-  ],
-  "pegadinhas": [
-   "Dizer que um problema se encerra com a solução de contorno.",
-   "Dizer que mudança emergencial dispensa registro.",
-   "Dizer que toda mudança passa pelo comitê. A padrão não passa.",
-   "Dizer que vários incidentes graves se transformam em problema. O problema é outro registro, ligado a eles."
-  ],
-  "figuras": [
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>Do incidente à solução definitiva</figcaption><div class=\"fluxo\"><div class=\"cx vm\"><div><b>Incidentes repetidos</b><span>o site cai toda sexta</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Problema</b><span>investigar a causa</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><div><b>Erro conhecido</b><span>causa achada, com contorno</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Mudança</b><span>corrigir de vez</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>Fim</b><span>não volta mais</span></div></div></div></figure>"
-   ],
-   [
-    2,
-    "<figure class=\"fig\"><figcaption>5 porquês na prática</figcaption><div class=\"pilha\"><div class=\"vm\"><b>O site caiu</b><span><em>por quê?</em></span></div><div class=\"am\"><b>O disco encheu</b><span><em>por quê?</em></span></div><div class=\"am\"><b>Os logs cresceram</b><span><em>por quê?</em></span></div><div class=\"am\"><b>Não há rotina de limpeza</b><span><em>por quê?</em></span></div><div class=\"vd\"><b>Ninguém documentou a instalação</b><span><em class=\"alerta\">causa raiz</em></span></div></div></figure>"
    ],
    [
     4,
-    "tab"
+    "<figure class=\"fig\"><figcaption>Do leve ao pesado</figcaption><div class=\"fluxo\"><div class=\"cx vd\"><div><b>Reiniciar</b></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>Modo de segurança</b><span>isola drivers</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>sfc e DISM</b><span>repara arquivos</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Restaurar</b><span>volta o sistema</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vm\"><div><b>Reinstalar</b><span>só com backup</span></div></div></div></figure>"
    ]
   ],
-  "explicacao": "<p>Apagar incêndio e descobrir por que pega fogo são trabalhos diferentes. A gestão de <b>incidentes</b> apaga. A gestão de <b>problemas</b> investiga a <b>causa raiz</b>, para que não volte.</p>\n\n<p><b>Solução de contorno</b> (workaround) alivia sem curar, como reiniciar o serviço. Quando a causa é conhecida e já há contorno, temos um <b>erro conhecido</b>, guardado em uma base (<b>BDEC</b> ou KEDB) para o atendimento usar.</p>\n\n<p>Duas técnicas ajudam a achar a causa. Os <b>5 porquês</b>: pergunte por quê até chegar à raiz. O <b>diagrama de Ishikawa</b> (espinha de peixe, ou causa e efeito) organiza as causas por grupo: método, máquina, mão de obra, material, medida e meio ambiente.</p>\n\n<p>A gestão pode ser <b>reativa</b>, depois dos incidentes, ou <b>proativa</b>, que analisa tendências e age antes.</p>\n\n<p><b>Mudança</b> é adicionar, alterar ou remover algo que possa afetar os serviços. Muitos incidentes nascem de mudança malfeita. Por isso ela é registrada, avaliada, aprovada, testada, agendada e tem <b>plano de retorno</b> (rollback): se der errado, como voltar?</p>\n<p>Na ITIL 4 a prática se chama <b>habilitação de mudança</b> (change enablement). <b>Gestão de liberação</b> (release) planeja e entrega versões novas.</p>\n<p><b>Gestão de configuração</b> mantém o CMDB, usado para medir o impacto da mudança. <b>Princípio de Pareto</b>: 80% dos chamados costumam vir de 20% das causas. Ataque essas primeiro.</p>\n<p><b>PDCA</b>: planejar, fazer, checar, agir. Base da melhoria contínua. <b>Post-mortem</b> é a análise após um incidente grave, sem procurar culpados.</p>",
-  "nomeCurto": "Problemas e mudanças",
+  "explicacao": "<p>O mesmo sintoma, \"não abre o sistema\", pode vir de três lugares. Três testes rápidos separam: outro programa abre (software)? Outro site abre (rede)? Outra pessoa consegue (serviço)? Isolar vem antes de consertar.</p>\n<p>Perfil do Windows corrompido: criar outro perfil e testar é mais rápido que consertar.</p>\n\n<p>O <b>acesso remoto</b> resolve a maioria dos casos sem deslocamento. Regras de boa conduta: <b>pedir autorização</b>, dizer o que vai fazer, pedir que feche o que é pessoal, não pegar senha, encerrar a sessão na frente do usuário e registrar. Ferramentas: Assistência Rápida, RDP, AnyDesk, RustDesk, VNC, SSH.</p>\n\n<p>No Windows, quatro lugares respondem quase tudo: <b>Gerenciador de Tarefas</b> (o que consome), <b>Visualizador de Eventos</b> (o que falhou), <b>Gerenciador de Dispositivos</b> (driver) e <b>Monitor de Confiabilidade</b> (linha do tempo de erros, <code>perfmon /rel</code>).</p>\n\n<p>Para sistema corrompido, a ordem é do leve ao pesado: reiniciar, <b>modo de segurança</b>, <code>sfc /scannow</code> (repara arquivos do sistema), <code>DISM /Online /Cleanup-Image /RestoreHealth</code> (repara a base usada pelo sfc), <b>restauração do sistema</b> e, por último, reinstalar com backup.</p>\n<p><b>Restauração do Sistema</b> não apaga documentos, mas remove programas instalados depois do ponto. <b>Sysinternals</b>: Process Explorer (processos), Autoruns (o que inicia junto) e Process Monitor.</p>\n<p><b>Live USB</b> e <b>Clonezilla</b> ajudam a recuperar e copiar discos. <b>RMM</b> é a ferramenta que monitora, atualiza e acessa muitos computadores de um painel.</p>\n<p>Problema que some ao reiniciar volta. Registre, para virar um <b>problema</b> se repetir.</p>",
+  "nomeCurto": "Ferramentas e diagnóstico",
   "fontes": [
    [
     "oficial",
-    "ASQ, diagrama de Pareto",
-    "https://asq.org/quality-resources/pareto"
+    "Microsoft Learn, Autoruns",
+    "https://learn.microsoft.com/pt-br/sysinternals/downloads/autoruns"
    ],
    [
     "oficial",
-    "ASQ, ciclo PDCA",
-    "https://asq.org/quality-resources/pdca-cycle"
+    "Microsoft, Restauração do Sistema",
+    "https://support.microsoft.com/pt-br/windows/restaura%C3%A7%C3%A3o-do-sistema-a5ae3ed9-07c4-fd56-45ee-096777ecd14e"
    ],
    [
     "oficial",
-    "Atlassian, cinco porquês",
-    "https://www.atlassian.com/br/team-playbook/plays/5-whys"
+    "Microsoft Learn, DISM",
+    "https://learn.microsoft.com/pt-br/windows-hardware/manufacture/desktop/repair-a-windows-image"
    ],
    [
     "oficial",
-    "Atlassian, tipos de mudança",
-    "https://www.atlassian.com/br/itsm/change-management/types"
-   ],
-   [
-    "oficial",
-    "Atlassian, gerenciamento de problemas",
-    "https://www.atlassian.com/br/itsm/problem-management"
-   ],
-   [
-    "oficial",
-    "ASQ, diagrama de causa e efeito",
-    "https://asq.org/quality-resources/fishbone"
-   ],
-   [
-    "concurso",
-    "Gran Concursos, ITIL 4",
-    "https://blog.grancursosonline.com.br/revisao-itil-4-para-o-concurso-da-sefaz-mt/"
+    "Microsoft, Office em modo de segurança",
+    "https://support.microsoft.com/pt-br/office/abrir-aplicativos-do-office-no-modo-de-seguran%C3%A7a-em-um-computador-windows-dedf944a-5f4b-4afb-a453-528af4f7ac72"
    ]
   ],
   "conferido": "27/12/2026",
   "jaCaiu": [],
   "criados": [
    {
-    "resumo": "Regra 80/20",
-    "pergunta": "Um relatório mostrou que poucas causas geram a maior parte dos chamados, e a equipe decidiu atacá-las primeiro. O princípio usado é o de:",
+    "resumo": "O que inicia com o Windows",
+    "pergunta": "Um técnico quer ver, em detalhes, tudo o que inicia junto com o Windows, com uma ferramenta do pacote Sysinternals. A ferramenta é o:",
     "opcoes": [
-     "Flynn",
-     "Belady",
-     "Kerckhoffs",
-     "Boyce-Codd",
-     "Pareto"
-    ],
-    "resposta": 4,
-    "porque": "Cerca de 80% dos efeitos vêm de 20% das causas.",
-    "fonte": [
-     "oficial",
-     "ASQ, diagrama de Pareto",
-     "https://asq.org/quality-resources/pareto"
-    ]
-   },
-   {
-    "resumo": "Ciclo PDCA",
-    "pergunta": "No ciclo PDCA, a etapa em que se comparam os resultados obtidos com as metas planejadas é a:",
-    "opcoes": [
-     "Check",
-     "Plan",
-     "Do",
-     "Act",
-     "Close"
+     "Autoruns",
+     "Clonezilla",
+     "Wireshark",
+     "iperf",
+     "Process Explorer"
     ],
     "resposta": 0,
-    "porque": "Planejar, fazer, checar e agir. Em Act, corrige-se ou padroniza-se.",
+    "porque": "O Process Explorer mostra os processos em execução. O Clonezilla copia discos.",
     "fonte": [
      "oficial",
-     "ASQ, ciclo PDCA",
-     "https://asq.org/quality-resources/pdca-cycle"
+     "Microsoft Learn, Autoruns",
+     "https://learn.microsoft.com/pt-br/sysinternals/downloads/autoruns"
     ]
    },
    {
-    "resumo": "Causa raiz com perguntas",
-    "pergunta": "Uma equipe pergunta \"por quê?\" várias vezes seguidas até chegar à origem de uma falha. A técnica é:",
+    "resumo": "Restauração do Sistema",
+    "pergunta": "Após usar a Restauração do Sistema do Windows para voltar três dias, é correto afirmar que:",
     "opcoes": [
-     "5W2H",
-     "GUT",
-     "cinco porquês",
-     "brainstorming",
-     "SWOT"
+     "as senhas dos usuários são apagadas",
+     "o disco é formatado e o Windows reinstalado",
+     "os documentos continuam e programas instalados depois do ponto são removidos",
+     "os documentos criados nesses três dias são apagados",
+     "nada muda no Registro do Windows"
     ],
     "resposta": 2,
-    "porque": "Cada resposta vira a próxima pergunta. O 5W2H é outra ferramenta, usada para montar plano de ação.",
+    "porque": "Ela volta arquivos do sistema, programas e Registro, sem mexer nos documentos.",
     "fonte": [
      "oficial",
-     "Atlassian, cinco porquês",
-     "https://www.atlassian.com/br/team-playbook/plays/5-whys"
+     "Microsoft, Restauração do Sistema",
+     "https://support.microsoft.com/pt-br/windows/restaura%C3%A7%C3%A3o-do-sistema-a5ae3ed9-07c4-fd56-45ee-096777ecd14e"
     ]
    },
    {
-    "resumo": "Mudança pré-aprovada",
-    "pergunta": "A troca de um teclado segue um roteiro conhecido, tem baixo risco e não precisa de aprovação a cada vez. No ITIL, é uma mudança:",
+    "resumo": "Reparo da imagem do Windows",
+    "pergunta": "O sfc /scannow encontrou arquivos corrompidos, mas não conseguiu repará-los. O comando que repara a imagem usada pelo sfc é:",
     "opcoes": [
-     "padrão",
-     "emergencial",
-     "normal",
-     "corretiva",
-     "proibida"
+     "ipconfig /flushdns",
+     "chkdsk /f",
+     "format C:",
+     "DISM /Online /Cleanup-Image /RestoreHealth",
+     "gpresult /r"
+    ],
+    "resposta": 3,
+    "porque": "O sfc copia os arquivos bons da imagem do Windows. Se ela também está danificada, o DISM a repara e depois se roda o sfc de novo.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, DISM",
+     "https://learn.microsoft.com/pt-br/windows-hardware/manufacture/desktop/repair-a-windows-image"
+    ]
+   },
+   {
+    "resumo": "Word que fecha sozinho",
+    "pergunta": "O Word fecha ao abrir qualquer documento, e a suspeita é um suplemento. Para abrir o Word sem os suplementos, o técnico usa:",
+    "opcoes": [
+     "winword /safe",
+     "winword /format",
+     "sfc /word",
+     "msconfig /word",
+     "winword /update"
     ],
     "resposta": 0,
-    "porque": "A mudança padrão já foi avaliada e aprovada antes. A normal passa por avaliação e a emergencial é acelerada pela gravidade.",
+    "porque": "O modo de segurança do Office abre o programa sem suplementos. Se ele funcionar assim, o defeito está em um deles.",
     "fonte": [
      "oficial",
-     "Atlassian, tipos de mudança",
-     "https://www.atlassian.com/br/itsm/change-management/types"
+     "Microsoft, Office em modo de segurança",
+     "https://support.microsoft.com/pt-br/office/abrir-aplicativos-do-office-no-modo-de-seguran%C3%A7a-em-um-computador-windows-dedf944a-5f4b-4afb-a453-528af4f7ac72"
     ]
    },
    {
-    "resumo": "Incidente e problema",
-    "pergunta": "Todo dia um serviço cai e é reiniciado. A equipe abre uma investigação para achar a causa e evitar novas quedas. Essa investigação faz parte do gerenciamento de:",
+    "resumo": "Ponto de restauração e documentos",
+    "pergunta": "Um usuário apagou um documento de texto por engano. Sobre usar a Restauração do Sistema para recuperá-lo, é correto afirmar que ela:",
     "opcoes": [
-     "incidentes",
-     "requisições",
-     "ativos",
-     "níveis de serviço",
-     "problemas"
-    ],
-    "resposta": 4,
-    "porque": "Reiniciar o serviço trata o incidente. Procurar a causa para que não se repita é tratar o problema.",
-    "fonte": [
-     "oficial",
-     "Atlassian, gerenciamento de problemas",
-     "https://www.atlassian.com/br/itsm/problem-management"
-    ]
-   }
-  ]
- },
- {
-  "id": "t12-sla",
-  "nome": "Níveis de serviço e indicadores",
-  "importancia": 8,
-  "prioridade": "alta",
-  "frase": "SLA é o combinado com o cliente, OLA é o combinado entre equipes internas e o contrato de apoio é com o fornecedor.",
-  "tabela": {
-   "titulo": "Exemplo de SLA por prioridade",
-   "colunas": [
-    "Prioridade",
-    "Resposta",
-    "Solução"
-   ],
-   "linhas": [
-    [
-     "1, crítica",
-     "15 minutos",
-     "4 horas"
-    ],
-    [
-     "2, alta",
-     "1 hora",
-     "8 horas"
-    ],
-    [
-     "3, média",
-     "4 horas",
-     "2 dias úteis"
-    ],
-    [
-     "4, baixa",
-     "8 horas",
-     "5 dias úteis"
-    ]
-   ]
-  },
-  "exemplo": "<p>Serviço combinado: 200 horas no mês. Ficou 4 horas parado. Disponibilidade = (200 - 4) / 200 = <b>98%</b>. Se o SLA era de 99%, foi <b>descumprido</b>. Se essas 4 horas vieram de 2 falhas, o <b>MTTR</b> é 2 horas e o <b>MTBF</b> é 196 / 2 = 98 horas.</p>",
-  "decorar": [
-   "SLA com o cliente, OLA interno, UC com fornecedor.",
-   "Resposta é o primeiro atendimento, solução é resolver.",
-   "Disponibilidade = (acordado - parado) / acordado.",
-   "MTBF alto é bom, MTTR baixo é bom.",
-   "SLA usa prioridade para definir prazo."
-  ],
-  "pegadinhas": [
-   "Trocar SLA com OLA.",
-   "Trocar tempo de resposta com tempo de solução.",
-   "Confundir MTBF com MTTR.",
-   "Dizer que SLA é só com empresa externa. Vale para o setor de TI com os outros setores."
-  ],
-  "figuras": [
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>Três acordos que se sustentam</figcaption><div class=\"pilha\"><div class=\"am\"><b>SLA</b><span><em>TI e cliente: resolver em 8 horas</em></span></div><div class=\"vd\"><b>OLA</b><span><em>entre equipes internas: redes responde em 2 horas</em></span></div><div class=\"rx\"><b>UC, contrato de apoio</b><span><em>com fornecedor externo: peça em 4 horas</em></span></div></div><p class=\"leg\">Os de baixo precisam ser mais curtos, senão o SLA não se cumpre.</p></figure>"
-   ],
-   [
-    2,
-    "tab"
-   ],
-   [
-    4,
-    "<figure class=\"fig\"><figcaption>Quanto um serviço 24x7 pode parar por ano</figcaption><table class=\"regra\"><tr><th>Disponibilidade</th><th>Parada por ano</th></tr><tr><td>99%</td><td>3 dias e 15 horas</td></tr><tr><td>99,9%</td><td>8 horas e 46 minutos</td></tr><tr><td class=\"x\">99,99%</td><td class=\"x\">53 minutos</td></tr><tr><td>99,999%</td><td>5 minutos</td></tr></table></figure>"
-   ],
-   [
-    5,
-    "<figure class=\"fig\"><figcaption>MTBF e MTTR</figcaption><div class=\"faixa\"><div class=\"vd\" style=\"flex-grow:6\"><b>funcionando</b><span>MTBF</span></div><div class=\"vm\" style=\"flex-grow:1\"><b>parado</b><span>MTTR</span></div><div class=\"vd\" style=\"flex-grow:6\"><b>funcionando</b><span>MTBF</span></div><div class=\"vm\" style=\"flex-grow:1\"><b>parado</b><span>MTTR</span></div></div></figure>"
-   ]
-  ],
-  "explicacao": "<p>\"Resolver logo\" significa coisas diferentes para cada um. O <b>SLA</b> (acordo de nível de serviço) põe no papel: que serviço, em que horário, em quanto tempo, com que disponibilidade e o que acontece se não cumprir.</p>\n<p><b>SLR</b> é o requisito de nível de serviço, o que o cliente pede antes do acordo.</p>\n\n<p>Um SLA de chamados tem <b>dois relógios</b>. <b>Tempo de resposta</b>: até o primeiro atendimento. <b>Tempo de solução</b>: até resolver. Em geral o relógio <b>pausa</b> quando o chamado está pendente com o usuário, e só conta o horário de funcionamento.</p>\n<p>Outros indicadores: chamados por técnico, % dentro do prazo, % reabertos, resolução no primeiro contato.</p>\n\n<p>A <b>disponibilidade</b> é o percentual do tempo combinado em que o serviço funcionou: (tempo acordado - tempo parado) / tempo acordado. Os \"noves\" impressionam mais do que parecem.</p>\n\n<p>O que não se mede não melhora. <b>Indicador</b> (KPI) é a medida escolhida para acompanhar um objetivo. O <b>MTBF</b> é o tempo médio entre falhas, e queremos <b>alto</b>. O <b>MTTR</b> é o tempo médio para reparar, e queremos <b>baixo</b>.</p>\n<p><b>SLI</b> é a medida real (99,2%), <b>SLO</b> é a meta interna (99,5%) e <b>SLA</b> é o compromisso formal, com consequência. Meta boa é <b>SMART</b>: específica, mensurável, atingível, relevante e com prazo.</p>\n<p><b>Efeito melancia</b>: indicador verde por fora e usuário insatisfeito por dentro. Por isso se mede também a satisfação. No serviço público, a contratação de TI segue a <b>Lei 14.133/2021</b> e a <b>IN SGD/ME 94/2022</b>, que pedem níveis mínimos de serviço.</p>",
-  "nomeCurto": "SLA e indicadores",
-  "fontes": [
-   [
-    "oficial",
-    "Atlassian, SLA, SLO e SLI",
-    "https://www.atlassian.com/br/incident-management/kpis/sla-vs-slo-vs-sli"
-   ],
-   [
-    "educação",
-    "Computer Weekly, SLA melancia (em inglês)",
-    "https://www.computerweekly.com/opinion/Watermelon-SLAs-making-sense-of-green-and-red-alerts"
-   ],
-   [
-    "oficial",
-    "Atlassian, MTTR e MTBF",
-    "https://www.atlassian.com/br/incident-management/kpis/common-metrics"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [
-   {
-    "origem": "UFES 2024, Técnico de TI",
-    "numero": 38,
-    "resumo": "Fiscalizar contrato de impressão",
-    "fapec": false
-   }
-  ],
-  "criados": [
-   {
-    "resumo": "SLI, SLO e SLA",
-    "pergunta": "Um serviço teve 99,2% de disponibilidade medida no mês, e a meta interna da equipe era 99,5%. Esses valores são, respectivamente:",
-    "opcoes": [
-     "SLA e SLR",
-     "RPO e RTO",
-     "SLO e SLI",
-     "SLR e SLI",
-     "SLI e SLO"
-    ],
-    "resposta": 4,
-    "porque": "SLI é a medida real, SLO é a meta e SLA é o compromisso formal com o cliente.",
-    "fonte": [
-     "oficial",
-     "Atlassian, SLA, SLO e SLI",
-     "https://www.atlassian.com/br/incident-management/kpis/sla-vs-slo-vs-sli"
-    ]
-   },
-   {
-    "resumo": "Indicador verde, usuário insatisfeito",
-    "pergunta": "Os relatórios mostram todos os prazos cumpridos, mas os usuários reclamam muito do serviço. Esse descompasso é conhecido como efeito:",
-    "opcoes": [
-     "pipeline",
-     "manada",
-     "melancia",
-     "cascata",
-     "dominó"
-    ],
-    "resposta": 2,
-    "porque": "Verde por fora, vermelho por dentro. Por isso se mede também a satisfação.",
-    "fonte": [
-     "educação",
-     "Computer Weekly, SLA melancia (em inglês)",
-     "https://www.computerweekly.com/opinion/Watermelon-SLAs-making-sense-of-green-and-red-alerts"
-    ]
-   },
-   {
-    "resumo": "Tempo parado permitido",
-    "pergunta": "Um SLA promete 99,5% de disponibilidade em um mês de 30 dias, com serviço 24 horas. O tempo MÁXIMO parado no mês é de:",
-    "opcoes": [
-     "36 minutos",
-     "3 horas e 36 minutos",
-     "5 horas",
-     "7 horas e 12 minutos",
-     "21 horas e 36 minutos"
+     "recupera qualquer arquivo pessoal",
+     "não serve para isso, porque trata de arquivos e configurações do sistema",
+     "formata o disco antes de restaurar",
+     "só funciona com internet",
+     "recupera apenas fotos"
     ],
     "resposta": 1,
-    "porque": "O mês tem 720 horas. 0,5% de 720 = 3,6 horas, ou 3 horas e 36 minutos.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Tempo médio de reparo",
-    "pergunta": "Em um mês, um serviço parou 3 vezes, por 2 horas, 1 hora e 3 horas. O MTTR (tempo médio de reparo) foi de:",
-    "opcoes": [
-     "6 horas",
-     "1 hora",
-     "3 horas",
-     "2 horas",
-     "30 minutos"
-    ],
-    "resposta": 3,
-    "porque": "MTTR é o tempo total de reparo dividido pelo número de falhas: 6 / 3 = 2 horas.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Tempo entre falhas",
-    "pergunta": "Em um mês de 720 horas, um servidor falhou 3 vezes e ficou parado 6 horas no total. O MTBF, tempo médio entre falhas, foi de:",
-    "opcoes": [
-     "2 horas",
-     "180 horas",
-     "240 horas",
-     "238 horas",
-     "714 horas"
-    ],
-    "resposta": 3,
-    "porque": "Tempo funcionando: 720 - 6 = 714 horas. 714 / 3 = 238. O MTTR seria 6 / 3 = 2 horas.",
+    "porque": "Ela desfaz mudanças em programas, drivers e registro. Documento perdido se recupera do backup ou da lixeira.",
     "fonte": [
      "oficial",
-     "Atlassian, MTTR e MTBF",
-     "https://www.atlassian.com/br/incident-management/kpis/common-metrics"
+     "Microsoft, Restauração do Sistema",
+     "https://support.microsoft.com/pt-br/windows/restaura%C3%A7%C3%A3o-do-sistema-a5ae3ed9-07c4-fd56-45ee-096777ecd14e"
     ]
    }
   ]

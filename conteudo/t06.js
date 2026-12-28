@@ -120,6 +120,28 @@ window.TOPICOS.t06 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Máscara de rede",
+    "diz qual parte do endereço IP é a rede e qual é o aparelho",
+    "t06-mascara"
+   ],
+   [
+    "Gateway",
+    "a saída da rede local para as outras redes, em geral o roteador",
+    "t06-rotas"
+   ],
+   [
+    "DNS",
+    "transforma nomes de sites em endereços IP",
+    "t07-dns"
+   ],
+   [
+    "DHCP",
+    "entrega o endereço IP aos aparelhos de forma automática",
+    "t07-dhcp"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -502,6 +524,13 @@ window.TOPICOS.t06 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Gateway",
+    "a saída da rede local para as outras redes, em geral o roteador",
+    "t06-rotas"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -600,241 +629,6 @@ window.TOPICOS.t06 = [
     "fonte": [
      "conta",
      "resultado conferido por cálculo"
-    ]
-   }
-  ]
- },
- {
-  "id": "t06-ipv6",
-  "nome": "Endereço IPv6",
-  "importancia": 6,
-  "prioridade": "média",
-  "frase": "O IPv6 tem 128 bits em hexadecimal, foi criado porque o IPv4 acabou e dispensa NAT e broadcast.",
-  "tabela": {
-   "titulo": "Tipos de endereço IPv6",
-   "colunas": [
-    "Tipo",
-    "Começa com",
-    "Equivale a"
-   ],
-   "linhas": [
-    [
-     "Global unicast",
-     "2000::/3 (2 ou 3)",
-     "IPv4 público"
-    ],
-    [
-     "Link-local",
-     "fe80::/10",
-     "só no trecho local, toda interface tem"
-    ],
-    [
-     "Unique local",
-     "fc00::/7 (fc ou fd)",
-     "IPv4 privado"
-    ],
-    [
-     "Multicast",
-     "ff00::/8",
-     "multicast e broadcast"
-    ],
-    [
-     "Loopback",
-     "::1",
-     "127.0.0.1"
-    ],
-    [
-     "Não especificado",
-     "::",
-     "0.0.0.0"
-    ]
-   ]
-  },
-  "exemplo": "<p>O endereço <code>2001:db8::1::5</code> é válido? <b>Não</b>, o :: aparece duas vezes. E <code>fe80::1</code>? É válido e é <b>link-local</b>: funciona só no trecho e nenhum roteador o encaminha.</p>",
-  "decorar": [
-   "128 bits, 8 grupos de 16 bits, em hexadecimal.",
-   ":: só uma vez.",
-   "fe80 é link-local, ff é multicast, ::1 é loopback, fc e fd são privados.",
-   "Sem broadcast e sem ARP.",
-   "Cabeçalho fixo de 40 bytes."
-  ],
-  "pegadinhas": [
-   "Dizer que o IPv6 tem 64 bits ou é escrito em decimal.",
-   "Tirar zeros à direita do grupo. Só os da esquerda somem: 42a0 não vira 42a.",
-   "Dizer que IPv4 e IPv6 conversam direto. Precisa de técnica de transição.",
-   "Dizer que o IPv6 precisa de NAT. Ele foi feito para dispensar."
-  ],
-  "figuras": [
-   [
-    1,
-    "<figure class=\"fig\"><figcaption>Abreviando passo a passo</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>Completo</b><span>2001:0db8:0000:0000:0000:ff00:0042:8329</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Sem zeros à esquerda</b><span>2001:db8:0:0:0:ff00:42:8329</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>Com ::</b><span>2001:db8::ff00:42:8329</span></div></div></div></figure>"
-   ],
-   [
-    1,
-    "tab"
-   ],
-   [
-    5,
-    "<figure class=\"fig\"><figcaption>Três formas de conviver</figcaption><div class=\"cards\"><div class=\"cd vd\"><b>Pilha dupla</b>a máquina fala os dois</div><div class=\"cd am\"><b>Túnel</b>um pacote IPv6 dentro de um IPv4</div><div class=\"cd \"><b>Tradução</b>NAT64 converte o endereço</div></div></figure>"
-   ]
-  ],
-  "explicacao": "<p>O IPv4 tem cerca de 4,3 bilhões de endereços, e eles acabaram. O <b>IPv6</b> tem <b>128 bits</b>, um número tão grande que cada aparelho pode ter o próprio endereço público. Ele é escrito em <b>8 grupos de 4 dígitos hexadecimais</b>, separados por dois-pontos. Cada grupo tem 16 bits, e às vezes é chamado de hexteto.</p>\n\n<p>Para encurtar há duas regras. Primeira: <b>zeros à esquerda</b> de cada grupo podem sumir, então 0db8 vira db8. Segunda: <b>uma única vez</b> no endereço, uma sequência de grupos zerados pode virar <b>::</b>. Só uma vez, senão não daria para saber quantos zeros há em cada lugar.</p>\n\n<p>O padrão é dividir ao meio: os primeiros <b>64 bits</b> são a rede e os outros 64 identificam a interface. Uma máquina pode se configurar sozinha pelo <b>SLAAC</b>: recebe o prefixo do roteador e cria o próprio final. Também existe <b>DHCPv6</b>.</p>\n<p><b>EUI-64</b> cria a parte da interface a partir do MAC, pondo fffe no meio e invertendo um bit. A banca cobra, mas hoje se recomenda um final que não revele o MAC (RFC 8064).</p>\n\n<p>O que mudou em relação ao IPv4: <b>não há broadcast</b>, tudo que era para todos virou multicast. O ARP foi trocado pelo <b>NDP</b>, que usa ICMPv6. O cabeçalho tem tamanho fixo de 40 bytes e não tem checksum, o que alivia o roteador. O TTL virou <b>Hop Limit</b>. E só a origem pode fragmentar.</p>\n\n<p>Como os dois não se entendem diretamente, a transição usa três técnicas: <b>pilha dupla</b> (a máquina tem IPv4 e IPv6 ao mesmo tempo), <b>túnel</b> (IPv6 viaja dentro do IPv4) e <b>tradução</b> (NAT64 converte um no outro).</p>\n<p><b>Tipos de entrega</b> no IPv6: unicast, multicast e anycast. Para testar: <code>ping -6</code> no Windows e <code>ping -6</code> ou <code>ping6</code> no Linux. No DNS, o registro é o <b>AAAA</b>.</p>\n<p>Em URL, o IPv6 vai entre colchetes: <code>http://[2001:db8::1]:8080</code>. O suporte ao <b>IPsec</b> já foi obrigatório no IPv6. Hoje é uma recomendação (RFC 8504), e usar ou não é escolha de quem administra.</p>",
-  "nomeCurto": "IPv6",
-  "fontes": [
-   [
-    "oficial",
-    "RFC 4291, endereçamento IPv6",
-    "https://www.rfc-editor.org/rfc/rfc4291"
-   ],
-   [
-    "oficial",
-    "RFC 8200, cabeçalho do IPv6",
-    "https://www.rfc-editor.org/rfc/rfc8200"
-   ],
-   [
-    "oficial",
-    "RFC 5952, forma abreviada",
-    "https://www.rfc-editor.org/rfc/rfc5952"
-   ],
-   [
-    "oficial",
-    "RFC 4861, descoberta de vizinhos",
-    "https://www.rfc-editor.org/rfc/rfc4861"
-   ],
-   [
-    "oficial",
-    "RFC 4862, autoconfiguração SLAAC",
-    "https://www.rfc-editor.org/rfc/rfc4862"
-   ],
-   [
-    "oficial",
-    "RFC 3986, IPv6 em URL",
-    "https://www.rfc-editor.org/rfc/rfc3986"
-   ],
-   [
-    "oficial",
-    "RFC 8064, identificador de interface",
-    "https://www.rfc-editor.org/rfc/rfc8064"
-   ],
-   [
-    "oficial",
-    "RFC 8504, IPsec no IPv6",
-    "https://www.rfc-editor.org/rfc/rfc8504"
-   ],
-   [
-    "educação",
-    "NIC.br, endereçamento IPv6",
-    "https://ipv6.br/post/enderecamento/"
-   ],
-   [
-    "educação",
-    "NIC.br, transição para o IPv6",
-    "https://ipv6.br/post/transicao/"
-   ],
-   [
-    "concurso",
-    "Gran Concursos, endereço IP",
-    "https://blog.grancursosonline.com.br/endereco-ip-o-que-e-tipos-e-como-funciona/"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [
-   {
-    "origem": "UFV 2023, Técnico de TI",
-    "numero": 6,
-    "resumo": "IPv4 e IPv6",
-    "fapec": false
-   }
-  ],
-  "criados": [
-   {
-    "resumo": "IPv6 na URL",
-    "pergunta": "Um servidor web responde na porta 8080 do endereço 2001:db8::5. A forma correta de acessá-lo no navegador é:",
-    "opcoes": [
-     "http://(2001:db8::5):8080",
-     "http://[2001:db8::5:8080]",
-     "http://2001.db8.5:8080",
-     "http://[2001:db8::5]:8080",
-     "http://2001:db8::5:8080"
-    ],
-    "resposta": 3,
-    "porque": "Os colchetes separam o endereço da porta, porque os dois usam dois-pontos.",
-    "fonte": [
-     "oficial",
-     "RFC 3986, IPv6 em URL",
-     "https://www.rfc-editor.org/rfc/rfc3986"
-    ]
-   },
-   {
-    "resumo": "Recursos do IPv6",
-    "pergunta": "Sobre o IPv6, analise as afirmativas:<br>I. No DNS, o registro que liga um nome a um endereço IPv6 é o AAAA.<br>II. O broadcast é usado para descobrir os vizinhos da rede local.<br>III. No EUI-64, o identificador da interface é criado a partir do endereço MAC.<br>Está correto o que se afirma em:",
-    "opcoes": [
-     "I, apenas",
-     "I e II, apenas",
-     "I e III, apenas",
-     "II e III, apenas",
-     "I, II e III"
-    ],
-    "resposta": 2,
-    "porque": "O IPv6 não tem broadcast. A descoberta de vizinhos (NDP) usa multicast.",
-    "fonte": [
-     "oficial",
-     "RFC 4291, endereçamento IPv6",
-     "https://www.rfc-editor.org/rfc/rfc4291"
-    ]
-   },
-   {
-    "resumo": "Abreviar um IPv6",
-    "pergunta": "A forma abreviada que representa corretamente o endereço 2001:0db8:0000:0000:0a00:0000:0000:0012 é:",
-    "opcoes": [
-     "2001:db8::a00::12",
-     "2001:db8::a00:0:0:12",
-     "2001:db8:a00::12",
-     "2001:db8::a:0:0:12",
-     "2001:db80::a00:0:0:12"
-    ],
-    "resposta": 1,
-    "porque": "Saem os zeros à esquerda de cada grupo e uma única sequência vira ::. Com dois :: não daria para saber quantos zeros há em cada lugar, e 0a00 vira a00, nunca a.",
-    "fonte": [
-     "oficial",
-     "RFC 4291, endereçamento IPv6",
-     "https://www.rfc-editor.org/rfc/rfc4291"
-    ]
-   },
-   {
-    "resumo": "Técnica de transição",
-    "pergunta": "Os servidores de uma universidade passaram a ter, ao mesmo tempo e na mesma placa, um endereço IPv4 e um IPv6, usando um ou outro conforme o destino. Essa técnica de transição é a:",
-    "opcoes": [
-     "tradução NAT64",
-     "túnel 6in4",
-     "sumarização de rotas",
-     "pilha dupla",
-     "autoconfiguração SLAAC"
-    ],
-    "resposta": 3,
-    "porque": "Pilha dupla é ter os dois protocolos ativos. O túnel leva IPv6 dentro de IPv4 e o NAT64 converte um no outro.",
-    "fonte": [
-     "educação",
-     "NIC.br, transição para o IPv6",
-     "https://ipv6.br/post/transicao/"
-    ]
-   },
-   {
-    "resumo": "Endereço fe80",
-    "pergunta": "Uma placa de rede com IPv6 ativo mostra o endereço fe80::1a2b:3c4d:5e6f:7a8b, mesmo sem roteador. Esse endereço é:",
-    "opcoes": [
-     "link-local, válido só no trecho de rede em que a placa está",
-     "global, acessível pela internet",
-     "de multicast",
-     "de loopback",
-     "de broadcast"
-    ],
-    "resposta": 0,
-    "porque": "A faixa fe80::/10 é criada em toda interface com IPv6 e não é encaminhada por roteadores.",
-    "fonte": [
-     "oficial",
-     "RFC 4291, endereçamento IPv6",
-     "https://www.rfc-editor.org/rfc/rfc4291"
     ]
    }
   ]
@@ -1054,6 +848,493 @@ window.TOPICOS.t06 = [
   ]
  },
  {
+  "id": "t06-natvpn",
+  "nome": "NAT e VPN",
+  "importancia": 7,
+  "prioridade": "alta",
+  "frase": "O NAT troca o IP privado pelo público na saída da rede. A VPN cria um túnel criptografado por dentro da internet.",
+  "tabela": {
+   "titulo": "Protocolos de VPN",
+   "colunas": [
+    "Protocolo",
+    "Observação"
+   ],
+   "linhas": [
+    [
+     "IPsec",
+     "camada 3, padrão em site a site, usa AH e ESP"
+    ],
+    [
+     "L2TP",
+     "só faz o túnel, a criptografia vem do IPsec"
+    ],
+    [
+     "OpenVPN",
+     "baseado em TLS, código aberto"
+    ],
+    [
+     "WireGuard",
+     "moderno, leve e rápido"
+    ],
+    [
+     "SSL/TLS (SSTP)",
+     "passa pela porta 443"
+    ],
+    [
+     "PPTP",
+     "antigo e inseguro, evitar"
+    ]
+   ]
+  },
+  "exemplo": "<p>Trabalhando de casa, você precisa abrir um sistema que só funciona na intranet da UFMS. Ao ligar a <b>VPN</b>, seu computador ganha um IP da rede interna e o sistema abre como se você estivesse no campus. No caminho, seu roteador faz <b>NAT</b>. As duas técnicas trabalham juntas.</p>",
+  "decorar": [
+   "NAT: privado para público. PAT: muitos em um, separados por porta.",
+   "VPN: túnel com criptografia.",
+   "Acesso remoto liga pessoa à rede, site a site liga rede a rede.",
+   "IPsec: AH só autentica. ESP criptografa e também pode autenticar.",
+   "PPTP é inseguro."
+  ],
+  "pegadinhas": [
+   "Dizer que a VPN acelera a internet ou age como antivírus.",
+   "Dizer que a VPN cria uma rede local física. Ela é virtual.",
+   "Achar que L2TP sozinho criptografa.",
+   "Achar que NAT é obrigatório no IPv6."
+  ],
+  "figuras": [
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>NAT com portas (PAT)</figcaption><div class=\"lig\"><div class=\"no\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1.5\"/><path d=\"M8 20h8M12 16v4\"/></svg><b>PC</b><span>192.168.0.10:51000</span></div><div class=\"setas\"><div class=\"lin d am\"><span>sai como 200.1.2.3:40001</span></div><div class=\"meio \">o roteador anota a troca</div><div class=\"lin e vd\"><span>volta e ele entrega ao .10</span></div></div><div class=\"no\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.5\"/><path d=\"M8 6.5h.01M8 16.5h.01M12 6.5h5M12 16.5h5\"/></svg><b>Site</b><span>vê 200.1.2.3:40001</span></div></div></figure>"
+   ],
+   [
+    4,
+    "<figure class=\"fig\"><figcaption>Dois usos da VPN</figcaption><div class=\"cards\"><div class=\"cd \"><b>Acesso remoto</b><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7\"/></svg><div><b>Você em casa</b></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"1.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg><div><b>túnel</b></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.5\"/><path d=\"M8 6.5h.01M8 16.5h.01M12 6.5h5M12 16.5h5\"/></svg><div><b>Rede da UFMS</b></div></div></div></div><div class=\"cd \"><b>Site a site</b><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.5\"/><path d=\"M8 6.5h.01M8 16.5h.01M12 6.5h5M12 16.5h5\"/></svg><div><b>Campus A</b></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"1.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg><div><b>túnel</b></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.5\"/><path d=\"M8 6.5h.01M8 16.5h.01M12 6.5h5M12 16.5h5\"/></svg><div><b>Campus B</b></div></div></div></div></div></figure>"
+   ],
+   [
+    7,
+    "tab"
+   ]
+  ],
+  "explicacao": "<p>IP privado não circula na internet. O <b>NAT</b> (Network Address Translation) resolve: ao sair, o roteador troca o IP privado de origem pelo <b>IP público</b>, anota a troca em uma tabela e desfaz na volta. É como a recepção de um hotel: por fora há um telefone só, e ela sabe para qual quarto transferir.</p>\n\n<p>Existem três formas. No NAT <b>estático</b>, um privado corresponde sempre ao mesmo público (bom para servidor). No <b>dinâmico</b>, há um grupo de públicos usados por quem precisar. No <b>PAT</b>, ou NAT de sobrecarga, centenas de máquinas dividem <b>um</b> IP público e são separadas pela <b>porta</b>. É o da sua casa.</p>\n\n<p>Para alguém de fora chegar a um servidor interno é preciso criar um <b>redirecionamento de porta</b> (port forwarding): o que chegar na porta 443 do IP público vai para o 192.168.0.50. O NAT esconde a rede interna, mas <b>não é um firewall</b>.</p>\n<p><b>DNAT</b> muda o destino (redirecionamento de porta) e <b>SNAT</b> muda a origem.</p>\n\n<p>A <b>VPN</b> (Virtual Private Network) resolve outro problema: usar a internet, que é pública, como se fosse um cabo particular. Ela cria um <b>túnel</b>: o pacote original é criptografado e colocado dentro de outro. Quem espiona vê que há tráfego, mas não lê o conteúdo.</p>\n<p>IPsec tem dois modos: <b>transporte</b> protege só os dados, <b>túnel</b> protege o pacote inteiro. As chaves são combinadas pelo <b>IKE</b>. A VPN esconde seu IP do site visitado, que passa a ver o IP do servidor VPN. O provedor da VPN, porém, pode ver o tráfego não criptografado.</p>\n<p><b>MPLS</b> liga filiais por uma rede privada da operadora. Separa o tráfego, mas não criptografa por padrão.</p>\n\n<p>Na VPN de <b>acesso remoto</b>, uma pessoa entra na rede da empresa. Na <b>site a site</b>, dois roteadores ligam duas redes o tempo todo, e o usuário nem percebe. Ela dá confidencialidade, integridade e autenticação. Não acelera a internet e não substitui antivírus.</p>\n<p><b>Split tunneling</b>: só o tráfego da empresa vai pela VPN e o resto sai direto. Uma VPN entrega <b>criptografia, integridade, autenticação e troca de chaves</b>. A autenticação vale para os <b>dois lados</b>, não só para quem envia.</p>\n<p>NAT no Linux (iptables), tabela <b>nat</b>: <b>PREROUTING</b> troca o destino antes de escolher a rota, <b>POSTROUTING</b> troca a origem na saída e <b>OUTPUT</b> cuida do tráfego da própria máquina.</p>",
+  "nomeCurto": "NAT e VPN",
+  "fontes": [
+   [
+    "oficial",
+    "RFC 2663, tipos de NAT",
+    "https://www.rfc-editor.org/rfc/rfc2663"
+   ],
+   [
+    "oficial",
+    "RFC 4301, modos do IPsec",
+    "https://www.rfc-editor.org/rfc/rfc4301"
+   ],
+   [
+    "oficial",
+    "RFC 4303, ESP",
+    "https://www.rfc-editor.org/rfc/rfc4303"
+   ],
+   [
+    "oficial",
+    "RFC 3193, L2TP com IPsec",
+    "https://www.rfc-editor.org/rfc/rfc3193"
+   ],
+   [
+    "oficial",
+    "Debian, manual do iptables, DNAT e SNAT",
+    "https://manpages.debian.org/bookworm/iptables/iptables-extensions.8.en.html"
+   ],
+   [
+    "oficial",
+    "WireGuard",
+    "https://www.wireguard.com/"
+   ],
+   [
+    "educação",
+    "Manual do Administrador Debian, VPN",
+    "https://debian-handbook.info/browse/pt-BR/stable/sect.virtual-private-network.html"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, NAT",
+    "https://www.estrategiaconcursos.com.br/blog/nat-network-address-translation-concurso-pf/"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, VPN",
+    "https://www.estrategiaconcursos.com.br/blog/acesso-remoto-vpn-rdp-concurso-pf/"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Porta",
+    "número que indica qual serviço do computador deve receber os dados",
+    "t07-portas"
+   ],
+   [
+    "TLS",
+    "camada que protege a conexão, usada no HTTPS",
+    "t07-http"
+   ],
+   [
+    "Firewall",
+    "filtro que libera ou bloqueia o tráfego de rede",
+    "t11-defesa"
+   ],
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ]
+  ],
+  "jaCaiu": [
+   {
+    "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
+    "numero": 32,
+    "resumo": "Para que serve a VPN",
+    "fapec": true
+   }
+  ],
+  "criados": [
+   {
+    "resumo": "Modos do IPsec",
+    "pergunta": "Em uma VPN entre a matriz e a filial, o pacote original inteiro, com o cabeçalho IP, é protegido e colocado dentro de um novo pacote. O modo do IPsec usado é o:",
+    "opcoes": [
+     "promíscuo",
+     "split",
+     "bridge",
+     "túnel",
+     "transporte"
+    ],
+    "resposta": 3,
+    "porque": "O modo transporte protege só os dados e mantém o cabeçalho original.",
+    "fonte": [
+     "oficial",
+     "RFC 4301, modos do IPsec",
+     "https://www.rfc-editor.org/rfc/rfc4301"
+    ]
+   },
+   {
+    "resumo": "Publicar um servidor interno",
+    "pergunta": "Um servidor web tem o IP privado 192.168.0.10. Para que ele seja acessado pela internet através do IP público do roteador, é preciso configurar:",
+    "opcoes": [
+     "split tunneling, que divide o tráfego",
+     "uma rota padrão no servidor DNS",
+     "CGNAT na placa do servidor",
+     "SNAT, que troca o endereço de origem",
+     "DNAT, que troca o endereço de destino"
+    ],
+    "resposta": 4,
+    "porque": "Redirecionamento de porta é DNAT. O SNAT serve para a rede interna sair para a internet.",
+    "fonte": [
+     "oficial",
+     "Debian, manual do iptables, DNAT e SNAT",
+     "https://manpages.debian.org/bookworm/iptables/iptables-extensions.8.en.html"
+    ]
+   },
+   {
+    "resumo": "Um IP para muitos",
+    "pergunta": "Em uma empresa, 200 computadores com IP privado acessam a internet ao mesmo tempo por um único IP público. O roteador distingue as conexões de cada um pelo uso de:",
+    "opcoes": [
+     "endereços MAC públicos",
+     "máscaras diferentes",
+     "nomes de domínio diferentes",
+     "números de porta diferentes",
+     "canais de Wi-Fi diferentes"
+    ],
+    "resposta": 3,
+    "porque": "É a tradução de endereço e porta (NAPT ou PAT): o roteador anota qual porta corresponde a cada computador interno.",
+    "fonte": [
+     "oficial",
+     "RFC 2663, tipos de NAT",
+     "https://www.rfc-editor.org/rfc/rfc2663"
+    ]
+   },
+   {
+    "resumo": "Sigilo no IPsec",
+    "pergunta": "Uma VPN IPsec precisa garantir que ninguém no caminho leia os dados. O protocolo do IPsec que oferece essa confidencialidade é o:",
+    "opcoes": [
+     "AH",
+     "ESP",
+     "NAT",
+     "ARP",
+     "ICMP"
+    ],
+    "resposta": 1,
+    "porque": "O ESP criptografa e também pode autenticar. O AH só garante origem e integridade.",
+    "fonte": [
+     "oficial",
+     "RFC 4303, ESP",
+     "https://www.rfc-editor.org/rfc/rfc4303"
+    ]
+   },
+   {
+    "resumo": "Trabalho em casa",
+    "pergunta": "Uma servidora em casa usa um programa no notebook para entrar na rede da universidade com criptografia. Esse tipo de VPN é o de:",
+    "opcoes": [
+     "site a site",
+     "rede local virtual (VLAN)",
+     "NAT estático",
+     "agregação de link",
+     "acesso remoto"
+    ],
+    "resposta": 4,
+    "porque": "O acesso remoto liga uma pessoa à rede. O site a site liga duas redes inteiras, como matriz e filial.",
+    "fonte": [
+     "concurso",
+     "Estratégia Concursos, VPN",
+     "https://www.estrategiaconcursos.com.br/blog/acesso-remoto-vpn-rdp-concurso-pf/"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t06-ipv6",
+  "nome": "Endereço IPv6",
+  "importancia": 6,
+  "prioridade": "média",
+  "frase": "O IPv6 tem 128 bits em hexadecimal, foi criado porque o IPv4 acabou e dispensa NAT e broadcast.",
+  "tabela": {
+   "titulo": "Tipos de endereço IPv6",
+   "colunas": [
+    "Tipo",
+    "Começa com",
+    "Equivale a"
+   ],
+   "linhas": [
+    [
+     "Global unicast",
+     "2000::/3 (2 ou 3)",
+     "IPv4 público"
+    ],
+    [
+     "Link-local",
+     "fe80::/10",
+     "só no trecho local, toda interface tem"
+    ],
+    [
+     "Unique local",
+     "fc00::/7 (fc ou fd)",
+     "IPv4 privado"
+    ],
+    [
+     "Multicast",
+     "ff00::/8",
+     "multicast e broadcast"
+    ],
+    [
+     "Loopback",
+     "::1",
+     "127.0.0.1"
+    ],
+    [
+     "Não especificado",
+     "::",
+     "0.0.0.0"
+    ]
+   ]
+  },
+  "exemplo": "<p>O endereço <code>2001:db8::1::5</code> é válido? <b>Não</b>, o :: aparece duas vezes. E <code>fe80::1</code>? É válido e é <b>link-local</b>: funciona só no trecho e nenhum roteador o encaminha.</p>",
+  "decorar": [
+   "128 bits, 8 grupos de 16 bits, em hexadecimal.",
+   ":: só uma vez.",
+   "fe80 é link-local, ff é multicast, ::1 é loopback, fc e fd são privados.",
+   "Sem broadcast e sem ARP.",
+   "Cabeçalho fixo de 40 bytes."
+  ],
+  "pegadinhas": [
+   "Dizer que o IPv6 tem 64 bits ou é escrito em decimal.",
+   "Tirar zeros à direita do grupo. Só os da esquerda somem: 42a0 não vira 42a.",
+   "Dizer que IPv4 e IPv6 conversam direto. Precisa de técnica de transição.",
+   "Dizer que o IPv6 precisa de NAT. Ele foi feito para dispensar."
+  ],
+  "figuras": [
+   [
+    1,
+    "<figure class=\"fig\"><figcaption>Abreviando passo a passo</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>Completo</b><span>2001:0db8:0000:0000:0000:ff00:0042:8329</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Sem zeros à esquerda</b><span>2001:db8:0:0:0:ff00:42:8329</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>Com ::</b><span>2001:db8::ff00:42:8329</span></div></div></div></figure>"
+   ],
+   [
+    1,
+    "tab"
+   ],
+   [
+    5,
+    "<figure class=\"fig\"><figcaption>Três formas de conviver</figcaption><div class=\"cards\"><div class=\"cd vd\"><b>Pilha dupla</b>a máquina fala os dois</div><div class=\"cd am\"><b>Túnel</b>um pacote IPv6 dentro de um IPv4</div><div class=\"cd \"><b>Tradução</b>NAT64 converte o endereço</div></div></figure>"
+   ]
+  ],
+  "explicacao": "<p>O IPv4 tem cerca de 4,3 bilhões de endereços, e eles acabaram. O <b>IPv6</b> tem <b>128 bits</b>, um número tão grande que cada aparelho pode ter o próprio endereço público. Ele é escrito em <b>8 grupos de 4 dígitos hexadecimais</b>, separados por dois-pontos. Cada grupo tem 16 bits, e às vezes é chamado de hexteto.</p>\n\n<p>Para encurtar há duas regras. Primeira: <b>zeros à esquerda</b> de cada grupo podem sumir, então 0db8 vira db8. Segunda: <b>uma única vez</b> no endereço, uma sequência de grupos zerados pode virar <b>::</b>. Só uma vez, senão não daria para saber quantos zeros há em cada lugar.</p>\n\n<p>O padrão é dividir ao meio: os primeiros <b>64 bits</b> são a rede e os outros 64 identificam a interface. Uma máquina pode se configurar sozinha pelo <b>SLAAC</b>: recebe o prefixo do roteador e cria o próprio final. Também existe <b>DHCPv6</b>.</p>\n<p><b>EUI-64</b> cria a parte da interface a partir do MAC, pondo fffe no meio e invertendo um bit. A banca cobra, mas hoje se recomenda um final que não revele o MAC (RFC 8064).</p>\n\n<p>O que mudou em relação ao IPv4: <b>não há broadcast</b>, tudo que era para todos virou multicast. O ARP foi trocado pelo <b>NDP</b>, que usa ICMPv6. O cabeçalho tem tamanho fixo de 40 bytes e não tem checksum, o que alivia o roteador. O TTL virou <b>Hop Limit</b>. E só a origem pode fragmentar.</p>\n\n<p>Como os dois não se entendem diretamente, a transição usa três técnicas: <b>pilha dupla</b> (a máquina tem IPv4 e IPv6 ao mesmo tempo), <b>túnel</b> (IPv6 viaja dentro do IPv4) e <b>tradução</b> (NAT64 converte um no outro).</p>\n<p><b>Tipos de entrega</b> no IPv6: unicast, multicast e anycast. Para testar: <code>ping -6</code> no Windows e <code>ping -6</code> ou <code>ping6</code> no Linux. No DNS, o registro é o <b>AAAA</b>.</p>\n<p>Em URL, o IPv6 vai entre colchetes: <code>http://[2001:db8::1]:8080</code>. O suporte ao <b>IPsec</b> já foi obrigatório no IPv6. Hoje é uma recomendação (RFC 8504), e usar ou não é escolha de quem administra.</p>",
+  "nomeCurto": "IPv6",
+  "fontes": [
+   [
+    "oficial",
+    "RFC 4291, endereçamento IPv6",
+    "https://www.rfc-editor.org/rfc/rfc4291"
+   ],
+   [
+    "oficial",
+    "RFC 8200, cabeçalho do IPv6",
+    "https://www.rfc-editor.org/rfc/rfc8200"
+   ],
+   [
+    "oficial",
+    "RFC 5952, forma abreviada",
+    "https://www.rfc-editor.org/rfc/rfc5952"
+   ],
+   [
+    "oficial",
+    "RFC 4861, descoberta de vizinhos",
+    "https://www.rfc-editor.org/rfc/rfc4861"
+   ],
+   [
+    "oficial",
+    "RFC 4862, autoconfiguração SLAAC",
+    "https://www.rfc-editor.org/rfc/rfc4862"
+   ],
+   [
+    "oficial",
+    "RFC 3986, IPv6 em URL",
+    "https://www.rfc-editor.org/rfc/rfc3986"
+   ],
+   [
+    "oficial",
+    "RFC 8064, identificador de interface",
+    "https://www.rfc-editor.org/rfc/rfc8064"
+   ],
+   [
+    "oficial",
+    "RFC 8504, IPsec no IPv6",
+    "https://www.rfc-editor.org/rfc/rfc8504"
+   ],
+   [
+    "educação",
+    "NIC.br, endereçamento IPv6",
+    "https://ipv6.br/post/enderecamento/"
+   ],
+   [
+    "educação",
+    "NIC.br, transição para o IPv6",
+    "https://ipv6.br/post/transicao/"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, endereço IP",
+    "https://blog.grancursosonline.com.br/endereco-ip-o-que-e-tipos-e-como-funciona/"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "termos": [
+   [
+    "ping",
+    "comando que testa se um endereço responde",
+    "t06-diag"
+   ],
+   [
+    "DNS",
+    "transforma nomes de sites em endereços IP",
+    "t07-dns"
+   ]
+  ],
+  "jaCaiu": [
+   {
+    "origem": "UFV 2023, Técnico de TI",
+    "numero": 6,
+    "resumo": "IPv4 e IPv6",
+    "fapec": false
+   }
+  ],
+  "criados": [
+   {
+    "resumo": "IPv6 na URL",
+    "pergunta": "Um servidor web responde na porta 8080 do endereço 2001:db8::5. A forma correta de acessá-lo no navegador é:",
+    "opcoes": [
+     "http://(2001:db8::5):8080",
+     "http://[2001:db8::5:8080]",
+     "http://2001.db8.5:8080",
+     "http://[2001:db8::5]:8080",
+     "http://2001:db8::5:8080"
+    ],
+    "resposta": 3,
+    "porque": "Os colchetes separam o endereço da porta, porque os dois usam dois-pontos.",
+    "fonte": [
+     "oficial",
+     "RFC 3986, IPv6 em URL",
+     "https://www.rfc-editor.org/rfc/rfc3986"
+    ]
+   },
+   {
+    "resumo": "Recursos do IPv6",
+    "pergunta": "Sobre o IPv6, analise as afirmativas:<br>I. No DNS, o registro que liga um nome a um endereço IPv6 é o AAAA.<br>II. O broadcast é usado para descobrir os vizinhos da rede local.<br>III. No EUI-64, o identificador da interface é criado a partir do endereço MAC.<br>Está correto o que se afirma em:",
+    "opcoes": [
+     "I, apenas",
+     "I e II, apenas",
+     "I e III, apenas",
+     "II e III, apenas",
+     "I, II e III"
+    ],
+    "resposta": 2,
+    "porque": "O IPv6 não tem broadcast. A descoberta de vizinhos (NDP) usa multicast.",
+    "fonte": [
+     "oficial",
+     "RFC 4291, endereçamento IPv6",
+     "https://www.rfc-editor.org/rfc/rfc4291"
+    ]
+   },
+   {
+    "resumo": "Abreviar um IPv6",
+    "pergunta": "A forma abreviada que representa corretamente o endereço 2001:0db8:0000:0000:0a00:0000:0000:0012 é:",
+    "opcoes": [
+     "2001:db8::a00::12",
+     "2001:db8::a00:0:0:12",
+     "2001:db8:a00::12",
+     "2001:db8::a:0:0:12",
+     "2001:db80::a00:0:0:12"
+    ],
+    "resposta": 1,
+    "porque": "Saem os zeros à esquerda de cada grupo e uma única sequência vira ::. Com dois :: não daria para saber quantos zeros há em cada lugar, e 0a00 vira a00, nunca a.",
+    "fonte": [
+     "oficial",
+     "RFC 4291, endereçamento IPv6",
+     "https://www.rfc-editor.org/rfc/rfc4291"
+    ]
+   },
+   {
+    "resumo": "Técnica de transição",
+    "pergunta": "Os servidores de uma universidade passaram a ter, ao mesmo tempo e na mesma placa, um endereço IPv4 e um IPv6, usando um ou outro conforme o destino. Essa técnica de transição é a:",
+    "opcoes": [
+     "tradução NAT64",
+     "túnel 6in4",
+     "sumarização de rotas",
+     "pilha dupla",
+     "autoconfiguração SLAAC"
+    ],
+    "resposta": 3,
+    "porque": "Pilha dupla é ter os dois protocolos ativos. O túnel leva IPv6 dentro de IPv4 e o NAT64 converte um no outro.",
+    "fonte": [
+     "educação",
+     "NIC.br, transição para o IPv6",
+     "https://ipv6.br/post/transicao/"
+    ]
+   },
+   {
+    "resumo": "Endereço fe80",
+    "pergunta": "Uma placa de rede com IPv6 ativo mostra o endereço fe80::1a2b:3c4d:5e6f:7a8b, mesmo sem roteador. Esse endereço é:",
+    "opcoes": [
+     "link-local, válido só no trecho de rede em que a placa está",
+     "global, acessível pela internet",
+     "de multicast",
+     "de loopback",
+     "de broadcast"
+    ],
+    "resposta": 0,
+    "porque": "A faixa fe80::/10 é criada em toda interface com IPv6 e não é encaminhada por roteadores.",
+    "fonte": [
+     "oficial",
+     "RFC 4291, endereçamento IPv6",
+     "https://www.rfc-editor.org/rfc/rfc4291"
+    ]
+   }
+  ]
+ },
+ {
   "id": "t06-vlan",
   "nome": "VLAN, redes locais virtuais",
   "importancia": 5,
@@ -1216,224 +1497,6 @@ window.TOPICOS.t06 = [
      "oficial",
      "Juniper, VLANs, portas de acesso e tronco",
      "https://www.juniper.net/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html"
-    ]
-   }
-  ]
- },
- {
-  "id": "t06-natvpn",
-  "nome": "NAT e VPN",
-  "importancia": 7,
-  "prioridade": "alta",
-  "frase": "O NAT troca o IP privado pelo público na saída da rede. A VPN cria um túnel criptografado por dentro da internet.",
-  "tabela": {
-   "titulo": "Protocolos de VPN",
-   "colunas": [
-    "Protocolo",
-    "Observação"
-   ],
-   "linhas": [
-    [
-     "IPsec",
-     "camada 3, padrão em site a site, usa AH e ESP"
-    ],
-    [
-     "L2TP",
-     "só faz o túnel, a criptografia vem do IPsec"
-    ],
-    [
-     "OpenVPN",
-     "baseado em TLS, código aberto"
-    ],
-    [
-     "WireGuard",
-     "moderno, leve e rápido"
-    ],
-    [
-     "SSL/TLS (SSTP)",
-     "passa pela porta 443"
-    ],
-    [
-     "PPTP",
-     "antigo e inseguro, evitar"
-    ]
-   ]
-  },
-  "exemplo": "<p>Trabalhando de casa, você precisa abrir um sistema que só funciona na intranet da UFMS. Ao ligar a <b>VPN</b>, seu computador ganha um IP da rede interna e o sistema abre como se você estivesse no campus. No caminho, seu roteador faz <b>NAT</b>. As duas técnicas trabalham juntas.</p>",
-  "decorar": [
-   "NAT: privado para público. PAT: muitos em um, separados por porta.",
-   "VPN: túnel com criptografia.",
-   "Acesso remoto liga pessoa à rede, site a site liga rede a rede.",
-   "IPsec: AH só autentica. ESP criptografa e também pode autenticar.",
-   "PPTP é inseguro."
-  ],
-  "pegadinhas": [
-   "Dizer que a VPN acelera a internet ou age como antivírus.",
-   "Dizer que a VPN cria uma rede local física. Ela é virtual.",
-   "Achar que L2TP sozinho criptografa.",
-   "Achar que NAT é obrigatório no IPv6."
-  ],
-  "figuras": [
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>NAT com portas (PAT)</figcaption><div class=\"lig\"><div class=\"no\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1.5\"/><path d=\"M8 20h8M12 16v4\"/></svg><b>PC</b><span>192.168.0.10:51000</span></div><div class=\"setas\"><div class=\"lin d am\"><span>sai como 200.1.2.3:40001</span></div><div class=\"meio \">o roteador anota a troca</div><div class=\"lin e vd\"><span>volta e ele entrega ao .10</span></div></div><div class=\"no\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.5\"/><path d=\"M8 6.5h.01M8 16.5h.01M12 6.5h5M12 16.5h5\"/></svg><b>Site</b><span>vê 200.1.2.3:40001</span></div></div></figure>"
-   ],
-   [
-    4,
-    "<figure class=\"fig\"><figcaption>Dois usos da VPN</figcaption><div class=\"cards\"><div class=\"cd \"><b>Acesso remoto</b><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7\"/></svg><div><b>Você em casa</b></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"1.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg><div><b>túnel</b></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.5\"/><path d=\"M8 6.5h.01M8 16.5h.01M12 6.5h5M12 16.5h5\"/></svg><div><b>Rede da UFMS</b></div></div></div></div><div class=\"cd \"><b>Site a site</b><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.5\"/><path d=\"M8 6.5h.01M8 16.5h.01M12 6.5h5M12 16.5h5\"/></svg><div><b>Campus A</b></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"1.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg><div><b>túnel</b></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"16\" height=\"7\" rx=\"1.5\"/><path d=\"M8 6.5h.01M8 16.5h.01M12 6.5h5M12 16.5h5\"/></svg><div><b>Campus B</b></div></div></div></div></div></figure>"
-   ],
-   [
-    7,
-    "tab"
-   ]
-  ],
-  "explicacao": "<p>IP privado não circula na internet. O <b>NAT</b> (Network Address Translation) resolve: ao sair, o roteador troca o IP privado de origem pelo <b>IP público</b>, anota a troca em uma tabela e desfaz na volta. É como a recepção de um hotel: por fora há um telefone só, e ela sabe para qual quarto transferir.</p>\n\n<p>Existem três formas. No NAT <b>estático</b>, um privado corresponde sempre ao mesmo público (bom para servidor). No <b>dinâmico</b>, há um grupo de públicos usados por quem precisar. No <b>PAT</b>, ou NAT de sobrecarga, centenas de máquinas dividem <b>um</b> IP público e são separadas pela <b>porta</b>. É o da sua casa.</p>\n\n<p>Para alguém de fora chegar a um servidor interno é preciso criar um <b>redirecionamento de porta</b> (port forwarding): o que chegar na porta 443 do IP público vai para o 192.168.0.50. O NAT esconde a rede interna, mas <b>não é um firewall</b>.</p>\n<p><b>DNAT</b> muda o destino (redirecionamento de porta) e <b>SNAT</b> muda a origem.</p>\n\n<p>A <b>VPN</b> (Virtual Private Network) resolve outro problema: usar a internet, que é pública, como se fosse um cabo particular. Ela cria um <b>túnel</b>: o pacote original é criptografado e colocado dentro de outro. Quem espiona vê que há tráfego, mas não lê o conteúdo.</p>\n<p>IPsec tem dois modos: <b>transporte</b> protege só os dados, <b>túnel</b> protege o pacote inteiro. As chaves são combinadas pelo <b>IKE</b>. A VPN esconde seu IP do site visitado, que passa a ver o IP do servidor VPN. O provedor da VPN, porém, pode ver o tráfego não criptografado.</p>\n<p><b>MPLS</b> liga filiais por uma rede privada da operadora. Separa o tráfego, mas não criptografa por padrão.</p>\n\n<p>Na VPN de <b>acesso remoto</b>, uma pessoa entra na rede da empresa. Na <b>site a site</b>, dois roteadores ligam duas redes o tempo todo, e o usuário nem percebe. Ela dá confidencialidade, integridade e autenticação. Não acelera a internet e não substitui antivírus.</p>\n<p><b>Split tunneling</b>: só o tráfego da empresa vai pela VPN e o resto sai direto. Uma VPN entrega <b>criptografia, integridade, autenticação e troca de chaves</b>. A autenticação vale para os <b>dois lados</b>, não só para quem envia.</p>\n<p>NAT no Linux (iptables), tabela <b>nat</b>: <b>PREROUTING</b> troca o destino antes de escolher a rota, <b>POSTROUTING</b> troca a origem na saída e <b>OUTPUT</b> cuida do tráfego da própria máquina.</p>",
-  "nomeCurto": "NAT e VPN",
-  "fontes": [
-   [
-    "oficial",
-    "RFC 2663, tipos de NAT",
-    "https://www.rfc-editor.org/rfc/rfc2663"
-   ],
-   [
-    "oficial",
-    "RFC 4301, modos do IPsec",
-    "https://www.rfc-editor.org/rfc/rfc4301"
-   ],
-   [
-    "oficial",
-    "RFC 4303, ESP",
-    "https://www.rfc-editor.org/rfc/rfc4303"
-   ],
-   [
-    "oficial",
-    "RFC 3193, L2TP com IPsec",
-    "https://www.rfc-editor.org/rfc/rfc3193"
-   ],
-   [
-    "oficial",
-    "Debian, manual do iptables, DNAT e SNAT",
-    "https://manpages.debian.org/bookworm/iptables/iptables-extensions.8.en.html"
-   ],
-   [
-    "oficial",
-    "WireGuard",
-    "https://www.wireguard.com/"
-   ],
-   [
-    "educação",
-    "Manual do Administrador Debian, VPN",
-    "https://debian-handbook.info/browse/pt-BR/stable/sect.virtual-private-network.html"
-   ],
-   [
-    "concurso",
-    "Estratégia Concursos, NAT",
-    "https://www.estrategiaconcursos.com.br/blog/nat-network-address-translation-concurso-pf/"
-   ],
-   [
-    "concurso",
-    "Estratégia Concursos, VPN",
-    "https://www.estrategiaconcursos.com.br/blog/acesso-remoto-vpn-rdp-concurso-pf/"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [
-   {
-    "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
-    "numero": 32,
-    "resumo": "Para que serve a VPN",
-    "fapec": true
-   }
-  ],
-  "criados": [
-   {
-    "resumo": "Modos do IPsec",
-    "pergunta": "Em uma VPN entre a matriz e a filial, o pacote original inteiro, com o cabeçalho IP, é protegido e colocado dentro de um novo pacote. O modo do IPsec usado é o:",
-    "opcoes": [
-     "promíscuo",
-     "split",
-     "bridge",
-     "túnel",
-     "transporte"
-    ],
-    "resposta": 3,
-    "porque": "O modo transporte protege só os dados e mantém o cabeçalho original.",
-    "fonte": [
-     "oficial",
-     "RFC 4301, modos do IPsec",
-     "https://www.rfc-editor.org/rfc/rfc4301"
-    ]
-   },
-   {
-    "resumo": "Publicar um servidor interno",
-    "pergunta": "Um servidor web tem o IP privado 192.168.0.10. Para que ele seja acessado pela internet através do IP público do roteador, é preciso configurar:",
-    "opcoes": [
-     "split tunneling, que divide o tráfego",
-     "uma rota padrão no servidor DNS",
-     "CGNAT na placa do servidor",
-     "SNAT, que troca o endereço de origem",
-     "DNAT, que troca o endereço de destino"
-    ],
-    "resposta": 4,
-    "porque": "Redirecionamento de porta é DNAT. O SNAT serve para a rede interna sair para a internet.",
-    "fonte": [
-     "oficial",
-     "Debian, manual do iptables, DNAT e SNAT",
-     "https://manpages.debian.org/bookworm/iptables/iptables-extensions.8.en.html"
-    ]
-   },
-   {
-    "resumo": "Um IP para muitos",
-    "pergunta": "Em uma empresa, 200 computadores com IP privado acessam a internet ao mesmo tempo por um único IP público. O roteador distingue as conexões de cada um pelo uso de:",
-    "opcoes": [
-     "endereços MAC públicos",
-     "máscaras diferentes",
-     "nomes de domínio diferentes",
-     "números de porta diferentes",
-     "canais de Wi-Fi diferentes"
-    ],
-    "resposta": 3,
-    "porque": "É a tradução de endereço e porta (NAPT ou PAT): o roteador anota qual porta corresponde a cada computador interno.",
-    "fonte": [
-     "oficial",
-     "RFC 2663, tipos de NAT",
-     "https://www.rfc-editor.org/rfc/rfc2663"
-    ]
-   },
-   {
-    "resumo": "Sigilo no IPsec",
-    "pergunta": "Uma VPN IPsec precisa garantir que ninguém no caminho leia os dados. O protocolo do IPsec que oferece essa confidencialidade é o:",
-    "opcoes": [
-     "AH",
-     "ESP",
-     "NAT",
-     "ARP",
-     "ICMP"
-    ],
-    "resposta": 1,
-    "porque": "O ESP criptografa e também pode autenticar. O AH só garante origem e integridade.",
-    "fonte": [
-     "oficial",
-     "RFC 4303, ESP",
-     "https://www.rfc-editor.org/rfc/rfc4303"
-    ]
-   },
-   {
-    "resumo": "Trabalho em casa",
-    "pergunta": "Uma servidora em casa usa um programa no notebook para entrar na rede da universidade com criptografia. Esse tipo de VPN é o de:",
-    "opcoes": [
-     "site a site",
-     "rede local virtual (VLAN)",
-     "NAT estático",
-     "agregação de link",
-     "acesso remoto"
-    ],
-    "resposta": 4,
-    "porque": "O acesso remoto liga uma pessoa à rede. O site a site liga duas redes inteiras, como matriz e filial.",
-    "fonte": [
-     "concurso",
-     "Estratégia Concursos, VPN",
-     "https://www.estrategiaconcursos.com.br/blog/acesso-remoto-vpn-rdp-concurso-pf/"
     ]
    }
   ]
@@ -1781,6 +1844,13 @@ window.TOPICOS.t06 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -2022,6 +2092,23 @@ window.TOPICOS.t06 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "DNS",
+    "transforma nomes de sites em endereços IP",
+    "t07-dns"
+   ],
+   [
+    "DHCP",
+    "entrega o endereço IP aos aparelhos de forma automática",
+    "t07-dhcp"
+   ],
+   [
+    "Firewall",
+    "filtro que libera ou bloqueia o tráfego de rede",
+    "t11-defesa"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "UFES 2022, Técnico de TI",

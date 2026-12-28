@@ -104,6 +104,13 @@ window.TOPICOS.t09 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Herança",
+    "uma classe aproveita o que outra já tem",
+    "t09-pilares"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",

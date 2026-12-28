@@ -290,7 +290,7 @@ textarea{width:100%;min-height:110px;background:var(--card);border:1px solid tra
 .bolha.falta.sel .disco{box-shadow:inset 0 0 0 1.5px #55506a,0 0 0 3px var(--fundo),0 0 0 5px #fff}
 .selo{position:absolute;right:10%;top:3%;background:#fff;color:#372f4f;border-radius:20px;min-width:26px;height:26px;padding:0 7px;font-size:13px;line-height:26px;font-weight:500;text-align:center;white-space:nowrap}
 .legenda{position:absolute;left:0;right:0;bottom:8px;margin:0;display:flex;justify-content:center;gap:18px;font-size:13.5px;color:var(--suave);pointer-events:none;white-space:nowrap}
-.legenda span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:#5a4b85}
+.legenda span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--foco)}
 .legenda .lg2::before{content:"▶";background:#fff;color:#372f4f;width:16px;height:16px;font-size:8px;line-height:16px;text-align:center;vertical-align:1px}
 .legenda .lg0::before{background:#121214;box-shadow:inset 0 0 0 1.5px #6a6580}
 /* vídeo */
@@ -365,3 +365,19 @@ button,summary,a{transition:background-color .25s ease,color .25s ease,border-co
 
 /* fontes consultadas */
 .fontes{list-style:none;padding:0}.fontes li{padding:9px 0;border-bottom:1px solid var(--borda);overflow-wrap:anywhere}.fontes span{display:inline-block;font-size:13px;background:#2b2540;color:#d9d2ee;border-radius:10px;padding:1px 9px;margin-right:6px}.fontes a,.fq a{color:#c9bdf0}.fq{display:block;margin-top:8px;opacity:.85}
+
+/* ---------- trilha de estudo ---------- */
+.linhas line{stroke:#4a4460;stroke-width:3;stroke-dasharray:1 9;stroke-linecap:round}
+.passo{display:inline-block;box-sizing:border-box;min-width:28px;height:28px;padding:0 6px;border-radius:14px;background:#0b0b0c;color:#fff;border:1.5px solid #8d80b8;font-size:15px;line-height:25px;font-weight:500;font-style:normal;text-align:center}
+.bolha .passo{position:absolute;left:50%;top:-8px;transform:translateX(-50%)}
+.passo.feito{border-color:var(--certo);color:var(--certo)}
+.segue .passo{background:var(--foco);border-color:var(--foco);color:#1a1604}
+.lista.passos button{grid-template-columns:auto 1fr auto;column-gap:12px}
+.passos .passo{grid-row:1/span 2;grid-column:1;align-self:start}
+.passos b{grid-column:2}.passos small{grid-column:2/-1}.passos .pri{grid-column:3}
+.vai{display:flex;gap:10px;justify-content:space-between;margin:24px 0}
+.vai button{flex:1 1 0;min-width:0;background:var(--card);border:1px solid transparent;border-radius:10px;padding:10px 14px;text-align:left;line-height:1.35}
+.vai button:hover{border-color:var(--suave)}.vai small{display:block;color:var(--suave);font-size:14px}
+.vai .dep{background:var(--cor);color:#fff;text-align:right}.vai .dep small{color:#e2dcf3}.vai>span{flex:1 1 0}
+.navq .seguir{background:#5a4b85;white-space:normal;text-align:left}
+.termos li{margin-bottom:8px}

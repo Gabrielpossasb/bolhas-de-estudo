@@ -188,6 +188,170 @@ window.TOPICOS.t13 = [
   ]
  },
  {
+  "id": "t13-entid",
+  "nome": "Administração indireta, licitação e gestão",
+  "importancia": 7,
+  "prioridade": "média",
+  "frase": "Lei específica cria a autarquia. Para empresa pública, sociedade de economia mista e fundação, a lei autoriza a instituição.",
+  "tabela": {
+   "titulo": "Dever ou possibilidade?",
+   "colunas": [
+    "Assunto",
+    "O que o texto diz"
+   ],
+   "linhas": [
+    [
+     "Avaliação das políticas públicas",
+     "Devem realizar"
+    ],
+    [
+     "Centros de serviços compartilhados",
+     "Poderão instituir"
+    ],
+    [
+     "Contrato com metas de desempenho",
+     "Autonomia poderá ser ampliada"
+    ],
+    [
+     "Licitação",
+     "Regra, salvo casos previstos na legislação"
+    ]
+   ]
+  },
+  "exemplo": "<p>A União quer criar uma <b>autarquia</b>: a própria lei específica cria. Se quiser uma <b>empresa pública</b>, a lei só dá a autorização, e a empresa nasce depois, com os atos de constituição.</p>",
+  "decorar": [
+   "Autarquia: criada por lei específica.",
+   "Empresa pública, economia mista e fundação: autorizadas por lei específica.",
+   "Áreas de atuação da fundação: lei complementar.",
+   "Subsidiária: autorização legislativa em cada caso.",
+   "Licitação: igualdade entre os concorrentes."
+  ],
+  "pegadinhas": [
+   "Dizer que a lei cria a empresa pública. A lei autoriza.",
+   "Dizer que lei complementar cria a fundação. Ela define as áreas de atuação.",
+   "Dizer que a licitação não tem exceção.",
+   "Dizer que os centros de serviços compartilhados são obrigatórios."
+  ],
+  "figuras": [
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>Cria ou autoriza?</figcaption><div class=\"cards\"><div class=\"cd vd\"><b>Lei específica CRIA</b>Autarquia. Nasce direto da lei</div><div class=\"cd am\"><b>Lei específica AUTORIZA</b>Empresa pública, sociedade de economia mista e fundação</div><div class=\"cd rx\"><b>Lei complementar</b>Define as áreas de atuação da fundação</div><div class=\"cd \"><b>Autorização legislativa</b>Em cada caso, para criar subsidiária ou participar de empresa privada</div></div></figure>"
+   ],
+   [
+    2,
+    "tab"
+   ]
+  ],
+  "explicacao": "<p>O Estado pode criar entidades com vida própria para cuidar de um assunto. É como uma empresa que abre filiais com CNPJ próprio. A Constituição usa dois verbos diferentes, e a banca adora essa troca.</p>\n<p>Obras, serviços, compras e alienações passam por <b>licitação pública</b>, com <b>igualdade de condições</b> a todos os concorrentes, salvo os casos especificados na legislação. As exigências técnicas e econômicas devem ser só as <b>indispensáveis</b> para garantir o cumprimento do contrato.</p>\n<p>O <b>usuário do serviço público</b> também está no artigo. A lei disciplina as <b>reclamações</b>, o <b>acesso a registros e informações</b> do governo e a <b>representação</b> contra quem exerce o cargo de forma negligente ou abusiva. E a lei define restrições para quem tem cargo com acesso a <b>informações privilegiadas</b>.</p>\n<p>Pelo <b>contrato</b> do § 8º, um órgão ou entidade pode ganhar mais <b>autonomia gerencial, orçamentária e financeira</b> em troca de <b>metas de desempenho</b>. É combinar: mais liberdade, mais resultado.</p>\n<p>A <b>administração tributária</b> é atividade essencial, exercida por carreiras específicas, com recursos prioritários e atuação integrada entre os entes. A administração fazendária tem <b>precedência</b> sobre os demais setores, dentro da sua área e na forma da lei.</p>\n<p>Duas regras mais novas. Os órgãos devem <b>avaliar as políticas públicas</b> e divulgar os resultados (Emenda 109, de 2021). E podem instituir <b>centros de serviços compartilhados</b>, que reúnem atividades administrativas de vários órgãos para economizar (Emenda 143, de 11/12/2026).</p>",
+  "nomeCurto": "Entidades e licitação",
+  "fontes": [
+   [
+    "oficial",
+    "Planalto, Constituição Federal",
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, administração pública na Constituição",
+    "https://www.estrategiaconcursos.com.br/blog/resumo-da-administracao-publica-parte-2/"
+   ]
+  ],
+  "conferido": "28/12/2026",
+  "jaCaiu": [],
+  "criados": [
+   {
+    "resumo": "Criar e autorizar",
+    "pergunta": "Conforme o art. 37, XIX, da Constituição, somente por lei específica poderá ser:",
+    "opcoes": [
+     "autorizada a autarquia e criada a empresa pública",
+     "criada autarquia e autorizada a instituição de empresa pública, de sociedade de economia mista e de fundação",
+     "criada qualquer entidade, inclusive a sociedade de economia mista",
+     "autorizada qualquer entidade, inclusive a autarquia",
+     "criada a fundação e autorizada a autarquia"
+    ],
+    "resposta": 1,
+    "porque": "A autarquia nasce da própria lei. Para as demais, a lei autoriza a instituição.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   },
+   {
+    "resumo": "Lei complementar",
+    "pergunta": "No caso das fundações, cabe à lei complementar:",
+    "opcoes": [
+     "nomear seus dirigentes",
+     "criar cada fundação",
+     "aprovar seu orçamento anual",
+     "definir as áreas de sua atuação",
+     "extinguir seus cargos"
+    ],
+    "resposta": 3,
+    "porque": "A lei específica autoriza a instituição, e a lei complementar define as áreas em que as fundações podem atuar.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   },
+   {
+    "resumo": "Licitação",
+    "pergunta": "Sobre a licitação pública prevista no art. 37, XXI, da Constituição, é correto afirmar que:",
+    "opcoes": [
+     "deve assegurar igualdade de condições a todos os concorrentes",
+     "é exigida em todos os casos, sem exceção",
+     "vale apenas para obras",
+     "permite exigir qualquer qualificação que o órgão deseje",
+     "dispensa a manutenção das condições da proposta"
+    ],
+    "resposta": 0,
+    "porque": "A igualdade é obrigatória. A legislação pode prever exceções, e as exigências devem ser só as indispensáveis.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   },
+   {
+    "resumo": "Subsidiárias",
+    "pergunta": "A criação de subsidiária de uma empresa pública depende de:",
+    "opcoes": [
+     "decreto do chefe do Executivo",
+     "decisão judicial",
+     "autorização legislativa, em cada caso",
+     "aprovação dos empregados",
+     "concurso público"
+    ],
+    "resposta": 2,
+    "porque": "O inciso XX exige autorização legislativa em cada caso, também para participar de empresa privada.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   },
+   {
+    "resumo": "Serviços compartilhados",
+    "pergunta": "Sobre os centros de serviços compartilhados, incluídos no art. 37 pela Emenda Constitucional 143, de 2026, é correto afirmar que:",
+    "opcoes": [
+     "são obrigatórios para todos os Municípios",
+     "servem para julgar processos disciplinares",
+     "só podem existir no Poder Executivo federal",
+     "substituem o concurso público",
+     "podem ser instituídos, na forma da lei, para a gestão unificada de atividades administrativas"
+    ],
+    "resposta": 4,
+    "porque": "O § 19 usa o verbo poderão. O objetivo é ganhar escala e eficiência, e a cooperação entre entes e Poderes é admitida.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   }
+  ]
+ },
+ {
   "id": "t13-ingresso",
   "nome": "Cargos, concurso público, funções de confiança e cargos em comissão",
   "importancia": 10,
@@ -354,6 +518,358 @@ window.TOPICOS.t13 = [
     ],
     "resposta": 3,
     "porque": "O § 2º do art. 37 prevê nulidade e punição da autoridade quando se desrespeita a regra do concurso ou o prazo de validade.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t13-estab",
+  "nome": "Estabilidade e perda do cargo (art. 41)",
+  "importancia": 10,
+  "prioridade": "alta",
+  "frase": "Estabilidade vem com 3 anos de efetivo exercício em cargo efetivo, por concurso, mais avaliação especial de desempenho.",
+  "tabela": {
+   "titulo": "Quatro palavras parecidas",
+   "colunas": [
+    "Palavra",
+    "O que acontece"
+   ],
+   "linhas": [
+    [
+     "Reintegração",
+     "O demitido volta, porque a demissão foi anulada"
+    ],
+    [
+     "Recondução",
+     "O ocupante da vaga volta ao cargo de origem"
+    ],
+    [
+     "Disponibilidade",
+     "Fica em casa, com remuneração proporcional"
+    ],
+    [
+     "Aproveitamento",
+     "Quem estava disponível volta em outro cargo"
+    ]
+   ]
+  },
+  "exemplo": "<p>Ana, estável, foi demitida, e Bia, também estável, veio de outro cargo para a vaga. A Justiça anula a demissão. Ana é <b>reintegrada</b>. Bia é <b>reconduzida</b> ao cargo antigo, sem indenização.</p>",
+  "decorar": [
+   "3 anos de efetivo exercício, cargo efetivo e concurso.",
+   "Avaliação especial por comissão: condição obrigatória.",
+   "Perda pelo art. 41: sentença transitada, processo administrativo, avaliação periódica.",
+   "Disponibilidade: remuneração proporcional ao tempo de serviço.",
+   "Reconduzido não recebe indenização."
+  ],
+  "pegadinhas": [
+   "Dizer 2 anos quando a questão pede a Constituição.",
+   "Dizer que basta sentença judicial, sem o trânsito em julgado.",
+   "Dar estabilidade a quem ocupa só cargo em comissão.",
+   "Trocar avaliação especial por periódica.",
+   "Dizer que a disponibilidade paga remuneração integral."
+  ],
+  "figuras": [
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>Caminho até a estabilidade</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>Concurso</b><span>aprovação</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Cargo efetivo</b><span>não vale para comissão</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>3 anos</b><span>de efetivo exercício</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>Avaliação especial</b><span>por comissão instituída para isso</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"m9.500 9 1.800 1.800L15 7.500M8.500 14 7 21.500l5-2.500 5 2.500-1.500-7.500\"/></svg><div><b>Estável</b><span>no serviço público</span></div></div></div></figure>"
+   ],
+   [
+    2,
+    "<figure class=\"fig\"><figcaption>Como o estável perde o cargo</figcaption><div class=\"cards\"><div class=\"cd rx\"><b>Sentença judicial</b>Precisa ter transitado em julgado</div><div class=\"cd am\"><b>Processo administrativo</b>Com ampla defesa</div><div class=\"cd \"><b>Avaliação periódica de desempenho</b>Na forma de lei complementar, com ampla defesa</div></div></figure>"
+   ],
+   [
+    5,
+    "tab"
+   ]
+  ],
+  "explicacao": "<p>A estabilidade protege o servidor de ser mandado embora por vontade do chefe. Ela existe para que o trabalho não dependa de quem está no poder. São <b>quatro requisitos juntos</b>.</p>\n<p>A Lei 8.112 ainda traz escrito <b>2 anos</b> no art. 21. Vale a Constituição, que passou para <b>3 anos</b> com a Emenda 19, de 1998. Se a questão pedir segundo a Constituição, é 3 anos.</p>\n<p>Estável não é intocável. O § 1º do art. 41 prevê <b>três formas</b> de perder o cargo. Nas duas administrativas, a <b>ampla defesa</b> é obrigatória.</p>\n<p>Existe uma quarta forma <b>fora</b> do art. 41: o corte por <b>excesso de despesa com pessoal</b>, no art. 169, § 4º, depois de outras medidas de economia. Se a questão falar só do art. 41, são três.</p>\n<p>Não confunda as avaliações. A <b>especial</b> serve para <b>ganhar</b> a estabilidade. A <b>periódica</b> pode levar à <b>perda</b> do cargo.</p>\n<p>E se a demissão for anulada pela Justiça? O servidor estável é <b>reintegrado</b>. Quem estava na vaga, se for estável, é <b>reconduzido</b> ao cargo de origem, <b>sem indenização</b>, ou aproveitado em outro cargo, ou fica em disponibilidade.</p>\n<p>Se o cargo for <b>extinto</b> ou declarado desnecessário, o estável fica em <b>disponibilidade</b>, com remuneração <b>proporcional ao tempo de serviço</b>, até ser aproveitado em outro cargo.</p>",
+  "nomeCurto": "Estabilidade",
+  "fontes": [
+   [
+    "oficial",
+    "Planalto, Constituição Federal",
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, estabilidade no serviço público",
+    "https://www.estrategiaconcursos.com.br/blog/estabilidade-servico-publico-cnu/"
+   ],
+   [
+    "concurso",
+    "Gran Concursos, artigo 41 da Constituição",
+    "https://blog.grancursosonline.com.br/artigo-41-da-constituicao-federal/"
+   ]
+  ],
+  "conferido": "28/12/2026",
+  "jaCaiu": [],
+  "criados": [
+   {
+    "resumo": "Prazo",
+    "pergunta": "Segundo o art. 41 da Constituição Federal, são estáveis os servidores nomeados para cargo de provimento efetivo em virtude de concurso público após:",
+    "opcoes": [
+     "dois anos de efetivo exercício",
+     "três anos de efetivo exercício",
+     "cinco anos de efetivo exercício",
+     "um ano de efetivo exercício",
+     "a posse"
+    ],
+    "resposta": 1,
+    "porque": "O prazo passou para três anos com a Emenda 19, de 1998. A Lei 8.112 ainda traz dois anos, mas vale a Constituição.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   },
+   {
+    "resumo": "Perda do cargo",
+    "pergunta": "É hipótese de perda do cargo do servidor estável prevista no art. 41, § 1º, da Constituição:",
+    "opcoes": [
+     "decisão da chefia imediata, por conveniência do serviço",
+     "sentença judicial ainda sujeita a recurso",
+     "processo administrativo sem necessidade de defesa",
+     "sentença judicial transitada em julgado",
+     "avaliação periódica de desempenho, sem necessidade de defesa"
+    ],
+    "resposta": 3,
+    "porque": "As três hipóteses são sentença transitada em julgado, processo administrativo com ampla defesa e avaliação periódica com ampla defesa.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   },
+   {
+    "resumo": "Reintegração",
+    "pergunta": "A demissão de um servidor estável foi invalidada por sentença judicial. O ocupante da vaga, também estável, será:",
+    "opcoes": [
+     "reconduzido ao cargo de origem, sem direito a indenização, aproveitado em outro cargo ou posto em disponibilidade",
+     "exonerado imediatamente",
+     "reconduzido ao cargo de origem, com indenização",
+     "mantido na vaga, e o demitido recebe indenização",
+     "aposentado de forma proporcional"
+    ],
+    "resposta": 0,
+    "porque": "O demitido é reintegrado, e o ocupante estável segue uma das três saídas do § 2º, sem indenização pela volta.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   },
+   {
+    "resumo": "Cargo extinto",
+    "pergunta": "Extinto o cargo, o servidor estável ficará:",
+    "opcoes": [
+     "exonerado, com indenização",
+     "aposentado compulsoriamente",
+     "em licença sem remuneração",
+     "em disponibilidade, com remuneração integral",
+     "em disponibilidade, com remuneração proporcional ao tempo de serviço, até seu adequado aproveitamento em outro cargo"
+    ],
+    "resposta": 4,
+    "porque": "O § 3º fala em remuneração proporcional ao tempo de serviço, até o aproveitamento.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   },
+   {
+    "resumo": "Avaliação para adquirir",
+    "pergunta": "Como condição para adquirir a estabilidade, a Constituição exige:",
+    "opcoes": [
+     "avaliação periódica de desempenho a cada mês",
+     "curso em escola de governo",
+     "avaliação especial de desempenho por comissão instituída para essa finalidade",
+     "aprovação em segundo concurso",
+     "indicação da chefia imediata"
+    ],
+    "resposta": 2,
+    "porque": "A avaliação especial serve para ganhar a estabilidade. A periódica pode levar à perda do cargo.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t13-regime",
+  "nome": "Regime e direitos dos servidores (art. 39)",
+  "importancia": 7,
+  "prioridade": "média",
+  "frase": "O art. 39 trata da política de pessoal, do subsídio e dos direitos trabalhistas que também valem para o servidor.",
+  "tabela": {
+   "titulo": "Direitos do trabalhador que chegam ao servidor",
+   "colunas": [
+    "Vale para o servidor",
+    "Não está na lista do § 3º"
+   ],
+   "linhas": [
+    [
+     "Salário mínimo e 13º",
+     "FGTS"
+    ],
+    [
+     "Adicional noturno e hora extra de pelo menos 50%",
+     "Aviso prévio"
+    ],
+    [
+     "Férias com 1/3 a mais",
+     "Seguro-desemprego"
+    ],
+    [
+     "Licença à gestante e licença-paternidade",
+     "Participação nos lucros"
+    ],
+    [
+     "Salário-família e repouso semanal",
+     "Adicional de insalubridade (pode vir de lei própria)"
+    ]
+   ]
+  },
+  "exemplo": "<p>Um servidor ocupou uma chefia por oito anos e recebeu a gratificação todo mês. Ao deixar a função, a gratificação <b>acaba</b>. Desde a Emenda 103, de 2019, ela não pode ser incorporada ao salário do cargo efetivo.</p>",
+  "decorar": [
+   "STF, 2024: regime jurídico único deixou de ser obrigatório.",
+   "Escolas de governo: União, Estados e DF.",
+   "Subsídio obrigatório: membro de Poder, mandato eletivo, ministro e secretário.",
+   "FGTS, aviso prévio e seguro-desemprego: fora do § 3º.",
+   "Readaptado mantém a remuneração do cargo de origem."
+  ],
+  "pegadinhas": [
+   "Dizer que o STF mudou o regime dos servidores atuais.",
+   "Incluir FGTS entre os direitos do servidor de cargo público.",
+   "Dizer que o subsídio aceita gratificação somada.",
+   "Dizer que a gratificação de chefia se incorpora depois de alguns anos."
+  ],
+  "figuras": [
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>O vaivém do regime único</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>1988</b><span>regime único obrigatório</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>1998</b><span>EC 19 retira a obrigação</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx rx\"><div><b>2007</b><span>STF suspende a mudança</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>2024</b><span>STF valida, só para o futuro</span></div></div></div></figure>"
+   ],
+   [
+    5,
+    "tab"
+   ]
+  ],
+  "explicacao": "<p>O texto original do art. 39 obrigava cada ente a ter <b>regime jurídico único</b>. A Emenda 19, de 1998, tirou essa obrigação, mas ficou suspensa de 2007 até 2024. Em <b>6/11/2024</b>, o STF julgou a ADI 2.135 e validou a emenda.</p>\n<p>Na prática, a decisão vale para <b>futuras contratações</b> e ninguém muda de regime por causa dela. A Lei 8.112 continua em vigor para os servidores federais, e é ela que o edital cobra no tema 14.</p>\n<p>Pelo texto atual, cada ente institui um <b>conselho de política de administração e remuneração de pessoal</b>, com servidores designados pelos Poderes. Ao definir vencimentos, olha-se a <b>natureza, a responsabilidade e a complexidade</b> do cargo, os <b>requisitos</b> para entrar e as <b>peculiaridades</b>.</p>\n<p>União, Estados e DF mantêm <b>escolas de governo</b> para formar servidores, e a participação nos cursos é um dos requisitos para a <b>promoção na carreira</b>. Os Municípios não aparecem nessa obrigação.</p>\n<p>O <b>subsídio</b> é obrigatório para membro de Poder, detentor de mandato eletivo, ministro e secretário. Para servidores <b>organizados em carreira</b>, é uma possibilidade.</p>\n<p>O § 3º escolhe quais direitos do trabalhador valem também para o servidor. Os que dependem de demissão, como FGTS, seguro-desemprego e aviso prévio, ficaram fora.</p>\n<p>Sobre a jornada, a Emenda 141, de 16/10/2026, baixou o limite normal de 44 para <b>40 horas semanais</b>, com passagem gradual (42 horas na primeira etapa), e previu <b>dois dias</b> de repouso por semana.</p>\n<p>Mais duas regras. Vantagem <b>temporária</b>, ou ligada a função de confiança e cargo em comissão, <b>não se incorpora</b> ao salário do cargo efetivo. E o servidor que perdeu parte da capacidade pode ser <b>readaptado</b> em outro cargo compatível, desde que tenha a habilitação e a escolaridade exigidas, com a <b>remuneração do cargo de origem</b>.</p>",
+  "nomeCurto": "Regime e direitos",
+  "fontes": [
+   [
+    "oficial",
+    "Planalto, Constituição Federal",
+    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+   ],
+   [
+    "oficial",
+    "STF, notícia do julgamento da ADI 2.135",
+    "https://noticias.stf.jus.br/?p=94996"
+   ],
+   [
+    "oficial",
+    "Planalto, Emenda Constitucional 141/2026, jornada",
+    "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm"
+   ],
+   [
+    "concurso",
+    "Estratégia Concursos, administração pública na Constituição (texto anterior à ADI 2.135)",
+    "https://www.estrategiaconcursos.com.br/blog/resumo-da-administracao-publica-parte-2/"
+   ]
+  ],
+  "conferido": "28/12/2026",
+  "jaCaiu": [],
+  "criados": [
+   {
+    "resumo": "Decisão do STF",
+    "pergunta": "Ao julgar a ADI 2.135, em novembro de 2024, o STF:",
+    "opcoes": [
+     "obrigou todos os entes a adotar a CLT",
+     "transformou os servidores estatutários em celetistas",
+     "extinguiu a exigência de concurso público",
+     "validou a retirada da obrigatoriedade do regime jurídico único, com efeito para futuras contratações",
+     "restabeleceu a obrigação do regime jurídico único"
+    ],
+    "resposta": 3,
+    "porque": "A Emenda 19 foi considerada válida. A decisão só vale para o futuro, sem mudar o regime dos atuais servidores.",
+    "fonte": [
+     "oficial",
+     "STF, notícia do julgamento da ADI 2.135",
+     "https://noticias.stf.jus.br/?p=94996"
+    ]
+   },
+   {
+    "resumo": "Direito não estendido",
+    "pergunta": "Dos direitos dos trabalhadores listados abaixo, NÃO está entre os que o art. 39, § 3º, aplica aos ocupantes de cargo público:",
+    "opcoes": [
+     "décimo terceiro salário",
+     "fundo de garantia do tempo de serviço",
+     "férias com um terço a mais",
+     "licença à gestante",
+     "remuneração do trabalho noturno superior à do diurno"
+    ],
+    "resposta": 1,
+    "porque": "O FGTS é o inciso III do art. 7º, que não aparece na lista do § 3º. Os demais aparecem.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   },
+   {
+    "resumo": "Subsídio",
+    "pergunta": "O subsídio previsto no art. 39, § 4º, da Constituição é:",
+    "opcoes": [
+     "fixado em parcela única, vedado o acréscimo de gratificação ou adicional",
+     "o vencimento básico somado às vantagens",
+     "uma verba indenizatória",
+     "facultativo para ministros de Estado",
+     "pago apenas a aposentados"
+    ],
+    "resposta": 0,
+    "porque": "Parcela única é a marca do subsídio. Ele é obrigatório para membro de Poder, detentor de mandato, ministro e secretário.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   },
+   {
+    "resumo": "Readaptação",
+    "pergunta": "O servidor efetivo readaptado por limitação em sua capacidade física, segundo o art. 37, § 13, da Constituição:",
+    "opcoes": [
+     "passa a receber a remuneração do cargo de destino, se for menor",
+     "é aposentado obrigatoriamente",
+     "pode ocupar cargo sem ter a escolaridade exigida",
+     "perde a estabilidade",
+     "mantém a remuneração do cargo de origem"
+    ],
+    "resposta": 4,
+    "porque": "A readaptação exige habilitação e escolaridade do cargo de destino e mantém a remuneração do cargo de origem.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   },
+   {
+    "resumo": "Escolas de governo",
+    "pergunta": "Segundo o art. 39, § 2º, da Constituição, manterão escolas de governo para a formação de servidores:",
+    "opcoes": [
+     "somente a União",
+     "a União e os Municípios",
+     "a União, os Estados e o Distrito Federal",
+     "somente os Municípios",
+     "as empresas públicas"
+    ],
+    "resposta": 2,
+    "porque": "Os Municípios não foram incluídos nessa obrigação. Convênios entre os entes são permitidos.",
     "fonte": [
      "oficial",
      "Planalto, Constituição Federal",
@@ -719,344 +1235,6 @@ window.TOPICOS.t13 = [
   ]
  },
  {
-  "id": "t13-resp",
-  "nome": "Improbidade, prescrição e responsabilidade civil do Estado",
-  "importancia": 9,
-  "prioridade": "alta",
-  "frase": "O Estado paga pelo dano que seu agente causa, sem discutir culpa. Depois cobra do agente, se houve dolo ou culpa.",
-  "tabela": {
-   "titulo": "Duas relações, duas regras",
-   "colunas": [
-    "Relação",
-    "Tipo",
-    "Precisa provar dolo ou culpa?"
-   ],
-   "linhas": [
-    [
-     "Vítima contra o Estado",
-     "Objetiva",
-     "Não"
-    ],
-    [
-     "Estado contra o agente (regresso)",
-     "Subjetiva",
-     "Sim"
-    ]
-   ]
-  },
-  "exemplo": "<p>Um motorista da universidade, em serviço, bate em um carro estacionado. O dono cobra da <b>universidade</b> e não precisa provar culpa. Se o motorista dirigia usando o celular, houve culpa, e a universidade cobra dele em <b>ação de regresso</b>.</p>",
-  "decorar": [
-   "Improbidade: suspensão, perda, indisponibilidade e ressarcimento.",
-   "Estado: responsabilidade objetiva.",
-   "Agente: responde em regresso, por dolo ou culpa.",
-   "Empresa privada que presta serviço público também responde de forma objetiva.",
-   "Imprescritível: ressarcimento por ato doloso de improbidade."
-  ],
-  "pegadinhas": [
-   "Trocar suspensão por cassação dos direitos políticos.",
-   "Dizer que a vítima precisa provar a culpa do servidor.",
-   "Dizer que o regresso existe sempre, mesmo sem dolo ou culpa.",
-   "Dizer que o § 6º só alcança pessoas de direito público.",
-   "Dizer que a improbidade impede a ação penal. As duas podem correr."
-  ],
-  "figuras": [
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>O que a improbidade acarreta</figcaption><div class=\"cards\"><div class=\"cd am\"><b>Suspensão</b>dos direitos políticos</div><div class=\"cd rx\"><b>Perda</b>da função pública</div><div class=\"cd \"><b>Indisponibilidade</b>dos bens</div><div class=\"cd vd\"><b>Ressarcimento</b>ao erário</div></div></figure>"
-   ],
-   [
-    3,
-    "<figure class=\"fig\"><figcaption>Quem paga e quem cobra</figcaption><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7\"/></svg><div><b>Agente causa o dano</b><span>no exercício da função</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"m9.500 9 1.800 1.800L15 7.500M8.500 14 7 21.500l5-2.500 5 2.500-1.500-7.500\"/></svg><div><b>Estado indeniza a vítima</b><span>responsabilidade objetiva</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Houve dolo ou culpa?</b><span>o Estado precisa provar</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx rx\"><div><b>Ação de regresso</b><span>o agente devolve o valor</span></div></div></div></figure>"
-   ],
-   [
-    3,
-    "tab"
-   ]
-  ],
-  "explicacao": "<p>Improbidade é a desonestidade no cargo. O § 4º do art. 37 traz <b>quatro consequências</b>, na forma e gradação previstas em lei e sem prejuízo da ação penal.</p>\n<p>Cuidado com as palavras: os direitos políticos são <b>suspensos</b>, não cassados. Os bens ficam <b>indisponíveis</b>, ou seja, bloqueados. Desde a Lei 14.230, de 2021, só há improbidade com <b>dolo</b>, a intenção de praticar o ato.</p>\n<p>Sobre <b>prescrição</b>, o § 5º manda a lei fixar prazos para punir ilícitos que causem prejuízo ao erário e ressalva as ações de ressarcimento. O STF interpretou, no Tema 897: é <b>imprescritível</b> o ressarcimento por <b>ato doloso de improbidade</b>.</p>\n<p>Já a <b>responsabilidade civil</b> está no § 6º. Respondem as pessoas jurídicas de <b>direito público</b> e as de <b>direito privado que prestam serviço público</b>, como uma concessionária de ônibus. A responsabilidade é <b>objetiva</b>: a vítima prova a conduta, o dano e a ligação entre os dois. <b>Não precisa provar culpa</b>.</p>\n<p>O Estado não responde por tudo. No <b>risco administrativo</b>, a responsabilidade cai se houver culpa exclusiva da vítima, fato exclusivo de terceiro ou força maior. A culpa concorrente da vítima só diminui o valor.</p>",
-  "nomeCurto": "Improbidade e responsabilidade",
-  "fontes": [
-   [
-    "oficial",
-    "Planalto, Constituição Federal",
-    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-   ],
-   [
-    "oficial",
-    "STF, Tema 897, ressarcimento imprescritível",
-    "https://noticias.stf.jus.br/postsnoticias/stf-reconhece-imprescritibilidade-de-acao-de-ressarcimento-decorrente-de-ato-doloso-de-improbidade/"
-   ],
-   [
-    "oficial",
-    "Planalto, Lei 8.429/1992, improbidade",
-    "https://www.planalto.gov.br/ccivil_03/leis/l8429.htm"
-   ],
-   [
-    "concurso",
-    "Estratégia Concursos, responsabilidade civil do Estado",
-    "https://www.estrategiaconcursos.com.br/blog/responsabilidade-civil-estado-cnu/"
-   ]
-  ],
-  "conferido": "28/12/2026",
-  "jaCaiu": [],
-  "criados": [
-   {
-    "resumo": "Consequências",
-    "pergunta": "Nos termos do art. 37, § 4º, da Constituição, os atos de improbidade administrativa importarão, entre outras consequências:",
-    "opcoes": [
-     "a cassação dos direitos políticos",
-     "a prisão imediata do agente",
-     "a extinção do cargo",
-     "o confisco de todos os bens da família",
-     "a suspensão dos direitos políticos"
-    ],
-    "resposta": 4,
-    "porque": "São quatro: suspensão dos direitos políticos, perda da função, indisponibilidade dos bens e ressarcimento ao erário.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   },
-   {
-    "resumo": "Dano ao particular",
-    "pergunta": "Um servidor, no exercício da função, causou dano a um particular. Segundo o art. 37, § 6º, da Constituição:",
-    "opcoes": [
-     "o particular só será indenizado se provar a culpa do servidor",
-     "a pessoa jurídica responde pelo dano e pode cobrar do servidor, se houver dolo ou culpa",
-     "somente o servidor responde, com seus bens",
-     "a pessoa jurídica responde e não pode cobrar do servidor",
-     "ninguém responde, se o servidor agiu sem intenção"
-    ],
-    "resposta": 1,
-    "porque": "A responsabilidade do Estado é objetiva. O direito de regresso contra o agente depende de dolo ou culpa.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   },
-   {
-    "resumo": "Concessionária",
-    "pergunta": "Uma empresa privada, concessionária de transporte público, causou dano a terceiro durante o serviço. Pela Constituição, ela:",
-    "opcoes": [
-     "não responde, por ser empresa privada",
-     "só responde se o Município for condenado antes",
-     "só responde se for comprovado o dolo",
-     "responde pelo dano, como prestadora de serviço público",
-     "responde apenas se a vítima for usuária cadastrada"
-    ],
-    "resposta": 3,
-    "porque": "O § 6º inclui as pessoas de direito privado prestadoras de serviços públicos.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   },
-   {
-    "resumo": "Imprescritível",
-    "pergunta": "Segundo a tese do STF no Tema 897, são imprescritíveis as ações de ressarcimento ao erário fundadas:",
-    "opcoes": [
-     "na prática de ato doloso tipificado na Lei de Improbidade Administrativa",
-     "em qualquer dano causado ao poder público",
-     "em ato culposo de servidor",
-     "em multa de trânsito",
-     "em decisão de sindicância"
-    ],
-    "resposta": 0,
-    "porque": "A tese limita a imprescritibilidade ao ato doloso de improbidade.",
-    "fonte": [
-     "oficial",
-     "STF, Tema 897, ressarcimento imprescritível",
-     "https://noticias.stf.jus.br/postsnoticias/stf-reconhece-imprescritibilidade-de-acao-de-ressarcimento-decorrente-de-ato-doloso-de-improbidade/"
-    ]
-   },
-   {
-    "resumo": "Dolo na improbidade",
-    "pergunta": "Após a Lei 14.230/2021, os atos de improbidade administrativa são condutas:",
-    "opcoes": [
-     "culposas ou dolosas",
-     "apenas culposas",
-     "dolosas",
-     "que dispensam a análise da vontade do agente",
-     "praticadas somente por servidores efetivos"
-    ],
-    "resposta": 2,
-    "porque": "A lei passou a considerar improbidade apenas as condutas dolosas tipificadas nos arts. 9º, 10 e 11 da Lei 8.429.",
-    "fonte": [
-     "oficial",
-     "Planalto, Lei 8.429/1992, improbidade",
-     "https://www.planalto.gov.br/ccivil_03/leis/l8429.htm"
-    ]
-   }
-  ]
- },
- {
-  "id": "t13-entid",
-  "nome": "Administração indireta, licitação e gestão",
-  "importancia": 7,
-  "prioridade": "média",
-  "frase": "Lei específica cria a autarquia. Para empresa pública, sociedade de economia mista e fundação, a lei autoriza a instituição.",
-  "tabela": {
-   "titulo": "Dever ou possibilidade?",
-   "colunas": [
-    "Assunto",
-    "O que o texto diz"
-   ],
-   "linhas": [
-    [
-     "Avaliação das políticas públicas",
-     "Devem realizar"
-    ],
-    [
-     "Centros de serviços compartilhados",
-     "Poderão instituir"
-    ],
-    [
-     "Contrato com metas de desempenho",
-     "Autonomia poderá ser ampliada"
-    ],
-    [
-     "Licitação",
-     "Regra, salvo casos previstos na legislação"
-    ]
-   ]
-  },
-  "exemplo": "<p>A União quer criar uma <b>autarquia</b>: a própria lei específica cria. Se quiser uma <b>empresa pública</b>, a lei só dá a autorização, e a empresa nasce depois, com os atos de constituição.</p>",
-  "decorar": [
-   "Autarquia: criada por lei específica.",
-   "Empresa pública, economia mista e fundação: autorizadas por lei específica.",
-   "Áreas de atuação da fundação: lei complementar.",
-   "Subsidiária: autorização legislativa em cada caso.",
-   "Licitação: igualdade entre os concorrentes."
-  ],
-  "pegadinhas": [
-   "Dizer que a lei cria a empresa pública. A lei autoriza.",
-   "Dizer que lei complementar cria a fundação. Ela define as áreas de atuação.",
-   "Dizer que a licitação não tem exceção.",
-   "Dizer que os centros de serviços compartilhados são obrigatórios."
-  ],
-  "figuras": [
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>Cria ou autoriza?</figcaption><div class=\"cards\"><div class=\"cd vd\"><b>Lei específica CRIA</b>Autarquia. Nasce direto da lei</div><div class=\"cd am\"><b>Lei específica AUTORIZA</b>Empresa pública, sociedade de economia mista e fundação</div><div class=\"cd rx\"><b>Lei complementar</b>Define as áreas de atuação da fundação</div><div class=\"cd \"><b>Autorização legislativa</b>Em cada caso, para criar subsidiária ou participar de empresa privada</div></div></figure>"
-   ],
-   [
-    2,
-    "tab"
-   ]
-  ],
-  "explicacao": "<p>O Estado pode criar entidades com vida própria para cuidar de um assunto. É como uma empresa que abre filiais com CNPJ próprio. A Constituição usa dois verbos diferentes, e a banca adora essa troca.</p>\n<p>Obras, serviços, compras e alienações passam por <b>licitação pública</b>, com <b>igualdade de condições</b> a todos os concorrentes, salvo os casos especificados na legislação. As exigências técnicas e econômicas devem ser só as <b>indispensáveis</b> para garantir o cumprimento do contrato.</p>\n<p>O <b>usuário do serviço público</b> também está no artigo. A lei disciplina as <b>reclamações</b>, o <b>acesso a registros e informações</b> do governo e a <b>representação</b> contra quem exerce o cargo de forma negligente ou abusiva. E a lei define restrições para quem tem cargo com acesso a <b>informações privilegiadas</b>.</p>\n<p>Pelo <b>contrato</b> do § 8º, um órgão ou entidade pode ganhar mais <b>autonomia gerencial, orçamentária e financeira</b> em troca de <b>metas de desempenho</b>. É combinar: mais liberdade, mais resultado.</p>\n<p>A <b>administração tributária</b> é atividade essencial, exercida por carreiras específicas, com recursos prioritários e atuação integrada entre os entes. A administração fazendária tem <b>precedência</b> sobre os demais setores, dentro da sua área e na forma da lei.</p>\n<p>Duas regras mais novas. Os órgãos devem <b>avaliar as políticas públicas</b> e divulgar os resultados (Emenda 109, de 2021). E podem instituir <b>centros de serviços compartilhados</b>, que reúnem atividades administrativas de vários órgãos para economizar (Emenda 143, de 11/12/2026).</p>",
-  "nomeCurto": "Entidades e licitação",
-  "fontes": [
-   [
-    "oficial",
-    "Planalto, Constituição Federal",
-    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-   ],
-   [
-    "concurso",
-    "Estratégia Concursos, administração pública na Constituição",
-    "https://www.estrategiaconcursos.com.br/blog/resumo-da-administracao-publica-parte-2/"
-   ]
-  ],
-  "conferido": "28/12/2026",
-  "jaCaiu": [],
-  "criados": [
-   {
-    "resumo": "Criar e autorizar",
-    "pergunta": "Conforme o art. 37, XIX, da Constituição, somente por lei específica poderá ser:",
-    "opcoes": [
-     "autorizada a autarquia e criada a empresa pública",
-     "criada autarquia e autorizada a instituição de empresa pública, de sociedade de economia mista e de fundação",
-     "criada qualquer entidade, inclusive a sociedade de economia mista",
-     "autorizada qualquer entidade, inclusive a autarquia",
-     "criada a fundação e autorizada a autarquia"
-    ],
-    "resposta": 1,
-    "porque": "A autarquia nasce da própria lei. Para as demais, a lei autoriza a instituição.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   },
-   {
-    "resumo": "Lei complementar",
-    "pergunta": "No caso das fundações, cabe à lei complementar:",
-    "opcoes": [
-     "nomear seus dirigentes",
-     "criar cada fundação",
-     "aprovar seu orçamento anual",
-     "definir as áreas de sua atuação",
-     "extinguir seus cargos"
-    ],
-    "resposta": 3,
-    "porque": "A lei específica autoriza a instituição, e a lei complementar define as áreas em que as fundações podem atuar.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   },
-   {
-    "resumo": "Licitação",
-    "pergunta": "Sobre a licitação pública prevista no art. 37, XXI, da Constituição, é correto afirmar que:",
-    "opcoes": [
-     "deve assegurar igualdade de condições a todos os concorrentes",
-     "é exigida em todos os casos, sem exceção",
-     "vale apenas para obras",
-     "permite exigir qualquer qualificação que o órgão deseje",
-     "dispensa a manutenção das condições da proposta"
-    ],
-    "resposta": 0,
-    "porque": "A igualdade é obrigatória. A legislação pode prever exceções, e as exigências devem ser só as indispensáveis.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   },
-   {
-    "resumo": "Subsidiárias",
-    "pergunta": "A criação de subsidiária de uma empresa pública depende de:",
-    "opcoes": [
-     "decreto do chefe do Executivo",
-     "decisão judicial",
-     "autorização legislativa, em cada caso",
-     "aprovação dos empregados",
-     "concurso público"
-    ],
-    "resposta": 2,
-    "porque": "O inciso XX exige autorização legislativa em cada caso, também para participar de empresa privada.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   },
-   {
-    "resumo": "Serviços compartilhados",
-    "pergunta": "Sobre os centros de serviços compartilhados, incluídos no art. 37 pela Emenda Constitucional 143, de 2026, é correto afirmar que:",
-    "opcoes": [
-     "são obrigatórios para todos os Municípios",
-     "servem para julgar processos disciplinares",
-     "só podem existir no Poder Executivo federal",
-     "substituem o concurso público",
-     "podem ser instituídos, na forma da lei, para a gestão unificada de atividades administrativas"
-    ],
-    "resposta": 4,
-    "porque": "O § 19 usa o verbo poderão. O objetivo é ganhar escala e eficiência, e a cooperação entre entes e Poderes é admitida.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   }
-  ]
- },
- {
   "id": "t13-mandato",
   "nome": "Servidor em mandato eletivo (art. 38)",
   "importancia": 9,
@@ -1210,184 +1388,6 @@ window.TOPICOS.t13 = [
     ],
     "resposta": 1,
     "porque": "Sem compatibilidade, aplica-se a regra do prefeito: afastamento com opção de remuneração.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   }
-  ]
- },
- {
-  "id": "t13-regime",
-  "nome": "Regime e direitos dos servidores (art. 39)",
-  "importancia": 7,
-  "prioridade": "média",
-  "frase": "O art. 39 trata da política de pessoal, do subsídio e dos direitos trabalhistas que também valem para o servidor.",
-  "tabela": {
-   "titulo": "Direitos do trabalhador que chegam ao servidor",
-   "colunas": [
-    "Vale para o servidor",
-    "Não está na lista do § 3º"
-   ],
-   "linhas": [
-    [
-     "Salário mínimo e 13º",
-     "FGTS"
-    ],
-    [
-     "Adicional noturno e hora extra de pelo menos 50%",
-     "Aviso prévio"
-    ],
-    [
-     "Férias com 1/3 a mais",
-     "Seguro-desemprego"
-    ],
-    [
-     "Licença à gestante e licença-paternidade",
-     "Participação nos lucros"
-    ],
-    [
-     "Salário-família e repouso semanal",
-     "Adicional de insalubridade (pode vir de lei própria)"
-    ]
-   ]
-  },
-  "exemplo": "<p>Um servidor ocupou uma chefia por oito anos e recebeu a gratificação todo mês. Ao deixar a função, a gratificação <b>acaba</b>. Desde a Emenda 103, de 2019, ela não pode ser incorporada ao salário do cargo efetivo.</p>",
-  "decorar": [
-   "STF, 2024: regime jurídico único deixou de ser obrigatório.",
-   "Escolas de governo: União, Estados e DF.",
-   "Subsídio obrigatório: membro de Poder, mandato eletivo, ministro e secretário.",
-   "FGTS, aviso prévio e seguro-desemprego: fora do § 3º.",
-   "Readaptado mantém a remuneração do cargo de origem."
-  ],
-  "pegadinhas": [
-   "Dizer que o STF mudou o regime dos servidores atuais.",
-   "Incluir FGTS entre os direitos do servidor de cargo público.",
-   "Dizer que o subsídio aceita gratificação somada.",
-   "Dizer que a gratificação de chefia se incorpora depois de alguns anos."
-  ],
-  "figuras": [
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>O vaivém do regime único</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>1988</b><span>regime único obrigatório</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>1998</b><span>EC 19 retira a obrigação</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx rx\"><div><b>2007</b><span>STF suspende a mudança</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>2024</b><span>STF valida, só para o futuro</span></div></div></div></figure>"
-   ],
-   [
-    5,
-    "tab"
-   ]
-  ],
-  "explicacao": "<p>O texto original do art. 39 obrigava cada ente a ter <b>regime jurídico único</b>. A Emenda 19, de 1998, tirou essa obrigação, mas ficou suspensa de 2007 até 2024. Em <b>6/11/2024</b>, o STF julgou a ADI 2.135 e validou a emenda.</p>\n<p>Na prática, a decisão vale para <b>futuras contratações</b> e ninguém muda de regime por causa dela. A Lei 8.112 continua em vigor para os servidores federais, e é ela que o edital cobra no tema 14.</p>\n<p>Pelo texto atual, cada ente institui um <b>conselho de política de administração e remuneração de pessoal</b>, com servidores designados pelos Poderes. Ao definir vencimentos, olha-se a <b>natureza, a responsabilidade e a complexidade</b> do cargo, os <b>requisitos</b> para entrar e as <b>peculiaridades</b>.</p>\n<p>União, Estados e DF mantêm <b>escolas de governo</b> para formar servidores, e a participação nos cursos é um dos requisitos para a <b>promoção na carreira</b>. Os Municípios não aparecem nessa obrigação.</p>\n<p>O <b>subsídio</b> é obrigatório para membro de Poder, detentor de mandato eletivo, ministro e secretário. Para servidores <b>organizados em carreira</b>, é uma possibilidade.</p>\n<p>O § 3º escolhe quais direitos do trabalhador valem também para o servidor. Os que dependem de demissão, como FGTS, seguro-desemprego e aviso prévio, ficaram fora.</p>\n<p>Sobre a jornada, a Emenda 141, de 16/10/2026, baixou o limite normal de 44 para <b>40 horas semanais</b>, com passagem gradual (42 horas na primeira etapa), e previu <b>dois dias</b> de repouso por semana.</p>\n<p>Mais duas regras. Vantagem <b>temporária</b>, ou ligada a função de confiança e cargo em comissão, <b>não se incorpora</b> ao salário do cargo efetivo. E o servidor que perdeu parte da capacidade pode ser <b>readaptado</b> em outro cargo compatível, desde que tenha a habilitação e a escolaridade exigidas, com a <b>remuneração do cargo de origem</b>.</p>",
-  "nomeCurto": "Regime e direitos",
-  "fontes": [
-   [
-    "oficial",
-    "Planalto, Constituição Federal",
-    "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-   ],
-   [
-    "oficial",
-    "STF, notícia do julgamento da ADI 2.135",
-    "https://noticias.stf.jus.br/?p=94996"
-   ],
-   [
-    "oficial",
-    "Planalto, Emenda Constitucional 141/2026, jornada",
-    "https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc141.htm"
-   ],
-   [
-    "concurso",
-    "Estratégia Concursos, administração pública na Constituição (texto anterior à ADI 2.135)",
-    "https://www.estrategiaconcursos.com.br/blog/resumo-da-administracao-publica-parte-2/"
-   ]
-  ],
-  "conferido": "28/12/2026",
-  "jaCaiu": [],
-  "criados": [
-   {
-    "resumo": "Decisão do STF",
-    "pergunta": "Ao julgar a ADI 2.135, em novembro de 2024, o STF:",
-    "opcoes": [
-     "obrigou todos os entes a adotar a CLT",
-     "transformou os servidores estatutários em celetistas",
-     "extinguiu a exigência de concurso público",
-     "validou a retirada da obrigatoriedade do regime jurídico único, com efeito para futuras contratações",
-     "restabeleceu a obrigação do regime jurídico único"
-    ],
-    "resposta": 3,
-    "porque": "A Emenda 19 foi considerada válida. A decisão só vale para o futuro, sem mudar o regime dos atuais servidores.",
-    "fonte": [
-     "oficial",
-     "STF, notícia do julgamento da ADI 2.135",
-     "https://noticias.stf.jus.br/?p=94996"
-    ]
-   },
-   {
-    "resumo": "Direito não estendido",
-    "pergunta": "Dos direitos dos trabalhadores listados abaixo, NÃO está entre os que o art. 39, § 3º, aplica aos ocupantes de cargo público:",
-    "opcoes": [
-     "décimo terceiro salário",
-     "fundo de garantia do tempo de serviço",
-     "férias com um terço a mais",
-     "licença à gestante",
-     "remuneração do trabalho noturno superior à do diurno"
-    ],
-    "resposta": 1,
-    "porque": "O FGTS é o inciso III do art. 7º, que não aparece na lista do § 3º. Os demais aparecem.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   },
-   {
-    "resumo": "Subsídio",
-    "pergunta": "O subsídio previsto no art. 39, § 4º, da Constituição é:",
-    "opcoes": [
-     "fixado em parcela única, vedado o acréscimo de gratificação ou adicional",
-     "o vencimento básico somado às vantagens",
-     "uma verba indenizatória",
-     "facultativo para ministros de Estado",
-     "pago apenas a aposentados"
-    ],
-    "resposta": 0,
-    "porque": "Parcela única é a marca do subsídio. Ele é obrigatório para membro de Poder, detentor de mandato, ministro e secretário.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   },
-   {
-    "resumo": "Readaptação",
-    "pergunta": "O servidor efetivo readaptado por limitação em sua capacidade física, segundo o art. 37, § 13, da Constituição:",
-    "opcoes": [
-     "passa a receber a remuneração do cargo de destino, se for menor",
-     "é aposentado obrigatoriamente",
-     "pode ocupar cargo sem ter a escolaridade exigida",
-     "perde a estabilidade",
-     "mantém a remuneração do cargo de origem"
-    ],
-    "resposta": 4,
-    "porque": "A readaptação exige habilitação e escolaridade do cargo de destino e mantém a remuneração do cargo de origem.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   },
-   {
-    "resumo": "Escolas de governo",
-    "pergunta": "Segundo o art. 39, § 2º, da Constituição, manterão escolas de governo para a formação de servidores:",
-    "opcoes": [
-     "somente a União",
-     "a União e os Municípios",
-     "a União, os Estados e o Distrito Federal",
-     "somente os Municípios",
-     "as empresas públicas"
-    ],
-    "resposta": 2,
-    "porque": "Os Municípios não foram incluídos nessa obrigação. Convênios entre os entes são permitidos.",
     "fonte": [
      "oficial",
      "Planalto, Constituição Federal",
@@ -1571,67 +1571,62 @@ window.TOPICOS.t13 = [
   ]
  },
  {
-  "id": "t13-estab",
-  "nome": "Estabilidade e perda do cargo (art. 41)",
-  "importancia": 10,
+  "id": "t13-resp",
+  "nome": "Improbidade, prescrição e responsabilidade civil do Estado",
+  "importancia": 9,
   "prioridade": "alta",
-  "frase": "Estabilidade vem com 3 anos de efetivo exercício em cargo efetivo, por concurso, mais avaliação especial de desempenho.",
+  "frase": "O Estado paga pelo dano que seu agente causa, sem discutir culpa. Depois cobra do agente, se houve dolo ou culpa.",
   "tabela": {
-   "titulo": "Quatro palavras parecidas",
+   "titulo": "Duas relações, duas regras",
    "colunas": [
-    "Palavra",
-    "O que acontece"
+    "Relação",
+    "Tipo",
+    "Precisa provar dolo ou culpa?"
    ],
    "linhas": [
     [
-     "Reintegração",
-     "O demitido volta, porque a demissão foi anulada"
+     "Vítima contra o Estado",
+     "Objetiva",
+     "Não"
     ],
     [
-     "Recondução",
-     "O ocupante da vaga volta ao cargo de origem"
-    ],
-    [
-     "Disponibilidade",
-     "Fica em casa, com remuneração proporcional"
-    ],
-    [
-     "Aproveitamento",
-     "Quem estava disponível volta em outro cargo"
+     "Estado contra o agente (regresso)",
+     "Subjetiva",
+     "Sim"
     ]
    ]
   },
-  "exemplo": "<p>Ana, estável, foi demitida, e Bia, também estável, veio de outro cargo para a vaga. A Justiça anula a demissão. Ana é <b>reintegrada</b>. Bia é <b>reconduzida</b> ao cargo antigo, sem indenização.</p>",
+  "exemplo": "<p>Um motorista da universidade, em serviço, bate em um carro estacionado. O dono cobra da <b>universidade</b> e não precisa provar culpa. Se o motorista dirigia usando o celular, houve culpa, e a universidade cobra dele em <b>ação de regresso</b>.</p>",
   "decorar": [
-   "3 anos de efetivo exercício, cargo efetivo e concurso.",
-   "Avaliação especial por comissão: condição obrigatória.",
-   "Perda pelo art. 41: sentença transitada, processo administrativo, avaliação periódica.",
-   "Disponibilidade: remuneração proporcional ao tempo de serviço.",
-   "Reconduzido não recebe indenização."
+   "Improbidade: suspensão, perda, indisponibilidade e ressarcimento.",
+   "Estado: responsabilidade objetiva.",
+   "Agente: responde em regresso, por dolo ou culpa.",
+   "Empresa privada que presta serviço público também responde de forma objetiva.",
+   "Imprescritível: ressarcimento por ato doloso de improbidade."
   ],
   "pegadinhas": [
-   "Dizer 2 anos quando a questão pede a Constituição.",
-   "Dizer que basta sentença judicial, sem o trânsito em julgado.",
-   "Dar estabilidade a quem ocupa só cargo em comissão.",
-   "Trocar avaliação especial por periódica.",
-   "Dizer que a disponibilidade paga remuneração integral."
+   "Trocar suspensão por cassação dos direitos políticos.",
+   "Dizer que a vítima precisa provar a culpa do servidor.",
+   "Dizer que o regresso existe sempre, mesmo sem dolo ou culpa.",
+   "Dizer que o § 6º só alcança pessoas de direito público.",
+   "Dizer que a improbidade impede a ação penal. As duas podem correr."
   ],
   "figuras": [
    [
     0,
-    "<figure class=\"fig\"><figcaption>Caminho até a estabilidade</figcaption><div class=\"fluxo\"><div class=\"cx \"><div><b>Concurso</b><span>aprovação</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Cargo efetivo</b><span>não vale para comissão</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>3 anos</b><span>de efetivo exercício</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>Avaliação especial</b><span>por comissão instituída para isso</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"m9.500 9 1.800 1.800L15 7.500M8.500 14 7 21.500l5-2.500 5 2.500-1.500-7.500\"/></svg><div><b>Estável</b><span>no serviço público</span></div></div></div></figure>"
+    "<figure class=\"fig\"><figcaption>O que a improbidade acarreta</figcaption><div class=\"cards\"><div class=\"cd am\"><b>Suspensão</b>dos direitos políticos</div><div class=\"cd rx\"><b>Perda</b>da função pública</div><div class=\"cd \"><b>Indisponibilidade</b>dos bens</div><div class=\"cd vd\"><b>Ressarcimento</b>ao erário</div></div></figure>"
    ],
    [
-    2,
-    "<figure class=\"fig\"><figcaption>Como o estável perde o cargo</figcaption><div class=\"cards\"><div class=\"cd rx\"><b>Sentença judicial</b>Precisa ter transitado em julgado</div><div class=\"cd am\"><b>Processo administrativo</b>Com ampla defesa</div><div class=\"cd \"><b>Avaliação periódica de desempenho</b>Na forma de lei complementar, com ampla defesa</div></div></figure>"
+    3,
+    "<figure class=\"fig\"><figcaption>Quem paga e quem cobra</figcaption><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7\"/></svg><div><b>Agente causa o dano</b><span>no exercício da função</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"m9.500 9 1.800 1.800L15 7.500M8.500 14 7 21.500l5-2.500 5 2.500-1.500-7.500\"/></svg><div><b>Estado indeniza a vítima</b><span>responsabilidade objetiva</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Houve dolo ou culpa?</b><span>o Estado precisa provar</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx rx\"><div><b>Ação de regresso</b><span>o agente devolve o valor</span></div></div></div></figure>"
    ],
    [
-    5,
+    3,
     "tab"
    ]
   ],
-  "explicacao": "<p>A estabilidade protege o servidor de ser mandado embora por vontade do chefe. Ela existe para que o trabalho não dependa de quem está no poder. São <b>quatro requisitos juntos</b>.</p>\n<p>A Lei 8.112 ainda traz escrito <b>2 anos</b> no art. 21. Vale a Constituição, que passou para <b>3 anos</b> com a Emenda 19, de 1998. Se a questão pedir segundo a Constituição, é 3 anos.</p>\n<p>Estável não é intocável. O § 1º do art. 41 prevê <b>três formas</b> de perder o cargo. Nas duas administrativas, a <b>ampla defesa</b> é obrigatória.</p>\n<p>Existe uma quarta forma <b>fora</b> do art. 41: o corte por <b>excesso de despesa com pessoal</b>, no art. 169, § 4º, depois de outras medidas de economia. Se a questão falar só do art. 41, são três.</p>\n<p>Não confunda as avaliações. A <b>especial</b> serve para <b>ganhar</b> a estabilidade. A <b>periódica</b> pode levar à <b>perda</b> do cargo.</p>\n<p>E se a demissão for anulada pela Justiça? O servidor estável é <b>reintegrado</b>. Quem estava na vaga, se for estável, é <b>reconduzido</b> ao cargo de origem, <b>sem indenização</b>, ou aproveitado em outro cargo, ou fica em disponibilidade.</p>\n<p>Se o cargo for <b>extinto</b> ou declarado desnecessário, o estável fica em <b>disponibilidade</b>, com remuneração <b>proporcional ao tempo de serviço</b>, até ser aproveitado em outro cargo.</p>",
-  "nomeCurto": "Estabilidade",
+  "explicacao": "<p>Improbidade é a desonestidade no cargo. O § 4º do art. 37 traz <b>quatro consequências</b>, na forma e gradação previstas em lei e sem prejuízo da ação penal.</p>\n<p>Cuidado com as palavras: os direitos políticos são <b>suspensos</b>, não cassados. Os bens ficam <b>indisponíveis</b>, ou seja, bloqueados. Desde a Lei 14.230, de 2021, só há improbidade com <b>dolo</b>, a intenção de praticar o ato.</p>\n<p>Sobre <b>prescrição</b>, o § 5º manda a lei fixar prazos para punir ilícitos que causem prejuízo ao erário e ressalva as ações de ressarcimento. O STF interpretou, no Tema 897: é <b>imprescritível</b> o ressarcimento por <b>ato doloso de improbidade</b>.</p>\n<p>Já a <b>responsabilidade civil</b> está no § 6º. Respondem as pessoas jurídicas de <b>direito público</b> e as de <b>direito privado que prestam serviço público</b>, como uma concessionária de ônibus. A responsabilidade é <b>objetiva</b>: a vítima prova a conduta, o dano e a ligação entre os dois. <b>Não precisa provar culpa</b>.</p>\n<p>O Estado não responde por tudo. No <b>risco administrativo</b>, a responsabilidade cai se houver culpa exclusiva da vítima, fato exclusivo de terceiro ou força maior. A culpa concorrente da vítima só diminui o valor.</p>",
+  "nomeCurto": "Improbidade e responsabilidade",
   "fontes": [
    [
     "oficial",
@@ -1639,85 +1634,36 @@ window.TOPICOS.t13 = [
     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
    ],
    [
-    "concurso",
-    "Estratégia Concursos, estabilidade no serviço público",
-    "https://www.estrategiaconcursos.com.br/blog/estabilidade-servico-publico-cnu/"
+    "oficial",
+    "STF, Tema 897, ressarcimento imprescritível",
+    "https://noticias.stf.jus.br/postsnoticias/stf-reconhece-imprescritibilidade-de-acao-de-ressarcimento-decorrente-de-ato-doloso-de-improbidade/"
+   ],
+   [
+    "oficial",
+    "Planalto, Lei 8.429/1992, improbidade",
+    "https://www.planalto.gov.br/ccivil_03/leis/l8429.htm"
    ],
    [
     "concurso",
-    "Gran Concursos, artigo 41 da Constituição",
-    "https://blog.grancursosonline.com.br/artigo-41-da-constituicao-federal/"
+    "Estratégia Concursos, responsabilidade civil do Estado",
+    "https://www.estrategiaconcursos.com.br/blog/responsabilidade-civil-estado-cnu/"
    ]
   ],
   "conferido": "28/12/2026",
   "jaCaiu": [],
   "criados": [
    {
-    "resumo": "Prazo",
-    "pergunta": "Segundo o art. 41 da Constituição Federal, são estáveis os servidores nomeados para cargo de provimento efetivo em virtude de concurso público após:",
+    "resumo": "Consequências",
+    "pergunta": "Nos termos do art. 37, § 4º, da Constituição, os atos de improbidade administrativa importarão, entre outras consequências:",
     "opcoes": [
-     "dois anos de efetivo exercício",
-     "três anos de efetivo exercício",
-     "cinco anos de efetivo exercício",
-     "um ano de efetivo exercício",
-     "a posse"
-    ],
-    "resposta": 1,
-    "porque": "O prazo passou para três anos com a Emenda 19, de 1998. A Lei 8.112 ainda traz dois anos, mas vale a Constituição.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   },
-   {
-    "resumo": "Perda do cargo",
-    "pergunta": "É hipótese de perda do cargo do servidor estável prevista no art. 41, § 1º, da Constituição:",
-    "opcoes": [
-     "decisão da chefia imediata, por conveniência do serviço",
-     "sentença judicial ainda sujeita a recurso",
-     "processo administrativo sem necessidade de defesa",
-     "sentença judicial transitada em julgado",
-     "avaliação periódica de desempenho, sem necessidade de defesa"
-    ],
-    "resposta": 3,
-    "porque": "As três hipóteses são sentença transitada em julgado, processo administrativo com ampla defesa e avaliação periódica com ampla defesa.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   },
-   {
-    "resumo": "Reintegração",
-    "pergunta": "A demissão de um servidor estável foi invalidada por sentença judicial. O ocupante da vaga, também estável, será:",
-    "opcoes": [
-     "reconduzido ao cargo de origem, sem direito a indenização, aproveitado em outro cargo ou posto em disponibilidade",
-     "exonerado imediatamente",
-     "reconduzido ao cargo de origem, com indenização",
-     "mantido na vaga, e o demitido recebe indenização",
-     "aposentado de forma proporcional"
-    ],
-    "resposta": 0,
-    "porque": "O demitido é reintegrado, e o ocupante estável segue uma das três saídas do § 2º, sem indenização pela volta.",
-    "fonte": [
-     "oficial",
-     "Planalto, Constituição Federal",
-     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
-    ]
-   },
-   {
-    "resumo": "Cargo extinto",
-    "pergunta": "Extinto o cargo, o servidor estável ficará:",
-    "opcoes": [
-     "exonerado, com indenização",
-     "aposentado compulsoriamente",
-     "em licença sem remuneração",
-     "em disponibilidade, com remuneração integral",
-     "em disponibilidade, com remuneração proporcional ao tempo de serviço, até seu adequado aproveitamento em outro cargo"
+     "a cassação dos direitos políticos",
+     "a prisão imediata do agente",
+     "a extinção do cargo",
+     "o confisco de todos os bens da família",
+     "a suspensão dos direitos políticos"
     ],
     "resposta": 4,
-    "porque": "O § 3º fala em remuneração proporcional ao tempo de serviço, até o aproveitamento.",
+    "porque": "São quatro: suspensão dos direitos políticos, perda da função, indisponibilidade dos bens e ressarcimento ao erário.",
     "fonte": [
      "oficial",
      "Planalto, Constituição Federal",
@@ -1725,21 +1671,75 @@ window.TOPICOS.t13 = [
     ]
    },
    {
-    "resumo": "Avaliação para adquirir",
-    "pergunta": "Como condição para adquirir a estabilidade, a Constituição exige:",
+    "resumo": "Dano ao particular",
+    "pergunta": "Um servidor, no exercício da função, causou dano a um particular. Segundo o art. 37, § 6º, da Constituição:",
     "opcoes": [
-     "avaliação periódica de desempenho a cada mês",
-     "curso em escola de governo",
-     "avaliação especial de desempenho por comissão instituída para essa finalidade",
-     "aprovação em segundo concurso",
-     "indicação da chefia imediata"
+     "o particular só será indenizado se provar a culpa do servidor",
+     "a pessoa jurídica responde pelo dano e pode cobrar do servidor, se houver dolo ou culpa",
+     "somente o servidor responde, com seus bens",
+     "a pessoa jurídica responde e não pode cobrar do servidor",
+     "ninguém responde, se o servidor agiu sem intenção"
     ],
-    "resposta": 2,
-    "porque": "A avaliação especial serve para ganhar a estabilidade. A periódica pode levar à perda do cargo.",
+    "resposta": 1,
+    "porque": "A responsabilidade do Estado é objetiva. O direito de regresso contra o agente depende de dolo ou culpa.",
     "fonte": [
      "oficial",
      "Planalto, Constituição Federal",
      "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   },
+   {
+    "resumo": "Concessionária",
+    "pergunta": "Uma empresa privada, concessionária de transporte público, causou dano a terceiro durante o serviço. Pela Constituição, ela:",
+    "opcoes": [
+     "não responde, por ser empresa privada",
+     "só responde se o Município for condenado antes",
+     "só responde se for comprovado o dolo",
+     "responde pelo dano, como prestadora de serviço público",
+     "responde apenas se a vítima for usuária cadastrada"
+    ],
+    "resposta": 3,
+    "porque": "O § 6º inclui as pessoas de direito privado prestadoras de serviços públicos.",
+    "fonte": [
+     "oficial",
+     "Planalto, Constituição Federal",
+     "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm"
+    ]
+   },
+   {
+    "resumo": "Imprescritível",
+    "pergunta": "Segundo a tese do STF no Tema 897, são imprescritíveis as ações de ressarcimento ao erário fundadas:",
+    "opcoes": [
+     "na prática de ato doloso tipificado na Lei de Improbidade Administrativa",
+     "em qualquer dano causado ao poder público",
+     "em ato culposo de servidor",
+     "em multa de trânsito",
+     "em decisão de sindicância"
+    ],
+    "resposta": 0,
+    "porque": "A tese limita a imprescritibilidade ao ato doloso de improbidade.",
+    "fonte": [
+     "oficial",
+     "STF, Tema 897, ressarcimento imprescritível",
+     "https://noticias.stf.jus.br/postsnoticias/stf-reconhece-imprescritibilidade-de-acao-de-ressarcimento-decorrente-de-ato-doloso-de-improbidade/"
+    ]
+   },
+   {
+    "resumo": "Dolo na improbidade",
+    "pergunta": "Após a Lei 14.230/2021, os atos de improbidade administrativa são condutas:",
+    "opcoes": [
+     "culposas ou dolosas",
+     "apenas culposas",
+     "dolosas",
+     "que dispensam a análise da vontade do agente",
+     "praticadas somente por servidores efetivos"
+    ],
+    "resposta": 2,
+    "porque": "A lei passou a considerar improbidade apenas as condutas dolosas tipificadas nos arts. 9º, 10 e 11 da Lei 8.429.",
+    "fonte": [
+     "oficial",
+     "Planalto, Lei 8.429/1992, improbidade",
+     "https://www.planalto.gov.br/ccivil_03/leis/l8429.htm"
     ]
    }
   ]

@@ -119,6 +119,28 @@ window.TOPICOS.t04 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "systemd",
+    "programa que inicia e controla os serviços do Linux",
+    "t04-prog"
+   ],
+   [
+    "Máquina virtual",
+    "computador simulado por programa dentro de outro computador",
+    "t04-virt"
+   ],
+   [
+    "DNS",
+    "transforma nomes de sites em endereços IP",
+    "t07-dns"
+   ],
+   [
+    "DHCP",
+    "entrega o endereço IP aos aparelhos de forma automática",
+    "t07-dhcp"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -342,6 +364,18 @@ window.TOPICOS.t04 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "SMB",
+    "protocolo de compartilhamento de arquivos do Windows",
+    "t07-compart"
+   ],
+   [
+    "NFS",
+    "protocolo de compartilhamento de arquivos comum no Linux",
+    "t07-compart"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -577,6 +611,13 @@ window.TOPICOS.t04 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "cron",
+    "agendador de tarefas do Linux",
+    "t09-autom"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -788,6 +829,18 @@ window.TOPICOS.t04 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "SSH",
+    "acesso protegido ao terminal de outro computador",
+    "t07-ssh"
+   ],
+   [
+    "Hash",
+    "resumo de tamanho fixo que não permite voltar ao original",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -901,198 +954,6 @@ window.TOPICOS.t04 = [
   ]
  },
  {
-  "id": "t04-permwin",
-  "nome": "Contas, permissões NTFS e compartilhamentos",
-  "importancia": 7,
-  "prioridade": "alta",
-  "frase": "No Windows, a pasta compartilhada tem duas travas, a do compartilhamento e a do NTFS. Pela rede, vale a mais restritiva.",
-  "tabela": {
-   "titulo": "Permissões NTFS básicas",
-   "colunas": [
-    "Permissão",
-    "O que deixa fazer"
-   ],
-   "linhas": [
-    [
-     "Leitura",
-     "abrir e ver propriedades"
-    ],
-    [
-     "Ler e executar",
-     "leitura e rodar programas"
-    ],
-    [
-     "Listar conteúdo",
-     "ver os nomes na pasta"
-    ],
-    [
-     "Gravação",
-     "criar e alterar, sem apagar"
-    ],
-    [
-     "Modificar",
-     "ler, gravar, executar e apagar"
-    ],
-    [
-     "Controle total",
-     "tudo, e ainda mudar permissões e dono"
-    ]
-   ]
-  },
-  "exemplo": "<p>Beto está nos grupos Alunos (Leitura) e Monitores (Modificar). No NTFS as permissões <b>somam</b>, então ele tem <b>Modificar</b>. Agora alguém marca <b>Negar gravação</b> para Alunos. Beto deixa de gravar, porque negar vence, mesmo sendo monitor.</p>",
-  "decorar": [
-   "Pela rede, vale a mais restritiva entre NTFS e compartilhamento.",
-   "No computador local, só vale o NTFS.",
-   "Entre grupos, as permissões somam. Negar vence.",
-   "$ no fim oculta o compartilhamento.",
-   "SMB no Windows, Samba leva o SMB ao Linux, NFS entre Linux."
-  ],
-  "pegadinhas": [
-   "Dizer que a permissão de compartilhamento protege quem está sentado na máquina.",
-   "Dizer que gravação permite apagar. Quem inclui apagar é Modificar.",
-   "FAT32 não tem permissão por usuário. Só NTFS e ReFS.",
-   "Recriar a conta com o mesmo nome não recupera o acesso, por causa do SID."
-  ],
-  "figuras": [
-   [
-    1,
-    "tab"
-   ],
-   [
-    3,
-    "<figure class=\"fig\"><figcaption>Acesso pela rede: vence a menor</figcaption><div class=\"lig\"><div class=\"no\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7\"/></svg><b>Ana</b><span>pela rede</span></div><div class=\"setas\"><div class=\"lin d vd\"><span>compartilhamento: controle total</span></div><div class=\"lin d am\"><span>NTFS: leitura</span></div><div class=\"lin e vm\"><span>resultado: só leitura</span></div></div><div class=\"no\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 6h6l2 2.500h10V19H3z\"/></svg><b>\\\\srv\\notas</b><span>pasta compartilhada</span></div></div></figure>"
-   ]
-  ],
-  "explicacao": "<p>Uma <b>conta local</b> só existe naquele computador. Uma <b>conta de domínio</b> vale na rede toda. Cada conta tem um identificador interno, o <b>SID</b>. Se você apaga a conta ana e cria outra com o mesmo nome, o SID é novo e as permissões antigas não voltam.</p>\n\n<p>Em vez de dar permissão pessoa por pessoa, use <b>grupos</b>. Os embutidos mais citados são <b>Administradores</b> (tudo), <b>Usuários</b> (uso comum), <b>Convidados</b> e <b>Usuários da Área de Trabalho Remota</b>. O <b>UAC</b> é a janela que pede confirmação antes de uma ação de administrador, mesmo que você já seja um.</p>\n\n<p>As permissões do <b>NTFS</b> valem sempre, tanto no teclado quanto pela rede. Elas são <b>herdadas</b> da pasta de cima, e somadas quando a pessoa está em vários grupos. Mas <b>Negar vence Permitir</b>. Por isso negar só se usa em exceção.</p>\n\n<p>As permissões de <b>compartilhamento</b> são só três: Leitura, Alteração e Controle total, e valem <b>só pela rede</b>. Para quem acessa de longe, o sistema calcula as duas e aplica a <b>mais restritiva</b>. O costume é liberar no compartilhamento e controlar fino no NTFS.</p>\n\n<p>O caminho de rede se escreve no formato <b>UNC</b>: <code>\\\\servidor\\pasta</code>. Um <b>$</b> no fim esconde o compartilhamento, como em <code>\\\\srv\\backup$</code>, e o <code>C$</code> é o administrativo, criado pelo sistema. Para ligar uma letra à pasta: <code>net use Z: \\\\srv\\notas</code>.</p>\n<p>Comandos: <code>net user</code> contas, <code>net localgroup</code> grupos, <code>net share</code> compartilhamentos, <code>icacls</code> permissões, <code>takeown</code> toma posse.</p>\n\n<p>O protocolo do Windows para isso é o <b>SMB</b> (porta 445). No Linux, o <b>Samba</b> fala SMB e permite trocar arquivos com Windows, com a configuração em <code>/etc/samba/smb.conf</code>. Entre máquinas Linux, o comum é o <b>NFS</b>, com as pastas listadas em <code>/etc/exports</code>.</p>\n<p>Mover dentro do <b>mesmo volume NTFS</b> mantém as permissões. Copiar, ou mover para outro volume, herda as do destino. Ferramentas: <code>lusrmgr.msc</code> usuários locais e <code>secpol.msc</code> política de segurança local (não existem no Home).</p>\n<p><b>Acesso efetivo</b>, em Segurança avançada, mostra o resultado final para uma pessoa. O <b>SMBv1</b> é inseguro e deve ficar desligado. Foi a porta do WannaCry.</p>\n<p>Montar no Linux: <code>mount -t cifs //srv/notas /mnt</code>.</p>",
-  "nomeCurto": "Permissões no Windows",
-  "fontes": [
-   [
-    "oficial",
-    "Microsoft Learn, permissões ao copiar e mover",
-    "https://learn.microsoft.com/pt-br/troubleshoot/windows-client/windows-security/permissions-on-copying-moving-files"
-   ],
-   [
-    "oficial",
-    "Microsoft Learn, icacls",
-    "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/icacls"
-   ],
-   [
-    "oficial",
-    "Microsoft Learn, ordem das permissões",
-    "https://learn.microsoft.com/pt-br/windows/win32/secauthz/order-of-aces-in-a-dacl"
-   ],
-   [
-    "oficial",
-    "Microsoft Learn, SID",
-    "https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/manage/understand-security-identifiers"
-   ],
-   [
-    "oficial",
-    "Microsoft Learn, compartilhamento e NTFS",
-    "https://learn.microsoft.com/pt-br/previous-versions/windows/it-pro/windows-server-2003/cc780823(v=ws.10)"
-   ],
-   [
-    "oficial",
-    "Microsoft Learn, UAC",
-    "https://learn.microsoft.com/pt-br/windows/security/application-security/application-control/user-account-control/"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [],
-  "criados": [
-   {
-    "resumo": "Mover e copiar no NTFS",
-    "pergunta": "Um arquivo foi MOVIDO de uma pasta para outra dentro do mesmo volume NTFS. Em relação às permissões explícitas do arquivo, elas:",
-    "opcoes": [
-     "são apagadas, e todos passam a ter acesso",
-     "são convertidas em permissões de compartilhamento",
-     "são trocadas pelas da pasta de destino",
-     "são mantidas",
-     "passam a valer só para o administrador"
-    ],
-    "resposta": 3,
-    "porque": "Mover no mesmo volume só muda o endereço. Copiar, ou mover para outro volume, cria um arquivo novo, que herda do destino.",
-    "fonte": [
-     "oficial",
-     "Microsoft Learn, permissões ao copiar e mover",
-     "https://learn.microsoft.com/pt-br/troubleshoot/windows-client/windows-security/permissions-on-copying-moving-files"
-    ]
-   },
-   {
-    "resumo": "Comandos de administração",
-    "pergunta": "Um técnico precisa ver e alterar permissões NTFS de uma pasta pelo prompt de comando do Windows. O comando adequado é:",
-    "opcoes": [
-     "net share",
-     "icacls",
-     "sfc",
-     "net user",
-     "netstat"
-    ],
-    "resposta": 1,
-    "porque": "icacls trata permissões NTFS, net share trata compartilhamentos e net user trata contas.",
-    "fonte": [
-     "oficial",
-     "Microsoft Learn, icacls",
-     "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/icacls"
-    ]
-   },
-   {
-    "resumo": "Compartilhamento e NTFS juntos",
-    "pergunta": "Uma pasta tem permissão de compartilhamento Leitura e permissão NTFS Modificar para o mesmo usuário. Ao acessar a pasta PELA REDE, ele poderá:",
-    "opcoes": [
-     "ler e modificar, porque o NTFS sempre vence",
-     "apenas ler, porque vale a mais restritiva",
-     "ter controle total, porque as duas se somam",
-     "nada, porque há conflito",
-     "apenas apagar arquivos"
-    ],
-    "resposta": 1,
-    "porque": "Pela rede valem as duas, e a mais restritiva decide. No próprio computador, só o NTFS valeria e ele poderia modificar.",
-    "fonte": [
-     "oficial",
-     "Microsoft Learn, compartilhamento e NTFS",
-     "https://learn.microsoft.com/pt-br/previous-versions/windows/it-pro/windows-server-2003/cc780823(v=ws.10)"
-    ]
-   },
-   {
-    "resumo": "Conta recriada",
-    "pergunta": "A conta \"maria\" foi excluída por engano e o administrador criou outra com o mesmo nome e a mesma senha. Os acessos às pastas não voltaram porque:",
-    "opcoes": [
-     "a senha precisa ser diferente",
-     "o Windows proíbe nomes repetidos",
-     "a nova conta só funciona após 24 horas",
-     "as permissões do NTFS vencem a cada troca de senha",
-     "a nova conta tem outro SID, e as permissões apontam para o SID antigo"
-    ],
-    "resposta": 4,
-    "porque": "O Windows identifica a conta pelo SID, que é único. O nome é só um rótulo.",
-    "fonte": [
-     "oficial",
-     "Microsoft Learn, SID",
-     "https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/manage/understand-security-identifiers"
-    ]
-   },
-   {
-    "resumo": "Negar e permitir",
-    "pergunta": "Uma usuária está em dois grupos. Na mesma pasta, um grupo recebeu Permitir Gravação e o outro recebeu Negar Gravação, ambas de forma explícita. O resultado é que ela:",
-    "opcoes": [
-     "grava, porque as permissões somam",
-     "grava apenas pela rede",
-     "não grava, porque a negação é avaliada antes",
-     "grava apenas se for a dona da pasta",
-     "passa a ter Controle total"
-    ],
-    "resposta": 2,
-    "porque": "Entre permissões explícitas, as de negação são lidas primeiro, então a gravação é bloqueada.",
-    "fonte": [
-     "oficial",
-     "Microsoft Learn, ordem das permissões",
-     "https://learn.microsoft.com/pt-br/windows/win32/secauthz/order-of-aces-in-a-dacl"
-    ]
-   }
-  ]
- },
- {
   "id": "t04-prog",
   "nome": "Programas, atualizações, serviços e eventos",
   "importancia": 7,
@@ -1197,6 +1058,13 @@ window.TOPICOS.t04 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Porta",
+    "número que indica qual serviço do computador deve receber os dados",
+    "t07-portas"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -1294,6 +1162,429 @@ window.TOPICOS.t04 = [
      "educação",
      "Manual do Administrador Debian, apt",
      "https://debian-handbook.info/browse/pt-BR/stable/sect.apt-get.html"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t04-permwin",
+  "nome": "Contas, permissões NTFS e compartilhamentos",
+  "importancia": 7,
+  "prioridade": "alta",
+  "frase": "No Windows, a pasta compartilhada tem duas travas, a do compartilhamento e a do NTFS. Pela rede, vale a mais restritiva.",
+  "tabela": {
+   "titulo": "Permissões NTFS básicas",
+   "colunas": [
+    "Permissão",
+    "O que deixa fazer"
+   ],
+   "linhas": [
+    [
+     "Leitura",
+     "abrir e ver propriedades"
+    ],
+    [
+     "Ler e executar",
+     "leitura e rodar programas"
+    ],
+    [
+     "Listar conteúdo",
+     "ver os nomes na pasta"
+    ],
+    [
+     "Gravação",
+     "criar e alterar, sem apagar"
+    ],
+    [
+     "Modificar",
+     "ler, gravar, executar e apagar"
+    ],
+    [
+     "Controle total",
+     "tudo, e ainda mudar permissões e dono"
+    ]
+   ]
+  },
+  "exemplo": "<p>Beto está nos grupos Alunos (Leitura) e Monitores (Modificar). No NTFS as permissões <b>somam</b>, então ele tem <b>Modificar</b>. Agora alguém marca <b>Negar gravação</b> para Alunos. Beto deixa de gravar, porque negar vence, mesmo sendo monitor.</p>",
+  "decorar": [
+   "Pela rede, vale a mais restritiva entre NTFS e compartilhamento.",
+   "No computador local, só vale o NTFS.",
+   "Entre grupos, as permissões somam. Negar vence.",
+   "$ no fim oculta o compartilhamento.",
+   "SMB no Windows, Samba leva o SMB ao Linux, NFS entre Linux."
+  ],
+  "pegadinhas": [
+   "Dizer que a permissão de compartilhamento protege quem está sentado na máquina.",
+   "Dizer que gravação permite apagar. Quem inclui apagar é Modificar.",
+   "FAT32 não tem permissão por usuário. Só NTFS e ReFS.",
+   "Recriar a conta com o mesmo nome não recupera o acesso, por causa do SID."
+  ],
+  "figuras": [
+   [
+    1,
+    "tab"
+   ],
+   [
+    3,
+    "<figure class=\"fig\"><figcaption>Acesso pela rede: vence a menor</figcaption><div class=\"lig\"><div class=\"no\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7\"/></svg><b>Ana</b><span>pela rede</span></div><div class=\"setas\"><div class=\"lin d vd\"><span>compartilhamento: controle total</span></div><div class=\"lin d am\"><span>NTFS: leitura</span></div><div class=\"lin e vm\"><span>resultado: só leitura</span></div></div><div class=\"no\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 6h6l2 2.500h10V19H3z\"/></svg><b>\\\\srv\\notas</b><span>pasta compartilhada</span></div></div></figure>"
+   ]
+  ],
+  "explicacao": "<p>Uma <b>conta local</b> só existe naquele computador. Uma <b>conta de domínio</b> vale na rede toda. Cada conta tem um identificador interno, o <b>SID</b>. Se você apaga a conta ana e cria outra com o mesmo nome, o SID é novo e as permissões antigas não voltam.</p>\n\n<p>Em vez de dar permissão pessoa por pessoa, use <b>grupos</b>. Os embutidos mais citados são <b>Administradores</b> (tudo), <b>Usuários</b> (uso comum), <b>Convidados</b> e <b>Usuários da Área de Trabalho Remota</b>. O <b>UAC</b> é a janela que pede confirmação antes de uma ação de administrador, mesmo que você já seja um.</p>\n\n<p>As permissões do <b>NTFS</b> valem sempre, tanto no teclado quanto pela rede. Elas são <b>herdadas</b> da pasta de cima, e somadas quando a pessoa está em vários grupos. Mas <b>Negar vence Permitir</b>. Por isso negar só se usa em exceção.</p>\n\n<p>As permissões de <b>compartilhamento</b> são só três: Leitura, Alteração e Controle total, e valem <b>só pela rede</b>. Para quem acessa de longe, o sistema calcula as duas e aplica a <b>mais restritiva</b>. O costume é liberar no compartilhamento e controlar fino no NTFS.</p>\n\n<p>O caminho de rede se escreve no formato <b>UNC</b>: <code>\\\\servidor\\pasta</code>. Um <b>$</b> no fim esconde o compartilhamento, como em <code>\\\\srv\\backup$</code>, e o <code>C$</code> é o administrativo, criado pelo sistema. Para ligar uma letra à pasta: <code>net use Z: \\\\srv\\notas</code>.</p>\n<p>Comandos: <code>net user</code> contas, <code>net localgroup</code> grupos, <code>net share</code> compartilhamentos, <code>icacls</code> permissões, <code>takeown</code> toma posse.</p>\n\n<p>O protocolo do Windows para isso é o <b>SMB</b> (porta 445). No Linux, o <b>Samba</b> fala SMB e permite trocar arquivos com Windows, com a configuração em <code>/etc/samba/smb.conf</code>. Entre máquinas Linux, o comum é o <b>NFS</b>, com as pastas listadas em <code>/etc/exports</code>.</p>\n<p>Mover dentro do <b>mesmo volume NTFS</b> mantém as permissões. Copiar, ou mover para outro volume, herda as do destino. Ferramentas: <code>lusrmgr.msc</code> usuários locais e <code>secpol.msc</code> política de segurança local (não existem no Home).</p>\n<p><b>Acesso efetivo</b>, em Segurança avançada, mostra o resultado final para uma pessoa. O <b>SMBv1</b> é inseguro e deve ficar desligado. Foi a porta do WannaCry.</p>\n<p>Montar no Linux: <code>mount -t cifs //srv/notas /mnt</code>.</p>",
+  "nomeCurto": "Permissões no Windows",
+  "fontes": [
+   [
+    "oficial",
+    "Microsoft Learn, permissões ao copiar e mover",
+    "https://learn.microsoft.com/pt-br/troubleshoot/windows-client/windows-security/permissions-on-copying-moving-files"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, icacls",
+    "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/icacls"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, ordem das permissões",
+    "https://learn.microsoft.com/pt-br/windows/win32/secauthz/order-of-aces-in-a-dacl"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, SID",
+    "https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/manage/understand-security-identifiers"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, compartilhamento e NTFS",
+    "https://learn.microsoft.com/pt-br/previous-versions/windows/it-pro/windows-server-2003/cc780823(v=ws.10)"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, UAC",
+    "https://learn.microsoft.com/pt-br/windows/security/application-security/application-control/user-account-control/"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Porta",
+    "número que indica qual serviço do computador deve receber os dados",
+    "t07-portas"
+   ],
+   [
+    "SMB",
+    "protocolo de compartilhamento de arquivos do Windows",
+    "t07-compart"
+   ],
+   [
+    "NFS",
+    "protocolo de compartilhamento de arquivos comum no Linux",
+    "t07-compart"
+   ]
+  ],
+  "jaCaiu": [],
+  "criados": [
+   {
+    "resumo": "Mover e copiar no NTFS",
+    "pergunta": "Um arquivo foi MOVIDO de uma pasta para outra dentro do mesmo volume NTFS. Em relação às permissões explícitas do arquivo, elas:",
+    "opcoes": [
+     "são apagadas, e todos passam a ter acesso",
+     "são convertidas em permissões de compartilhamento",
+     "são trocadas pelas da pasta de destino",
+     "são mantidas",
+     "passam a valer só para o administrador"
+    ],
+    "resposta": 3,
+    "porque": "Mover no mesmo volume só muda o endereço. Copiar, ou mover para outro volume, cria um arquivo novo, que herda do destino.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, permissões ao copiar e mover",
+     "https://learn.microsoft.com/pt-br/troubleshoot/windows-client/windows-security/permissions-on-copying-moving-files"
+    ]
+   },
+   {
+    "resumo": "Comandos de administração",
+    "pergunta": "Um técnico precisa ver e alterar permissões NTFS de uma pasta pelo prompt de comando do Windows. O comando adequado é:",
+    "opcoes": [
+     "net share",
+     "icacls",
+     "sfc",
+     "net user",
+     "netstat"
+    ],
+    "resposta": 1,
+    "porque": "icacls trata permissões NTFS, net share trata compartilhamentos e net user trata contas.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, icacls",
+     "https://learn.microsoft.com/pt-br/windows-server/administration/windows-commands/icacls"
+    ]
+   },
+   {
+    "resumo": "Compartilhamento e NTFS juntos",
+    "pergunta": "Uma pasta tem permissão de compartilhamento Leitura e permissão NTFS Modificar para o mesmo usuário. Ao acessar a pasta PELA REDE, ele poderá:",
+    "opcoes": [
+     "ler e modificar, porque o NTFS sempre vence",
+     "apenas ler, porque vale a mais restritiva",
+     "ter controle total, porque as duas se somam",
+     "nada, porque há conflito",
+     "apenas apagar arquivos"
+    ],
+    "resposta": 1,
+    "porque": "Pela rede valem as duas, e a mais restritiva decide. No próprio computador, só o NTFS valeria e ele poderia modificar.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, compartilhamento e NTFS",
+     "https://learn.microsoft.com/pt-br/previous-versions/windows/it-pro/windows-server-2003/cc780823(v=ws.10)"
+    ]
+   },
+   {
+    "resumo": "Conta recriada",
+    "pergunta": "A conta \"maria\" foi excluída por engano e o administrador criou outra com o mesmo nome e a mesma senha. Os acessos às pastas não voltaram porque:",
+    "opcoes": [
+     "a senha precisa ser diferente",
+     "o Windows proíbe nomes repetidos",
+     "a nova conta só funciona após 24 horas",
+     "as permissões do NTFS vencem a cada troca de senha",
+     "a nova conta tem outro SID, e as permissões apontam para o SID antigo"
+    ],
+    "resposta": 4,
+    "porque": "O Windows identifica a conta pelo SID, que é único. O nome é só um rótulo.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, SID",
+     "https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/manage/understand-security-identifiers"
+    ]
+   },
+   {
+    "resumo": "Negar e permitir",
+    "pergunta": "Uma usuária está em dois grupos. Na mesma pasta, um grupo recebeu Permitir Gravação e o outro recebeu Negar Gravação, ambas de forma explícita. O resultado é que ela:",
+    "opcoes": [
+     "grava, porque as permissões somam",
+     "grava apenas pela rede",
+     "não grava, porque a negação é avaliada antes",
+     "grava apenas se for a dona da pasta",
+     "passa a ter Controle total"
+    ],
+    "resposta": 2,
+    "porque": "Entre permissões explícitas, as de negação são lidas primeiro, então a gravação é bloqueada.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, ordem das permissões",
+     "https://learn.microsoft.com/pt-br/windows/win32/secauthz/order-of-aces-in-a-dacl"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t04-virt",
+  "nome": "Virtualização e contêineres",
+  "importancia": 7,
+  "prioridade": "alta",
+  "frase": "A virtualização faz um computador físico se comportar como vários. O contêiner é mais leve, porque divide o mesmo kernel.",
+  "tabela": {
+   "titulo": "VM e contêiner",
+   "colunas": [
+    "",
+    "Máquina virtual",
+    "Contêiner"
+   ],
+   "linhas": [
+    [
+     "Leva",
+     "sistema completo",
+     "programa e bibliotecas"
+    ],
+    [
+     "Kernel",
+     "próprio",
+     "o do hospedeiro"
+    ],
+    [
+     "Tamanho",
+     "gigabytes",
+     "megabytes"
+    ],
+    [
+     "Início",
+     "minutos",
+     "segundos"
+    ],
+    [
+     "Isolamento",
+     "forte",
+     "menor"
+    ],
+    [
+     "Exemplos",
+     "Hyper-V, ESXi, KVM",
+     "Docker, Podman, LXC"
+    ]
+   ]
+  },
+  "exemplo": "<p>Um sistema antigo só roda em Windows Server 2008. Em vez de manter uma máquina velha, o técnico cria uma <b>VM</b> isolada da rede externa. Não daria com contêiner em um hospedeiro Linux, porque o contêiner usa o kernel de quem hospeda.</p>",
+  "decorar": [
+   "Tipo 1 direto no hardware, tipo 2 sobre um sistema.",
+   "Tipo 1: ESXi, Hyper-V, Xen, KVM. Tipo 2: VirtualBox, VMware Workstation.",
+   "Contêiner divide o kernel do hospedeiro.",
+   "Snapshot não é backup.",
+   "Ative VT-x ou AMD-V no setup."
+  ],
+  "pegadinhas": [
+   "Dizer que Hyper-V é tipo 2 porque se instala no Windows. Ele fica abaixo do Windows, é tipo 1.",
+   "Dizer que contêiner tem sistema operacional completo.",
+   "Dizer que virtualizar elimina o ponto único de falha. Sem cluster, ele aumenta o estrago.",
+   "Trocar host (física) com guest (virtual)."
+  ],
+  "figuras": [
+   [
+    1,
+    "<figure class=\"fig\"><figcaption>Tipo 1, tipo 2 e contêiner</figcaption><div class=\"cards\"><div class=\"cd \"><b>Tipo 1</b><div class=\"pilha\"><div class=\"vd\"><b>VMs</b><span><em>VM</em><em>VM</em></span></div><div class=\"am\"><b>Hipervisor</b><span></span></div><div class=\"cz\"><b>Hardware</b><span></span></div></div></div><div class=\"cd \"><b>Tipo 2</b><div class=\"pilha\"><div class=\"vd\"><b>VMs</b><span><em>VM</em><em>VM</em></span></div><div class=\"am\"><b>Hipervisor</b><span></span></div><div class=\"rx\"><b>Sistema comum</b><span></span></div><div class=\"cz\"><b>Hardware</b><span></span></div></div></div><div class=\"cd \"><b>Contêiner</b><div class=\"pilha\"><div class=\"vd\"><b>Contêineres</b><span><em>app</em><em>app</em></span></div><div class=\"am\"><b>Motor (Docker)</b><span></span></div><div class=\"rx\"><b>Um só sistema</b><span><em>kernel</em></span></div><div class=\"cz\"><b>Hardware</b><span></span></div></div></div></div></figure>"
+   ],
+   [
+    1,
+    "tab"
+   ]
+  ],
+  "explicacao": "<p>Um servidor físico costuma passar o dia usando 10% da capacidade. Com <b>virtualização</b>, você roda vários servidores <b>virtuais</b> nele, cada um com seu sistema, isolados. A máquina física é o <b>hospedeiro</b> (host) e a virtual é a <b>convidada</b> (guest).</p>\n\n<p>Quem divide o hardware é o <b>hipervisor</b>. O de <b>tipo 1</b> (bare metal) roda <b>direto no hardware</b>: mais rápido, usado em data center. O de <b>tipo 2</b> (hospedado) é um programa <b>sobre</b> um sistema comum: bom para testes.</p>\n\n<p>As vantagens: melhor uso do hardware, menos energia, <b>isolamento</b> (uma VM infectada não atinge a outra), criação rápida e facilidade para mover. O <b>snapshot</b> guarda o estado da VM em um instante, ótimo antes de uma atualização. Mas <b>snapshot não é backup</b>, porque depende do disco original. O risco: se o hospedeiro cai, caem todas.</p>\n\n<p>Por isso existem <b>cluster</b> e <b>alta disponibilidade</b>: vários hospedeiros, e se um falha as VMs sobem em outro. A <b>migração ao vivo</b> (vMotion, Live Migration) move uma VM ligada sem parar.</p>\n\n<p>O <b>contêiner</b> não leva um sistema inteiro. Leva só o programa e suas bibliotecas, e usa o <b>kernel do hospedeiro</b>. Por isso ocupa megabytes, e não gigabytes, e inicia em segundos. O mais conhecido é o <b>Docker</b>. Para controlar centenas deles, usa-se o <b>Kubernetes</b>.</p>\n<p>Redes da VM: <b>bridge</b> (aparece na rede como uma máquina a mais), <b>NAT</b> (sai pelo IP do hospedeiro) e <b>host-only</b> (só conversa com o hospedeiro). <b>Virtualização total</b>: o convidado não sabe que é virtual. <b>Paravirtualização</b>: o convidado é adaptado e coopera com o hipervisor.</p>\n<p><b>P2V</b> converte máquina física em virtual. <b>Thin provisioning</b> só ocupa o disco conforme o uso. <b>VDI</b> é a virtualização da área de trabalho: o usuário usa um terminal simples e o sistema roda no servidor.</p>\n<p>Discos virtuais: <b>VHDX</b> (Hyper-V), <b>VMDK</b> (VMware), <b>VDI</b> (VirtualBox), <b>QCOW2</b> (KVM). No Docker, <b>imagem</b> é o modelo e <b>contêiner</b> é a imagem rodando. O <b>Dockerfile</b> é a receita.</p>\n<p><b>Proxmox VE</b> junta KVM e LXC em uma interface web. <b>Código aberto</b>: Xen, XenServer, KVM e VirtualBox. <b>Proprietários</b>: VMware ESXi e Hyper-V.</p>",
+  "nomeCurto": "Virtualização",
+  "fontes": [
+   [
+    "oficial",
+    "VirtualBox, modos de rede",
+    "https://www.virtualbox.org/manual/ch06.html"
+   ],
+   [
+    "oficial",
+    "Docker, imagens e contêineres",
+    "https://docs.docker.com/get-started/docker-overview/"
+   ],
+   [
+    "oficial",
+    "Red Hat, hipervisor de tipo 1 e 2",
+    "https://www.redhat.com/pt-br/topics/virtualization/what-is-a-hypervisor"
+   ],
+   [
+    "oficial",
+    "Microsoft Learn, Hyper-V",
+    "https://learn.microsoft.com/pt-br/windows-server/virtualization/hyper-v/overview"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "jaCaiu": [
+   {
+    "origem": "FURG 2024, Técnico de TI Serviços de Rede",
+    "numero": 11,
+    "resumo": "vMotion e ESXi",
+    "fapec": false
+   },
+   {
+    "origem": "FURG 2024, Técnico de TI Serviços de Rede",
+    "numero": 17,
+    "resumo": "Máquinas virtuais no VMware",
+    "fapec": false
+   },
+   {
+    "origem": "IFPB 2019, Técnico em TI",
+    "numero": 43,
+    "resumo": "Vários sistemas em um computador",
+    "fapec": false
+   },
+   {
+    "origem": "FGV, DPE-RJ 2014, Téc. Superior Suporte",
+    "numero": 56,
+    "resumo": "Hypervisor bare metal de código aberto",
+    "fapec": false
+   }
+  ],
+  "criados": [
+   {
+    "resumo": "Rede da máquina virtual",
+    "pergunta": "Uma máquina virtual precisa aparecer na rede local como se fosse mais um computador, com IP próprio dado pelo DHCP da rede. O modo de rede indicado é:",
+    "opcoes": [
+     "loopback",
+     "bridge",
+     "rede interna isolada",
+     "NAT",
+     "host-only"
+    ],
+    "resposta": 1,
+    "porque": "No NAT ela sai pelo IP do hospedeiro. No host-only só conversa com ele.",
+    "fonte": [
+     "oficial",
+     "VirtualBox, modos de rede",
+     "https://www.virtualbox.org/manual/ch06.html"
+    ]
+   },
+   {
+    "resumo": "Imagem, contêiner e provisionamento",
+    "pergunta": "Sobre virtualização e contêineres, analise as afirmativas:<br>I. No Docker, a imagem é o modelo e o contêiner é a imagem em execução.<br>II. Cada contêiner Docker carrega um kernel próprio, separado do hospedeiro.<br>III. No thin provisioning, o disco virtual ocupa espaço físico conforme é usado.<br>Está correto o que se afirma em:",
+    "opcoes": [
+     "I, apenas",
+     "I e II, apenas",
+     "I e III, apenas",
+     "II e III, apenas",
+     "I, II e III"
+    ],
+    "resposta": 2,
+    "porque": "Contêineres compartilham o kernel do hospedeiro. Kernel próprio é da máquina virtual.",
+    "fonte": [
+     "oficial",
+     "Docker, imagens e contêineres",
+     "https://docs.docker.com/get-started/docker-overview/"
+    ]
+   },
+   {
+    "resumo": "Rede NAT no VirtualBox",
+    "pergunta": "No VirtualBox, uma máquina virtual está no modo de rede NAT padrão. Nessa situação, ela:",
+    "opcoes": [
+     "não acessa a internet",
+     "recebe IP da rede local como se fosse outro computador",
+     "acessa a internet, mas não recebe conexões de fora sem redirecionamento de porta",
+     "é acessada livremente por toda a rede",
+     "só conversa com o hospedeiro"
+    ],
+    "resposta": 2,
+    "porque": "O VirtualBox age como um roteador à frente da VM. Para ela aparecer na rede local, usa-se o modo bridge.",
+    "fonte": [
+     "oficial",
+     "VirtualBox, modos de rede",
+     "https://www.virtualbox.org/manual/ch06.html"
+    ]
+   },
+   {
+    "resumo": "Dados do contêiner",
+    "pergunta": "Um contêiner Docker gravou arquivos dentro dele mesmo, sem usar volume. Se o contêiner for removido, esses arquivos:",
+    "opcoes": [
+     "são perdidos",
+     "passam para a imagem original",
+     "ficam guardados no Docker Hub",
+     "são copiados para o próximo contêiner",
+     "viram uma máquina virtual"
+    ],
+    "resposta": 0,
+    "porque": "Mudanças fora do armazenamento persistente somem com o contêiner. Para manter dados, usa-se um volume.",
+    "fonte": [
+     "oficial",
+     "Docker, imagens e contêineres",
+     "https://docs.docker.com/get-started/docker-overview/"
+    ]
+   },
+   {
+    "resumo": "Tipo do Hyper-V",
+    "pergunta": "Com o Hyper-V ativado, o hipervisor funciona:",
+    "opcoes": [
+     "como um programa comum do Windows, o que o torna de tipo 2",
+     "dentro do navegador",
+     "apenas em computadores sem processador de 64 bits",
+     "direto sobre o hardware, com o Windows acima dele, o que o torna de tipo 1",
+     "como um contêiner que divide o kernel"
+    ],
+    "resposta": 3,
+    "porque": "Embora seja ativado pelo Windows, o Hyper-V passa a ficar abaixo dele. O VirtualBox é exemplo de tipo 2.",
+    "fonte": [
+     "oficial",
+     "Microsoft Learn, Hyper-V",
+     "https://learn.microsoft.com/pt-br/windows-server/virtualization/hyper-v/overview"
     ]
    }
   ]
@@ -1417,6 +1708,18 @@ window.TOPICOS.t04 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Porta",
+    "número que indica qual serviço do computador deve receber os dados",
+    "t07-portas"
+   ],
+   [
+    "TLS",
+    "camada que protege a conexão, usada no HTTPS",
+    "t07-http"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
@@ -1639,6 +1942,38 @@ window.TOPICOS.t04 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Porta",
+    "número que indica qual serviço do computador deve receber os dados",
+    "t07-portas"
+   ],
+   [
+    "TLS",
+    "camada que protege a conexão, usada no HTTPS",
+    "t07-http"
+   ],
+   [
+    "SSH",
+    "acesso protegido ao terminal de outro computador",
+    "t07-ssh"
+   ],
+   [
+    "Firewall",
+    "filtro que libera ou bloqueia o tráfego de rede",
+    "t11-defesa"
+   ],
+   [
+    "MFA",
+    "entrar com mais de um tipo de prova, como senha e celular",
+    "t11-acesso"
+   ],
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -1729,220 +2064,6 @@ window.TOPICOS.t04 = [
      "oficial",
      "Microsoft Learn, segurança do WinRM",
      "https://learn.microsoft.com/pt-br/powershell/scripting/security/remoting/winrm-security"
-    ]
-   }
-  ]
- },
- {
-  "id": "t04-virt",
-  "nome": "Virtualização e contêineres",
-  "importancia": 7,
-  "prioridade": "alta",
-  "frase": "A virtualização faz um computador físico se comportar como vários. O contêiner é mais leve, porque divide o mesmo kernel.",
-  "tabela": {
-   "titulo": "VM e contêiner",
-   "colunas": [
-    "",
-    "Máquina virtual",
-    "Contêiner"
-   ],
-   "linhas": [
-    [
-     "Leva",
-     "sistema completo",
-     "programa e bibliotecas"
-    ],
-    [
-     "Kernel",
-     "próprio",
-     "o do hospedeiro"
-    ],
-    [
-     "Tamanho",
-     "gigabytes",
-     "megabytes"
-    ],
-    [
-     "Início",
-     "minutos",
-     "segundos"
-    ],
-    [
-     "Isolamento",
-     "forte",
-     "menor"
-    ],
-    [
-     "Exemplos",
-     "Hyper-V, ESXi, KVM",
-     "Docker, Podman, LXC"
-    ]
-   ]
-  },
-  "exemplo": "<p>Um sistema antigo só roda em Windows Server 2008. Em vez de manter uma máquina velha, o técnico cria uma <b>VM</b> isolada da rede externa. Não daria com contêiner em um hospedeiro Linux, porque o contêiner usa o kernel de quem hospeda.</p>",
-  "decorar": [
-   "Tipo 1 direto no hardware, tipo 2 sobre um sistema.",
-   "Tipo 1: ESXi, Hyper-V, Xen, KVM. Tipo 2: VirtualBox, VMware Workstation.",
-   "Contêiner divide o kernel do hospedeiro.",
-   "Snapshot não é backup.",
-   "Ative VT-x ou AMD-V no setup."
-  ],
-  "pegadinhas": [
-   "Dizer que Hyper-V é tipo 2 porque se instala no Windows. Ele fica abaixo do Windows, é tipo 1.",
-   "Dizer que contêiner tem sistema operacional completo.",
-   "Dizer que virtualizar elimina o ponto único de falha. Sem cluster, ele aumenta o estrago.",
-   "Trocar host (física) com guest (virtual)."
-  ],
-  "figuras": [
-   [
-    1,
-    "<figure class=\"fig\"><figcaption>Tipo 1, tipo 2 e contêiner</figcaption><div class=\"cards\"><div class=\"cd \"><b>Tipo 1</b><div class=\"pilha\"><div class=\"vd\"><b>VMs</b><span><em>VM</em><em>VM</em></span></div><div class=\"am\"><b>Hipervisor</b><span></span></div><div class=\"cz\"><b>Hardware</b><span></span></div></div></div><div class=\"cd \"><b>Tipo 2</b><div class=\"pilha\"><div class=\"vd\"><b>VMs</b><span><em>VM</em><em>VM</em></span></div><div class=\"am\"><b>Hipervisor</b><span></span></div><div class=\"rx\"><b>Sistema comum</b><span></span></div><div class=\"cz\"><b>Hardware</b><span></span></div></div></div><div class=\"cd \"><b>Contêiner</b><div class=\"pilha\"><div class=\"vd\"><b>Contêineres</b><span><em>app</em><em>app</em></span></div><div class=\"am\"><b>Motor (Docker)</b><span></span></div><div class=\"rx\"><b>Um só sistema</b><span><em>kernel</em></span></div><div class=\"cz\"><b>Hardware</b><span></span></div></div></div></div></figure>"
-   ],
-   [
-    1,
-    "tab"
-   ]
-  ],
-  "explicacao": "<p>Um servidor físico costuma passar o dia usando 10% da capacidade. Com <b>virtualização</b>, você roda vários servidores <b>virtuais</b> nele, cada um com seu sistema, isolados. A máquina física é o <b>hospedeiro</b> (host) e a virtual é a <b>convidada</b> (guest).</p>\n\n<p>Quem divide o hardware é o <b>hipervisor</b>. O de <b>tipo 1</b> (bare metal) roda <b>direto no hardware</b>: mais rápido, usado em data center. O de <b>tipo 2</b> (hospedado) é um programa <b>sobre</b> um sistema comum: bom para testes.</p>\n\n<p>As vantagens: melhor uso do hardware, menos energia, <b>isolamento</b> (uma VM infectada não atinge a outra), criação rápida e facilidade para mover. O <b>snapshot</b> guarda o estado da VM em um instante, ótimo antes de uma atualização. Mas <b>snapshot não é backup</b>, porque depende do disco original. O risco: se o hospedeiro cai, caem todas.</p>\n\n<p>Por isso existem <b>cluster</b> e <b>alta disponibilidade</b>: vários hospedeiros, e se um falha as VMs sobem em outro. A <b>migração ao vivo</b> (vMotion, Live Migration) move uma VM ligada sem parar.</p>\n\n<p>O <b>contêiner</b> não leva um sistema inteiro. Leva só o programa e suas bibliotecas, e usa o <b>kernel do hospedeiro</b>. Por isso ocupa megabytes, e não gigabytes, e inicia em segundos. O mais conhecido é o <b>Docker</b>. Para controlar centenas deles, usa-se o <b>Kubernetes</b>.</p>\n<p>Redes da VM: <b>bridge</b> (aparece na rede como uma máquina a mais), <b>NAT</b> (sai pelo IP do hospedeiro) e <b>host-only</b> (só conversa com o hospedeiro). <b>Virtualização total</b>: o convidado não sabe que é virtual. <b>Paravirtualização</b>: o convidado é adaptado e coopera com o hipervisor.</p>\n<p><b>P2V</b> converte máquina física em virtual. <b>Thin provisioning</b> só ocupa o disco conforme o uso. <b>VDI</b> é a virtualização da área de trabalho: o usuário usa um terminal simples e o sistema roda no servidor.</p>\n<p>Discos virtuais: <b>VHDX</b> (Hyper-V), <b>VMDK</b> (VMware), <b>VDI</b> (VirtualBox), <b>QCOW2</b> (KVM). No Docker, <b>imagem</b> é o modelo e <b>contêiner</b> é a imagem rodando. O <b>Dockerfile</b> é a receita.</p>\n<p><b>Proxmox VE</b> junta KVM e LXC em uma interface web. <b>Código aberto</b>: Xen, XenServer, KVM e VirtualBox. <b>Proprietários</b>: VMware ESXi e Hyper-V.</p>",
-  "nomeCurto": "Virtualização",
-  "fontes": [
-   [
-    "oficial",
-    "VirtualBox, modos de rede",
-    "https://www.virtualbox.org/manual/ch06.html"
-   ],
-   [
-    "oficial",
-    "Docker, imagens e contêineres",
-    "https://docs.docker.com/get-started/docker-overview/"
-   ],
-   [
-    "oficial",
-    "Red Hat, hipervisor de tipo 1 e 2",
-    "https://www.redhat.com/pt-br/topics/virtualization/what-is-a-hypervisor"
-   ],
-   [
-    "oficial",
-    "Microsoft Learn, Hyper-V",
-    "https://learn.microsoft.com/pt-br/windows-server/virtualization/hyper-v/overview"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [
-   {
-    "origem": "FURG 2024, Técnico de TI Serviços de Rede",
-    "numero": 11,
-    "resumo": "vMotion e ESXi",
-    "fapec": false
-   },
-   {
-    "origem": "FURG 2024, Técnico de TI Serviços de Rede",
-    "numero": 17,
-    "resumo": "Máquinas virtuais no VMware",
-    "fapec": false
-   },
-   {
-    "origem": "IFPB 2019, Técnico em TI",
-    "numero": 43,
-    "resumo": "Vários sistemas em um computador",
-    "fapec": false
-   },
-   {
-    "origem": "FGV, DPE-RJ 2014, Téc. Superior Suporte",
-    "numero": 56,
-    "resumo": "Hypervisor bare metal de código aberto",
-    "fapec": false
-   }
-  ],
-  "criados": [
-   {
-    "resumo": "Rede da máquina virtual",
-    "pergunta": "Uma máquina virtual precisa aparecer na rede local como se fosse mais um computador, com IP próprio dado pelo DHCP da rede. O modo de rede indicado é:",
-    "opcoes": [
-     "loopback",
-     "bridge",
-     "rede interna isolada",
-     "NAT",
-     "host-only"
-    ],
-    "resposta": 1,
-    "porque": "No NAT ela sai pelo IP do hospedeiro. No host-only só conversa com ele.",
-    "fonte": [
-     "oficial",
-     "VirtualBox, modos de rede",
-     "https://www.virtualbox.org/manual/ch06.html"
-    ]
-   },
-   {
-    "resumo": "Imagem, contêiner e provisionamento",
-    "pergunta": "Sobre virtualização e contêineres, analise as afirmativas:<br>I. No Docker, a imagem é o modelo e o contêiner é a imagem em execução.<br>II. Cada contêiner Docker carrega um kernel próprio, separado do hospedeiro.<br>III. No thin provisioning, o disco virtual ocupa espaço físico conforme é usado.<br>Está correto o que se afirma em:",
-    "opcoes": [
-     "I, apenas",
-     "I e II, apenas",
-     "I e III, apenas",
-     "II e III, apenas",
-     "I, II e III"
-    ],
-    "resposta": 2,
-    "porque": "Contêineres compartilham o kernel do hospedeiro. Kernel próprio é da máquina virtual.",
-    "fonte": [
-     "oficial",
-     "Docker, imagens e contêineres",
-     "https://docs.docker.com/get-started/docker-overview/"
-    ]
-   },
-   {
-    "resumo": "Rede NAT no VirtualBox",
-    "pergunta": "No VirtualBox, uma máquina virtual está no modo de rede NAT padrão. Nessa situação, ela:",
-    "opcoes": [
-     "não acessa a internet",
-     "recebe IP da rede local como se fosse outro computador",
-     "acessa a internet, mas não recebe conexões de fora sem redirecionamento de porta",
-     "é acessada livremente por toda a rede",
-     "só conversa com o hospedeiro"
-    ],
-    "resposta": 2,
-    "porque": "O VirtualBox age como um roteador à frente da VM. Para ela aparecer na rede local, usa-se o modo bridge.",
-    "fonte": [
-     "oficial",
-     "VirtualBox, modos de rede",
-     "https://www.virtualbox.org/manual/ch06.html"
-    ]
-   },
-   {
-    "resumo": "Dados do contêiner",
-    "pergunta": "Um contêiner Docker gravou arquivos dentro dele mesmo, sem usar volume. Se o contêiner for removido, esses arquivos:",
-    "opcoes": [
-     "são perdidos",
-     "passam para a imagem original",
-     "ficam guardados no Docker Hub",
-     "são copiados para o próximo contêiner",
-     "viram uma máquina virtual"
-    ],
-    "resposta": 0,
-    "porque": "Mudanças fora do armazenamento persistente somem com o contêiner. Para manter dados, usa-se um volume.",
-    "fonte": [
-     "oficial",
-     "Docker, imagens e contêineres",
-     "https://docs.docker.com/get-started/docker-overview/"
-    ]
-   },
-   {
-    "resumo": "Tipo do Hyper-V",
-    "pergunta": "Com o Hyper-V ativado, o hipervisor funciona:",
-    "opcoes": [
-     "como um programa comum do Windows, o que o torna de tipo 2",
-     "dentro do navegador",
-     "apenas em computadores sem processador de 64 bits",
-     "direto sobre o hardware, com o Windows acima dele, o que o torna de tipo 1",
-     "como um contêiner que divide o kernel"
-    ],
-    "resposta": 3,
-    "porque": "Embora seja ativado pelo Windows, o Hyper-V passa a ficar abaixo dele. O VirtualBox é exemplo de tipo 2.",
-    "fonte": [
-     "oficial",
-     "Microsoft Learn, Hyper-V",
-     "https://learn.microsoft.com/pt-br/windows-server/virtualization/hyper-v/overview"
     ]
    }
   ]
@@ -2041,6 +2162,13 @@ window.TOPICOS.t04 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "LGPD",
+    "lei brasileira de proteção de dados pessoais",
+    "t11-lgpd1"
+   ]
+  ],
   "jaCaiu": [],
   "criados": [
    {

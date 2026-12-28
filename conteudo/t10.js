@@ -299,6 +299,13 @@ window.TOPICOS.t10 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "NULL em banco de dados",
+    "campo sem valor",
+    "t10-ddl"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "UFGD 2021, Técnico de TI",
@@ -885,6 +892,18 @@ window.TOPICOS.t10 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "WHERE",
+    "em SQL, o filtro que escolhe os registros",
+    "t10-select"
+   ],
+   [
+    "COMMIT",
+    "confirma as mudanças feitas no banco",
+    "t10-trans"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "UFGD 2021, Técnico de TI",
@@ -1891,6 +1910,23 @@ window.TOPICOS.t10 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ],
+   [
+    "Tipos de backup",
+    "completo copia tudo, incremental e diferencial copiam só o que mudou",
+    "t11-backup"
+   ],
+   [
+    "LGPD",
+    "lei brasileira de proteção de dados pessoais",
+    "t11-lgpd1"
+   ]
+  ],
   "jaCaiu": [],
   "criados": [
    {

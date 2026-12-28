@@ -105,6 +105,13 @@ window.TOPICOS.t02 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "BIOS",
+    "programa gravado na placa-mãe que testa as peças e inicia o computador",
+    "t02-firmware"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -312,6 +319,13 @@ window.TOPICOS.t02 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Swap",
+    "parte do disco usada quando a RAM não é suficiente",
+    "t03-memoria"
+   ]
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -402,193 +416,6 @@ window.TOPICOS.t02 = [
      "educação",
      "Universidade de Wisconsin, livro OSTEP, SSDs e TRIM",
      "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf"
-    ]
-   }
-  ]
- },
- {
-  "id": "t02-montagem",
-  "nome": "Montagem e configuração do computador",
-  "importancia": 6,
-  "prioridade": "média",
-  "frase": "Monte fora do gabinete o que for delicado, confira os conectores de energia e só ligue depois de revisar tudo.",
-  "tabela": {
-   "titulo": "Conectores da fonte",
-   "colunas": [
-    "Conector",
-    "Alimenta"
-   ],
-   "linhas": [
-    [
-     "ATX de 24 pinos",
-     "placa-mãe"
-    ],
-    [
-     "EPS de 4 ou 8 pinos",
-     "processador"
-    ],
-    [
-     "PCIe de 6 ou 8 pinos",
-     "placa de vídeo"
-    ],
-    [
-     "SATA de 15 pinos",
-     "HD e SSD SATA, unidade óptica"
-    ],
-    [
-     "Molex de 4 pinos",
-     "peças antigas e ventoinhas"
-    ]
-   ]
-  },
-  "exemplo": "<p>PC recém-montado: as ventoinhas giram, mas não há imagem. Antes de culpar a placa, confira: o cabo de <b>energia do processador</b> (EPS) está ligado? A memória fez o clique? O monitor está na <b>placa de vídeo</b> e não na saída da placa-mãe? Esses três esquecimentos são os mais comuns.</p>",
-  "decorar": [
-   "Pasta térmica: camada fina entre processador e cooler.",
-   "Espaçadores evitam curto na placa-mãe.",
-   "24 pinos é da placa-mãe, 4 ou 8 é do processador.",
-   "Fonte: CA vira CC em 12, 5 e 3,3 V.",
-   "Instale o driver do chipset primeiro."
-  ],
-  "pegadinhas": [
-   "Dizer que a pasta térmica cola o cooler. Ela conduz calor, quem prende é a trava.",
-   "O conector EPS (processador) e o PCIe (vídeo) de 8 pinos se parecem, mas não são iguais.",
-   "Dizer que potência maior na fonte gasta mais energia. Ela só entrega o que as peças pedem.",
-   "80 Plus mede eficiência, não potência."
-  ],
-  "figuras": [
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>Ordem de montagem</figcaption><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"1.5\"/><rect x=\"9.500\" y=\"9.500\" width=\"5\" height=\"5\"/><path d=\"M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3\"/></svg><div><b>1. Processador</b><span>na trava do soquete</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>2. Pasta e cooler</b><span>calor sai por aqui</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2.500 7h19v9h-19zM6 16v3M9 16v3M12 16v3M15 16v3M18 16v3\"/><path d=\"M6 10h2.500v3H6zM10.800 10h2.500v3h-2.500zM15.500 10H18v3h-2.500z\"/></svg><div><b>3. Memória</b><span>até as travas fecharem</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1.500\"/><rect x=\"6\" y=\"6\" width=\"6\" height=\"6\"/><path d=\"M15 6v7M18 6v7M6 15h12M6 18h8\"/></svg><div><b>4. Placa-mãe</b><span>sobre os espaçadores</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>5. Fonte e cabos</b><span>24 pinos e CPU</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"6\" rx=\"8\" ry=\"3\"/><path d=\"M4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3\"/></svg><div><b>6. Disco e vídeo</b><span>e a primeira ligada</span></div></div></div></figure>"
-   ],
-   [
-    3,
-    "tab"
-   ]
-  ],
-  "explicacao": "<p>A ordem de montagem existe para facilitar o acesso e proteger as peças. O processador e a memória entram com a placa-mãe ainda fora do gabinete, sobre uma superfície que não conduz.</p>\n\n<p>O processador tem uma marca, um triângulo no canto, que deve bater com a do soquete. Ele <b>desce sem força</b>. Entre ele e o cooler vai a <b>pasta térmica</b>, uma camada fina que preenche os poros e conduz o calor. Pasta demais atrapalha. Sem ela, a máquina superaquece e desliga.</p>\n\n<p>Os <b>espaçadores</b> metálicos no gabinete são essenciais: sem eles, a parte de baixo da placa encosta na chapa e dá curto. O cooler do processador vai ligado no conector <b>CPU_FAN</b>. Sem ele girando, muitas placas nem deixam iniciar.</p>\n\n<p>A <b>fonte</b> transforma a corrente alternada da tomada em contínua, nas tensões <b>12 V, 5 V e 3,3 V</b>. A potência, em watts, deve cobrir a soma das peças com folga. O selo <b>80 Plus</b> indica eficiência: quanto da energia puxada vira energia útil, e não calor.</p>\n\n<p>Na primeira ligada, o <b>POST</b> testa as peças. Entre no setup, confira se a memória e o disco aparecem, ajuste data e hora e a ordem de inicialização. Depois instale o sistema e os drivers, começando pelo chipset.</p>\n<p>Formatos de placa-mãe, do maior para o menor: <b>E-ATX, ATX, Micro-ATX, Mini-ITX</b>. O <b>painel frontal</b> tem os fios do botão de ligar, do reset e dos LEDs. LED tem polaridade, botão não.</p>\n<p>Fonte <b>modular</b> permite tirar os cabos que não usa. <b>Chave 110/220 V</b> errada: em 220 V na posição 110 a fonte queima. Fontes com <b>PFC ativo</b> costumam ser bivolt automáticas.</p>\n<p>Fluxo de ar: entra frio pela frente e por baixo, sai quente por trás e por cima.</p>",
-  "nomeCurto": "Montagem",
-  "fontes": [
-   [
-    "educação",
-    "Wikipédia em inglês, polaridade do LED",
-    "https://en.wikipedia.org/wiki/Light-emitting_diode"
-   ],
-   [
-    "educação",
-    "Wikipédia em inglês, fonte e seleção de tensão",
-    "https://en.wikipedia.org/wiki/Power_supply_unit_(computer)"
-   ],
-   [
-    "oficial",
-    "Intel, montagem de um computador",
-    "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html"
-   ],
-   [
-    "oficial",
-    "ESD Association, controle da eletricidade estática",
-    "https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/"
-   ],
-   [
-    "educação",
-    "Wikipédia em inglês, dual channel",
-    "https://en.wikipedia.org/wiki/Multi-channel_memory_architecture"
-   ],
-   [
-    "educação",
-    "Wikipédia em inglês, POST e códigos de bipe",
-    "https://en.wikipedia.org/wiki/Power-on_self-test"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [],
-  "criados": [
-   {
-    "resumo": "Painel frontal",
-    "pergunta": "Ao ligar os fios do painel frontal na placa-mãe, o técnico deve ter atenção especial à polaridade:",
-    "opcoes": [
-     "dos LEDs, porque só acendem com os polos na posição correta",
-     "de nenhum fio, porque LEDs e botões não têm polaridade",
-     "de todos os botões, porque são componentes polarizados",
-     "do botão de ligar, porque invertido ele queima a placa",
-     "do botão de reset, porque invertido ele apaga a BIOS"
-    ],
-    "resposta": 0,
-    "porque": "Botão é só um contato que fecha, funciona nos dois sentidos. LED só conduz em um sentido.",
-    "fonte": [
-     "educação",
-     "Wikipédia em inglês, polaridade do LED",
-     "https://en.wikipedia.org/wiki/Light-emitting_diode"
-    ]
-   },
-   {
-    "resumo": "Tensão da fonte",
-    "pergunta": "Uma fonte com chave seletora estava na posição 110 V e foi ligada em uma tomada de 220 V. O resultado mais provável é:",
-    "opcoes": [
-     "a perda da configuração da BIOS, sem outro dano",
-     "a queima da fonte, por receber tensão acima da esperada",
-     "a conversão automática da tensão pela placa-mãe",
-     "o computador ligar mais devagar, com metade da potência",
-     "o funcionamento normal, porque toda fonte é bivolt automática"
-    ],
-    "resposta": 1,
-    "porque": "Só as fontes bivolt automáticas (full range) dispensam a chave.",
-    "fonte": [
-     "educação",
-     "Wikipédia em inglês, fonte e seleção de tensão",
-     "https://en.wikipedia.org/wiki/Power_supply_unit_(computer)"
-    ]
-   },
-   {
-    "resumo": "Pasta térmica",
-    "pergunta": "Na montagem, a pasta térmica é aplicada entre o processador e o dissipador para:",
-    "opcoes": [
-     "colar o processador no soquete",
-     "melhorar a passagem de calor, preenchendo as pequenas falhas entre as superfícies",
-     "isolar o processador de choques elétricos",
-     "conduzir energia da placa-mãe ao cooler",
-     "impedir que a ventoinha gire rápido demais"
-    ],
-    "resposta": 1,
-    "porque": "As duas superfícies parecem lisas, mas têm falhas com ar, que conduz mal o calor. A pasta ocupa esse espaço.",
-    "fonte": [
-     "oficial",
-     "Intel, montagem de um computador",
-     "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html"
-    ]
-   },
-   {
-    "resumo": "Escolha da fonte",
-    "pergunta": "Um computador consome no máximo 125 W no processador, 220 W na placa de vídeo e 75 W no restante. Deixando 30% de folga, a MENOR fonte suficiente entre as opções é a de:",
-    "opcoes": [
-     "400 W",
-     "450 W",
-     "500 W",
-     "550 W",
-     "750 W"
-    ],
-    "resposta": 3,
-    "porque": "O consumo é 125 + 220 + 75 = 420 W. Com 30% de folga: 420 x 1,3 = 546 W. A de 550 W atende.",
-    "fonte": [
-     "conta",
-     "resultado conferido por cálculo"
-    ]
-   },
-   {
-    "resumo": "Bipes ao ligar",
-    "pergunta": "Ao ser ligado, um computador recém-montado não mostra imagem e emite uma sequência de bipes. Esses bipes são:",
-    "opcoes": [
-     "um aviso de vírus no disco",
-     "o som normal da instalação do Windows",
-     "um código do POST, o teste inicial, que indica uma falha de hardware",
-     "o sinal de que a internet caiu",
-     "o ruído do HD ao gravar"
-    ],
-    "resposta": 2,
-    "porque": "O POST testa o hardware antes do sistema. Sem vídeo, o erro é informado por bipes, e o significado está no manual da placa-mãe.",
-    "fonte": [
-     "educação",
-     "Wikipédia em inglês, POST e códigos de bipe",
-     "https://en.wikipedia.org/wiki/Power-on_self-test"
     ]
    }
   ]
@@ -690,6 +517,13 @@ window.TOPICOS.t02 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Driver",
+    "programa que ensina o sistema a usar uma peça",
+    "t02-drivers"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -788,6 +622,383 @@ window.TOPICOS.t02 = [
      "educação",
      "Wikipédia, USB",
      "https://pt.wikipedia.org/wiki/USB"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t02-esd",
+  "nome": "Eletricidade estática e segurança elétrica",
+  "importancia": 7,
+  "prioridade": "média",
+  "frase": "A descarga estática que você nem sente já queima um chip, então iguale sua carga com a do gabinete antes de tocar nas peças.",
+  "tabela": {
+   "titulo": "Tipos de nobreak",
+   "colunas": [
+    "Tipo",
+    "Como funciona",
+    "Uso"
+   ],
+   "linhas": [
+    [
+     "Offline (standby)",
+     "só passa para a bateria quando a energia cai",
+     "computador comum"
+    ],
+    [
+     "Interativo",
+     "também corrige pequenas variações",
+     "escritório, pequenos servidores"
+    ],
+    [
+     "Online (dupla conversão)",
+     "a carga sempre vem do inversor, sem tempo de troca",
+     "servidores e data center"
+    ]
+   ]
+  },
+  "exemplo": "<p>Sem pulseira à mão, o técnico toca a parte metálica sem pintura do gabinete a cada poucos minutos antes de pegar a memória. Não é o ideal, mas <b>iguala o potencial</b>. Já trabalhar com a máquina <b>ligada na tomada</b> para ter terra não é recomendado: a placa continua recebendo a tensão de espera de 5 V.</p>",
+  "decorar": [
+   "ESD danifica abaixo do que você sente.",
+   "Dano latente aparece depois.",
+   "Pulseira tem resistor de cerca de 1 megaohm.",
+   "Segure placas pelas bordas.",
+   "Nobreak online não tem tempo de transferência."
+  ],
+  "pegadinhas": [
+   "Usar pulseira antiestática ao abrir fonte ou monitor de tubo. Ali ela aumenta o risco, porque liga você ao terra.",
+   "Pôr a placa sobre o saco antiestático ligada. O lado de fora do saco pode conduzir.",
+   "Dizer que estabilizador mantém a máquina ligada sem energia. Só o nobreak mantém.",
+   "Umidade baixa aumenta a estática, não diminui."
+  ],
+  "figuras": [
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>O que você sente e o que queima</figcaption><div class=\"barras\"><div class=\"vm\"><span>Danifica chip sensível</span><div><i style=\"width:4%\"></i></div><b>menos de 100 V</b></div><div class=\"am\"><span>Você começa a sentir</span><div><i style=\"width:45%\"></i></div><b>cerca de 3.000 V</b></div><div class=\"cz\"><span>Faísca visível</span><div><i style=\"width:100%\"></i></div><b>acima de 8.000 V</b></div></div><p class=\"leg\">Valores aproximados. O dano começa muito antes da sensação.</p></figure>"
+   ],
+   [
+    2,
+    "<figure class=\"fig\"><figcaption>Antes de abrir</figcaption><div class=\"fluxo\"><div class=\"cx vm\"><div><b>Desligue</b><span>e tire da tomada</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Descarregue</b><span>aperte o botão de ligar por alguns segundos</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7\"/></svg><div><b>Aterre-se</b><span>pulseira ou toque no metal</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1.500\"/><rect x=\"6\" y=\"6\" width=\"6\" height=\"6\"/><path d=\"M15 6v7M18 6v7M6 15h12M6 18h8\"/></svg><div><b>Segure pela borda</b><span>sem tocar nos contatos</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>Guarde</b><span>saco antiestático</span></div></div></div></figure>"
+   ],
+   [
+    4,
+    "tab"
+   ]
+  ],
+  "explicacao": "<p>Ao andar em carpete, seu corpo acumula carga elétrica. Ao tocar uma peça, ela passa de uma vez: é a <b>ESD</b> (descarga eletrostática). Uma pessoa só percebe o choque acima de uns 3.000 volts, mas um chip pode ser danificado com <b>menos de 100</b>. Ou seja, você estraga a peça sem notar.</p>\n\n<p>O dano pode ser <b>imediato</b>, quando a peça para, ou <b>latente</b>, quando ela funciona hoje e falha semanas depois. O latente é o pior, porque ninguém liga o defeito à manutenção.</p>\n\n<p>A proteção se baseia em <b>igualar o potencial</b>. A <b>pulseira antiestática</b> liga seu pulso ao aterramento ou à parte metálica do gabinete. Ela tem um resistor de cerca de <b>1 megaohm</b>, que protege você em caso de contato com energia. Completam o conjunto a <b>manta</b>, os <b>sacos antiestáticos</b> e o pulso limpo e sem roupa de lã.</p>\n\n<p>Sobre a segurança <b>sua</b>: nunca abra a <b>fonte</b> nem monitor de tubo. Os <b>capacitores</b> guardam carga perigosa mesmo fora da tomada. Tire anéis e relógio. O <b>aterramento</b> da tomada, o terceiro pino, desvia a fuga de corrente. Cortar esse pino elimina a proteção.</p>\n\n<p>Para a energia da rede há três aparelhos. O <b>filtro de linha</b> tem fusível e filtra ruído, com pouca proteção. O <b>estabilizador</b> tenta corrigir a tensão. O <b>nobreak</b> (UPS) tem <b>bateria</b> e mantém a máquina ligada para salvar e desligar com calma.</p>\n<p>Umidade recomendada em sala de equipamentos: em torno de <b>40% a 60%</b>. Seca demais gera estática, úmida demais causa corrosão. <b>DPS</b> é o dispositivo que desvia surtos, como os de raio. <b>Disjuntor</b> protege contra sobrecarga e curto. <b>DR</b> protege a pessoa contra fuga de corrente.</p>\n<p><b>Autonomia</b> do nobreak depende da carga ligada. A potência vem em <b>VA</b>, e watts = VA x fator de potência. Incêndio em equipamento energizado é <b>classe C</b>: use CO2 ou pó químico, nunca água.</p>\n<p><b>NR-10</b> trata de segurança em eletricidade e <b>NR-17</b> de ergonomia. Impressora laser tem fusor quente e alta tensão interna: desligue e espere esfriar.</p>",
+  "nomeCurto": "Estática e segurança",
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia em inglês, extintores",
+    "https://en.wikipedia.org/wiki/Fire_extinguisher"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, dispositivo DR",
+    "https://en.wikipedia.org/wiki/Residual-current_device"
+   ],
+   [
+    "oficial",
+    "ESD Association, introdução à descarga eletrostática",
+    "https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/"
+   ],
+   [
+    "oficial",
+    "ESD Association, pulseira e bancada",
+    "https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, tipos de nobreak",
+    "https://en.wikipedia.org/wiki/Uninterruptible_power_supply"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "jaCaiu": [],
+  "criados": [
+   {
+    "resumo": "Incêndio em equipamento ligado",
+    "pergunta": "Houve um princípio de incêndio em um nobreak ainda ligado à energia. O extintor adequado é o de:",
+    "opcoes": [
+     "água",
+     "CO2",
+     "água pressurizada com aditivo",
+     "espuma mecânica",
+     "qualquer tipo, desde que a sala esteja ventilada"
+    ],
+    "resposta": 1,
+    "porque": "Equipamento energizado é classe C. Água e espuma conduzem eletricidade.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, extintores",
+     "https://en.wikipedia.org/wiki/Fire_extinguisher"
+    ]
+   },
+   {
+    "resumo": "Proteção elétrica",
+    "pergunta": "Assinale a alternativa que relaciona corretamente o dispositivo à sua função principal.",
+    "opcoes": [
+     "Nobreak: detectar fuga de corrente para a terra",
+     "DR: desligar o circuito em caso de fuga de corrente, protegendo pessoas",
+     "Disjuntor: desviar surtos causados por raios",
+     "Aterramento: aumentar a tensão da rede",
+     "DPS: manter o computador ligado na falta de energia"
+    ],
+    "resposta": 1,
+    "porque": "DPS desvia surtos, disjuntor age em sobrecarga e curto, e nobreak dá autonomia.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, dispositivo DR",
+     "https://en.wikipedia.org/wiki/Residual-current_device"
+    ]
+   },
+   {
+    "resumo": "Dano que aparece depois",
+    "pergunta": "Um técnico tocou em um pente de memória sem proteção antiestática. O pente funcionou no teste, mas passou a falhar semanas depois. Sobre a descarga eletrostática, é correto afirmar que ela:",
+    "opcoes": [
+     "só danifica peças quando a faísca é visível",
+     "só afeta equipamentos ligados na tomada",
+     "nunca atinge memórias",
+     "queima a peça na hora ou não causa dano algum",
+     "pode causar um defeito latente, que só aparece com o tempo"
+    ],
+    "resposta": 4,
+    "porque": "A descarga pode enfraquecer o componente sem queimá-lo na hora. A pessoa muitas vezes nem percebe o choque.",
+    "fonte": [
+     "oficial",
+     "ESD Association, introdução à descarga eletrostática",
+     "https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/"
+    ]
+   },
+   {
+    "resumo": "Pulseira antiestática",
+    "pergunta": "A função da pulseira antiestática durante a manutenção é:",
+    "opcoes": [
+     "medir a tensão da fonte",
+     "manter a pessoa ligada ao terra, escoando a carga do corpo de forma controlada",
+     "aumentar a resistência do corpo ao choque de 220 V",
+     "substituir o aterramento da tomada",
+     "impedir que o equipamento seja ligado"
+    ],
+    "resposta": 1,
+    "porque": "A pulseira iguala o potencial da pessoa ao da bancada. Ela protege a peça e não serve de proteção contra choque da rede elétrica.",
+    "fonte": [
+     "oficial",
+     "ESD Association, pulseira e bancada",
+     "https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/"
+    ]
+   },
+   {
+    "resumo": "Nobreak sem interrupção",
+    "pergunta": "Para um servidor que não pode sofrer nenhuma interrupção na passagem para a bateria, o nobreak indicado é o do tipo:",
+    "opcoes": [
+     "offline (standby)",
+     "estabilizador comum",
+     "filtro de linha",
+     "online de dupla conversão",
+     "régua com fusível"
+    ],
+    "resposta": 3,
+    "porque": "No online de dupla conversão a carga é alimentada o tempo todo pelo inversor, sem tempo de troca. No offline há uma breve comutação.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, tipos de nobreak",
+     "https://en.wikipedia.org/wiki/Uninterruptible_power_supply"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "t02-montagem",
+  "nome": "Montagem e configuração do computador",
+  "importancia": 6,
+  "prioridade": "média",
+  "frase": "Monte fora do gabinete o que for delicado, confira os conectores de energia e só ligue depois de revisar tudo.",
+  "tabela": {
+   "titulo": "Conectores da fonte",
+   "colunas": [
+    "Conector",
+    "Alimenta"
+   ],
+   "linhas": [
+    [
+     "ATX de 24 pinos",
+     "placa-mãe"
+    ],
+    [
+     "EPS de 4 ou 8 pinos",
+     "processador"
+    ],
+    [
+     "PCIe de 6 ou 8 pinos",
+     "placa de vídeo"
+    ],
+    [
+     "SATA de 15 pinos",
+     "HD e SSD SATA, unidade óptica"
+    ],
+    [
+     "Molex de 4 pinos",
+     "peças antigas e ventoinhas"
+    ]
+   ]
+  },
+  "exemplo": "<p>PC recém-montado: as ventoinhas giram, mas não há imagem. Antes de culpar a placa, confira: o cabo de <b>energia do processador</b> (EPS) está ligado? A memória fez o clique? O monitor está na <b>placa de vídeo</b> e não na saída da placa-mãe? Esses três esquecimentos são os mais comuns.</p>",
+  "decorar": [
+   "Pasta térmica: camada fina entre processador e cooler.",
+   "Espaçadores evitam curto na placa-mãe.",
+   "24 pinos é da placa-mãe, 4 ou 8 é do processador.",
+   "Fonte: CA vira CC em 12, 5 e 3,3 V.",
+   "Instale o driver do chipset primeiro."
+  ],
+  "pegadinhas": [
+   "Dizer que a pasta térmica cola o cooler. Ela conduz calor, quem prende é a trava.",
+   "O conector EPS (processador) e o PCIe (vídeo) de 8 pinos se parecem, mas não são iguais.",
+   "Dizer que potência maior na fonte gasta mais energia. Ela só entrega o que as peças pedem.",
+   "80 Plus mede eficiência, não potência."
+  ],
+  "figuras": [
+   [
+    0,
+    "<figure class=\"fig\"><figcaption>Ordem de montagem</figcaption><div class=\"fluxo\"><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"1.5\"/><rect x=\"9.500\" y=\"9.500\" width=\"5\" height=\"5\"/><path d=\"M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3\"/></svg><div><b>1. Processador</b><span>na trava do soquete</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>2. Pasta e cooler</b><span>calor sai por aqui</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx \"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2.500 7h19v9h-19zM6 16v3M9 16v3M12 16v3M15 16v3M18 16v3\"/><path d=\"M6 10h2.500v3H6zM10.800 10h2.500v3h-2.500zM15.500 10H18v3h-2.500z\"/></svg><div><b>3. Memória</b><span>até as travas fecharem</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1.500\"/><rect x=\"6\" y=\"6\" width=\"6\" height=\"6\"/><path d=\"M15 6v7M18 6v7M6 15h12M6 18h8\"/></svg><div><b>4. Placa-mãe</b><span>sobre os espaçadores</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>5. Fonte e cabos</b><span>24 pinos e CPU</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"6\" rx=\"8\" ry=\"3\"/><path d=\"M4 6v12c0 1.700 3.600 3 8 3s8-1.300 8-3V6M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3\"/></svg><div><b>6. Disco e vídeo</b><span>e a primeira ligada</span></div></div></div></figure>"
+   ],
+   [
+    3,
+    "tab"
+   ]
+  ],
+  "explicacao": "<p>A ordem de montagem existe para facilitar o acesso e proteger as peças. O processador e a memória entram com a placa-mãe ainda fora do gabinete, sobre uma superfície que não conduz.</p>\n\n<p>O processador tem uma marca, um triângulo no canto, que deve bater com a do soquete. Ele <b>desce sem força</b>. Entre ele e o cooler vai a <b>pasta térmica</b>, uma camada fina que preenche os poros e conduz o calor. Pasta demais atrapalha. Sem ela, a máquina superaquece e desliga.</p>\n\n<p>Os <b>espaçadores</b> metálicos no gabinete são essenciais: sem eles, a parte de baixo da placa encosta na chapa e dá curto. O cooler do processador vai ligado no conector <b>CPU_FAN</b>. Sem ele girando, muitas placas nem deixam iniciar.</p>\n\n<p>A <b>fonte</b> transforma a corrente alternada da tomada em contínua, nas tensões <b>12 V, 5 V e 3,3 V</b>. A potência, em watts, deve cobrir a soma das peças com folga. O selo <b>80 Plus</b> indica eficiência: quanto da energia puxada vira energia útil, e não calor.</p>\n\n<p>Na primeira ligada, o <b>POST</b> testa as peças. Entre no setup, confira se a memória e o disco aparecem, ajuste data e hora e a ordem de inicialização. Depois instale o sistema e os drivers, começando pelo chipset.</p>\n<p>Formatos de placa-mãe, do maior para o menor: <b>E-ATX, ATX, Micro-ATX, Mini-ITX</b>. O <b>painel frontal</b> tem os fios do botão de ligar, do reset e dos LEDs. LED tem polaridade, botão não.</p>\n<p>Fonte <b>modular</b> permite tirar os cabos que não usa. <b>Chave 110/220 V</b> errada: em 220 V na posição 110 a fonte queima. Fontes com <b>PFC ativo</b> costumam ser bivolt automáticas.</p>\n<p>Fluxo de ar: entra frio pela frente e por baixo, sai quente por trás e por cima.</p>",
+  "nomeCurto": "Montagem",
+  "fontes": [
+   [
+    "educação",
+    "Wikipédia em inglês, polaridade do LED",
+    "https://en.wikipedia.org/wiki/Light-emitting_diode"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, fonte e seleção de tensão",
+    "https://en.wikipedia.org/wiki/Power_supply_unit_(computer)"
+   ],
+   [
+    "oficial",
+    "Intel, montagem de um computador",
+    "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html"
+   ],
+   [
+    "oficial",
+    "ESD Association, controle da eletricidade estática",
+    "https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, dual channel",
+    "https://en.wikipedia.org/wiki/Multi-channel_memory_architecture"
+   ],
+   [
+    "educação",
+    "Wikipédia em inglês, POST e códigos de bipe",
+    "https://en.wikipedia.org/wiki/Power-on_self-test"
+   ]
+  ],
+  "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Driver",
+    "programa que ensina o sistema a usar uma peça",
+    "t02-drivers"
+   ]
+  ],
+  "jaCaiu": [],
+  "criados": [
+   {
+    "resumo": "Painel frontal",
+    "pergunta": "Ao ligar os fios do painel frontal na placa-mãe, o técnico deve ter atenção especial à polaridade:",
+    "opcoes": [
+     "dos LEDs, porque só acendem com os polos na posição correta",
+     "de nenhum fio, porque LEDs e botões não têm polaridade",
+     "de todos os botões, porque são componentes polarizados",
+     "do botão de ligar, porque invertido ele queima a placa",
+     "do botão de reset, porque invertido ele apaga a BIOS"
+    ],
+    "resposta": 0,
+    "porque": "Botão é só um contato que fecha, funciona nos dois sentidos. LED só conduz em um sentido.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, polaridade do LED",
+     "https://en.wikipedia.org/wiki/Light-emitting_diode"
+    ]
+   },
+   {
+    "resumo": "Tensão da fonte",
+    "pergunta": "Uma fonte com chave seletora estava na posição 110 V e foi ligada em uma tomada de 220 V. O resultado mais provável é:",
+    "opcoes": [
+     "a perda da configuração da BIOS, sem outro dano",
+     "a queima da fonte, por receber tensão acima da esperada",
+     "a conversão automática da tensão pela placa-mãe",
+     "o computador ligar mais devagar, com metade da potência",
+     "o funcionamento normal, porque toda fonte é bivolt automática"
+    ],
+    "resposta": 1,
+    "porque": "Só as fontes bivolt automáticas (full range) dispensam a chave.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, fonte e seleção de tensão",
+     "https://en.wikipedia.org/wiki/Power_supply_unit_(computer)"
+    ]
+   },
+   {
+    "resumo": "Pasta térmica",
+    "pergunta": "Na montagem, a pasta térmica é aplicada entre o processador e o dissipador para:",
+    "opcoes": [
+     "colar o processador no soquete",
+     "melhorar a passagem de calor, preenchendo as pequenas falhas entre as superfícies",
+     "isolar o processador de choques elétricos",
+     "conduzir energia da placa-mãe ao cooler",
+     "impedir que a ventoinha gire rápido demais"
+    ],
+    "resposta": 1,
+    "porque": "As duas superfícies parecem lisas, mas têm falhas com ar, que conduz mal o calor. A pasta ocupa esse espaço.",
+    "fonte": [
+     "oficial",
+     "Intel, montagem de um computador",
+     "https://www.intel.com/content/www/us/en/gaming/resources/how-to-build-a-gaming-pc.html"
+    ]
+   },
+   {
+    "resumo": "Escolha da fonte",
+    "pergunta": "Um computador consome no máximo 125 W no processador, 220 W na placa de vídeo e 75 W no restante. Deixando 30% de folga, a MENOR fonte suficiente entre as opções é a de:",
+    "opcoes": [
+     "400 W",
+     "450 W",
+     "500 W",
+     "550 W",
+     "750 W"
+    ],
+    "resposta": 3,
+    "porque": "O consumo é 125 + 220 + 75 = 420 W. Com 30% de folga: 420 x 1,3 = 546 W. A de 550 W atende.",
+    "fonte": [
+     "conta",
+     "resultado conferido por cálculo"
+    ]
+   },
+   {
+    "resumo": "Bipes ao ligar",
+    "pergunta": "Ao ser ligado, um computador recém-montado não mostra imagem e emite uma sequência de bipes. Esses bipes são:",
+    "opcoes": [
+     "um aviso de vírus no disco",
+     "o som normal da instalação do Windows",
+     "um código do POST, o teste inicial, que indica uma falha de hardware",
+     "o sinal de que a internet caiu",
+     "o ruído do HD ao gravar"
+    ],
+    "resposta": 2,
+    "porque": "O POST testa o hardware antes do sistema. Sem vídeo, o erro é informado por bipes, e o significado está no manual da placa-mãe.",
+    "fonte": [
+     "educação",
+     "Wikipédia em inglês, POST e códigos de bipe",
+     "https://en.wikipedia.org/wiki/Power-on_self-test"
     ]
    }
   ]
@@ -897,6 +1108,38 @@ window.TOPICOS.t02 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Kernel",
+    "núcleo do sistema operacional, que controla o hardware",
+    "t03-conceitos"
+   ],
+   [
+    "FAT32",
+    "sistema de arquivos antigo e muito compatível, comum em pendrives",
+    "t03-arquivos"
+   ],
+   [
+    "Roteador",
+    "equipamento que liga redes diferentes",
+    "t05-equip"
+   ],
+   [
+    "LAN",
+    "rede local, de um prédio ou uma casa",
+    "t05-tipos"
+   ],
+   [
+    "Malware",
+    "qualquer programa malicioso",
+    "t11-malware"
+   ],
+   [
+    "Criptografia",
+    "embaralhar os dados para que só quem tem a chave consiga ler",
+    "t11-cripto"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -1079,6 +1322,18 @@ window.TOPICOS.t02 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Kernel",
+    "núcleo do sistema operacional, que controla o hardware",
+    "t03-conceitos"
+   ],
+   [
+    "FAT32",
+    "sistema de arquivos antigo e muito compatível, comum em pendrives",
+    "t03-arquivos"
+   ]
+  ],
   "jaCaiu": [
    {
     "origem": "UFGD 2021, Técnico de TI",
@@ -1368,189 +1623,6 @@ window.TOPICOS.t02 = [
   ]
  },
  {
-  "id": "t02-esd",
-  "nome": "Eletricidade estática e segurança elétrica",
-  "importancia": 7,
-  "prioridade": "média",
-  "frase": "A descarga estática que você nem sente já queima um chip, então iguale sua carga com a do gabinete antes de tocar nas peças.",
-  "tabela": {
-   "titulo": "Tipos de nobreak",
-   "colunas": [
-    "Tipo",
-    "Como funciona",
-    "Uso"
-   ],
-   "linhas": [
-    [
-     "Offline (standby)",
-     "só passa para a bateria quando a energia cai",
-     "computador comum"
-    ],
-    [
-     "Interativo",
-     "também corrige pequenas variações",
-     "escritório, pequenos servidores"
-    ],
-    [
-     "Online (dupla conversão)",
-     "a carga sempre vem do inversor, sem tempo de troca",
-     "servidores e data center"
-    ]
-   ]
-  },
-  "exemplo": "<p>Sem pulseira à mão, o técnico toca a parte metálica sem pintura do gabinete a cada poucos minutos antes de pegar a memória. Não é o ideal, mas <b>iguala o potencial</b>. Já trabalhar com a máquina <b>ligada na tomada</b> para ter terra não é recomendado: a placa continua recebendo a tensão de espera de 5 V.</p>",
-  "decorar": [
-   "ESD danifica abaixo do que você sente.",
-   "Dano latente aparece depois.",
-   "Pulseira tem resistor de cerca de 1 megaohm.",
-   "Segure placas pelas bordas.",
-   "Nobreak online não tem tempo de transferência."
-  ],
-  "pegadinhas": [
-   "Usar pulseira antiestática ao abrir fonte ou monitor de tubo. Ali ela aumenta o risco, porque liga você ao terra.",
-   "Pôr a placa sobre o saco antiestático ligada. O lado de fora do saco pode conduzir.",
-   "Dizer que estabilizador mantém a máquina ligada sem energia. Só o nobreak mantém.",
-   "Umidade baixa aumenta a estática, não diminui."
-  ],
-  "figuras": [
-   [
-    0,
-    "<figure class=\"fig\"><figcaption>O que você sente e o que queima</figcaption><div class=\"barras\"><div class=\"vm\"><span>Danifica chip sensível</span><div><i style=\"width:4%\"></i></div><b>menos de 100 V</b></div><div class=\"am\"><span>Você começa a sentir</span><div><i style=\"width:45%\"></i></div><b>cerca de 3.000 V</b></div><div class=\"cz\"><span>Faísca visível</span><div><i style=\"width:100%\"></i></div><b>acima de 8.000 V</b></div></div><p class=\"leg\">Valores aproximados. O dano começa muito antes da sensação.</p></figure>"
-   ],
-   [
-    2,
-    "<figure class=\"fig\"><figcaption>Antes de abrir</figcaption><div class=\"fluxo\"><div class=\"cx vm\"><div><b>Desligue</b><span>e tire da tomada</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><div><b>Descarregue</b><span>aperte o botão de ligar por alguns segundos</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx am\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7\"/></svg><div><b>Aterre-se</b><span>pulseira ou toque no metal</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1.500\"/><rect x=\"6\" y=\"6\" width=\"6\" height=\"6\"/><path d=\"M15 6v7M18 6v7M6 15h12M6 18h8\"/></svg><div><b>Segure pela borda</b><span>sem tocar nos contatos</span></div></div><i class=\"seta\" aria-hidden=\"true\"></i><div class=\"cx vd\"><div><b>Guarde</b><span>saco antiestático</span></div></div></div></figure>"
-   ],
-   [
-    4,
-    "tab"
-   ]
-  ],
-  "explicacao": "<p>Ao andar em carpete, seu corpo acumula carga elétrica. Ao tocar uma peça, ela passa de uma vez: é a <b>ESD</b> (descarga eletrostática). Uma pessoa só percebe o choque acima de uns 3.000 volts, mas um chip pode ser danificado com <b>menos de 100</b>. Ou seja, você estraga a peça sem notar.</p>\n\n<p>O dano pode ser <b>imediato</b>, quando a peça para, ou <b>latente</b>, quando ela funciona hoje e falha semanas depois. O latente é o pior, porque ninguém liga o defeito à manutenção.</p>\n\n<p>A proteção se baseia em <b>igualar o potencial</b>. A <b>pulseira antiestática</b> liga seu pulso ao aterramento ou à parte metálica do gabinete. Ela tem um resistor de cerca de <b>1 megaohm</b>, que protege você em caso de contato com energia. Completam o conjunto a <b>manta</b>, os <b>sacos antiestáticos</b> e o pulso limpo e sem roupa de lã.</p>\n\n<p>Sobre a segurança <b>sua</b>: nunca abra a <b>fonte</b> nem monitor de tubo. Os <b>capacitores</b> guardam carga perigosa mesmo fora da tomada. Tire anéis e relógio. O <b>aterramento</b> da tomada, o terceiro pino, desvia a fuga de corrente. Cortar esse pino elimina a proteção.</p>\n\n<p>Para a energia da rede há três aparelhos. O <b>filtro de linha</b> tem fusível e filtra ruído, com pouca proteção. O <b>estabilizador</b> tenta corrigir a tensão. O <b>nobreak</b> (UPS) tem <b>bateria</b> e mantém a máquina ligada para salvar e desligar com calma.</p>\n<p>Umidade recomendada em sala de equipamentos: em torno de <b>40% a 60%</b>. Seca demais gera estática, úmida demais causa corrosão. <b>DPS</b> é o dispositivo que desvia surtos, como os de raio. <b>Disjuntor</b> protege contra sobrecarga e curto. <b>DR</b> protege a pessoa contra fuga de corrente.</p>\n<p><b>Autonomia</b> do nobreak depende da carga ligada. A potência vem em <b>VA</b>, e watts = VA x fator de potência. Incêndio em equipamento energizado é <b>classe C</b>: use CO2 ou pó químico, nunca água.</p>\n<p><b>NR-10</b> trata de segurança em eletricidade e <b>NR-17</b> de ergonomia. Impressora laser tem fusor quente e alta tensão interna: desligue e espere esfriar.</p>",
-  "nomeCurto": "Estática e segurança",
-  "fontes": [
-   [
-    "educação",
-    "Wikipédia em inglês, extintores",
-    "https://en.wikipedia.org/wiki/Fire_extinguisher"
-   ],
-   [
-    "educação",
-    "Wikipédia em inglês, dispositivo DR",
-    "https://en.wikipedia.org/wiki/Residual-current_device"
-   ],
-   [
-    "oficial",
-    "ESD Association, introdução à descarga eletrostática",
-    "https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/"
-   ],
-   [
-    "oficial",
-    "ESD Association, pulseira e bancada",
-    "https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/"
-   ],
-   [
-    "educação",
-    "Wikipédia em inglês, tipos de nobreak",
-    "https://en.wikipedia.org/wiki/Uninterruptible_power_supply"
-   ]
-  ],
-  "conferido": "27/12/2026",
-  "jaCaiu": [],
-  "criados": [
-   {
-    "resumo": "Incêndio em equipamento ligado",
-    "pergunta": "Houve um princípio de incêndio em um nobreak ainda ligado à energia. O extintor adequado é o de:",
-    "opcoes": [
-     "água",
-     "CO2",
-     "água pressurizada com aditivo",
-     "espuma mecânica",
-     "qualquer tipo, desde que a sala esteja ventilada"
-    ],
-    "resposta": 1,
-    "porque": "Equipamento energizado é classe C. Água e espuma conduzem eletricidade.",
-    "fonte": [
-     "educação",
-     "Wikipédia em inglês, extintores",
-     "https://en.wikipedia.org/wiki/Fire_extinguisher"
-    ]
-   },
-   {
-    "resumo": "Proteção elétrica",
-    "pergunta": "Assinale a alternativa que relaciona corretamente o dispositivo à sua função principal.",
-    "opcoes": [
-     "Nobreak: detectar fuga de corrente para a terra",
-     "DR: desligar o circuito em caso de fuga de corrente, protegendo pessoas",
-     "Disjuntor: desviar surtos causados por raios",
-     "Aterramento: aumentar a tensão da rede",
-     "DPS: manter o computador ligado na falta de energia"
-    ],
-    "resposta": 1,
-    "porque": "DPS desvia surtos, disjuntor age em sobrecarga e curto, e nobreak dá autonomia.",
-    "fonte": [
-     "educação",
-     "Wikipédia em inglês, dispositivo DR",
-     "https://en.wikipedia.org/wiki/Residual-current_device"
-    ]
-   },
-   {
-    "resumo": "Dano que aparece depois",
-    "pergunta": "Um técnico tocou em um pente de memória sem proteção antiestática. O pente funcionou no teste, mas passou a falhar semanas depois. Sobre a descarga eletrostática, é correto afirmar que ela:",
-    "opcoes": [
-     "só danifica peças quando a faísca é visível",
-     "só afeta equipamentos ligados na tomada",
-     "nunca atinge memórias",
-     "queima a peça na hora ou não causa dano algum",
-     "pode causar um defeito latente, que só aparece com o tempo"
-    ],
-    "resposta": 4,
-    "porque": "A descarga pode enfraquecer o componente sem queimá-lo na hora. A pessoa muitas vezes nem percebe o choque.",
-    "fonte": [
-     "oficial",
-     "ESD Association, introdução à descarga eletrostática",
-     "https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/"
-    ]
-   },
-   {
-    "resumo": "Pulseira antiestática",
-    "pergunta": "A função da pulseira antiestática durante a manutenção é:",
-    "opcoes": [
-     "medir a tensão da fonte",
-     "manter a pessoa ligada ao terra, escoando a carga do corpo de forma controlada",
-     "aumentar a resistência do corpo ao choque de 220 V",
-     "substituir o aterramento da tomada",
-     "impedir que o equipamento seja ligado"
-    ],
-    "resposta": 1,
-    "porque": "A pulseira iguala o potencial da pessoa ao da bancada. Ela protege a peça e não serve de proteção contra choque da rede elétrica.",
-    "fonte": [
-     "oficial",
-     "ESD Association, pulseira e bancada",
-     "https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/"
-    ]
-   },
-   {
-    "resumo": "Nobreak sem interrupção",
-    "pergunta": "Para um servidor que não pode sofrer nenhuma interrupção na passagem para a bateria, o nobreak indicado é o do tipo:",
-    "opcoes": [
-     "offline (standby)",
-     "estabilizador comum",
-     "filtro de linha",
-     "online de dupla conversão",
-     "régua com fusível"
-    ],
-    "resposta": 3,
-    "porque": "No online de dupla conversão a carga é alimentada o tempo todo pelo inversor, sem tempo de troca. No offline há uma breve comutação.",
-    "fonte": [
-     "educação",
-     "Wikipédia em inglês, tipos de nobreak",
-     "https://en.wikipedia.org/wiki/Uninterruptible_power_supply"
-    ]
-   }
-  ]
- },
- {
   "id": "t02-diag",
   "nome": "Diagnóstico de falhas",
   "importancia": 8,
@@ -1669,6 +1741,13 @@ window.TOPICOS.t02 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "termos": [
+   [
+    "Malware",
+    "qualquer programa malicioso",
+    "t11-malware"
+   ]
+  ],
   "jaCaiu": [],
   "criados": [
    {
