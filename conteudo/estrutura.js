@@ -88,6 +88,33 @@ window.CONTEUDO = [
         "t01-disco"
        ]
       ],
+      "partes": [
+       {
+        "nome": "Números e dados",
+        "topicos": [
+         "t01-bases",
+         "t01-dados",
+         "t01-binario"
+        ]
+       },
+       {
+        "nome": "Processador e memória",
+        "topicos": [
+         "t01-org",
+         "t01-cpu",
+         "t01-mem",
+         "t01-64"
+        ]
+       },
+       {
+        "nome": "Discos, placa-mãe e entrada e saída",
+        "topicos": [
+         "t01-disco",
+         "t01-placa",
+         "t01-es"
+        ]
+       }
+      ],
       "filhos": "t01"
      },
      {
@@ -149,6 +176,37 @@ window.CONTEUDO = [
         "Segurança na manutenção",
         "t02-esd"
        ]
+      ],
+      "partes": [
+       {
+        "nome": "Peças e periféricos",
+        "topicos": [
+         "t02-compat",
+         "t02-armaz",
+         "t02-perif"
+        ]
+       },
+       {
+        "nome": "Montagem segura",
+        "topicos": [
+         "t02-esd",
+         "t02-montagem"
+        ]
+       },
+       {
+        "nome": "Firmware e drivers",
+        "topicos": [
+         "t02-firmware",
+         "t02-drivers"
+        ]
+       },
+       {
+        "nome": "Manutenção e defeitos",
+        "topicos": [
+         "t02-manut",
+         "t02-diag"
+        ]
+       }
       ],
       "filhos": "t02"
      }

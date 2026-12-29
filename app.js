@@ -44,7 +44,7 @@ raiz.filhos.forEach(m => {
 });
 (function somar(n) { (n.filhos || []).forEach(somar); if (n.peso == null) n.peso = n.filhos.reduce((s, f) => s + f.peso, 0); })(raiz);
 /* O que já foi produzido: 0 = só o roteiro, 1 = tem explicação, 2 = tem explicação e vídeo. */
-const pronto = n => { const fs = folhas(n), e = fs.filter(f => f.frase).length, v = fs.filter(f => f.video).length; return { nivel: !e ? 0 : v === fs.length ? 2 : 1, v, total: fs.length }; };
+const pronto = n => { const fs = folhas(n), e = fs.filter(f => f.frase).length, v = fs.filter(f => f.video || f.videos).length; return { nivel: !e ? 0 : v === fs.length ? 2 : 1, v, total: fs.length }; };
 const textoPronto = n => { const p = pronto(n); return !p.nivel ? "só o roteiro" : n.folha ? (p.v ? "com explicação e vídeo" : "com explicação, sem vídeo") : p.v ? `com explicação, vídeo em ${p.v} de ${p.total}` : "com explicação, sem vídeo"; };
 const ordem = { alta: 0, "média": 1, baixa: 2 };
 (function pri(n) { (n.filhos || []).forEach(pri); if (!n.prioridade && n.filhos) n.prioridade = n.filhos.map(f => f.prioridade).sort((a, b) => ordem[a] - ordem[b])[0]; })(raiz);
@@ -254,7 +254,12 @@ function abrirPainel() { document.body.classList.add("painel"); $("#painel").scr
 const pri = p => `<span class="pri ${p}">${p}</span>`;
 const item = (n, extra) => `<li><button type="button" data-ir="${n.id}"><b>${esc(n.nome)}</b>${pri(n.prioridade)}<small>${extra || `${contagem(n)}, ${n.folha ? NOME_ESTADO[estado(n)].toLowerCase() : Math.round(progresso(n) * 100) + "% estudado"}, ${textoPronto(n)}`}</small></button></li>`;
 /* Lista na ordem da trilha: número, nome e situação. */
-const passos = (l, extra) => { const prox = seguir(l === temas ? raiz : l[0].pai); return `<ol class="lista passos">${l.map((n, i) => `<li${contem(n, prox) ? ' class="segue"' : ""}><button type="button" data-ir="${n.id}"><i class="passo${progresso(n) > .999 ? " feito" : ""}">${i + 1}</i><b>${esc(n.nome)}</b>${pri(n.prioridade)}<small>${extra(n)}</small></button></li>`).join("")}</ol>`; };
+const passos = (l, extra, ini = 0) => { const prox = seguir(l === temas ? raiz : l[0].pai); return `<ol class="lista passos">${l.map((n, i) => `<li${contem(n, prox) ? ' class="segue"' : ""}><button type="button" data-ir="${n.id}"><i class="passo${progresso(n) > .999 ? " feito" : ""}">${ini + i + 1}</i><b>${esc(n.nome)}</b>${pri(n.prioridade)}<small>${extra(n)}</small></button></li>`).join("")}</ol>`; };
+/* Vídeos do YouTube: abrem em outra aba. No tema, cada parte mostra os seus e diz quais tópicos eles explicam. */
+const cartaoVideo = (v, temas) => `<li><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer"><i aria-hidden="true">▶</i><b>${esc(v.titulo)}</b><small>${esc(v.canal)}, ${v.ano}, ${v.tempo}</small></a><p>${esc(v.mostra)}${v.falta ? ` Não mostra ${esc(v.falta)}, veja na explicação.` : ""}</p>${temas ? `<p class="explica">Explica: ${v.topicos.filter(t => temas.includes(t)).map(t => esc(porId[t].nomeCurto)).join(", ")}</p>` : ""}</li>`;
+const listaVideos = (l, temas) => `<ul class="yt">${l.map(v => cartaoVideo(v, temas)).join("")}</ul>`;
+const plVideos = q => q === 1 ? "1 vídeo" : `${q} vídeos`;
+const blocoPartes = n => { let ini = 0; return n.partes.map((p, i) => { const l = p.topicos.map(t => porId[t]), vs = [...new Map(l.flatMap(f => f.videos).map(v => [v.id, v])).values()], h = `<h3 class="parte">Parte ${i + 1}: ${esc(p.nome)}</h3>${passos(l, situacao, ini)}${secao("Vídeos desta parte", listaVideos(vs, p.topicos), false, plVideos(vs.length))}`; ini += l.length; return h; }).join(""); };
 const situacao = n => !pronto(n).nivel ? "ainda sem explicação" : `${n.folha ? NOME_ESTADO[estado(n)].toLowerCase() : Math.round(progresso(n) * 100) + "% estudado"}, ${contagem(n)}`;
 const botaoSeguir = n => { const f = seguir(n); return f ? `<div class="navq"><button type="button" class="pri1 seguir" data-ir="${f.id}">${folhas(n).some(x => x.frase && estado(x) !== "novo") ? "Continuar" : "Começar"}: ${esc(f.nomeCurto)}</button></div>` : ""; };
 const navTopico = n => { const a = vizinho(n, -1), d = vizinho(n, 1), rot = f => `${esc(f.nomeCurto)}${f.pai !== n.pai ? `<small>${esc(f.pai.nomeCurto)}</small>` : ""}`; return `<nav class="vai" aria-label="Trilha de estudo">${a ? `<button type="button" data-ir="${a.id}"><small>‹ Anterior</small>${rot(a)}</button>` : "<span></span>"}${d ? `<button type="button" class="dep" data-ir="${d.id}"><small>Próximo ›</small>${rot(d)}</button>` : ""}</nav>`; };
@@ -399,7 +404,7 @@ function desenharPainel() {
   } else if (!n.folha) {
     h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${n.num ? `Tema ${n.num}, ` : ""}${contagem(n)}, ${Math.round(progresso(n) * 100)}% estudado</p>
     ${botaoSeguir(n)}${folhas(n).some(f => questoesDe(f).length) ? `<div class="acoes">${botaoCopiar(n)}</div>` : ""}${n.resumo ? `<p>${esc(n.resumo)}</p>` : ""}${n.edital ? secao("O que o edital pede", `<p>${esc(n.edital)}</p>`) : ""}${n.cobertura ? secao("Cobertura do edital", `<p>Cada item que o edital pede neste tema e onde ele é explicado.</p><ul class="lista cob">${n.cobertura.map(([t, ...ids]) => `<li><b>${esc(t)}</b><span>${ids.map(i => `<button type="button" data-ir="${i}">${esc(porId[i].nomeCurto)}</button>`).join("")}</span></li>`).join("")}</ul>`, false, plural(n.cobertura.length).replace("questões", "itens").replace("questão", "item")) : ""}${n.caiu ? secao("Questões por prova", `<table>${listaCaiu(n.caiu)}</table>`) : ""}
-    <h2>Ordem de estudo</h2>${passos(n.filhos, situacao)}${n.tema && folhas(n).some(f => questoesDe(f).length) ? blocoGeral(n) : ""}`;
+    <h2>Ordem de estudo</h2>${n.partes ? blocoPartes(n) : passos(n.filhos, situacao)}${n.tema && folhas(n).some(f => questoesDe(f).length) ? blocoGeral(n) : ""}`;
   } else if (!n.frase) {
     h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${n.num ? `Tema ${n.num}, ` : ""}${contagem(n)}</p>${botoesEstado(n)}
     <p class="obs">A explicação deste tema ainda não foi escrita. Por enquanto você tem o que o edital pede e onde o assunto já caiu.</p>
@@ -409,7 +414,7 @@ function desenharPainel() {
     const fap = (n.jaCaiu || []).filter(t => t.fapec), out = (n.jaCaiu || []).filter(t => !t.fapec), mais = doReforco(n).length;
     const li = t => `<li>${esc(t.origem)}, questão ${t.numero}: ${esc(t.resumo)}${t.vizinha ? ` (ligada ao ${t.vizinha})` : ""}</li>`;
     h = `<h1>${esc(n.nome)}</h1><p class="meta">Passo ${n.passo} de ${n.pai.filhos.length} em ${esc(n.pai.nomeCurto)}. ${pri(n.prioridade)} ${contagem(n)}</p>${botoesEstado(n)}
-    <p class="frase">${esc(n.frase)}</p>${n.video ? `<figure class="video"><video controls preload="metadata" playsinline poster="${n.video.capa}" src="${n.video.arquivo}"></video><figcaption>Vídeo da explicação, ${n.video.tempo}</figcaption></figure>` : ""}${blocoTermos(n)}${secao("Explicação", explicacao(n), true)}
+    <p class="frase">${esc(n.frase)}</p>${n.video ? `<figure class="video"><video controls preload="metadata" playsinline poster="${n.video.capa}" src="${n.video.arquivo}"></video><figcaption>Vídeo da explicação, ${n.video.tempo}</figcaption></figure>` : ""}${blocoTermos(n)}${secao("Explicação", explicacao(n), true)}${n.videos ? secao("Vídeos para reforçar", listaVideos(n.videos), true, plVideos(n.videos.length)) : ""}
     ${secao("Exemplo", n.exemplo)}${secao("O que decorar", `<ul>${n.decorar.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}${secao("Pegadinhas", `<ul>${n.pegadinhas.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`)}
     ${secao("Como já caiu", (fap.length ? `<p><b>FAPEC</b></p><ul>${fap.map(li).join("")}</ul>` : "<p>Não apareceu nas 6 provas da FAPEC analisadas.</p>") + (out.length ? `<p><b>Outras bancas</b></p><ul>${out.map(li).join("")}</ul>` : ""))}
     ${secao("Exercícios", blocoTeste(n), false, `${plural(doTopico(n).length)}${mais ? `, mais ${mais} no reforço` : ""}`)}

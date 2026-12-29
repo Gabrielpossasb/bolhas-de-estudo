@@ -175,6 +175,19 @@ window.TOPICOS.t01 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "OaJ28EWJFqo",
+    "titulo": "Sistema de numeração e conversão de bases",
+    "canal": "Matemática Universitária",
+    "tempo": "30 min",
+    "ano": 2017,
+    "topicos": [
+     "t01-bases"
+    ],
+    "mostra": "Decimal, binário, octal e hexadecimal, com conversões e exemplos."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -431,6 +444,31 @@ window.TOPICOS.t01 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "Jf3rujfl_IM",
+    "titulo": "Bit, byte, KB, MB, GB e TB",
+    "canal": "Aías Tavares",
+    "tempo": "32 min",
+    "ano": 2022,
+    "topicos": [
+     "t01-dados"
+    ],
+    "mostra": "Unidades de medida e como converter uma na outra, para concursos.",
+    "falta": "a diferença entre KB e KiB"
+   },
+   {
+    "id": "q5teAs_158o",
+    "titulo": "Codificação de caracteres: ASCII, Latin e UTF-8",
+    "canal": "DesCOMPlica, Oliba!",
+    "tempo": "6 min",
+    "ano": 2020,
+    "topicos": [
+     "t01-dados"
+    ],
+    "mostra": "Como letras e acentos viram números."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -662,6 +700,20 @@ window.TOPICOS.t01 = [
     "t06-mascara"
    ]
   ],
+  "videos": [
+   {
+    "id": "mDyrcFxglM8",
+    "titulo": "Operações no sistema binário",
+    "canal": "Aguinaldo Jr",
+    "tempo": "25 min",
+    "ano": 2015,
+    "topicos": [
+     "t01-binario"
+    ],
+    "mostra": "Soma, subtração e complemento, passo a passo.",
+    "falta": "o overflow"
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "IFPB 2019 (Edital 147/2018), Técnico em TI",
@@ -883,6 +935,31 @@ window.TOPICOS.t01 = [
     "conexão da placa-mãe para placas de vídeo, de rede e SSDs rápidos",
     "t01-placa"
    ]
+  ],
+  "videos": [
+   {
+    "id": "-22hT2vXD48",
+    "titulo": "Arquitetura de Von Neumann",
+    "canal": "DesCOMPlica, Oliba!",
+    "tempo": "7 min",
+    "ano": 2021,
+    "topicos": [
+     "t01-org"
+    ],
+    "mostra": "As partes do computador e como elas conversam."
+   },
+   {
+    "id": "kEhztbcUBcg",
+    "titulo": "Ciclo de busca, decodificação e execução",
+    "canal": "DesCOMPlica, Oliba!",
+    "tempo": "21 min",
+    "ano": 2020,
+    "topicos": [
+     "t01-org",
+     "t01-cpu"
+    ],
+    "mostra": "Barramentos, registradores e o caminho de uma instrução."
+   }
   ],
   "jaCaiu": [
    {
@@ -1136,6 +1213,42 @@ window.TOPICOS.t01 = [
     "linha de execução dentro de um programa",
     "t03-processos"
    ]
+  ],
+  "videos": [
+   {
+    "id": "kEhztbcUBcg",
+    "titulo": "Ciclo de busca, decodificação e execução",
+    "canal": "DesCOMPlica, Oliba!",
+    "tempo": "21 min",
+    "ano": 2020,
+    "topicos": [
+     "t01-org",
+     "t01-cpu"
+    ],
+    "mostra": "Barramentos, registradores e o caminho de uma instrução."
+   },
+   {
+    "id": "0X9mJ44Fq6I",
+    "titulo": "Processadores: núcleos, threads, clock e TDP",
+    "canal": "MW Informática",
+    "tempo": "26 min",
+    "ano": 2024,
+    "topicos": [
+     "t01-cpu"
+    ],
+    "mostra": "O que cada especificação do processador significa."
+   },
+   {
+    "id": "-iVeW1Za5KQ",
+    "titulo": "Pipeline de 5 estágios",
+    "canal": "Professor Pantoja",
+    "tempo": "6 min",
+    "ano": 2021,
+    "topicos": [
+     "t01-cpu"
+    ],
+    "mostra": "Como o processador adianta várias instruções ao mesmo tempo."
+   }
   ],
   "jaCaiu": [
    {
@@ -1401,6 +1514,20 @@ window.TOPICOS.t01 = [
     "t02-firmware"
    ]
   ],
+  "videos": [
+   {
+    "id": "1WGq74ptXGw",
+    "titulo": "Hierarquia de memória e cache L1, L2 e L3",
+    "canal": "DesCOMPlica, Oliba!",
+    "tempo": "11 min",
+    "ano": 2020,
+    "topicos": [
+     "t01-mem"
+    ],
+    "mostra": "Por que existem vários níveis de memória e como a cache acelera.",
+    "falta": "os tipos de ROM"
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -1644,6 +1771,19 @@ window.TOPICOS.t01 = [
     "t02-drivers"
    ]
   ],
+  "videos": [
+   {
+    "id": "CZT3ue-Uf6U",
+    "titulo": "32 ou 64 bits",
+    "canal": "Diolinux",
+    "tempo": "10 min",
+    "ano": 2016,
+    "topicos": [
+     "t01-64"
+    ],
+    "mostra": "A diferença entre as duas arquiteturas e o limite de 4 GB."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FGV, DPE-RJ 2014, Técnico Superior Especializado em Suporte",
@@ -1881,6 +2021,33 @@ window.TOPICOS.t01 = [
     "conexão da placa-mãe para placas de vídeo, de rede e SSDs rápidos",
     "t01-placa"
    ]
+  ],
+  "videos": [
+   {
+    "id": "38DbF-MeG5Y",
+    "titulo": "Tipos de SSD: SATA, M.2, NVMe e PCIe",
+    "canal": "Welligton Hardware",
+    "tempo": "5 min",
+    "ano": 2026,
+    "topicos": [
+     "t01-disco",
+     "t02-armaz"
+    ],
+    "mostra": "O que é formato, o que é interface e o que é protocolo."
+   },
+   {
+    "id": "hoqEr_HZ_-4",
+    "titulo": "HD, SSD e NVMe: diferenças e instalação",
+    "canal": "Hardware Redes Brasil",
+    "tempo": "12 min",
+    "ano": 2026,
+    "topicos": [
+     "t01-disco",
+     "t02-armaz"
+    ],
+    "mostra": "Compara os três e mostra a instalação de cada um.",
+    "falta": "RAID e detalhes do HD"
+   }
   ],
   "jaCaiu": [
    {
@@ -2135,6 +2302,21 @@ window.TOPICOS.t01 = [
     "t02-firmware"
    ]
   ],
+  "videos": [
+   {
+    "id": "E-n0A4txXf4",
+    "titulo": "Placa-mãe",
+    "canal": "Curso em Vídeo",
+    "tempo": "29 min",
+    "ano": 2017,
+    "topicos": [
+     "t01-placa",
+     "t02-compat"
+    ],
+    "mostra": "Os componentes da placa e como ela liga tudo. As peças são de 2017, a ideia é a mesma.",
+    "falta": "M.2 e padrões mais novos"
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Informática (comum aos dois cadernos)",
@@ -2368,6 +2550,30 @@ window.TOPICOS.t01 = [
     "programa que ensina o sistema a usar uma peça",
     "t02-drivers"
    ]
+  ],
+  "videos": [
+   {
+    "id": "gZ_lZZrgEsc",
+    "titulo": "Tudo sobre IRQ",
+    "canal": "Clube do Hardware",
+    "tempo": "16 min",
+    "ano": 2025,
+    "topicos": [
+     "t01-es"
+    ],
+    "mostra": "Interrupção e varredura: como o processador atende os dispositivos."
+   },
+   {
+    "id": "m2YkrDHFhvU",
+    "titulo": "O que é DMA?",
+    "canal": "Clube do Hardware",
+    "tempo": "14 min",
+    "ano": 2025,
+    "topicos": [
+     "t01-es"
+    ],
+    "mostra": "Como os dados vão para a memória sem ocupar o processador."
+   }
   ],
   "jaCaiu": [
    {

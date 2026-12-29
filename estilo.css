@@ -381,3 +381,12 @@ button,summary,a{transition:background-color .25s ease,color .25s ease,border-co
 .vai .dep{background:var(--cor);color:#fff;text-align:right}.vai .dep small{color:#e2dcf3}.vai>span{flex:1 1 0}
 .navq .seguir{background:#5a4b85;white-space:normal;text-align:left}
 .termos li{margin-bottom:8px}
+
+/* ---------- vídeos do YouTube ---------- */
+.parte{margin:26px 0 8px;font-size:18px}
+#conteudo .yt{list-style:none;padding:0;margin:8px 0 4px;display:grid;gap:16px}#conteudo .yt li{margin:0;padding:0}
+.yt a{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;background:var(--card);border:1px solid transparent;border-radius:10px;padding:10px 14px;color:var(--texto);text-decoration:none;transition:border-color .2s}
+.yt a:hover,.yt a:focus-visible{border-color:var(--suave)}
+.yt i{grid-row:1/span 2;width:34px;height:34px;border-radius:50%;background:#5a4b85;color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center;padding-left:2px}
+.yt b{font-weight:500;line-height:1.35}.yt small{color:var(--suave);font-size:14px}
+#conteudo .yt p{margin:6px 0 0;font-size:15.5px;line-height:1.5}#conteudo .yt .explica{color:var(--suave);margin-top:2px}

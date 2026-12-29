@@ -112,6 +112,43 @@ window.TOPICOS.t02 = [
     "t02-firmware"
    ]
   ],
+  "videos": [
+   {
+    "id": "E-n0A4txXf4",
+    "titulo": "Placa-mãe",
+    "canal": "Curso em Vídeo",
+    "tempo": "29 min",
+    "ano": 2017,
+    "topicos": [
+     "t01-placa",
+     "t02-compat"
+    ],
+    "mostra": "Os componentes da placa e como ela liga tudo. As peças são de 2017, a ideia é a mesma.",
+    "falta": "M.2 e padrões mais novos"
+   },
+   {
+    "id": "pFTgWgb5wiM",
+    "titulo": "Todas as peças do computador",
+    "canal": "DuarttHub",
+    "tempo": "8 min",
+    "ano": 2025,
+    "topicos": [
+     "t02-compat"
+    ],
+    "mostra": "Visão geral rápida de cada componente."
+   },
+   {
+    "id": "30BVkuex2Xo",
+    "titulo": "Processador e placa-mãe são compatíveis?",
+    "canal": "MW Informática",
+    "tempo": "17 min",
+    "ano": 2024,
+    "topicos": [
+     "t02-compat"
+    ],
+    "mostra": "Como conferir a compatibilidade antes de trocar ou comprar."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -326,6 +363,33 @@ window.TOPICOS.t02 = [
     "t03-memoria"
    ]
   ],
+  "videos": [
+   {
+    "id": "38DbF-MeG5Y",
+    "titulo": "Tipos de SSD: SATA, M.2, NVMe e PCIe",
+    "canal": "Welligton Hardware",
+    "tempo": "5 min",
+    "ano": 2026,
+    "topicos": [
+     "t01-disco",
+     "t02-armaz"
+    ],
+    "mostra": "O que é formato, o que é interface e o que é protocolo."
+   },
+   {
+    "id": "hoqEr_HZ_-4",
+    "titulo": "HD, SSD e NVMe: diferenças e instalação",
+    "canal": "Hardware Redes Brasil",
+    "tempo": "12 min",
+    "ano": 2026,
+    "topicos": [
+     "t01-disco",
+     "t02-armaz"
+    ],
+    "mostra": "Compara os três e mostra a instalação de cada um.",
+    "falta": "RAID e detalhes do HD"
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -524,6 +588,31 @@ window.TOPICOS.t02 = [
     "t02-drivers"
    ]
   ],
+  "videos": [
+   {
+    "id": "xqIPFxfR9gc",
+    "titulo": "Periféricos de entrada e saída",
+    "canal": "Dicionário de Informática",
+    "tempo": "9 min",
+    "ano": 2020,
+    "topicos": [
+     "t02-perif"
+    ],
+    "mostra": "Quais são de entrada, de saída e dos dois tipos.",
+    "falta": "os conectores de vídeo"
+   },
+   {
+    "id": "ZH-tR3oO1xQ",
+    "titulo": "Impressoras jato de tinta, laser e matricial",
+    "canal": "Dicionário de Informática",
+    "tempo": "20 min",
+    "ano": 2023,
+    "topicos": [
+     "t02-perif"
+    ],
+    "mostra": "Como cada uma imprime e quando usar."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -715,6 +804,20 @@ window.TOPICOS.t02 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "HCyU9CGZ0qw",
+    "titulo": "Eletricidade estática",
+    "canal": "AndreCisp",
+    "tempo": "13 min",
+    "ano": 2016,
+    "topicos": [
+     "t02-esd"
+    ],
+    "mostra": "O que ela causa e como usar pulseira, manta e luva.",
+    "falta": "a segurança com a rede elétrica"
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -909,6 +1012,30 @@ window.TOPICOS.t02 = [
     "programa que ensina o sistema a usar uma peça",
     "t02-drivers"
    ]
+  ],
+  "videos": [
+   {
+    "id": "BBWiEfuhz1c",
+    "titulo": "Montando um computador, parte 1",
+    "canal": "Curso em Vídeo",
+    "tempo": "30 min",
+    "ano": 2018,
+    "topicos": [
+     "t02-montagem"
+    ],
+    "mostra": "Processador, cooler e memória na placa-mãe."
+   },
+   {
+    "id": "PMPo5rxeGEo",
+    "titulo": "Montando um computador, parte 2",
+    "canal": "Curso em Vídeo",
+    "tempo": "22 min",
+    "ano": 2018,
+    "topicos": [
+     "t02-montagem"
+    ],
+    "mostra": "Placa-mãe, fonte e discos dentro do gabinete."
+   }
   ],
   "jaCaiu": [],
   "criados": [
@@ -1140,6 +1267,31 @@ window.TOPICOS.t02 = [
     "t11-cripto"
    ]
   ],
+  "videos": [
+   {
+    "id": "1uTsfN4pu8Q",
+    "titulo": "BIOS e UEFI: diferenças",
+    "canal": "JAPA Informática",
+    "tempo": "4 min",
+    "ano": 2024,
+    "topicos": [
+     "t02-firmware"
+    ],
+    "mostra": "O que muda entre as duas, com GPT e limite de 2 TB."
+   },
+   {
+    "id": "U3wn7mxtHQg",
+    "titulo": "Como atualizar a BIOS da placa-mãe",
+    "canal": "soutechoficial",
+    "tempo": "5 min",
+    "ano": 2024,
+    "topicos": [
+     "t02-firmware",
+     "t02-drivers"
+    ],
+    "mostra": "O passo a passo da atualização de firmware."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -1333,6 +1485,31 @@ window.TOPICOS.t02 = [
     "sistema de arquivos antigo e muito compatível, comum em pendrives",
     "t03-arquivos"
    ]
+  ],
+  "videos": [
+   {
+    "id": "U3wn7mxtHQg",
+    "titulo": "Como atualizar a BIOS da placa-mãe",
+    "canal": "soutechoficial",
+    "tempo": "5 min",
+    "ano": 2024,
+    "topicos": [
+     "t02-firmware",
+     "t02-drivers"
+    ],
+    "mostra": "O passo a passo da atualização de firmware."
+   },
+   {
+    "id": "OgrTMZFZ8SM",
+    "titulo": "Como instalar drivers do jeito certo",
+    "canal": "Hardware Redes Brasil",
+    "tempo": "14 min",
+    "ano": 2026,
+    "topicos": [
+     "t02-drivers"
+    ],
+    "mostra": "O que é driver e como instalar os da placa-mãe e da placa de vídeo."
+   }
   ],
   "jaCaiu": [
    {
@@ -1530,6 +1707,30 @@ window.TOPICOS.t02 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "JTByB_sUn6Y",
+    "titulo": "Os 3 tipos de manutenção",
+    "canal": "ARPLAC",
+    "tempo": "5 min",
+    "ano": 2023,
+    "topicos": [
+     "t02-manut"
+    ],
+    "mostra": "Preventiva, preditiva e corretiva. Os exemplos são da indústria, o conceito é o mesmo."
+   },
+   {
+    "id": "F_k8Gd1Wa8s",
+    "titulo": "Manutenção preventiva e corretiva em computadores",
+    "canal": "Wiliam Ricardo Correia Dias",
+    "tempo": "38 min",
+    "ano": 2020,
+    "topicos": [
+     "t02-manut"
+    ],
+    "mostra": "Aula para uma turma do IFMS: limpeza, ferramentas e cuidados."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -1747,6 +1948,30 @@ window.TOPICOS.t02 = [
     "qualquer programa malicioso",
     "t11-malware"
    ]
+  ],
+  "videos": [
+   {
+    "id": "0Ds3XgGrLkE",
+    "titulo": "PC liga, mas não dá vídeo: diagnóstico",
+    "canal": "Giordano Debug",
+    "tempo": "16 min",
+    "ano": 2023,
+    "topicos": [
+     "t02-diag"
+    ],
+    "mostra": "A ordem dos testes: cabos, memória, bateria e placa de vídeo."
+   },
+   {
+    "id": "F_qtZwGZr1s",
+    "titulo": "PC não liga: simulador de defeitos",
+    "canal": "Hardware Redes Brasil",
+    "tempo": "17 min",
+    "ano": 2026,
+    "topicos": [
+     "t02-diag"
+    ],
+    "mostra": "Bipes e defeitos de fonte, memória e placa de vídeo, na prática."
+   }
   ],
   "jaCaiu": [],
   "criados": [
