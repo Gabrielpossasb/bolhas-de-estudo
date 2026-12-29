@@ -111,6 +111,19 @@ window.TOPICOS.t09 = [
     "t09-pilares"
    ]
   ],
+  "videos": [
+   {
+    "id": "J_YxDdQmaEQ",
+    "titulo": "Classe, objeto, atributo e método",
+    "canal": "Guilherme Constantino",
+    "tempo": "7 min",
+    "ano": 2020,
+    "topicos": [
+     "t09-classes"
+    ],
+    "mostra": "Os quatro conceitos de base, com exemplos."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -320,6 +333,19 @@ window.TOPICOS.t09 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "BzyCOEwkPX0",
+    "titulo": "Pilares da orientação a objetos",
+    "canal": "Matheus Leandro Ferreira",
+    "tempo": "14 min",
+    "ano": 2025,
+    "topicos": [
+     "t09-pilares"
+    ],
+    "mostra": "Encapsulamento, herança, abstração e polimorfismo em Java."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -526,6 +552,41 @@ window.TOPICOS.t09 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "zJml-dDGLsI",
+    "titulo": "Classe abstrata e interface",
+    "canal": "Pisani da ArcH",
+    "tempo": "15 min",
+    "ano": 2020,
+    "topicos": [
+     "t09-relacoes"
+    ],
+    "mostra": "A diferença entre as duas."
+   },
+   {
+    "id": "JPbAUnGUYMY",
+    "titulo": "Associação, agregação e composição",
+    "canal": "Marcio Petry",
+    "tempo": "16 min",
+    "ano": 2022,
+    "topicos": [
+     "t09-relacoes"
+    ],
+    "mostra": "As relações entre classes."
+   },
+   {
+    "id": "poJhAnAQd4I",
+    "titulo": "Acoplamento e coesão",
+    "canal": "Código Fonte TV",
+    "tempo": "16 min",
+    "ano": 2022,
+    "topicos": [
+     "t09-relacoes"
+    ],
+    "mostra": "O que é cada um e o que se busca em um bom projeto."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -713,6 +774,41 @@ window.TOPICOS.t09 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "laFqtoKLhT0",
+    "titulo": "Variáveis em shell script",
+    "canal": "Bóson Treinamentos",
+    "tempo": "11 min",
+    "ano": 2013,
+    "topicos": [
+     "t09-bash"
+    ],
+    "mostra": "Criar e usar variáveis no Bash."
+   },
+   {
+    "id": "M4BAk-xzxRk",
+    "titulo": "Aspas simples e duplas no shell",
+    "canal": "Slackjeff",
+    "tempo": "4 min",
+    "ano": 2022,
+    "topicos": [
+     "t09-bash"
+    ],
+    "mostra": "Quando a variável é trocada pelo valor e quando não é."
+   },
+   {
+    "id": "jgtdKoIEwSk",
+    "titulo": "Parâmetros de linha de comando",
+    "canal": "Bóson Treinamentos",
+    "tempo": "11 min",
+    "ano": 2013,
+    "topicos": [
+     "t09-bash"
+    ],
+    "mostra": "Como o script recebe valores ao ser chamado."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -899,6 +995,41 @@ window.TOPICOS.t09 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "aJdJFdAeHq0",
+    "titulo": "if, then e else no Bash",
+    "canal": "Bóson Treinamentos",
+    "tempo": "15 min",
+    "ano": 2013,
+    "topicos": [
+     "t09-bash2"
+    ],
+    "mostra": "Condições e testes."
+   },
+   {
+    "id": "m0XiSjbdqTo",
+    "titulo": "Laço for no Bash",
+    "canal": "Bóson Treinamentos",
+    "tempo": "12 min",
+    "ano": 2013,
+    "topicos": [
+     "t09-bash2"
+    ],
+    "mostra": "Repetição em scripts."
+   },
+   {
+    "id": "ezLkRswyj3o",
+    "titulo": "Funções em shell script",
+    "canal": "Slackjeff",
+    "tempo": "13 min",
+    "ano": 2018,
+    "topicos": [
+     "t09-bash2"
+    ],
+    "mostra": "Como criar e chamar funções."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -1144,6 +1275,41 @@ window.TOPICOS.t09 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "xOdfGoJfr9Q",
+    "titulo": "PowerShell: primeiros passos",
+    "canal": "ProfessorRamos",
+    "tempo": "29 min",
+    "ano": 2016,
+    "topicos": [
+     "t09-ps"
+    ],
+    "mostra": "Os comandos e a ajuda do PowerShell."
+   },
+   {
+    "id": "1LlbPVv4U-U",
+    "titulo": "PowerShell: variáveis e tipos de dados",
+    "canal": "Bóson Treinamentos",
+    "tempo": "18 min",
+    "ano": 2015,
+    "topicos": [
+     "t09-ps"
+    ],
+    "mostra": "Como criar variáveis e os tipos que elas guardam."
+   },
+   {
+    "id": "Vlsvv0hHYD8",
+    "titulo": "PowerShell: if, elseif e else",
+    "canal": "Instituto de Script's",
+    "tempo": "16 min",
+    "ano": 2017,
+    "topicos": [
+     "t09-ps"
+    ],
+    "mostra": "Decisões e comparações."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -1348,6 +1514,30 @@ window.TOPICOS.t09 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "fuL4Zx7GZFY",
+    "titulo": "Crontab: agendar tarefas no Linux",
+    "canal": "Vagner Fonseca",
+    "tempo": "21 min",
+    "ano": 2022,
+    "topicos": [
+     "t09-autom"
+    ],
+    "mostra": "Os campos de minuto, hora, dia e mês."
+   },
+   {
+    "id": "GFcWu8aaG-k",
+    "titulo": "Agendar tarefas no Windows",
+    "canal": "Giordano Debug",
+    "tempo": "5 min",
+    "ano": 2023,
+    "topicos": [
+     "t09-autom"
+    ],
+    "mostra": "O Agendador de Tarefas na prática."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {

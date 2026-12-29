@@ -141,6 +141,30 @@ window.TOPICOS.t04 = [
     "t07-dhcp"
    ]
   ],
+  "videos": [
+   {
+    "id": "U61j4UrfSVo",
+    "titulo": "Instalar o Windows 11 pelo pendrive",
+    "canal": "J3 Informática",
+    "tempo": "8 min",
+    "ano": 2026,
+    "topicos": [
+     "t04-inst"
+    ],
+    "mostra": "O passo a passo da instalação do zero."
+   },
+   {
+    "id": "QrsDuBwgF9Y",
+    "titulo": "Ubuntu junto com o Windows 11",
+    "canal": "MW Informática",
+    "tempo": "15 min",
+    "ano": 2024,
+    "topicos": [
+     "t04-inst"
+    ],
+    "mostra": "Instalação do Linux em dual boot."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -375,6 +399,42 @@ window.TOPICOS.t04 = [
     "protocolo de compartilhamento de arquivos comum no Linux",
     "t07-compart"
    ]
+  ],
+  "videos": [
+   {
+    "id": "Vd-CEeoonIM",
+    "titulo": "Partições primárias, lógicas e estendidas",
+    "canal": "Diolinux",
+    "tempo": "9 min",
+    "ano": 2019,
+    "topicos": [
+     "t04-discos"
+    ],
+    "mostra": "O que é partição e a diferença entre MBR e GPT."
+   },
+   {
+    "id": "iq_moExtBnk",
+    "titulo": "RAID 0, 1, 5 e 10",
+    "canal": "Professora Nattane",
+    "tempo": "9 min",
+    "ano": 2024,
+    "topicos": [
+     "t04-discos"
+    ],
+    "mostra": "Como cada nível grava os dados e o que protege.",
+    "falta": "o RAID 6"
+   },
+   {
+    "id": "k5ZrQzwHW88",
+    "titulo": "Estrutura do LVM em 5 minutos",
+    "canal": "Mateus Muller",
+    "tempo": "4 min",
+    "ano": 2018,
+    "topicos": [
+     "t04-discos"
+    ],
+    "mostra": "Como o LVM organiza os discos em volumes."
+   }
   ],
   "jaCaiu": [
    {
@@ -618,6 +678,19 @@ window.TOPICOS.t04 = [
     "t09-autom"
    ]
   ],
+  "videos": [
+   {
+    "id": "JEhVB4VHsTI",
+    "titulo": "Comandos básicos do Linux",
+    "canal": "Diolinux",
+    "tempo": "40 min",
+    "ano": 2020,
+    "topicos": [
+     "t04-terminal"
+    ],
+    "mostra": "Os comandos essenciais, praticados no terminal do Ubuntu."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -840,6 +913,31 @@ window.TOPICOS.t04 = [
     "resumo de tamanho fixo que não permite voltar ao original",
     "t11-cripto"
    ]
+  ],
+  "videos": [
+   {
+    "id": "sq6pd18X63Q",
+    "titulo": "Permissões no Linux com chmod",
+    "canal": "Diolinux",
+    "tempo": "14 min",
+    "ano": 2023,
+    "topicos": [
+     "t04-permlinux"
+    ],
+    "mostra": "Dono, grupo, leitura, escrita, execução e números como 777.",
+    "falta": "o comando chown"
+   },
+   {
+    "id": "Xly1gMF46BI",
+    "titulo": "Usuários: adduser, usermod e deluser",
+    "canal": "Bóson Treinamentos",
+    "tempo": "17 min",
+    "ano": 2025,
+    "topicos": [
+     "t04-permlinux"
+    ],
+    "mostra": "Criar, alterar e remover usuários."
+   }
   ],
   "jaCaiu": [
    {
@@ -1065,6 +1163,42 @@ window.TOPICOS.t04 = [
     "t07-portas"
    ]
   ],
+  "videos": [
+   {
+    "id": "CKGCMjvFZZc",
+    "titulo": "Como instalar programas no Linux",
+    "canal": "Diolinux",
+    "tempo": "8 min",
+    "ano": 2021,
+    "topicos": [
+     "t04-prog"
+    ],
+    "mostra": "Pacotes, apt e snap."
+   },
+   {
+    "id": "Un83s9H6RLM",
+    "titulo": "Serviços no Linux com systemctl",
+    "canal": "Bóson Treinamentos",
+    "tempo": "21 min",
+    "ano": 2025,
+    "topicos": [
+     "t04-prog"
+    ],
+    "mostra": "Ver, iniciar, parar e habilitar serviços."
+   },
+   {
+    "id": "ehXt4qN9XFY",
+    "titulo": "Visualizador de Eventos do Windows",
+    "canal": "Juninho da TI",
+    "tempo": "13 min",
+    "ano": 2023,
+    "topicos": [
+     "t04-prog",
+     "t12-ferr"
+    ],
+    "mostra": "Onde o Windows registra erros e como ler esses registros."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -1281,6 +1415,19 @@ window.TOPICOS.t04 = [
     "t07-compart"
    ]
   ],
+  "videos": [
+   {
+    "id": "cUdKftGzK58",
+    "titulo": "Permissões NTFS e de compartilhamento",
+    "canal": "Leonardo Duarte",
+    "tempo": "15 min",
+    "ano": 2020,
+    "topicos": [
+     "t04-permwin"
+    ],
+    "mostra": "A diferença entre as duas e o que acontece quando se juntam."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -1470,6 +1617,30 @@ window.TOPICOS.t04 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "K756DRm2Vho",
+    "titulo": "Máquina virtual e hypervisor",
+    "canal": "Bóson Treinamentos",
+    "tempo": "11 min",
+    "ano": 2021,
+    "topicos": [
+     "t04-virt"
+    ],
+    "mostra": "O que é cada um e qual a relação entre eles."
+   },
+   {
+    "id": "5uWEx1MfEdo",
+    "titulo": "Contêineres e máquinas virtuais",
+    "canal": "Descomplicando a TI",
+    "tempo": "6 min",
+    "ano": 2023,
+    "topicos": [
+     "t04-virt"
+    ],
+    "mostra": "As diferenças entre as duas formas de isolar sistemas."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FURG 2024, Técnico de TI Serviços de Rede",
@@ -1719,6 +1890,42 @@ window.TOPICOS.t04 = [
     "camada que protege a conexão, usada no HTTPS",
     "t07-http"
    ]
+  ],
+  "videos": [
+   {
+    "id": "VUZtqqeRfsA",
+    "titulo": "O que é o Active Directory",
+    "canal": "TI Ninja",
+    "tempo": "25 min",
+    "ano": 2025,
+    "topicos": [
+     "t04-dominio"
+    ],
+    "mostra": "Para que serve o domínio e o que muda na administração da rede.",
+    "falta": "florestas e LDAP"
+   },
+   {
+    "id": "l8BwMlPRMF8",
+    "titulo": "O que é LDAP",
+    "canal": "Mateus Muller",
+    "tempo": "21 min",
+    "ano": 2019,
+    "topicos": [
+     "t04-dominio"
+    ],
+    "mostra": "O protocolo de diretório e a autenticação com ele."
+   },
+   {
+    "id": "GORU-fc0viA",
+    "titulo": "Como configurar GPO",
+    "canal": "Leandro Santos",
+    "tempo": "13 min",
+    "ano": 2025,
+    "topicos": [
+     "t04-dominio"
+    ],
+    "mostra": "Políticas de grupo na prática, no Windows Server."
+   }
   ],
   "jaCaiu": [
    {
@@ -1974,6 +2181,31 @@ window.TOPICOS.t04 = [
     "t11-cripto"
    ]
   ],
+  "videos": [
+   {
+    "id": "C6QA733CI4w",
+    "titulo": "Área de Trabalho Remota do Windows",
+    "canal": "OTX Tecnologia",
+    "tempo": "6 min",
+    "ano": 2023,
+    "topicos": [
+     "t04-remoto"
+    ],
+    "mostra": "Como habilitar e usar a conexão."
+   },
+   {
+    "id": "e4Yt-UlsJG4",
+    "titulo": "SSH, Dicionário do Programador",
+    "canal": "Código Fonte TV",
+    "tempo": "11 min",
+    "ano": 2024,
+    "topicos": [
+     "t04-remoto",
+     "t07-ssh"
+    ],
+    "mostra": "O que é o SSH, a porta e o uso de chaves."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -2168,6 +2400,19 @@ window.TOPICOS.t04 = [
     "lei brasileira de proteção de dados pessoais",
     "t11-lgpd1"
    ]
+  ],
+  "videos": [
+   {
+    "id": "5czsMlRc7Wk",
+    "titulo": "IaaS, PaaS e SaaS",
+    "canal": "Dicionário de Informática",
+    "tempo": "9 min",
+    "ano": 2023,
+    "topicos": [
+     "t04-nuvem"
+    ],
+    "mostra": "Os três modelos de serviço em nuvem."
+   }
   ],
   "jaCaiu": [],
   "criados": [

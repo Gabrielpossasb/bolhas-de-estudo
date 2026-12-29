@@ -109,6 +109,31 @@ window.TOPICOS.t20 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "_yMyiFxJ10U",
+    "titulo": "Proposições lógicas, aula 1",
+    "canal": "Felippe Loureiro",
+    "tempo": "17 min",
+    "ano": 2024,
+    "topicos": [
+     "t20-prop"
+    ],
+    "mostra": "O que é e o que não é proposição."
+   },
+   {
+    "id": "3EiBsJuPrKc",
+    "titulo": "Proposição e sentença aberta",
+    "canal": "Bote Fé na Matemática",
+    "tempo": "14 min",
+    "ano": 2023,
+    "topicos": [
+     "t20-prop",
+     "t20-aberta"
+    ],
+    "mostra": "Como reconhecer uma sentença aberta."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -302,6 +327,31 @@ window.TOPICOS.t20 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "3EiBsJuPrKc",
+    "titulo": "Proposição e sentença aberta",
+    "canal": "Bote Fé na Matemática",
+    "tempo": "14 min",
+    "ano": 2023,
+    "topicos": [
+     "t20-prop",
+     "t20-aberta"
+    ],
+    "mostra": "Como reconhecer uma sentença aberta."
+   },
+   {
+    "id": "zr7vjCc6o3Y",
+    "titulo": "Quantificadores lógicos",
+    "canal": "Matemática Rio, Rafael Procopio",
+    "tempo": "14 min",
+    "ano": 2020,
+    "topicos": [
+     "t20-aberta"
+    ],
+    "mostra": "Todo, nenhum, existe e algum."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -500,6 +550,19 @@ window.TOPICOS.t20 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "xBlLfzrRbHo",
+    "titulo": "Proposições simples e compostas",
+    "canal": "Felippe Loureiro",
+    "tempo": "15 min",
+    "ano": 2024,
+    "topicos": [
+     "t20-simples"
+    ],
+    "mostra": "A diferença entre as duas e os conectivos."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -679,6 +742,21 @@ window.TOPICOS.t20 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "KXm8Hi-I_G0",
+    "titulo": "Proposições e tabela-verdade",
+    "canal": "Professora Angela Matemática",
+    "tempo": "14 min",
+    "ano": 2023,
+    "topicos": [
+     "t20-eou",
+     "t20-cond"
+    ],
+    "mostra": "Os conectivos e a tabela de cada um.",
+    "falta": "a negação"
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -869,6 +947,44 @@ window.TOPICOS.t20 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "KXm8Hi-I_G0",
+    "titulo": "Proposições e tabela-verdade",
+    "canal": "Professora Angela Matemática",
+    "tempo": "14 min",
+    "ano": 2023,
+    "topicos": [
+     "t20-eou",
+     "t20-cond"
+    ],
+    "mostra": "Os conectivos e a tabela de cada um.",
+    "falta": "a negação"
+   },
+   {
+    "id": "N1Xlamd1PpY",
+    "titulo": "Condição necessária e suficiente",
+    "canal": "Portal da Matemática OBMEP",
+    "tempo": "7 min",
+    "ano": 2019,
+    "topicos": [
+     "t20-cond"
+    ],
+    "mostra": "Como reconhecer cada uma no \"se, então\"."
+   },
+   {
+    "id": "aJKVej57bWE",
+    "titulo": "Condicional e bicondicional",
+    "canal": "Felippe Loureiro",
+    "tempo": "11 min",
+    "ano": 2025,
+    "topicos": [
+     "t20-cond",
+     "t20-bic"
+    ],
+    "mostra": "Quando cada um é verdadeiro ou falso."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -1054,6 +1170,20 @@ window.TOPICOS.t20 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "aJKVej57bWE",
+    "titulo": "Condicional e bicondicional",
+    "canal": "Felippe Loureiro",
+    "tempo": "11 min",
+    "ano": 2025,
+    "topicos": [
+     "t20-cond",
+     "t20-bic"
+    ],
+    "mostra": "Quando cada um é verdadeiro ou falso."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "Verbena, IFS 2024, Téc. TI Infraestrutura",
@@ -1269,6 +1399,30 @@ window.TOPICOS.t20 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "OnYXZW7q-vQ",
+    "titulo": "Número de linhas da tabela-verdade",
+    "canal": "Central dos Números",
+    "tempo": "8 min",
+    "ano": 2022,
+    "topicos": [
+     "t20-tabela"
+    ],
+    "mostra": "A conta com potência de 2 e exercícios."
+   },
+   {
+    "id": "LGCQ0HZpTDw",
+    "titulo": "Como montar a tabela-verdade",
+    "canal": "Prof. Robson Liers",
+    "tempo": "6 min",
+    "ano": 2023,
+    "topicos": [
+     "t20-tabela"
+    ],
+    "mostra": "A montagem passo a passo."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -1453,6 +1607,19 @@ window.TOPICOS.t20 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "pRHp56ajTwI",
+    "titulo": "Valor lógico da proposição composta",
+    "canal": "Somatize, Profª Edna",
+    "tempo": "6 min",
+    "ano": 2022,
+    "topicos": [
+     "t20-valor"
+    ],
+    "mostra": "Como resolver a partir dos valores das partes."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -1648,6 +1815,19 @@ window.TOPICOS.t20 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "3PXQU2Kyw9E",
+    "titulo": "Tautologia, contradição e contingência",
+    "canal": "Felippe Loureiro",
+    "tempo": "28 min",
+    "ano": 2022,
+    "topicos": [
+     "t20-tauto"
+    ],
+    "mostra": "Como identificar cada uma."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {

@@ -83,6 +83,30 @@ window.TOPICOS.t12 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "tQZuhBjQRhg",
+    "titulo": "Qualidade no atendimento ao público",
+    "canal": "Romilton Júnior",
+    "tempo": "14 min",
+    "ano": 2025,
+    "topicos": [
+     "t12-atend"
+    ],
+    "mostra": "O que as provas cobram sobre atendimento."
+   },
+   {
+    "id": "SOQdwvmIwMc",
+    "titulo": "Help desk na prática",
+    "canal": "Descomplicando a TI",
+    "tempo": "10 min",
+    "ano": 2026,
+    "topicos": [
+     "t12-atend"
+    ],
+    "mostra": "O dia a dia de quem atende usuários."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
@@ -310,6 +334,31 @@ window.TOPICOS.t12 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "0djsIS9H_tc",
+    "titulo": "ITIL 4: incidente e problema",
+    "canal": "Prof. Adriano Martins Antonio",
+    "tempo": "16 min",
+    "ano": 2023,
+    "topicos": [
+     "t12-tipos",
+     "t12-probmud"
+    ],
+    "mostra": "A diferença entre restaurar o serviço e achar a causa."
+   },
+   {
+    "id": "fdGgVbdYkkQ",
+    "titulo": "ITIL 4: central de serviços",
+    "canal": "Prof. Adriano Martins Antonio",
+    "tempo": "8 min",
+    "ano": 2025,
+    "topicos": [
+     "t12-tipos"
+    ],
+    "mostra": "O papel do ponto de contato com o usuário."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FGV, DPE-RJ 2014, Téc. Superior Suporte",
@@ -506,6 +555,19 @@ window.TOPICOS.t12 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "uyzG-MbdoqM",
+    "titulo": "Níveis de suporte N1, N2 e N3",
+    "canal": "Dia a Dia do Suporte",
+    "tempo": "27 min",
+    "ano": 2025,
+    "topicos": [
+     "t12-chamado"
+    ],
+    "mostra": "Quem resolve o quê e quando passar adiante."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
@@ -694,6 +756,19 @@ window.TOPICOS.t12 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "Wk0Bp2kSaM8",
+    "titulo": "SLA e KPI",
+    "canal": "Jiraverso",
+    "tempo": "14 min",
+    "ano": 2020,
+    "topicos": [
+     "t12-sla"
+    ],
+    "mostra": "O acordo de nível de serviço e os indicadores."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFES 2024, Técnico de TI",
@@ -893,6 +968,31 @@ window.TOPICOS.t12 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "0djsIS9H_tc",
+    "titulo": "ITIL 4: incidente e problema",
+    "canal": "Prof. Adriano Martins Antonio",
+    "tempo": "16 min",
+    "ano": 2023,
+    "topicos": [
+     "t12-tipos",
+     "t12-probmud"
+    ],
+    "mostra": "A diferença entre restaurar o serviço e achar a causa."
+   },
+   {
+    "id": "ycVQgjBl0IM",
+    "titulo": "ITIL 4: gerenciamento de mudanças",
+    "canal": "Gerência de Serviços de TI com ITIL V4",
+    "tempo": "7 min",
+    "ano": 2020,
+    "topicos": [
+     "t12-probmud"
+    ],
+    "mostra": "Mudança padrão, normal e emergencial."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -1087,6 +1187,30 @@ window.TOPICOS.t12 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "Slu8An1Gw28",
+    "titulo": "Importância da documentação de TI",
+    "canal": "HPC Treinamentos, Marcos Pitanga",
+    "tempo": "17 min",
+    "ano": 2020,
+    "topicos": [
+     "t12-doc"
+    ],
+    "mostra": "Por que documentar."
+   },
+   {
+    "id": "1xciuBbxNRA",
+    "titulo": "Base de conhecimento no suporte",
+    "canal": "Milvus",
+    "tempo": "3 min",
+    "ano": 2018,
+    "topicos": [
+     "t12-doc"
+    ],
+    "mostra": "Como artigos prontos ajudam no atendimento."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
@@ -1312,6 +1436,30 @@ window.TOPICOS.t12 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "AGXqq1fsnVE",
+    "titulo": "ITIL 4: gerenciamento de ativos",
+    "canal": "Gerência de Serviços de TI com ITIL V4",
+    "tempo": "7 min",
+    "ano": 2020,
+    "topicos": [
+     "t12-invent"
+    ],
+    "mostra": "O controle dos ativos e das licenças."
+   },
+   {
+    "id": "aV4vk7PvE0A",
+    "titulo": "Software livre e proprietário",
+    "canal": "Dicionário de Informática",
+    "tempo": "7 min",
+    "ano": 2023,
+    "topicos": [
+     "t12-invent"
+    ],
+    "mostra": "A diferença entre os dois e entre livre e gratuito."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -1514,6 +1662,42 @@ window.TOPICOS.t12 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "ehXt4qN9XFY",
+    "titulo": "Visualizador de Eventos do Windows",
+    "canal": "Juninho da TI",
+    "tempo": "13 min",
+    "ano": 2023,
+    "topicos": [
+     "t04-prog",
+     "t12-ferr"
+    ],
+    "mostra": "Onde o Windows registra erros e como ler esses registros."
+   },
+   {
+    "id": "17q0PjkLofg",
+    "titulo": "CHKDSK, SFC e DISM",
+    "canal": "GarageTec Informática",
+    "tempo": "8 min",
+    "ano": 2025,
+    "topicos": [
+     "t12-ferr"
+    ],
+    "mostra": "Como corrigir erros do Windows."
+   },
+   {
+    "id": "C74_g3d54CA",
+    "titulo": "Gerenciador de Tarefas e Monitor de Recursos",
+    "canal": "Marco Andrade",
+    "tempo": "10 min",
+    "ano": 2018,
+    "topicos": [
+     "t12-ferr"
+    ],
+    "mostra": "Como ver o que está usando processador e memória."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {

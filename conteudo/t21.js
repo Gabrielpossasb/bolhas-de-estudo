@@ -94,6 +94,19 @@ window.TOPICOS.t21 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "4QK69EOKHOo",
+    "titulo": "Negações lógicas, aula 1",
+    "canal": "Felippe Loureiro",
+    "tempo": "15 min",
+    "ano": 2023,
+    "topicos": [
+     "t21-simples"
+    ],
+    "mostra": "Como negar uma frase sem cair em pegadinha."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -291,6 +304,32 @@ window.TOPICOS.t21 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "hy9IpY2c6l0",
+    "titulo": "Negações e equivalências",
+    "canal": "Wagner Aguiar",
+    "tempo": "29 min",
+    "ano": 2020,
+    "topicos": [
+     "t21-equiv",
+     "t21-outras"
+    ],
+    "mostra": "As negações e as equivalências em uma aula só, com o bicondicional."
+   },
+   {
+    "id": "GcfbBQYaals",
+    "titulo": "Equivalências lógicas para concursos",
+    "canal": "Felippe Loureiro",
+    "tempo": "30 min",
+    "ano": 2022,
+    "topicos": [
+     "t21-equiv",
+     "t21-contra"
+    ],
+    "mostra": "As equivalências do \"se, então\", com questões."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -476,6 +515,20 @@ window.TOPICOS.t21 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "R5RN50vMUv0",
+    "titulo": "Leis de De Morgan",
+    "canal": "Prof. Cláudio Teodista",
+    "tempo": "12 min",
+    "ano": 2018,
+    "topicos": [
+     "t21-morgan",
+     "t21-cond"
+    ],
+    "mostra": "Negar o \"e\", o \"ou\" e o \"se, então\"."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -669,6 +722,31 @@ window.TOPICOS.t21 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "R5RN50vMUv0",
+    "titulo": "Leis de De Morgan",
+    "canal": "Prof. Cláudio Teodista",
+    "tempo": "12 min",
+    "ano": 2018,
+    "topicos": [
+     "t21-morgan",
+     "t21-cond"
+    ],
+    "mostra": "Negar o \"e\", o \"ou\" e o \"se, então\"."
+   },
+   {
+    "id": "-TnPfPJQUUY",
+    "titulo": "Negação da condicional",
+    "canal": "Central dos Números",
+    "tempo": "11 min",
+    "ano": 2020,
+    "topicos": [
+     "t21-cond"
+    ],
+    "mostra": "Manter a primeira e negar a segunda, com exercícios."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -852,6 +930,30 @@ window.TOPICOS.t21 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "RkH9yAONGYo",
+    "titulo": "Negação do \"se, e somente se\"",
+    "canal": "Central dos Números",
+    "tempo": "19 min",
+    "ano": 2020,
+    "topicos": [
+     "t21-bic"
+    ],
+    "mostra": "As formas de negar, com exercícios."
+   },
+   {
+    "id": "GcdtVhNsNq0",
+    "titulo": "Negação do \"ou, ou\"",
+    "canal": "Central dos Números",
+    "tempo": "9 min",
+    "ano": 2020,
+    "topicos": [
+     "t21-bic"
+    ],
+    "mostra": "Teoria e questões da disjunção exclusiva."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -1040,6 +1142,19 @@ window.TOPICOS.t21 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "VwrfMXvr-A4",
+    "titulo": "Negação de todo, algum e nenhum",
+    "canal": "Wagner Aguiar",
+    "tempo": "10 min",
+    "ano": 2020,
+    "topicos": [
+     "t21-quant"
+    ],
+    "mostra": "A frase certa para negar cada um."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -1232,6 +1347,20 @@ window.TOPICOS.t21 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "GcfbBQYaals",
+    "titulo": "Equivalências lógicas para concursos",
+    "canal": "Felippe Loureiro",
+    "tempo": "30 min",
+    "ano": 2022,
+    "topicos": [
+     "t21-equiv",
+     "t21-contra"
+    ],
+    "mostra": "As equivalências do \"se, então\", com questões."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -1422,6 +1551,20 @@ window.TOPICOS.t21 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "hy9IpY2c6l0",
+    "titulo": "Negações e equivalências",
+    "canal": "Wagner Aguiar",
+    "tempo": "29 min",
+    "ano": 2020,
+    "topicos": [
+     "t21-equiv",
+     "t21-outras"
+    ],
+    "mostra": "As negações e as equivalências em uma aula só, com o bicondicional."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -1609,6 +1752,19 @@ window.TOPICOS.t21 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "9h59T8-zW2o",
+    "titulo": "Implicações lógicas",
+    "canal": "Tiago Gomes",
+    "tempo": "13 min",
+    "ano": 2021,
+    "topicos": [
+     "t21-impl"
+    ],
+    "mostra": "O que é implicação e como conferir na tabela."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {

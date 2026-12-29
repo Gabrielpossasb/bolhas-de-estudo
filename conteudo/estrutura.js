@@ -254,6 +254,24 @@ window.CONTEUDO = [
       "t03-arquivos"
      ]
     ],
+    "partes": [
+     {
+      "nome": "O sistema e os programas",
+      "topicos": [
+       "t03-conceitos",
+       "t03-processos",
+       "t03-escalon"
+      ]
+     },
+     {
+      "nome": "Memória, dispositivos e arquivos",
+      "topicos": [
+       "t03-memoria",
+       "t03-disp",
+       "t03-arquivos"
+      ]
+     }
+    ],
     "filhos": "t03"
    },
    {
@@ -331,6 +349,32 @@ window.CONTEUDO = [
         "t05-tcpip"
        ]
       ],
+      "partes": [
+       {
+        "nome": "Como as redes conversam",
+        "topicos": [
+         "t05-tipos",
+         "t05-osi",
+         "t05-tcpip"
+        ]
+       },
+       {
+        "nome": "Transporte e Ethernet",
+        "topicos": [
+         "t05-transporte",
+         "t05-ethernet"
+        ]
+       },
+       {
+        "nome": "Equipamentos e cabos",
+        "topicos": [
+         "t05-equip",
+         "t05-topologias",
+         "t05-cobre",
+         "t05-fibra"
+        ]
+       }
+      ],
       "filhos": "t05"
      },
      {
@@ -405,6 +449,38 @@ window.CONTEUDO = [
         "Ferramentas e procedimentos de diagnóstico de conectividade",
         "t06-diag"
        ]
+      ],
+      "partes": [
+       {
+        "nome": "IPv4 e sub-redes",
+        "topicos": [
+         "t06-ipv4",
+         "t06-mascara",
+         "t06-sub"
+        ]
+       },
+       {
+        "nome": "Caminho entre redes",
+        "topicos": [
+         "t06-rotas",
+         "t06-natvpn"
+        ]
+       },
+       {
+        "nome": "IPv6 e VLAN",
+        "topicos": [
+         "t06-ipv6",
+         "t06-vlan"
+        ]
+       },
+       {
+        "nome": "Wi-Fi e diagnóstico",
+        "topicos": [
+         "t06-wifi",
+         "t06-wifiseg",
+         "t06-diag"
+        ]
+       }
       ],
       "filhos": "t06"
      }
@@ -487,6 +563,38 @@ window.CONTEUDO = [
       "t04-nuvem"
      ]
     ],
+    "partes": [
+     {
+      "nome": "Instalação e discos",
+      "topicos": [
+       "t04-inst",
+       "t04-discos"
+      ]
+     },
+     {
+      "nome": "Linux no terminal",
+      "topicos": [
+       "t04-terminal",
+       "t04-permlinux"
+      ]
+     },
+     {
+      "nome": "Programas, serviços e contas",
+      "topicos": [
+       "t04-prog",
+       "t04-permwin"
+      ]
+     },
+     {
+      "nome": "Servidores, domínio e nuvem",
+      "topicos": [
+       "t04-virt",
+       "t04-dominio",
+       "t04-remoto",
+       "t04-nuvem"
+      ]
+     }
+    ],
     "filhos": "t04"
    },
    {
@@ -561,6 +669,38 @@ window.CONTEUDO = [
       "Portas e camadas (base de todos)",
       "t07-portas"
      ]
+    ],
+    "partes": [
+     {
+      "nome": "Portas, nomes e endereços",
+      "topicos": [
+       "t07-portas",
+       "t07-dns",
+       "t07-dhcp"
+      ]
+     },
+     {
+      "nome": "Web e e-mail",
+      "topicos": [
+       "t07-http",
+       "t07-email"
+      ]
+     },
+     {
+      "nome": "Acesso remoto e arquivos",
+      "topicos": [
+       "t07-ssh",
+       "t07-ftp",
+       "t07-compart"
+      ]
+     },
+     {
+      "nome": "Controle e monitoramento",
+      "topicos": [
+       "t07-acesso",
+       "t07-monitor"
+      ]
+     }
     ],
     "filhos": "t07"
    },
@@ -647,6 +787,38 @@ window.CONTEUDO = [
         "t08-arvores"
        ]
       ],
+      "partes": [
+       {
+        "nome": "Base da programação",
+        "topicos": [
+         "t08-logica",
+         "t08-tipos",
+         "t08-cbase"
+        ]
+       },
+       {
+        "nome": "Controle e funções",
+        "topicos": [
+         "t08-controle",
+         "t08-funcoes"
+        ]
+       },
+       {
+        "nome": "Vetores e ponteiros",
+        "topicos": [
+         "t08-vetores",
+         "t08-ponteiros"
+        ]
+       },
+       {
+        "nome": "Estruturas de dados e arquivos",
+        "topicos": [
+         "t08-listas",
+         "t08-arvores",
+         "t08-carq"
+        ]
+       }
+      ],
       "filhos": "t08"
      },
      {
@@ -706,6 +878,30 @@ window.CONTEUDO = [
         "Automação da administração de usuários e serviços",
         "t09-autom"
        ]
+      ],
+      "partes": [
+       {
+        "nome": "Orientação a objetos",
+        "topicos": [
+         "t09-classes",
+         "t09-pilares",
+         "t09-relacoes"
+        ]
+       },
+       {
+        "nome": "Bash",
+        "topicos": [
+         "t09-bash",
+         "t09-bash2"
+        ]
+       },
+       {
+        "nome": "PowerShell e automação",
+        "topicos": [
+         "t09-ps",
+         "t09-autom"
+        ]
+       }
       ],
       "filhos": "t09"
      }
@@ -775,6 +971,33 @@ window.CONTEUDO = [
       "Controle de acesso, cópia e restauração",
       "t10-admin"
      ]
+    ],
+    "partes": [
+     {
+      "nome": "Modelagem do banco",
+      "topicos": [
+       "t10-sgbd",
+       "t10-relacional",
+       "t10-der",
+       "t10-normal"
+      ]
+     },
+     {
+      "nome": "Linguagem SQL",
+      "topicos": [
+       "t10-ddl",
+       "t10-select",
+       "t10-group",
+       "t10-join"
+      ]
+     },
+     {
+      "nome": "Transações e administração",
+      "topicos": [
+       "t10-trans",
+       "t10-admin"
+      ]
+     }
     ],
     "filhos": "t10"
    },
@@ -854,6 +1077,38 @@ window.CONTEUDO = [
       "t11-lgpd2"
      ]
     ],
+    "partes": [
+     {
+      "nome": "Princípios e ameaças",
+      "topicos": [
+       "t11-pilares",
+       "t11-malware",
+       "t11-golpes"
+      ]
+     },
+     {
+      "nome": "Proteção",
+      "topicos": [
+       "t11-defesa",
+       "t11-acesso",
+       "t11-cripto"
+      ]
+     },
+     {
+      "nome": "Backup e incidentes",
+      "topicos": [
+       "t11-backup",
+       "t11-incidentes"
+      ]
+     },
+     {
+      "nome": "LGPD",
+      "topicos": [
+       "t11-lgpd1",
+       "t11-lgpd2"
+      ]
+     }
+    ],
     "filhos": "t11"
    },
    {
@@ -921,6 +1176,31 @@ window.CONTEUDO = [
       "t12-sla"
      ]
     ],
+    "partes": [
+     {
+      "nome": "Atendimento e tipos de chamado",
+      "topicos": [
+       "t12-atend",
+       "t12-tipos"
+      ]
+     },
+     {
+      "nome": "Chamados, prazos e mudanças",
+      "topicos": [
+       "t12-chamado",
+       "t12-sla",
+       "t12-probmud"
+      ]
+     },
+     {
+      "nome": "Documentação, inventário e ferramentas",
+      "topicos": [
+       "t12-doc",
+       "t12-invent",
+       "t12-ferr"
+      ]
+     }
+    ],
     "filhos": "t12"
    }
   ]
@@ -985,6 +1265,32 @@ window.CONTEUDO = [
       "t20-tauto"
      ]
     ],
+    "partes": [
+     {
+      "nome": "Proposições",
+      "topicos": [
+       "t20-prop",
+       "t20-aberta",
+       "t20-simples"
+      ]
+     },
+     {
+      "nome": "Conectivos",
+      "topicos": [
+       "t20-eou",
+       "t20-cond",
+       "t20-bic"
+      ]
+     },
+     {
+      "nome": "Tabela-verdade",
+      "topicos": [
+       "t20-tabela",
+       "t20-valor",
+       "t20-tauto"
+      ]
+     }
+    ],
     "filhos": "t20"
    },
    {
@@ -1035,6 +1341,32 @@ window.CONTEUDO = [
       "Implicações lógicas",
       "t21-impl"
      ]
+    ],
+    "partes": [
+     {
+      "nome": "Primeiras regras",
+      "topicos": [
+       "t21-simples",
+       "t21-equiv"
+      ]
+     },
+     {
+      "nome": "Negações",
+      "topicos": [
+       "t21-morgan",
+       "t21-cond",
+       "t21-bic",
+       "t21-quant"
+      ]
+     },
+     {
+      "nome": "Equivalências e implicação",
+      "topicos": [
+       "t21-contra",
+       "t21-outras",
+       "t21-impl"
+      ]
+     }
     ],
     "filhos": "t21"
    },
@@ -1127,6 +1459,33 @@ window.CONTEUDO = [
       "t26-comb"
      ]
     ],
+    "partes": [
+     {
+      "nome": "Razão, proporção e unidades",
+      "topicos": [
+       "t26-razao",
+       "t26-prop",
+       "t26-regra",
+       "t26-unid"
+      ]
+     },
+     {
+      "nome": "Porcentagem e juros",
+      "topicos": [
+       "t26-porc",
+       "t26-var",
+       "t26-juros"
+      ]
+     },
+     {
+      "nome": "Probabilidade",
+      "topicos": [
+       "t26-prob",
+       "t26-eou",
+       "t26-comb"
+      ]
+     }
+    ],
     "filhos": "t26"
    }
   ]
@@ -1205,6 +1564,38 @@ window.CONTEUDO = [
       "Estabilidade (art. 41)",
       "t13-estab"
      ]
+    ],
+    "partes": [
+     {
+      "nome": "Princípios e estrutura",
+      "topicos": [
+       "t13-princ",
+       "t13-entid"
+      ]
+     },
+     {
+      "nome": "O servidor e o cargo",
+      "topicos": [
+       "t13-ingresso",
+       "t13-estab",
+       "t13-regime"
+      ]
+     },
+     {
+      "nome": "Remuneração, acumulação e mandato",
+      "topicos": [
+       "t13-remun",
+       "t13-acum",
+       "t13-mandato"
+      ]
+     },
+     {
+      "nome": "Previdência e responsabilidade",
+      "topicos": [
+       "t13-prev",
+       "t13-resp"
+      ]
+     }
     ],
     "filhos": "t13"
    },

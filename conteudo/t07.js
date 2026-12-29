@@ -209,6 +209,19 @@ window.TOPICOS.t07 = [
     "t07-monitor"
    ]
   ],
+  "videos": [
+   {
+    "id": "SMU92puJxdU",
+    "titulo": "O que são portas TCP e UDP",
+    "canal": "Simplificando TI",
+    "tempo": "12 min",
+    "ano": 2018,
+    "topicos": [
+     "t07-portas"
+    ],
+    "mostra": "Como a porta leva o pacote ao programa certo."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -490,6 +503,30 @@ window.TOPICOS.t07 = [
     "t11-cripto"
    ]
   ],
+  "videos": [
+   {
+    "id": "ACGuo26MswI",
+    "titulo": "Como funciona a Internet: DNS",
+    "canal": "NICbrvideos",
+    "tempo": "6 min",
+    "ano": 2014,
+    "topicos": [
+     "t07-dns"
+    ],
+    "mostra": "O caminho da consulta, do servidor recursivo até a raiz."
+   },
+   {
+    "id": "c8qZeKgkKok",
+    "titulo": "Tipos de registros DNS",
+    "canal": "Bóson Treinamentos",
+    "tempo": "17 min",
+    "ano": 2017,
+    "topicos": [
+     "t07-dns"
+    ],
+    "mostra": "MX, CNAME, PTR e outros registros."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -746,6 +783,19 @@ window.TOPICOS.t07 = [
    ]
   ],
   "conferido": "26/12/2026",
+  "videos": [
+   {
+    "id": "YYEG4ZCUIjs",
+    "titulo": "O que é o protocolo DHCP",
+    "canal": "Bóson Treinamentos",
+    "tempo": "24 min",
+    "ano": 2018,
+    "topicos": [
+     "t07-dhcp"
+    ],
+    "mostra": "Como o computador recebe IP automaticamente."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -1058,6 +1108,30 @@ window.TOPICOS.t07 = [
     "t11-cripto"
    ]
   ],
+  "videos": [
+   {
+    "id": "G9VlDTshk-k",
+    "titulo": "HTTP e HTTPS",
+    "canal": "Dicionário de Informática",
+    "tempo": "5 min",
+    "ano": 2021,
+    "topicos": [
+     "t07-http"
+    ],
+    "mostra": "A diferença entre os dois e o papel da criptografia."
+   },
+   {
+    "id": "hwttZtWkXTk",
+    "titulo": "HTTP, Dicionário do Programador",
+    "canal": "Código Fonte TV",
+    "tempo": "10 min",
+    "ano": 2019,
+    "topicos": [
+     "t07-http"
+    ],
+    "mostra": "Como funcionam os pedidos, as respostas e os códigos de status."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -1357,6 +1431,19 @@ window.TOPICOS.t07 = [
     "t11-cripto"
    ]
   ],
+  "videos": [
+   {
+    "id": "ZMJ7S-gKgRA",
+    "titulo": "SMTP, POP3 e IMAP",
+    "canal": "Dicionário de Informática",
+    "tempo": "4 min",
+    "ano": 2026,
+    "topicos": [
+     "t07-email"
+    ],
+    "mostra": "Qual protocolo envia, qual recebe e a diferença entre POP3 e IMAP."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -1596,6 +1683,20 @@ window.TOPICOS.t07 = [
     "embaralhar os dados para que só quem tem a chave consiga ler",
     "t11-cripto"
    ]
+  ],
+  "videos": [
+   {
+    "id": "e4Yt-UlsJG4",
+    "titulo": "SSH, Dicionário do Programador",
+    "canal": "Código Fonte TV",
+    "tempo": "11 min",
+    "ano": 2024,
+    "topicos": [
+     "t04-remoto",
+     "t07-ssh"
+    ],
+    "mostra": "O que é o SSH, a porta e o uso de chaves."
+   }
   ],
   "jaCaiu": [
    {
@@ -1863,6 +1964,30 @@ window.TOPICOS.t07 = [
     "t11-cripto"
    ]
   ],
+  "videos": [
+   {
+    "id": "C_EE0qoREUM",
+    "titulo": "Protocolo FTP",
+    "canal": "Bóson Treinamentos",
+    "tempo": "21 min",
+    "ano": 2018,
+    "topicos": [
+     "t07-ftp"
+    ],
+    "mostra": "Portas 20 e 21, modo ativo e modo passivo."
+   },
+   {
+    "id": "-9S_kVeikU4",
+    "titulo": "FTP, SFTP e FTPS",
+    "canal": "TekZoom",
+    "tempo": "9 min",
+    "ano": 2022,
+    "topicos": [
+     "t07-ftp"
+    ],
+    "mostra": "As versões seguras da transferência de arquivos."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -2086,6 +2211,30 @@ window.TOPICOS.t07 = [
    ]
   ],
   "conferido": "26/12/2026",
+  "videos": [
+   {
+    "id": "Si7BWcUOT0U",
+    "titulo": "Protocolos SMB e NFS",
+    "canal": "Assuntos sobre tecnologia para concursos públicos",
+    "tempo": "5 min",
+    "ano": 2025,
+    "topicos": [
+     "t07-compart"
+    ],
+    "mostra": "Compartilhamento no Windows e no Linux, para concursos."
+   },
+   {
+    "id": "bgdiW9ed_aM",
+    "titulo": "Servidor de impressão no Windows Server",
+    "canal": "Entre Bits e Bytes",
+    "tempo": "16 min",
+    "ano": 2022,
+    "topicos": [
+     "t07-compart"
+    ],
+    "mostra": "Instalação e compartilhamento de impressoras."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
@@ -2323,6 +2472,30 @@ window.TOPICOS.t07 = [
     "filtro que libera ou bloqueia o tráfego de rede",
     "t11-defesa"
    ]
+  ],
+  "videos": [
+   {
+    "id": "jeXmBbX3o4U",
+    "titulo": "AAA: autenticação, autorização e registro",
+    "canal": "SegInfoBrasil",
+    "tempo": "8 min",
+    "ano": 2026,
+    "topicos": [
+     "t07-acesso"
+    ],
+    "mostra": "Os três passos do controle de acesso."
+   },
+   {
+    "id": "wqSE6Ce9AQU",
+    "titulo": "Listas de controle de acesso em roteadores",
+    "canal": "Bruno Wanderley, TI com Açaí",
+    "tempo": "13 min",
+    "ano": 2020,
+    "topicos": [
+     "t07-acesso"
+    ],
+    "mostra": "Como as regras permitem ou bloqueiam o tráfego."
+   }
   ],
   "jaCaiu": [
    {
@@ -2569,6 +2742,30 @@ window.TOPICOS.t07 = [
     "embaralhar os dados para que só quem tem a chave consiga ler",
     "t11-cripto"
    ]
+  ],
+  "videos": [
+   {
+    "id": "PqgDoG4gLK0",
+    "titulo": "SNMP e gerenciamento de redes",
+    "canal": "NICbrvideos",
+    "tempo": "5 min",
+    "ano": 2014,
+    "topicos": [
+     "t07-monitor"
+    ],
+    "mostra": "Gerente, agente e MIB."
+   },
+   {
+    "id": "MYEa_4o0Fio",
+    "titulo": "O que é o Zabbix",
+    "canal": "Fabricio Guimarães",
+    "tempo": "5 min",
+    "ano": 2019,
+    "topicos": [
+     "t07-monitor"
+    ],
+    "mostra": "O que uma ferramenta de monitoramento faz e como ela alerta."
+   }
   ],
   "jaCaiu": [
    {

@@ -86,6 +86,30 @@ window.TOPICOS.t05 = [
     "t06-wifiseg"
    ]
   ],
+  "videos": [
+   {
+    "id": "efGBoJ-f_2Y",
+    "titulo": "Componentes de uma rede, LAN e WAN",
+    "canal": "Bóson Treinamentos",
+    "tempo": "14 min",
+    "ano": 2013,
+    "topicos": [
+     "t05-tipos"
+    ],
+    "mostra": "O que forma uma rede e a diferença entre LAN e WAN."
+   },
+   {
+    "id": "Xz5xF5mv_iY",
+    "titulo": "Unicast, multicast, broadcast e anycast",
+    "canal": "Professor Alê",
+    "tempo": "8 min",
+    "ano": 2023,
+    "topicos": [
+     "t05-tipos"
+    ],
+    "mostra": "As quatro formas de entregar uma mensagem, para concursos."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -310,6 +334,31 @@ window.TOPICOS.t05 = [
     "embaralhar os dados para que só quem tem a chave consiga ler",
     "t11-cripto"
    ]
+  ],
+  "videos": [
+   {
+    "id": "rkKTGpqizZU",
+    "titulo": "Introdução ao modelo OSI",
+    "canal": "Bóson Treinamentos",
+    "tempo": "20 min",
+    "ano": 2017,
+    "topicos": [
+     "t05-osi"
+    ],
+    "mostra": "As camadas e a função de cada uma."
+   },
+   {
+    "id": "c5vfwNBbl4g",
+    "titulo": "OSI e TCP/IP",
+    "canal": "Professora Nattane",
+    "tempo": "9 min",
+    "ano": 2023,
+    "topicos": [
+     "t05-osi",
+     "t05-tcpip"
+    ],
+    "mostra": "Os dois modelos lado a lado."
+   }
   ],
   "jaCaiu": [
    {
@@ -558,6 +607,20 @@ window.TOPICOS.t05 = [
     "acesso protegido ao terminal de outro computador",
     "t07-ssh"
    ]
+  ],
+  "videos": [
+   {
+    "id": "c5vfwNBbl4g",
+    "titulo": "OSI e TCP/IP",
+    "canal": "Professora Nattane",
+    "tempo": "9 min",
+    "ano": 2023,
+    "topicos": [
+     "t05-osi",
+     "t05-tcpip"
+    ],
+    "mostra": "Os dois modelos lado a lado."
+   }
   ],
   "jaCaiu": [
    {
@@ -830,6 +893,30 @@ window.TOPICOS.t05 = [
     "t07-ssh"
    ]
   ],
+  "videos": [
+   {
+    "id": "yvhh2gskZ84",
+    "titulo": "12 diferenças entre TCP e UDP",
+    "canal": "Bóson Treinamentos",
+    "tempo": "13 min",
+    "ano": 2020,
+    "topicos": [
+     "t05-transporte"
+    ],
+    "mostra": "Quando usar cada protocolo e por quê."
+   },
+   {
+    "id": "1X-b7L0BzOk",
+    "titulo": "Handshake de três vias",
+    "canal": "Bóson Treinamentos",
+    "tempo": "10 min",
+    "ano": 2018,
+    "topicos": [
+     "t05-transporte"
+    ],
+    "mostra": "Como o TCP abre uma conexão."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -1056,6 +1143,41 @@ window.TOPICOS.t05 = [
     "divisão de um switch em redes separadas",
     "t06-vlan"
    ]
+  ],
+  "videos": [
+   {
+    "id": "0wwXUdKdvKc",
+    "titulo": "Endereço MAC",
+    "canal": "Bóson Treinamentos",
+    "tempo": "4 min",
+    "ano": 2013,
+    "topicos": [
+     "t05-ethernet"
+    ],
+    "mostra": "O endereço físico da placa de rede."
+   },
+   {
+    "id": "t2klOZcXZqc",
+    "titulo": "Protocolo ARP",
+    "canal": "Bóson Treinamentos",
+    "tempo": "20 min",
+    "ano": 2015,
+    "topicos": [
+     "t05-ethernet"
+    ],
+    "mostra": "Como descobrir o MAC a partir do IP."
+   },
+   {
+    "id": "8LKsppz-zQo",
+    "titulo": "Protocolo Ethernet",
+    "canal": "Bóson Treinamentos",
+    "tempo": "10 min",
+    "ano": 2013,
+    "topicos": [
+     "t05-ethernet"
+    ],
+    "mostra": "Apresentação do padrão usado nas redes com fio."
+   }
   ],
   "jaCaiu": [
    {
@@ -1313,6 +1435,19 @@ window.TOPICOS.t05 = [
     "t11-defesa"
    ]
   ],
+  "videos": [
+   {
+    "id": "u2LeXY07vrE",
+    "titulo": "Equipamentos de rede",
+    "canal": "Bóson Treinamentos",
+    "tempo": "24 min",
+    "ano": 2020,
+    "topicos": [
+     "t05-equip"
+    ],
+    "mostra": "Switch, roteador, repetidor e outros, com a função de cada um."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -1534,6 +1669,19 @@ window.TOPICOS.t05 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "1hJaTQIT2HQ",
+    "titulo": "Topologias de rede",
+    "canal": "Bóson Treinamentos",
+    "tempo": "9 min",
+    "ano": 2013,
+    "topicos": [
+     "t05-topologias"
+    ],
+    "mostra": "As formas de ligar os equipamentos."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -1750,6 +1898,52 @@ window.TOPICOS.t05 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "XWahAwXeBic",
+    "titulo": "Cabo par trançado, parte 1",
+    "canal": "Bóson Treinamentos",
+    "tempo": "15 min",
+    "ano": 2013,
+    "topicos": [
+     "t05-cobre"
+    ],
+    "mostra": "Como o cabo é feito e por que os fios são trançados."
+   },
+   {
+    "id": "LS6khIsIPbM",
+    "titulo": "Cabo par trançado, parte 2: categorias",
+    "canal": "Bóson Treinamentos",
+    "tempo": "8 min",
+    "ano": 2013,
+    "topicos": [
+     "t05-cobre"
+    ],
+    "mostra": "As categorias do cabo. Vídeo de 2013, confira as mais novas na explicação."
+   },
+   {
+    "id": "ZxextAnZ6mg",
+    "titulo": "Cabo par trançado, parte 3: conectores",
+    "canal": "Bóson Treinamentos",
+    "tempo": "9 min",
+    "ano": 2013,
+    "topicos": [
+     "t05-cobre"
+    ],
+    "mostra": "A ordem dos fios no conector."
+   },
+   {
+    "id": "eIpJc2qEdH8",
+    "titulo": "Cabo coaxial",
+    "canal": "Bóson Treinamentos",
+    "tempo": "12 min",
+    "ano": 2014,
+    "topicos": [
+     "t05-cobre"
+    ],
+    "mostra": "As partes e os usos do cabo coaxial."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -1921,6 +2115,19 @@ window.TOPICOS.t05 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "7OG0Ek7euNY",
+    "titulo": "Fibra óptica",
+    "canal": "Bóson Treinamentos",
+    "tempo": "6 min",
+    "ano": 2013,
+    "topicos": [
+     "t05-fibra"
+    ],
+    "mostra": "O núcleo, a luz e a diferença entre monomodo e multimodo."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FUNDEP, UFOP 2024, Técnico de TI",

@@ -96,6 +96,31 @@ window.TOPICOS.t03 = [
     "t09-bash"
    ]
   ],
+  "videos": [
+   {
+    "id": "C6qMnRDKOBc",
+    "titulo": "Introdução aos sistemas operacionais",
+    "canal": "Prof. Marcel Rios",
+    "tempo": "8 min",
+    "ano": 2023,
+    "topicos": [
+     "t03-conceitos"
+    ],
+    "mostra": "O que é e para que serve um sistema operacional.",
+    "falta": "o kernel e os processos"
+   },
+   {
+    "id": "GuBpmasRVus",
+    "titulo": "O que é um kernel",
+    "canal": "Bóson Treinamentos",
+    "tempo": "17 min",
+    "ano": 2025,
+    "topicos": [
+     "t03-conceitos"
+    ],
+    "mostra": "O núcleo do sistema e a diferença entre monolítico e microkernel."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -330,6 +355,19 @@ window.TOPICOS.t03 = [
     "t08-listas"
    ]
   ],
+  "videos": [
+   {
+    "id": "JbDHLaf1c5Y",
+    "titulo": "Processos e threads",
+    "canal": "Bóson Treinamentos",
+    "tempo": "24 min",
+    "ano": 2025,
+    "topicos": [
+     "t03-processos"
+    ],
+    "mostra": "O que é um processo, o que é uma thread e como se relacionam."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "Verbena, IFS 2024, Téc. TI Infraestrutura",
@@ -530,6 +568,30 @@ window.TOPICOS.t03 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "3hdU4bEw--c",
+    "titulo": "Algoritmos de escalonamento",
+    "canal": "Prof. Paulo Vitor",
+    "tempo": "12 min",
+    "ano": 2020,
+    "topicos": [
+     "t03-escalon"
+    ],
+    "mostra": "Como o sistema escolhe quem usa o processador, com prioridade e preempção."
+   },
+   {
+    "id": "SuqbMSnNSEk",
+    "titulo": "O que são deadlocks",
+    "canal": "Guilherme Bezerra",
+    "tempo": "8 min",
+    "ano": 2021,
+    "topicos": [
+     "t03-escalon"
+    ],
+    "mostra": "Quando processos travam esperando recursos uns dos outros."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -722,6 +784,30 @@ window.TOPICOS.t03 = [
     "estrutura em que o último a entrar é o primeiro a sair",
     "t08-listas"
    ]
+  ],
+  "videos": [
+   {
+    "id": "19WBGJ1gLzQ",
+    "titulo": "Paginação e memória virtual",
+    "canal": "Bits Conceituais",
+    "tempo": "9 min",
+    "ano": 2026,
+    "topicos": [
+     "t03-memoria"
+    ],
+    "mostra": "Como o sistema divide e distribui a memória."
+   },
+   {
+    "id": "z11N1DhgYO0",
+    "titulo": "Memória virtual",
+    "canal": "Dicionário de Informática",
+    "tempo": "9 min",
+    "ano": 2020,
+    "topicos": [
+     "t03-memoria"
+    ],
+    "mostra": "O uso do disco como extensão da memória RAM."
+   }
   ],
   "jaCaiu": [
    {
@@ -917,6 +1003,20 @@ window.TOPICOS.t03 = [
     "vários discos trabalhando como um só, para ganhar velocidade ou segurança",
     "t04-discos"
    ]
+  ],
+  "videos": [
+   {
+    "id": "GueApywXAxs",
+    "titulo": "Gerência de dispositivos",
+    "canal": "Prof. Marcel Rios",
+    "tempo": "22 min",
+    "ano": 2022,
+    "topicos": [
+     "t03-disp"
+    ],
+    "mostra": "Drivers, controladores e dispositivos de bloco.",
+    "falta": "interrupção e spool"
+   }
   ],
   "jaCaiu": [
    {
@@ -1167,6 +1267,19 @@ window.TOPICOS.t03 = [
     "embaralhar os dados para que só quem tem a chave consiga ler",
     "t11-cripto"
    ]
+  ],
+  "videos": [
+   {
+    "id": "vGNVInvJbyI",
+    "titulo": "Sistemas de arquivos em 9 minutos",
+    "canal": "DuarttHub",
+    "tempo": "9 min",
+    "ano": 2026,
+    "topicos": [
+     "t03-arquivos"
+    ],
+    "mostra": "NTFS, FAT32 e outros, com limites e journaling."
+   }
   ],
   "jaCaiu": [
    {

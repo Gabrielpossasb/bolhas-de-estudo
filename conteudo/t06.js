@@ -142,6 +142,30 @@ window.TOPICOS.t06 = [
     "t07-dhcp"
    ]
   ],
+  "videos": [
+   {
+    "id": "65B_GENms18",
+    "titulo": "Endereço IPv4 e classes",
+    "canal": "Bóson Treinamentos",
+    "tempo": "20 min",
+    "ano": 2017,
+    "topicos": [
+     "t06-ipv4"
+    ],
+    "mostra": "A estrutura do endereço e as classes."
+   },
+   {
+    "id": "s2bv_mKEctA",
+    "titulo": "O que é IP privado",
+    "canal": "Bóson Treinamentos",
+    "tempo": "13 min",
+    "ano": 2018,
+    "topicos": [
+     "t06-ipv4"
+    ],
+    "mostra": "As faixas reservadas para redes internas."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -368,6 +392,19 @@ window.TOPICOS.t06 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "wBBrO06HIP4",
+    "titulo": "O que é máscara de sub-rede",
+    "canal": "Bóson Treinamentos",
+    "tempo": "18 min",
+    "ano": 2018,
+    "topicos": [
+     "t06-mascara"
+    ],
+    "mostra": "Como a máscara separa rede e host."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -530,6 +567,19 @@ window.TOPICOS.t06 = [
     "a saída da rede local para as outras redes, em geral o roteador",
     "t06-rotas"
    ]
+  ],
+  "videos": [
+   {
+    "id": "h5JsGKLVLtg",
+    "titulo": "Cálculo de sub-redes",
+    "canal": "Hardware Redes Brasil",
+    "tempo": "14 min",
+    "ano": 2022,
+    "topicos": [
+     "t06-sub"
+    ],
+    "mostra": "Conta resolvida na prática, com rede, hosts e broadcast."
+   }
   ],
   "jaCaiu": [
    {
@@ -747,6 +797,30 @@ window.TOPICOS.t06 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "y9Vx5l-th9Y",
+    "titulo": "Introdução ao roteamento de pacotes IP",
+    "canal": "NICbrvideos",
+    "tempo": "7 min",
+    "ano": 2014,
+    "topicos": [
+     "t06-rotas"
+    ],
+    "mostra": "Como o roteador usa a tabela para escolher o caminho."
+   },
+   {
+    "id": "NMQCcXG8TAU",
+    "titulo": "Roteamento estático e dinâmico",
+    "canal": "Hackone, CCIE Lucas Palma",
+    "tempo": "21 min",
+    "ano": 2024,
+    "topicos": [
+     "t06-rotas"
+    ],
+    "mostra": "A diferença entre os dois e quando usar."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -985,6 +1059,30 @@ window.TOPICOS.t06 = [
     "embaralhar os dados para que só quem tem a chave consiga ler",
     "t11-cripto"
    ]
+  ],
+  "videos": [
+   {
+    "id": "2sEz-sz0LSw",
+    "titulo": "NAT: o que é e como funciona",
+    "canal": "Descomplicando a TI",
+    "tempo": "14 min",
+    "ano": 2025,
+    "topicos": [
+     "t06-natvpn"
+    ],
+    "mostra": "Como vários computadores usam um só IP público."
+   },
+   {
+    "id": "TH-tdW8UHRM",
+    "titulo": "Como as VPNs funcionam",
+    "canal": "Bits Conceituais",
+    "tempo": "7 min",
+    "ano": 2025,
+    "topicos": [
+     "t06-natvpn"
+    ],
+    "mostra": "Túnel, criptografia e IPsec."
+   }
   ],
   "jaCaiu": [
    {
@@ -1233,6 +1331,30 @@ window.TOPICOS.t06 = [
     "t07-dns"
    ]
   ],
+  "videos": [
+   {
+    "id": "BpZNuc-xjFg",
+    "titulo": "O que é o IPv6",
+    "canal": "Hardware Redes Brasil",
+    "tempo": "18 min",
+    "ano": 2025,
+    "topicos": [
+     "t06-ipv6"
+    ],
+    "mostra": "Por que ele existe e o que muda em relação ao IPv4."
+   },
+   {
+    "id": "g1Gt-i19pcA",
+    "titulo": "Tipos de endereço IPv6",
+    "canal": "Prof Sérgio Cardoso",
+    "tempo": "24 min",
+    "ano": 2020,
+    "topicos": [
+     "t06-ipv6"
+    ],
+    "mostra": "Unicast, multicast, anycast, global e de link local."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -1394,6 +1516,30 @@ window.TOPICOS.t06 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "WXkwAmxUVn0",
+    "titulo": "O que é VLAN",
+    "canal": "Bóson Treinamentos",
+    "tempo": "13 min",
+    "ano": 2013,
+    "topicos": [
+     "t06-vlan"
+    ],
+    "mostra": "Como dividir um switch em redes separadas."
+   },
+   {
+    "id": "9C9TEmf1TkQ",
+    "titulo": "VLAN trunk e 802.1Q",
+    "canal": "Simplificando TI",
+    "tempo": "14 min",
+    "ano": 2018,
+    "topicos": [
+     "t06-vlan"
+    ],
+    "mostra": "Como várias VLANs passam pelo mesmo cabo."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -1623,6 +1769,19 @@ window.TOPICOS.t06 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "jGYt9V5RXpQ",
+    "titulo": "Padrões 802.11 do Wi-Fi",
+    "canal": "Hackone, CCIE Lucas Palma",
+    "tempo": "11 min",
+    "ano": 2024,
+    "topicos": [
+     "t06-wifi"
+    ],
+    "mostra": "Os padrões, as frequências e os canais."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -1850,6 +2009,19 @@ window.TOPICOS.t06 = [
     "embaralhar os dados para que só quem tem a chave consiga ler",
     "t11-cripto"
    ]
+  ],
+  "videos": [
+   {
+    "id": "tr7LiVrVk5o",
+    "titulo": "WEP, WPA, WPA2, WPA3 e WPS",
+    "canal": "Dicionário de Informática",
+    "tempo": "23 min",
+    "ano": 2023,
+    "topicos": [
+     "t06-wifiseg"
+    ],
+    "mostra": "A evolução da segurança no Wi-Fi e os riscos do WPS."
+   }
   ],
   "jaCaiu": [
    {
@@ -2108,6 +2280,19 @@ window.TOPICOS.t06 = [
     "filtro que libera ou bloqueia o tráfego de rede",
     "t11-defesa"
    ]
+  ],
+  "videos": [
+   {
+    "id": "lu16y51_5so",
+    "titulo": "Comandos para diagnosticar uma rede",
+    "canal": "TI Ninja",
+    "tempo": "13 min",
+    "ano": 2026,
+    "topicos": [
+     "t06-diag"
+    ],
+    "mostra": "ipconfig, ping, nslookup, tracert e outros."
+   }
   ],
   "jaCaiu": [
    {

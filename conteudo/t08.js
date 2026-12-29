@@ -107,6 +107,19 @@ window.TOPICOS.t08 = [
     "t09-bash"
    ]
   ],
+  "videos": [
+   {
+    "id": "cNbAaNv3lH8",
+    "titulo": "Algoritmo, fluxograma e diagrama de Chapin",
+    "canal": "Bóson Treinamentos",
+    "tempo": "12 min",
+    "ano": 2021,
+    "topicos": [
+     "t08-logica"
+    ],
+    "mostra": "O que é algoritmo e como desenhar um."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -307,6 +320,19 @@ window.TOPICOS.t08 = [
     "tabela com todas as combinações de verdadeiro e falso",
     "t20-tabela"
    ]
+  ],
+  "videos": [
+   {
+    "id": "dfwA6Zj1LB4",
+    "titulo": "Variáveis, tipos de dados e operadores",
+    "canal": "Hashtag Programação",
+    "tempo": "35 min",
+    "ano": 2024,
+    "topicos": [
+     "t08-tipos"
+    ],
+    "mostra": "Tipos, constantes e operadores, com exemplos."
+   }
   ],
   "jaCaiu": [
    {
@@ -525,6 +551,19 @@ window.TOPICOS.t08 = [
     "t08-listas"
    ]
   ],
+  "videos": [
+   {
+    "id": "uX0r1JlyDFg",
+    "titulo": "scanf e printf em C",
+    "canal": "Prof Romerson Oliveira",
+    "tempo": "13 min",
+    "ano": 2020,
+    "topicos": [
+     "t08-cbase"
+    ],
+    "mostra": "Entrada e saída de dados na linguagem C."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -732,6 +771,41 @@ window.TOPICOS.t08 = [
     "t08-vetores"
    ]
   ],
+  "videos": [
+   {
+    "id": "DMZTV4w5xL4",
+    "titulo": "if e else em C",
+    "canal": "Eu TI Ensino",
+    "tempo": "8 min",
+    "ano": 2022,
+    "topicos": [
+     "t08-controle"
+    ],
+    "mostra": "Como o programa toma decisões."
+   },
+   {
+    "id": "xgwrJNZGo24",
+    "titulo": "switch-case em C",
+    "canal": "Pietro Martins De Oliveira",
+    "tempo": "9 min",
+    "ano": 2022,
+    "topicos": [
+     "t08-controle"
+    ],
+    "mostra": "Decisão com várias opções."
+   },
+   {
+    "id": "bKOvjQsVMKE",
+    "titulo": "while, do-while e for em C",
+    "canal": "Pietro Martins De Oliveira",
+    "tempo": "15 min",
+    "ano": 2021,
+    "topicos": [
+     "t08-controle"
+    ],
+    "mostra": "As três estruturas de repetição."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -898,6 +972,30 @@ window.TOPICOS.t08 = [
     "variável que guarda um endereço de memória",
     "t08-ponteiros"
    ]
+  ],
+  "videos": [
+   {
+    "id": "Ug9k0t5vJvs",
+    "titulo": "Passagem por valor e por referência",
+    "canal": "Fernando Emilio Puntel",
+    "tempo": "10 min",
+    "ano": 2020,
+    "topicos": [
+     "t08-funcoes"
+    ],
+    "mostra": "O que muda ao passar o valor ou o endereço para uma função."
+   },
+   {
+    "id": "qUe36p4P2CI",
+    "titulo": "Recursividade",
+    "canal": "Ludigo",
+    "tempo": "8 min",
+    "ano": 2024,
+    "topicos": [
+     "t08-funcoes"
+    ],
+    "mostra": "A função que chama a si mesma, com caso base e fatorial."
+   }
   ],
   "jaCaiu": [
    {
@@ -1133,6 +1231,41 @@ window.TOPICOS.t08 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "OPa3tY4ne38",
+    "titulo": "Vetores, matrizes e structs em C",
+    "canal": "Pietro Martins De Oliveira",
+    "tempo": "23 min",
+    "ano": 2021,
+    "topicos": [
+     "t08-vetores"
+    ],
+    "mostra": "Índices, linhas e colunas."
+   },
+   {
+    "id": "TbHC1VR2kKk",
+    "titulo": "Busca binária em vetores",
+    "canal": "DesCOMPlica, Oliba!",
+    "tempo": "10 min",
+    "ano": 2022,
+    "topicos": [
+     "t08-vetores"
+    ],
+    "mostra": "Como achar um valor dividindo o vetor ordenado ao meio."
+   },
+   {
+    "id": "8RkZoBZNNgI",
+    "titulo": "Bubble sort passo a passo",
+    "canal": "Elemar Junior",
+    "tempo": "6 min",
+    "ano": 2022,
+    "topicos": [
+     "t08-vetores"
+    ],
+    "mostra": "Ordenação por trocas entre vizinhos."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -1322,6 +1455,19 @@ window.TOPICOS.t08 = [
     "em C, junta vários campos em um tipo só",
     "t08-listas"
    ]
+  ],
+  "videos": [
+   {
+    "id": "1Hgl4TU8CB0",
+    "titulo": "Ponteiros em C",
+    "canal": "WR Kits",
+    "tempo": "15 min",
+    "ano": 2023,
+    "topicos": [
+     "t08-ponteiros"
+    ],
+    "mostra": "Endereço de memória e uso do asterisco."
+   }
   ],
   "jaCaiu": [
    {
@@ -1516,6 +1662,19 @@ window.TOPICOS.t08 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "OwiHoj-mAi8",
+    "titulo": "Listas, pilhas e filas",
+    "canal": "Bóson Treinamentos",
+    "tempo": "15 min",
+    "ano": 2022,
+    "topicos": [
+     "t08-listas"
+    ],
+    "mostra": "A diferença entre as três, com LIFO e FIFO."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2020, Técnico de TI",
@@ -1704,6 +1863,30 @@ window.TOPICOS.t08 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "D48V-yGNrN0",
+    "titulo": "Árvores binárias",
+    "canal": "Fernando Emilio Puntel",
+    "tempo": "10 min",
+    "ano": 2025,
+    "topicos": [
+     "t08-arvores"
+    ],
+    "mostra": "Raiz, folhas e os lados esquerdo e direito."
+   },
+   {
+    "id": "4W8bTrDmpck",
+    "titulo": "Grafos em 12 minutos",
+    "canal": "Fernando Emilio Puntel",
+    "tempo": "12 min",
+    "ano": 2025,
+    "topicos": [
+     "t08-arvores"
+    ],
+    "mostra": "Vértices, arestas, grau e direção."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -1925,6 +2108,19 @@ window.TOPICOS.t08 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "b311Bjae6sE",
+    "titulo": "Abrir e fechar arquivos em C",
+    "canal": "Prof Romerson Oliveira",
+    "tempo": "19 min",
+    "ano": 2020,
+    "topicos": [
+     "t08-carq"
+    ],
+    "mostra": "Ponteiro de arquivo, fopen e fclose. Os outros comandos estão na explicação."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {

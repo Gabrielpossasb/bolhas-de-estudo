@@ -61,6 +61,31 @@ window.TOPICOS.t26 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "Kf_YzZ0CnIs",
+    "titulo": "Razão e proporção",
+    "canal": "Gis com Giz",
+    "tempo": "18 min",
+    "ano": 2020,
+    "topicos": [
+     "t26-razao",
+     "t26-prop"
+    ],
+    "mostra": "O que é razão, com exemplos, e a ideia de proporção."
+   },
+   {
+    "id": "iSsgUabYmXQ",
+    "titulo": "Escala em 12 minutos",
+    "canal": "Sandro Curió",
+    "tempo": "12 min",
+    "ano": 2025,
+    "topicos": [
+     "t26-razao"
+    ],
+    "mostra": "Como calcular distâncias em mapas e plantas."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -186,6 +211,31 @@ window.TOPICOS.t26 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "Kf_YzZ0CnIs",
+    "titulo": "Razão e proporção",
+    "canal": "Gis com Giz",
+    "tempo": "18 min",
+    "ano": 2020,
+    "topicos": [
+     "t26-razao",
+     "t26-prop"
+    ],
+    "mostra": "O que é razão, com exemplos, e a ideia de proporção."
+   },
+   {
+    "id": "6Dsta1eZ1BA",
+    "titulo": "Divisões proporcionais",
+    "canal": "Professor Ferretto",
+    "tempo": "27 min",
+    "ano": 2019,
+    "topicos": [
+     "t26-prop"
+    ],
+    "mostra": "Divisão direta e inversamente proporcional."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -373,6 +423,19 @@ window.TOPICOS.t26 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "xuQgQTiD3mw",
+    "titulo": "Regra de três simples e composta",
+    "canal": "Sandro Curió",
+    "tempo": "12 min",
+    "ano": 2024,
+    "topicos": [
+     "t26-regra"
+    ],
+    "mostra": "Grandezas diretas e inversas, com exemplos."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -558,6 +621,30 @@ window.TOPICOS.t26 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "7Xb7LxrL1Ws",
+    "titulo": "Medidas de tempo",
+    "canal": "Gis com Giz",
+    "tempo": "16 min",
+    "ano": 2020,
+    "topicos": [
+     "t26-unid"
+    ],
+    "mostra": "Converter horas, minutos e segundos."
+   },
+   {
+    "id": "0RyV6qUoG3g",
+    "titulo": "Velocidade média em 12 minutos",
+    "canal": "Sandro Curió",
+    "tempo": "12 min",
+    "ano": 2025,
+    "topicos": [
+     "t26-unid"
+    ],
+    "mostra": "Distância, tempo e velocidade."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -759,6 +846,19 @@ window.TOPICOS.t26 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "azedx0uou64",
+    "titulo": "Porcentagem em 8 minutos",
+    "canal": "Sandro Curió",
+    "tempo": "8 min",
+    "ano": 2020,
+    "topicos": [
+     "t26-porc"
+    ],
+    "mostra": "Como calcular de forma rápida."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -942,6 +1042,19 @@ window.TOPICOS.t26 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "vzvmEdHuJj0",
+    "titulo": "Aumentos e descontos sucessivos",
+    "canal": "Matemática no Papel",
+    "tempo": "7 min",
+    "ano": 2017,
+    "topicos": [
+     "t26-var"
+    ],
+    "mostra": "Por que não basta somar as porcentagens."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -1097,6 +1210,19 @@ window.TOPICOS.t26 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "RNVgJHpOUrA",
+    "titulo": "Juros simples e compostos",
+    "canal": "Felippe Loureiro",
+    "tempo": "20 min",
+    "ano": 2022,
+    "topicos": [
+     "t26-juros"
+    ],
+    "mostra": "A diferença entre os dois e o cálculo do montante."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Técnico de TI",
@@ -1223,6 +1349,19 @@ window.TOPICOS.t26 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "iNCkGogNtKI",
+    "titulo": "Probabilidade em 13 minutos",
+    "canal": "Sandro Curió",
+    "tempo": "13 min",
+    "ano": 2020,
+    "topicos": [
+     "t26-prob"
+    ],
+    "mostra": "Casos favoráveis divididos pelos possíveis."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2022, Técnico de TI",
@@ -1408,6 +1547,52 @@ window.TOPICOS.t26 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "rmexMgoGT-o",
+    "titulo": "Probabilidade: regra do E e do OU",
+    "canal": "Prof. Caio, Matemática do ENEM",
+    "tempo": "6 min",
+    "ano": 2021,
+    "topicos": [
+     "t26-eou"
+    ],
+    "mostra": "Quando multiplicar e quando somar."
+   },
+   {
+    "id": "DSx5f0O1lF4",
+    "titulo": "Probabilidade da união de eventos",
+    "canal": "Matemática no Papel",
+    "tempo": "10 min",
+    "ano": 2022,
+    "topicos": [
+     "t26-eou"
+    ],
+    "mostra": "Por que descontar a interseção."
+   },
+   {
+    "id": "Fk8IfLvx7g0",
+    "titulo": "Evento complementar",
+    "canal": "Equaciona com Paulo Pereira",
+    "tempo": "8 min",
+    "ano": 2016,
+    "topicos": [
+     "t26-eou"
+    ],
+    "mostra": "Calcular pelo que não acontece."
+   },
+   {
+    "id": "WlUgwydaLcw",
+    "titulo": "Probabilidade condicional",
+    "canal": "Sandro Curió",
+    "tempo": "10 min",
+    "ano": 2020,
+    "topicos": [
+     "t26-eou"
+    ],
+    "mostra": "Quando já se sabe parte do resultado."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFES 2022, Técnico de TI",
@@ -1537,6 +1722,30 @@ window.TOPICOS.t26 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "_8mZOSXCRp8",
+    "titulo": "Permutação, arranjo e combinação",
+    "canal": "Sandro Curió",
+    "tempo": "28 min",
+    "ano": 2024,
+    "topicos": [
+     "t26-comb"
+    ],
+    "mostra": "A base da contagem e quando usar cada uma."
+   },
+   {
+    "id": "TQIfSAi7B-8",
+    "titulo": "10 questões de combinatória e probabilidade",
+    "canal": "Matemática com Douglas de Souza",
+    "tempo": "34 min",
+    "ano": 2026,
+    "topicos": [
+     "t26-comb"
+    ],
+    "mostra": "Questões resolvidas, com comissões e probabilidade."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFGD 2021 (CPTA-2021, prova em 2022), Técnico de TI",

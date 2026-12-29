@@ -104,6 +104,19 @@ window.TOPICOS.t10 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "2oFepn1KXQM",
+    "titulo": "Sistema gerenciador de banco de dados",
+    "canal": "Dicionário de Informática",
+    "tempo": "27 min",
+    "ano": 2024,
+    "topicos": [
+     "t10-sgbd"
+    ],
+    "mostra": "O que é o SGBD e o que ele faz."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -306,6 +319,20 @@ window.TOPICOS.t10 = [
     "t10-ddl"
    ]
   ],
+  "videos": [
+   {
+    "id": "sbIT5UXTEg8",
+    "titulo": "Chave primária, estrangeira e outras",
+    "canal": "Bóson Treinamentos",
+    "tempo": "16 min",
+    "ano": 2017,
+    "topicos": [
+     "t10-relacional"
+    ],
+    "mostra": "Os tipos de chave.",
+    "falta": "a integridade referencial"
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFGD 2021, Técnico de TI",
@@ -495,6 +522,19 @@ window.TOPICOS.t10 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "4BkzvLOzIdU",
+    "titulo": "Diagrama entidade-relacionamento",
+    "canal": "DesCOMPlica, Oliba!",
+    "tempo": "15 min",
+    "ano": 2021,
+    "topicos": [
+     "t10-der"
+    ],
+    "mostra": "Entidades, atributos, relacionamentos e cardinalidade."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFES 2024, Técnico de TI",
@@ -684,6 +724,19 @@ window.TOPICOS.t10 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "TOFZQ5wm1UI",
+    "titulo": "Normalização: 1FN, 2FN e 3FN",
+    "canal": "DesCOMPlica, Oliba!",
+    "tempo": "17 min",
+    "ano": 2020,
+    "topicos": [
+     "t10-normal"
+    ],
+    "mostra": "Cada forma normal aplicada em um exemplo."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFGD 2021, Técnico de TI",
@@ -904,6 +957,52 @@ window.TOPICOS.t10 = [
     "t10-trans"
    ]
   ],
+  "videos": [
+   {
+    "id": "H1_3ttK2Wbw",
+    "titulo": "MySQL: CREATE TABLE",
+    "canal": "Bóson Treinamentos",
+    "tempo": "7 min",
+    "ano": 2013,
+    "topicos": [
+     "t10-ddl"
+    ],
+    "mostra": "Criar tabelas e definir a chave."
+   },
+   {
+    "id": "ONfaKQOyjH4",
+    "titulo": "MySQL: INSERT INTO",
+    "canal": "Bóson Treinamentos",
+    "tempo": "11 min",
+    "ano": 2013,
+    "topicos": [
+     "t10-ddl"
+    ],
+    "mostra": "Inserir dados."
+   },
+   {
+    "id": "0n8_RS-iNr0",
+    "titulo": "MySQL: UPDATE",
+    "canal": "Bóson Treinamentos",
+    "tempo": "6 min",
+    "ano": 2013,
+    "topicos": [
+     "t10-ddl"
+    ],
+    "mostra": "Alterar registros."
+   },
+   {
+    "id": "f-r0VqSuT58",
+    "titulo": "MySQL: DELETE e TRUNCATE",
+    "canal": "Bóson Treinamentos",
+    "tempo": "7 min",
+    "ano": 2013,
+    "topicos": [
+     "t10-ddl"
+    ],
+    "mostra": "Apagar registros e a diferença entre os dois."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFGD 2021, Técnico de TI",
@@ -1104,6 +1203,41 @@ window.TOPICOS.t10 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "5sTFJHOSDvg",
+    "titulo": "MySQL: SELECT",
+    "canal": "Bóson Treinamentos",
+    "tempo": "7 min",
+    "ano": 2013,
+    "topicos": [
+     "t10-select"
+    ],
+    "mostra": "Consultas simples."
+   },
+   {
+    "id": "XytX5Ok9qGU",
+    "titulo": "MySQL: WHERE",
+    "canal": "Bóson Treinamentos",
+    "tempo": "5 min",
+    "ano": 2013,
+    "topicos": [
+     "t10-select"
+    ],
+    "mostra": "Filtrar o resultado."
+   },
+   {
+    "id": "qAtiTGjxrcA",
+    "titulo": "MySQL: ORDER BY",
+    "canal": "Bóson Treinamentos",
+    "tempo": "5 min",
+    "ano": 2013,
+    "topicos": [
+     "t10-select"
+    ],
+    "mostra": "Ordem crescente e decrescente."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FUNDEP, UFOP 2024, Técnico de TI",
@@ -1298,6 +1432,41 @@ window.TOPICOS.t10 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "RMv2V6RG4vw",
+    "titulo": "MySQL: MAX, MIN, AVG, COUNT e SUM",
+    "canal": "Bóson Treinamentos",
+    "tempo": "7 min",
+    "ano": 2013,
+    "topicos": [
+     "t10-group"
+    ],
+    "mostra": "As funções de agregação."
+   },
+   {
+    "id": "RIOTRrTmDwA",
+    "titulo": "MySQL: GROUP BY",
+    "canal": "Bóson Treinamentos",
+    "tempo": "12 min",
+    "ano": 2013,
+    "topicos": [
+     "t10-group"
+    ],
+    "mostra": "Agrupar registros."
+   },
+   {
+    "id": "W526HRx84oE",
+    "titulo": "MySQL: HAVING",
+    "canal": "Bóson Treinamentos",
+    "tempo": "9 min",
+    "ano": 2013,
+    "topicos": [
+     "t10-group"
+    ],
+    "mostra": "Filtrar os grupos."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FUNDEP, UFOP 2024, Técnico de TI",
@@ -1503,6 +1672,30 @@ window.TOPICOS.t10 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "C_OpAzDImfI",
+    "titulo": "MySQL: INNER JOIN",
+    "canal": "Bóson Treinamentos",
+    "tempo": "13 min",
+    "ano": 2013,
+    "topicos": [
+     "t10-join"
+    ],
+    "mostra": "Juntar tabelas pelo que há em comum."
+   },
+   {
+    "id": "4m3HNtsFRoI",
+    "titulo": "MySQL: LEFT e RIGHT JOIN",
+    "canal": "Bóson Treinamentos",
+    "tempo": "15 min",
+    "ano": 2013,
+    "topicos": [
+     "t10-join"
+    ],
+    "mostra": "Manter as linhas sem par de um dos lados."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -1695,6 +1888,19 @@ window.TOPICOS.t10 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "iFmL8Ys46Z0",
+    "titulo": "Transações e ACID",
+    "canal": "DesCOMPlica, Oliba!",
+    "tempo": "8 min",
+    "ano": 2021,
+    "topicos": [
+     "t10-trans"
+    ],
+    "mostra": "As quatro propriedades, com COMMIT, ROLLBACK e SAVEPOINT."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",
@@ -1926,6 +2132,30 @@ window.TOPICOS.t10 = [
     "lei brasileira de proteção de dados pessoais",
     "t11-lgpd1"
    ]
+  ],
+  "videos": [
+   {
+    "id": "Bi_HAkg_n1Q",
+    "titulo": "MySQL: GRANT e REVOKE",
+    "canal": "Bóson Treinamentos",
+    "tempo": "19 min",
+    "ano": 2016,
+    "topicos": [
+     "t10-admin"
+    ],
+    "mostra": "Dar e retirar privilégios."
+   },
+   {
+    "id": "0dR1tURsfrM",
+    "titulo": "MySQL: backup com mysqldump",
+    "canal": "Bóson Treinamentos",
+    "tempo": "9 min",
+    "ano": 2013,
+    "topicos": [
+     "t10-admin"
+    ],
+    "mostra": "Copiar e restaurar o banco."
+   }
   ],
   "jaCaiu": [],
   "criados": [

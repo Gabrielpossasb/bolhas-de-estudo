@@ -122,6 +122,19 @@ window.TOPICOS.t11 = [
     "t11-cripto"
    ]
   ],
+  "videos": [
+   {
+    "id": "C8ZTng3xRiA",
+    "titulo": "Confidencialidade, integridade, disponibilidade e autenticidade",
+    "canal": "Romilton Júnior",
+    "tempo": "11 min",
+    "ano": 2024,
+    "topicos": [
+     "t11-pilares"
+    ],
+    "mostra": "Os quatro princípios, para concursos."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Infraestrutura",
@@ -357,6 +370,19 @@ window.TOPICOS.t11 = [
     "t11-cripto"
    ]
   ],
+  "videos": [
+   {
+    "id": "ASJ8QeWPd_o",
+    "titulo": "Tipos de vírus em 8 minutos",
+    "canal": "DuarttHub",
+    "tempo": "8 min",
+    "ano": 2025,
+    "topicos": [
+     "t11-malware"
+    ],
+    "mostra": "Vírus, worm, cavalo de troia, backdoor e outros. O vídeo chama tudo de vírus, na prova são tipos diferentes de malware."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFES 2024, Técnico de TI",
@@ -589,6 +615,30 @@ window.TOPICOS.t11 = [
     "embaralhar os dados para que só quem tem a chave consiga ler",
     "t11-cripto"
    ]
+  ],
+  "videos": [
+   {
+    "id": "6OHKRA8T18I",
+    "titulo": "Phishing e pharming",
+    "canal": "Dicionário de Informática",
+    "tempo": "5 min",
+    "ano": 2020,
+    "topicos": [
+     "t11-golpes"
+    ],
+    "mostra": "A diferença entre os dois golpes."
+   },
+   {
+    "id": "STYZMENZ9mQ",
+    "titulo": "Tipos de ataque em 8 minutos",
+    "canal": "DuarttHub",
+    "tempo": "8 min",
+    "ano": 2025,
+    "topicos": [
+     "t11-golpes"
+    ],
+    "mostra": "Engenharia social, força bruta, DDoS, injeção de SQL e outros."
+   }
   ],
   "jaCaiu": [
    {
@@ -830,6 +880,30 @@ window.TOPICOS.t11 = [
     "t11-cripto"
    ]
   ],
+  "videos": [
+   {
+    "id": "HQrQLxAYZnY",
+    "titulo": "Firewall e a segurança da informação",
+    "canal": "Dicionário de Informática",
+    "tempo": "22 min",
+    "ano": 2023,
+    "topicos": [
+     "t11-defesa"
+    ],
+    "mostra": "O que o firewall filtra e os tipos que existem."
+   },
+   {
+    "id": "1oJkTuIsqTA",
+    "titulo": "IDS e IPS",
+    "canal": "Dicionário de Informática",
+    "tempo": "11 min",
+    "ano": 2021,
+    "topicos": [
+     "t11-defesa"
+    ],
+    "mostra": "A diferença entre detectar e impedir uma intrusão."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFES 2024, Técnico de TI",
@@ -1038,6 +1112,20 @@ window.TOPICOS.t11 = [
     "resumo de tamanho fixo que não permite voltar ao original",
     "t11-cripto"
    ]
+  ],
+  "videos": [
+   {
+    "id": "apvrjmYOzq8",
+    "titulo": "O que é MFA",
+    "canal": "Dicionário de Informática",
+    "tempo": "4 min",
+    "ano": 2026,
+    "topicos": [
+     "t11-acesso"
+    ],
+    "mostra": "Os fatores de autenticação e como combinar.",
+    "falta": "o menor privilégio"
+   }
   ],
   "jaCaiu": [
    {
@@ -1257,6 +1345,30 @@ window.TOPICOS.t11 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "-2vFngNFT4E",
+    "titulo": "Criptografia simétrica e assimétrica",
+    "canal": "Dicionário de Informática",
+    "tempo": "7 min",
+    "ano": 2023,
+    "topicos": [
+     "t11-cripto"
+    ],
+    "mostra": "Uma chave só ou um par de chaves."
+   },
+   {
+    "id": "UlRCVihN3pE",
+    "titulo": "Assinatura digital e hash",
+    "canal": "Dicionário de Informática",
+    "tempo": "6 min",
+    "ano": 2016,
+    "topicos": [
+     "t11-cripto"
+    ],
+    "mostra": "Como o hash e a chave privada garantem a assinatura."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFGD 2025, Téc. TI Suporte",
@@ -1479,6 +1591,19 @@ window.TOPICOS.t11 = [
     "t11-lgpd1"
    ]
   ],
+  "videos": [
+   {
+    "id": "ApEpJMvR1zE",
+    "titulo": "Backup normal, incremental e diferencial",
+    "canal": "Professor Danilo Vilanova",
+    "tempo": "14 min",
+    "ano": 2022,
+    "topicos": [
+     "t11-backup"
+    ],
+    "mostra": "O que cada tipo copia e o que faz com a marcação do arquivo."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FURG 2024, Técnico de TI Serviços de Rede",
@@ -1692,6 +1817,30 @@ window.TOPICOS.t11 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "flu6JPRHW04",
+    "titulo": "Tratamento de incidentes de segurança",
+    "canal": "NICbrvideos",
+    "tempo": "7 min",
+    "ano": 2014,
+    "topicos": [
+     "t11-incidentes"
+    ],
+    "mostra": "O que é um CSIRT e como ele age."
+   },
+   {
+    "id": "sYlJ-wX36wE",
+    "titulo": "Resposta a incidentes, do alerta à recuperação",
+    "canal": "Hacker VS Golpista",
+    "tempo": "6 min",
+    "ano": 2025,
+    "topicos": [
+     "t11-incidentes"
+    ],
+    "mostra": "As etapas da resposta: preparar, conter, erradicar e recuperar."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FURG 2024, Técnico de TI Serviços de Rede",
@@ -1924,6 +2073,43 @@ window.TOPICOS.t11 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "UFrkMsXp6sg",
+    "titulo": "LGPD: artigos 1º ao 6º e os 10 princípios",
+    "canal": "Pingu Concursos",
+    "tempo": "14 min",
+    "ano": 2026,
+    "topicos": [
+     "t11-lgpd1"
+    ],
+    "mostra": "Conceitos e princípios da lei.",
+    "falta": "as bases legais do artigo 7º"
+   },
+   {
+    "id": "So9Lhgbq2sk",
+    "titulo": "Resumo da LGPD",
+    "canal": "Me Julga, Cíntia Brunelli",
+    "tempo": "13 min",
+    "ano": 2023,
+    "topicos": [
+     "t11-lgpd1"
+    ],
+    "mostra": "Visão geral da lei, com o consentimento do titular."
+   },
+   {
+    "id": "XbuniaIh_Tc",
+    "titulo": "LGPD: conceitos e características",
+    "canal": "Professor Raphael Pinho",
+    "tempo": "30 min",
+    "ano": 2023,
+    "topicos": [
+     "t11-lgpd1",
+     "t11-lgpd2"
+    ],
+    "mostra": "Dados sensíveis, controlador e operador."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FURG 2024, Técnico de TI Serviços de Rede",
@@ -2141,6 +2327,32 @@ window.TOPICOS.t11 = [
    ]
   ],
   "conferido": "27/12/2026",
+  "videos": [
+   {
+    "id": "XbuniaIh_Tc",
+    "titulo": "LGPD: conceitos e características",
+    "canal": "Professor Raphael Pinho",
+    "tempo": "30 min",
+    "ano": 2023,
+    "topicos": [
+     "t11-lgpd1",
+     "t11-lgpd2"
+    ],
+    "mostra": "Dados sensíveis, controlador e operador."
+   },
+   {
+    "id": "0mUEVW7uNpk",
+    "titulo": "LGPD: agentes, segurança e pegadinhas",
+    "canal": "Tática Concurso",
+    "tempo": "11 min",
+    "ano": 2025,
+    "topicos": [
+     "t11-lgpd2"
+    ],
+    "mostra": "Os artigos 37 a 51, com controlador, operador e encarregado.",
+    "falta": "os direitos do titular"
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "UFV 2023, Técnico de TI",

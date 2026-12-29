@@ -93,6 +93,19 @@ window.TOPICOS.t13 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "Y_m2s4TXPyM",
+    "titulo": "Princípios da Administração Pública",
+    "canal": "Me Julga, Cíntia Brunelli",
+    "tempo": "10 min",
+    "ano": 2023,
+    "topicos": [
+     "t13-princ"
+    ],
+    "mostra": "Legalidade, impessoalidade, moralidade, publicidade e eficiência."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -257,6 +270,19 @@ window.TOPICOS.t13 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "1jxlt12qK-k",
+    "titulo": "Administração direta e indireta",
+    "canal": "Me Julga, Cíntia Brunelli",
+    "tempo": "15 min",
+    "ano": 2023,
+    "topicos": [
+     "t13-entid"
+    ],
+    "mostra": "Autarquias, fundações e estatais. A parte de licitação está na explicação."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -432,6 +458,30 @@ window.TOPICOS.t13 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "bETGpAsQygA",
+    "titulo": "Acesso a cargos, empregos e funções",
+    "canal": "Prof. Emerson Bruno",
+    "tempo": "21 min",
+    "ano": 2016,
+    "topicos": [
+     "t13-ingresso"
+    ],
+    "mostra": "O artigo 37, inciso I, para brasileiros e estrangeiros."
+   },
+   {
+    "id": "h5YbKkNIlFU",
+    "titulo": "Cargo em comissão e função de confiança",
+    "canal": "Professor Rodrigo Motta",
+    "tempo": "13 min",
+    "ano": 2023,
+    "topicos": [
+     "t13-ingresso"
+    ],
+    "mostra": "Quem pode ocupar cada um e para quais atribuições."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -606,6 +656,19 @@ window.TOPICOS.t13 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "-EziqptM0Y0",
+    "titulo": "Estabilidade, artigo 41",
+    "canal": "MR, Aulas de Direito",
+    "tempo": "8 min",
+    "ano": 2024,
+    "topicos": [
+     "t13-estab"
+    ],
+    "mostra": "Os três anos, a avaliação e a reintegração."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -784,6 +847,19 @@ window.TOPICOS.t13 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "67LlOWgDik0",
+    "titulo": "Regime do servidor, artigo 39",
+    "canal": "MR, Aulas de Direito",
+    "tempo": "10 min",
+    "ano": 2024,
+    "topicos": [
+     "t13-regime"
+    ],
+    "mostra": "Leitura comentada do artigo. Atenção: é de maio de 2024, antes de o STF validar, em novembro, o fim do regime único obrigatório."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -959,6 +1035,31 @@ window.TOPICOS.t13 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "x3i7bAUIW2I",
+    "titulo": "Remuneração dos servidores",
+    "canal": "Supremo, Flávia Campos",
+    "tempo": "13 min",
+    "ano": 2023,
+    "topicos": [
+     "t13-remun"
+    ],
+    "mostra": "Vencimento, subsídio, revisão geral e teto. É anterior às Emendas 135 e 143, que estão na explicação.",
+    "falta": "a irredutibilidade"
+   },
+   {
+    "id": "kDb9aksJpgk",
+    "titulo": "Teto remuneratório",
+    "canal": "Prof. Leonardo Saraiva",
+    "tempo": "12 min",
+    "ano": 2021,
+    "topicos": [
+     "t13-remun"
+    ],
+    "mostra": "O teto geral e os limites de Estados e Municípios. É anterior à Emenda 135, sobre as verbas indenizatórias."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -1145,6 +1246,19 @@ window.TOPICOS.t13 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "ocFcywMxayw",
+    "titulo": "Emenda 138 e a acumulação de cargos",
+    "canal": "Revisão Ensino Jurídico",
+    "tempo": "8 min",
+    "ano": 2025,
+    "topicos": [
+     "t13-acum"
+    ],
+    "mostra": "A regra atual: professor com outro cargo de qualquer natureza."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Assistente em Administração",
@@ -1313,6 +1427,19 @@ window.TOPICOS.t13 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "hGDwAgYXy9w",
+    "titulo": "Servidor em mandato eletivo, artigo 38",
+    "canal": "Prof. Emerson Bruno",
+    "tempo": "12 min",
+    "ano": 2020,
+    "topicos": [
+     "t13-mandato"
+    ],
+    "mostra": "O que muda para prefeito, vereador e outros mandatos."
+   }
+  ],
   "jaCaiu": [
    {
     "origem": "FAPEC, UFMS 2018, Assistente em Administração",
@@ -1476,6 +1603,19 @@ window.TOPICOS.t13 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "mUGw5DB2YRA",
+    "titulo": "Previdência do servidor, artigo 40",
+    "canal": "MR, Aulas de Direito",
+    "tempo": "30 min",
+    "ano": 2024,
+    "topicos": [
+     "t13-prev"
+    ],
+    "mostra": "Leitura comentada, com idades, contribuição e aposentadoria compulsória."
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
@@ -1650,6 +1790,31 @@ window.TOPICOS.t13 = [
    ]
   ],
   "conferido": "28/12/2026",
+  "videos": [
+   {
+    "id": "s8M637CD5Lk",
+    "titulo": "Responsabilidade civil do Estado",
+    "canal": "Me Julga, Cíntia Brunelli",
+    "tempo": "12 min",
+    "ano": 2021,
+    "topicos": [
+     "t13-resp"
+    ],
+    "mostra": "Responsabilidade objetiva, subjetiva e ação de regresso."
+   },
+   {
+    "id": "yfw9mlXw48E",
+    "titulo": "Lei de Improbidade atualizada",
+    "canal": "Fórmula da Aprovação, Gabriela Xavier",
+    "tempo": "17 min",
+    "ano": 2025,
+    "topicos": [
+     "t13-resp"
+    ],
+    "mostra": "Os tipos de ato e a exigência de dolo.",
+    "falta": "a prescrição"
+   }
+  ],
   "jaCaiu": [],
   "criados": [
    {
