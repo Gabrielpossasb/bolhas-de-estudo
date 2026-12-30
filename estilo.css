@@ -438,3 +438,25 @@ body.emprova header,body.emprova main{display:none}
   #pcartao{border:0;padding-inline:16px}
   .pbar{padding:8px 12px;font-size:15px}.pbar b{flex:1 1 60%}
 }
+
+/* ---------- treino de memória ---------- */
+body.emmemoria header,body.emmemoria main{display:none}
+#memoria{flex:1;min-height:0;overflow:auto}
+#memoria .pbar{position:sticky;top:0;z-index:2}
+#memoria .meta{margin:0 0 12px}#memoria .pbar .meta{margin:0}
+#memoria .pcorpo h1{font-size:23px;line-height:1.35;margin:18px 0;outline:none}
+#memoria p{margin:0 0 12px}#memoria .pnota{margin-top:18px}#memoria .pnota p{margin:6px 0 0}
+#mtexto{width:100%;max-width:340px;min-height:50px;font:inherit;font-size:20px;background:var(--card);color:var(--texto);border:1px solid #4a4a52;border-radius:10px;padding:8px 14px}
+#mtexto:focus{outline:2px solid var(--ac)}
+.mops{display:grid;gap:10px}
+.mops button,.mfichas button,.mvagas button{background:var(--card);color:var(--texto);border:1px solid #4a4a52;border-radius:10px;padding:10px 14px;min-height:46px;text-align:left;font:inherit;transition:background-color .2s ease,border-color .2s ease}
+.mops button:not(:disabled):hover,.mfichas button:hover{border-color:var(--ac)}
+#memoria .certa{border-color:var(--certo);color:var(--certo)}#memoria .errada{border-color:var(--errado);color:var(--errado)}
+.mvagas{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.mvagas li{display:grid;grid-template-columns:minmax(28px,110px) minmax(0,1fr);gap:12px;align-items:center}
+.mvagas button:disabled{border-style:dashed}
+.mfichas{display:flex;flex-wrap:wrap;gap:8px}
+.mdias,.merros{list-style:none;margin:0 0 16px;padding:0}
+.mdias li,.merros li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--borda)}
+.merros li{display:grid;gap:2px}.merros span{color:var(--suave)}
+@media (max-width:900px){#memoriaBt{order:1;padding:6px 9px;font-size:14px}}
