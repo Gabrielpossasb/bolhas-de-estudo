@@ -51,7 +51,9 @@ const ordem = { alta: 0, "média": 1, baixa: 2 };
 
 /* ---------- estado salvo ---------- */
 /* testes: histórico, cada um { d: data, n: tópico, tipo, r: [[id da questão, opção marcada ou -1, acertou]] } */
-const vazio = () => ({ estado: {}, notas: {}, respostas: {}, testes: [], quando: {}, salvo: 0 });
+let dados;
+const provas = window.criarProvas({ esc, avisar: m => avisar(m), copiarTexto: (t, m) => copiarTexto(t, m), ir: id => ir(id), porId, ler: () => dados, salvar: () => salvar() });
+const vazio = () => ({ estado: {}, notas: {}, respostas: {}, testes: [], quando: {}, provas: provas.vazio(), salvo: 0 });
 function limpar(d) {
   const o = vazio();
   if (!d || typeof d !== "object") return o;
@@ -59,11 +61,12 @@ function limpar(d) {
   for (const [k, v] of Object.entries(d.notas || {})) if (porId[k] && typeof v === "string") o.notas[k] = v;
   for (const [k, v] of Object.entries(d.respostas || {})) if (typeof v === "boolean") o.respostas[k] = v;
   for (const [k, v] of Object.entries(d.quando || {})) if (o.estado[k] && !isNaN(Date.parse(v))) o.quando[k] = v;
+  o.provas = provas.limpar(d.provas);
   if (Number.isFinite(d.salvo)) o.salvo = d.salvo;
   if (Array.isArray(d.testes)) o.testes = d.testes.filter(x => x && porId[x.n] && !isNaN(Date.parse(x.d)) && Array.isArray(x.r)).map(x => ({ d: x.d, n: x.n, tipo: ["reforco", "bateria", "criados", "geral"].includes(x.tipo) ? x.tipo : "teste", r: x.r.filter(q => Array.isArray(q) && questoes[q[0]]).map(q => [q[0], Number.isInteger(q[1]) ? q[1] : -1, q[2] === true]) })).slice(-300);
   return o;
 }
-let dados = vazio();
+dados = vazio();
 try { dados = limpar(JSON.parse(localStorage.getItem(CHAVE))); } catch (e) { console.warn(e); }
 const guardarLocal = () => { try { localStorage.setItem(CHAVE, JSON.stringify(dados)); } catch (e) { avisar("Não consegui salvar neste navegador. Use Exportar."); } };
 function salvar() { dados.salvo = Date.now(); guardarLocal(); ligacao.gravar(); }
@@ -104,6 +107,7 @@ function aoMudar() {
   desenharTrilha();
   if (nivelDesenhado !== nivel()) desenharMapa(true); else marcarSel();
   desenharPainel();
+  provas.rota(location.hash.slice(1));
 }
 function desenharTrilha() {
   const c = []; for (let n = atual; n; n = n.pai) c.unshift(n);
@@ -376,9 +380,10 @@ function resultadosTexto(n) {
     }).filter(Boolean);
     return `${f.nome} (${f.id}): ${certas} certas de ${resp.length} respondidas${resp.length ? ` (${separado(resp)})` : ""}\n${erros.length ? erros.join("\n") : "- Nenhum erro"}`;
   }).filter(Boolean);
-  if (!blocos.length) return "";
+  const completas = n === raiz ? provas.textoTudo() : "";
+  if (!blocos.length) return completas;
   const testes = dados.testes.filter(x => n === raiz || (x.n !== raiz.id && contem(n, porId[x.n])));
-  return `Meus resultados no mapa mental, ${data(new Date())}\n${n === raiz ? "Tudo" : `${n.nome} (${n.id})`}\nEstudei ${fs.filter(estudado).length} de ${fs.length} tópicos, ${Math.round(progresso(n) * 100)}% do conteúdo.\n\n${blocos.join("\n\n")}\n\nTestes finalizados:\n${testes.map(x => `- ${dia(x)}, ${x.n === raiz.id ? "" : porId[x.n].nomeCurto + ", "}${nomeTeste(x)}: ${acertos(x.r)} de ${x.r.length}`).join("\n") || "- nenhum"}\n\nJá estudei:\n${fs.filter(estudado).map(f => `- ${f.nome} (${f.id})${dados.quando[f.id] ? ", " + data(dados.quando[f.id]) : ""}${estado(f) === "sei" ? ", já domino" : ""}`).join("\n") || "- nada marcado"}`;
+  return `Meus resultados no mapa mental, ${data(new Date())}\n${n === raiz ? "Tudo" : `${n.nome} (${n.id})`}\nEstudei ${fs.filter(estudado).length} de ${fs.length} tópicos, ${Math.round(progresso(n) * 100)}% do conteúdo.\n\n${blocos.join("\n\n")}\n\nTestes finalizados:\n${testes.map(x => `- ${dia(x)}, ${x.n === raiz.id ? "" : porId[x.n].nomeCurto + ", "}${nomeTeste(x)}: ${acertos(x.r)} de ${x.r.length}`).join("\n") || "- nenhum"}\n\nJá estudei:\n${fs.filter(estudado).map(f => `- ${f.nome} (${f.id})${dados.quando[f.id] ? ", " + data(dados.quando[f.id]) : ""}${estado(f) === "sei" ? ", já domino" : ""}`).join("\n") || "- nada marcado"}${completas ? `\n\nProvas completas:\n\n${completas}` : ""}`;
 }
 function copiarResultados(n) {
   const t = resultadosTexto(n); if (!t) { avisar("Você ainda não respondeu questões aqui."); return; }
@@ -386,7 +391,7 @@ function copiarResultados(n) {
 }
 const leitor = window.criarLeitor({ avisar });
 const ligacao = window.criarLigacao({ avisar, chave: CHAVE, ler: () => dados, resumo: () => resultadosTexto(raiz) || "Nenhuma questão respondida.",
-  aplicar: d => { dados = limpar(d); guardarLocal(); desenharMapa(false); if ($("#ligacao")) mostrarEstudos(true); else if (!modoRevisao && !Object.keys(sessao).length) desenharPainel(); },
+  aplicar: d => { dados = limpar(d); guardarLocal(); desenharMapa(false); if ($("#ligacao")) mostrarEstudos(true); else if (!modoRevisao && !Object.keys(sessao).length) desenharPainel(); provas.redesenhar(); },
   mudou: () => { if ($("#ligacao")) $("#ligacao").innerHTML = ligacao.html(); } });
 function surgir(c) { if (!semMov.matches) c.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: CURVA }); }
 function desenharPainel() {
@@ -541,6 +546,7 @@ document.addEventListener("click", e => {
     case "abrirTudo": { const ds = [...document.querySelectorAll("#conteudo details")], abrir = !ds.every(d => d.open); ds.forEach(d => d.open = abrir); rotuloSecoes(); break; }
     case "copiar": leitor.copiar(atual); break;
     case "fechar": fecharPainel(); break;
+    case "provasBt": ir("provas"); break;
     case "estudosBt": case "irEstudos": fecharBateria(); mostrarEstudos(); break;
     case "ligarArquivo": ligacao.conectar(); break;
     case "comecarBateria": iniciarBateria(escolhidos(), tamanho); break;
@@ -595,7 +601,7 @@ $("#busca").addEventListener("input", e => {
 });
 $("#busca").addEventListener("keydown", e => { if (e.key === "Enter") { const b = $("#resultados button"); if (b && !$("#resultados").hidden) b.click(); } });
 document.addEventListener("keydown", e => {
-  if (e.key !== "Escape") return;
+  if (e.key !== "Escape" || document.body.classList.contains("emprova")) return;
   if (!$("#resultados").hidden) { $("#resultados").hidden = true; return; }
   if (e.target.id === "nota") { e.target.blur(); return; }
   if (document.body.classList.contains("largo")) { suave(() => expandir(false)); return; }
