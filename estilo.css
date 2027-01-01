@@ -460,3 +460,6 @@ body.emmemoria header,body.emmemoria main{display:none}
 .mdias li,.merros li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--borda)}
 .merros li{display:grid;gap:2px}.merros span{color:var(--suave)}
 @media (max-width:900px){#memoriaBt{order:1;padding:6px 9px;font-size:14px}}
+#memoria h3{font-size:16px;margin:16px 0 4px}#memoria article .lista{margin-bottom:8px!important}#memoria .lista li:last-child{border:0}#memoria .lista button{background:none}
+.mfolha .rolar{overflow-x:auto;margin:0 0 22px}.mfolha table{font-size:17px}.mfolha td,.mfolha th{padding:10px 12px 10px 0}#memoria .lista .abre{margin:0;grid-row:1;grid-column:2}
+@media (max-width:480px){.mfolha table{font-size:16px}.mfolha td,.mfolha th{padding-right:8px}}

@@ -2,8 +2,9 @@
 // Cada cartão: { id, topico, tipo, p: pergunta, dica: gancho mostrado depois da resposta }
 // escreva: r = respostas aceitas (a primeira é a mostrada). escolha: o = opções, r = índice da certa.
 // ordem: o = itens na ordem certa. pares: o = [[esquerda, direita]].
+// caderno = números das tabelas de caderno_memoria.md que ele copia antes do treino do dia.
 window.MEMORIA = [
-  { d: "2026-12-30", titulo: "Site e camadas", cartoes: [
+  { d: "2026-12-30", titulo: "Site e camadas", caderno: [1, 7], cartoes: [
     { id: "m001", topico: "t07-portas", tipo: "escreva", p: "Qual é a porta do HTTP, o site sem cadeado?", r: ["80"], dica: "HTTP é o 80, sem criptografia." },
     { id: "m002", topico: "t07-http", tipo: "pares", p: "Ligue cada método ao que ele faz.", o: [["GET", "busca a página"], ["HEAD", "busca só o cabeçalho"], ["POST", "envia dados, como um formulário"], ["DELETE", "remove"]], dica: "HEAD é cabeça: traz só o cabeçalho." },
     { id: "m003", topico: "t05-osi", tipo: "ordem", p: "Monte o modelo OSI, de baixo (1) para cima (7).", o: ["Física", "Enlace", "Rede", "Transporte", "Sessão", "Apresentação", "Aplicação"], dica: "Fui Encontrar Rita, Todo Sábado Ama Açaí." },
@@ -15,7 +16,7 @@ window.MEMORIA = [
     { id: "m009", topico: "t07-http", tipo: "pares", p: "Ligue o código à situação.", o: [["200", "página entregue"], ["301", "mudou de vez"], ["403", "acesso recusado"], ["500", "o servidor falhou"]], dica: "O primeiro número já entrega a família." },
     { id: "m010", topico: "t05-osi", tipo: "pares", p: "Ligue a camada ao nome do dado nela.", o: [["Transporte", "segmento"], ["Rede", "pacote"], ["Enlace", "quadro"], ["Física", "bit"]], dica: "De cima para baixo: segmento, pacote, quadro, bit." }
   ] },
-  { d: "2026-12-31", titulo: "E-mail", cartoes: [
+  { d: "2026-12-31", titulo: "E-mail", caderno: [2, 3], cartoes: [
     { id: "m011", topico: "t07-email", tipo: "escreva", p: "Qual é a porta padrão do SMTP, que envia o e-mail?", r: ["25"], dica: "SMTP: Sua Mensagem Tá Partindo, na 25." },
     { id: "m012", topico: "t07-email", tipo: "pares", p: "Ligue o protocolo ao que ele faz.", o: [["SMTP", "envia"], ["POP3", "baixa para o aparelho"], ["IMAP", "lê direto no servidor"]], dica: "Envio, baixo ou leio lá." },
     { id: "m013", topico: "t07-email", tipo: "escreva", p: "Qual é a porta do POP3, sem criptografia?", r: ["110"], dica: "POP3 é 110. A 25 é do SMTP, não confunda." },
