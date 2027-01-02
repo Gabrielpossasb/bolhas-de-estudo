@@ -1,10 +1,20 @@
-// Treino de memória: cartões do dia. Novos dias sempre no fim da lista. O "id" nunca muda, porque é a chave do progresso salvo.
+// Treino de memória: cada treino tem 10 cartões. Treinos novos sempre no fim da lista. O "id" nunca muda, porque é a chave do progresso salvo.
 // Cada cartão: { id, topico, tipo, p: pergunta, dica: gancho mostrado depois da resposta }
 // escreva: r = respostas aceitas (a primeira é a mostrada). escolha: o = opções, r = índice da certa.
 // ordem: o = itens na ordem certa. pares: o = [[esquerda, direita]].
-// caderno = números das tabelas de caderno_memoria.md que ele copia antes do treino do dia.
+// caderno = números das tabelas de caderno_memoria.md que ele copia antes do treino. d = dia em que entrou (só nos primeiros).
+// Temas da tela Memória. temas = temas do mapa cujos tópicos são listados. grupo, em cada treino, diz a qual pertence.
+window.MEMORIA_TEMAS = [
+  { id: "redes", nome: "Redes", temas: ["t05", "t06", "t07"] },
+  { id: "computador", nome: "Computador e hardware", temas: ["t01", "t02"] },
+  { id: "programacao", nome: "Programação e scripts", temas: ["t08", "t09"] },
+  { id: "sistemas", nome: "Sistemas, Windows e Linux", temas: ["t03", "t04"] },
+  { id: "bancos", nome: "Bancos de dados", temas: ["t10"] },
+  { id: "seguranca", nome: "Segurança e LGPD", temas: ["t11"] },
+  { id: "suporte", nome: "Suporte e serviços de TI", temas: ["t12"] }
+];
 window.MEMORIA = [
-  { d: "2026-12-30", titulo: "Site e camadas", caderno: [1, 7], cartoes: [
+  { grupo: "redes", d: "2026-12-30", titulo: "Site e camadas", caderno: [1, 7], cartoes: [
     { id: "m001", topico: "t07-portas", tipo: "escreva", p: "Qual é a porta do HTTP, o site sem cadeado?", r: ["80"], dica: "HTTP é o 80, sem criptografia." },
     { id: "m002", topico: "t07-http", tipo: "pares", p: "Ligue cada método ao que ele faz.", o: [["GET", "busca a página"], ["HEAD", "busca só o cabeçalho"], ["POST", "envia dados, como um formulário"], ["DELETE", "remove"]], dica: "HEAD é cabeça: traz só o cabeçalho." },
     { id: "m003", topico: "t05-osi", tipo: "ordem", p: "Monte o modelo OSI, de baixo (1) para cima (7).", o: ["Física", "Enlace", "Rede", "Transporte", "Sessão", "Apresentação", "Aplicação"], dica: "Fui Encontrar Rita, Todo Sábado Ama Açaí." },
@@ -16,7 +26,7 @@ window.MEMORIA = [
     { id: "m009", topico: "t07-http", tipo: "pares", p: "Ligue o código à situação.", o: [["200", "página entregue"], ["301", "mudou de vez"], ["403", "acesso recusado"], ["500", "o servidor falhou"]], dica: "O primeiro número já entrega a família." },
     { id: "m010", topico: "t05-osi", tipo: "pares", p: "Ligue a camada ao nome do dado nela.", o: [["Transporte", "segmento"], ["Rede", "pacote"], ["Enlace", "quadro"], ["Física", "bit"]], dica: "De cima para baixo: segmento, pacote, quadro, bit." }
   ] },
-  { d: "2026-12-31", titulo: "E-mail", caderno: [2, 3], cartoes: [
+  { grupo: "redes", d: "2026-12-31", titulo: "E-mail", caderno: [2, 3], cartoes: [
     { id: "m011", topico: "t07-email", tipo: "escreva", p: "Qual é a porta padrão do SMTP, que envia o e-mail?", r: ["25"], dica: "SMTP: Sua Mensagem Tá Partindo, na 25." },
     { id: "m012", topico: "t07-email", tipo: "pares", p: "Ligue o protocolo ao que ele faz.", o: [["SMTP", "envia"], ["POP3", "baixa para o aparelho"], ["IMAP", "lê direto no servidor"]], dica: "Envio, baixo ou leio lá." },
     { id: "m013", topico: "t07-email", tipo: "escreva", p: "Qual é a porta do POP3, sem criptografia?", r: ["110"], dica: "POP3 é 110. A 25 é do SMTP, não confunda." },
@@ -28,7 +38,7 @@ window.MEMORIA = [
     { id: "m019", topico: "t07-email", tipo: "pares", p: "Ligue cada proteção contra e-mail falso.", o: [["SPF", "lista de servidores que podem enviar"], ["DKIM", "assinatura digital"], ["DMARC", "o que fazer quando a checagem falha"]], dica: "Lista, assinatura e decisão." },
     { id: "m020", topico: "t07-portas", tipo: "escolha", p: "Quais destes são protocolos da camada de Transporte?", o: ["SMTP e POP3", "IP e ICMP", "TCP e UDP", "FTP e TCP"], r: 2, dica: "No Transporte, guarde só TCP e UDP. FTP é de Aplicação." }
   ] },
-  { d: "2027-01-01", titulo: "Agenda, DNS", caderno: [3], cartoes: [
+  { grupo: "redes", d: "2027-01-01", titulo: "Agenda, DNS", caderno: [3], cartoes: [
     { id: "m021", topico: "t07-dns", tipo: "escreva", p: "Qual é a porta do DNS?", r: ["53"], dica: "DNS é 53, em UDP nas consultas comuns e em TCP nas respostas grandes e cópias de zona." },
     { id: "m022", topico: "t07-dns", tipo: "pares", p: "Ligue o registro ao que ele guarda.", o: [["A", "nome para IPv4"], ["AAAA", "nome para IPv6"], ["CNAME", "apelido de outro nome"], ["PTR", "IP para nome"]], dica: "A tem 1 letra, IPv4. AAAA tem 4 letras, IPv6, 4 vezes maior." },
     { id: "m023", topico: "t07-dns", tipo: "escolha", p: "O ping 8.8.8.8 responde, mas o ping www.ufms.br diz que não encontrou o host. O que falhou?", o: ["O cabo de rede", "O DHCP", "O DNS", "O roteador"], r: 2, dica: "Funciona pelo número e não pelo nome: o problema é a agenda, o DNS." },
@@ -40,7 +50,7 @@ window.MEMORIA = [
     { id: "m029", topico: "t07-dns", tipo: "escolha", p: "Qual destes NÃO é um tipo de registro do DNS?", o: ["CNAME", "DORA", "MX", "TXT"], r: 1, dica: "DORA é a ordem das mensagens do DHCP." },
     { id: "m030", topico: "t07-dns", tipo: "escolha", p: "loja.exemplo.com deve ser só um apelido de www.exemplo.com. Qual registro criar?", o: ["MX", "NS", "PTR", "CNAME"], r: 3, dica: "CNAME é o apelido: um nome que aponta para outro nome." }
   ] },
-  { d: "2027-01-01", titulo: "Recepção, DHCP", caderno: [4], cartoes: [
+  { grupo: "redes", d: "2027-01-01", titulo: "Recepção, DHCP", caderno: [4], cartoes: [
     { id: "m031", topico: "t07-dhcp", tipo: "ordem", p: "Coloque as 4 mensagens do DHCP na ordem.", o: ["Discover", "Offer", "Request", "ACK"], dica: "DORA: procuro, ofereço, peço, confirmado." },
     { id: "m032", topico: "t07-dhcp", tipo: "escreva", p: "Qual porta o servidor DHCP usa?", r: ["67"], dica: "Servidor 67, cliente 68. O servidor vem primeiro." },
     { id: "m033", topico: "t07-dhcp", tipo: "escolha", p: "Um computador apareceu com o IP 169.254.33.7. O que isso indica?", o: ["O DNS está fora do ar", "O DHCP não respondeu", "O IP foi reservado para ele", "Está tudo certo"], r: 1, dica: "169.254 é o APIPA: o Windows escolheu sozinho porque ninguém entregou um IP." },
@@ -52,7 +62,7 @@ window.MEMORIA = [
     { id: "m039", topico: "t07-dhcp", tipo: "escreva", p: "Como se chama o endereço 169.254.x.x que o Windows escolhe sozinho? Escreva a sigla.", r: ["APIPA"], dica: "APIPA aparece quando o DHCP não responde." },
     { id: "m040", topico: "t07-dhcp", tipo: "escolha", p: "Qual destes itens o DHCP NÃO entrega ao computador?", o: ["Endereço IP", "Máscara de rede", "Endereço MAC", "Gateway"], r: 2, dica: "O MAC já vem de fábrica na placa de rede." }
   ] },
-  { d: "2027-01-01", titulo: "Técnico, acesso e arquivos", caderno: [5], cartoes: [
+  { grupo: "redes", d: "2027-01-01", titulo: "Técnico, acesso e arquivos", caderno: [5], cartoes: [
     { id: "m041", topico: "t07-ssh", tipo: "escreva", p: "Qual é a porta do SSH?", r: ["22"], dica: "SSH é 22, e o SFTP vai junto, na mesma porta." },
     { id: "m042", topico: "t07-ftp", tipo: "pares", p: "Ligue cada porta do grupo ao seu uso.", o: [["20", "dados do FTP"], ["21", "controle do FTP"], ["22", "SSH"], ["23", "Telnet"]], dica: "20, 21, 22, 23 em sequência: dados, ordens, seguro, sem segurança." },
     { id: "m043", topico: "t07-ssh", tipo: "escolha", p: "Qual a diferença entre o SSH e o Telnet?", o: ["O SSH só copia arquivos", "O Telnet tem tela gráfica", "O SSH criptografa, o Telnet não", "O Telnet é mais novo"], r: 2, dica: "SSH é carta lacrada, Telnet é cartão-postal." },
@@ -64,7 +74,7 @@ window.MEMORIA = [
     { id: "m049", topico: "t07-ssh", tipo: "escreva", p: "Qual é a porta do Telnet?", r: ["23"], dica: "Logo depois do SSH: 22 com criptografia, 23 sem." },
     { id: "m050", topico: "t07-compart", tipo: "escolha", p: "Dois servidores Linux vão compartilhar uma pasta. Qual protocolo é o nativo entre eles?", o: ["NFS", "RDP", "SMB", "Telnet"], r: 0, dica: "NFS no Linux, porta 2049. SMB é do mundo Windows, e o Samba leva o SMB ao Linux." }
   ] },
-  { d: "2027-01-01", titulo: "Vigia, acesso e monitoramento", caderno: [6], cartoes: [
+  { grupo: "redes", d: "2027-01-01", titulo: "Vigia, acesso e monitoramento", caderno: [6], cartoes: [
     { id: "m051", topico: "t07-acesso", tipo: "pares", p: "Ligue cada trabalho do vigia à pergunta.", o: [["Autenticação", "quem é você?"], ["Autorização", "o que você pode?"], ["Auditoria", "o que você fez?"]], dica: "Documento, crachá e livro de visitas." },
     { id: "m052", topico: "t07-acesso", tipo: "escreva", p: "No Linux, um arquivo dá ao dono permissão de ler e alterar. Qual número representa isso?", r: ["6"], dica: "r 4 + w 2 = 6." },
     { id: "m053", topico: "t07-acesso", tipo: "escolha", p: "Ana entrou no sistema com a senha certa, mas recebeu \"acesso negado\" em uma pasta. Qual etapa barrou?", o: ["Autenticação", "Auditoria", "Autorização", "Criptografia"], r: 2, dica: "Ela já provou quem é. Faltou permissão, que é autorização." },
@@ -75,5 +85,245 @@ window.MEMORIA = [
     { id: "m058", topico: "t07-monitor", tipo: "escolha", p: "Você quer saber em que ponto do caminho a conexão para. Qual comando usar no Windows?", o: ["ping", "ipconfig", "nslookup", "tracert"], r: 3, dica: "ping diz se responde, tracert mostra onde para." },
     { id: "m059", topico: "t07-acesso", tipo: "escreva", p: "Um arquivo tem permissão rwxr-x---. Qual é o número?", r: ["750"], dica: "rwx é 7, r-x é 5, --- é 0. Ordem: dono, grupo, outros." },
     { id: "m060", topico: "t07-acesso", tipo: "escolha", p: "Qual protocolo usa tíquetes para você não enviar a senha a cada serviço?", o: ["LDAP", "Kerberos", "SNMP", "Telnet"], r: 1, dica: "Kerberos é a pulseira de festa, porta 88. LDAP só consulta a lista de usuários." }
+  ] },
+  { grupo: "redes", titulo: "Equipamentos, TCP e cabos", caderno: [8], cartoes: [
+    { id: "m061", topico: "t05-equip", tipo: "pares", p: "Ligue o equipamento à camada do OSI.", o: [["Hub", "1, física"], ["Switch", "2, enlace"], ["Roteador", "3, rede"]], dica: "Hub 1, switch 2, roteador 3." },
+    { id: "m062", topico: "t05-equip", tipo: "escreva", p: "Qual endereço o switch lê para entregar o quadro? Escreva a sigla.", r: ["MAC", "endereço MAC"], dica: "Switch lê MAC, roteador lê IP." },
+    { id: "m063", topico: "t05-transporte", tipo: "ordem", p: "Coloque a abertura de conexão do TCP na ordem.", o: ["SYN", "SYN-ACK", "ACK"], dica: "Oi, oi de volta, combinado." },
+    { id: "m064", topico: "t05-transporte", tipo: "escolha", p: "Uma chamada de voz prefere perder um pedaço a esperar. Qual protocolo combina?", o: ["TCP", "FTP", "UDP", "ICMP"], r: 2, dica: "UDP envia direto, sem garantia, e por isso é mais leve." },
+    { id: "m065", topico: "t05-ethernet", tipo: "escolha", p: "Para que serve o ARP?", o: ["Traduzir nome em IP", "Achar o MAC a partir do IP", "Distribuir IP", "Testar o caminho"], r: 1, dica: "ARP: tenho o IP, quero o MAC." },
+    { id: "m066", topico: "t05-cobre", tipo: "escreva", p: "Qual é o limite, em metros, do cabo de par trançado em Ethernet?", r: ["100", "100 metros", "100 m"], dica: "Passou de 100 metros, pense em fibra." },
+    { id: "m067", topico: "t05-topologias", tipo: "escolha", p: "Na topologia estrela, o que acontece se o equipamento do centro falhar?", o: ["Só uma máquina cai", "Nada, há outro caminho", "A rede fica mais lenta", "A rede toda para"], r: 3, dica: "Na estrela, a ponta que falha não afeta o resto, mas o centro derruba tudo." },
+    { id: "m068", topico: "t05-tipos", tipo: "ordem", p: "Coloque as redes da menor para a maior.", o: ["PAN", "LAN", "MAN", "WAN"], dica: "Pessoa, local, metrópole, mundo." },
+    { id: "m069", topico: "t05-fibra", tipo: "pares", p: "Ligue o tipo de fibra à característica.", o: [["Monomodo", "núcleo fino, laser, longe"], ["Multimodo", "núcleo grosso, LED, perto"]], dica: "Mono é um caminho só: fino e vai longe." },
+    { id: "m070", topico: "t05-transporte", tipo: "escolha", p: "O que o UDP NÃO faz?", o: ["Usar portas", "Garantir a entrega em ordem", "Levar dados do DNS", "Ter cabeçalho de 8 bytes"], r: 1, dica: "Entrega garantida e em ordem é com o TCP." }
+  ] },
+  { grupo: "redes", titulo: "Endereço IP e máscara", caderno: [9], cartoes: [
+    { id: "m071", topico: "t06-ipv4", tipo: "escreva", p: "Quantos bits tem um endereço IPv4?", r: ["32", "32 bits"], dica: "4 octetos de 8 bits. O IPv6 tem 128." },
+    { id: "m072", topico: "t06-mascara", tipo: "pares", p: "Ligue o prefixo à quantidade de hosts úteis.", o: [["/24", "254"], ["/26", "62"], ["/28", "14"], ["/30", "2"]], dica: "2 elevado aos bits que sobram, menos 2." },
+    { id: "m073", topico: "t06-ipv4", tipo: "escolha", p: "Qual destes endereços é privado?", o: ["8.8.8.8", "172.40.1.1", "192.168.10.5", "200.129.1.1"], r: 2, dica: "Privados: 10, 172.16 a 172.31 e 192.168." },
+    { id: "m074", topico: "t06-mascara", tipo: "escreva", p: "Máscara 255.255.255.192. Qual é o prefixo? Escreva só o número.", r: ["26", "/26"], dica: "192 são 2 bits. 24 + 2 = 26." },
+    { id: "m075", topico: "t06-mascara", tipo: "ordem", p: "Monte a escada da máscara, de 1 a 5 bits.", o: ["128", "192", "224", "240", "248"], dica: "Some metade do anterior: 128, mais 64, mais 32, mais 16, mais 8." },
+    { id: "m076", topico: "t06-sub", tipo: "escreva", p: "Em uma rede /27, de quanto em quanto começa uma nova sub-rede?", r: ["32"], dica: "O pulo é 256 menos 224, que dá 32." },
+    { id: "m077", topico: "t06-sub", tipo: "escolha", p: "A máquina 192.168.1.70/26 está em qual rede?", o: ["192.168.1.0", "192.168.1.64", "192.168.1.70", "192.168.1.128"], r: 1, dica: "Pulo de 64: 0, 64, 128. O 70 fica entre 64 e 127." },
+    { id: "m078", topico: "t06-mascara", tipo: "escolha", p: "Por que se tiram 2 endereços na conta de hosts?", o: ["Um é do DNS e outro do DHCP", "Um é do roteador e outro do switch", "São reservados para Wi-Fi", "Um é a rede e outro é o broadcast"], r: 3, dica: "O primeiro é a rede, o último é o broadcast." },
+    { id: "m079", topico: "t06-ipv6", tipo: "pares", p: "Ligue o endereço IPv6 ao uso.", o: [["fe80", "link-local, só no trecho"], ["ff00", "multicast"], ["::1", "a própria máquina"]], dica: "fe80 é o vizinho, ff é o grupo, ::1 sou eu." },
+    { id: "m080", topico: "t06-ipv6", tipo: "escolha", p: "Sobre o IPv6, o que está certo?", o: ["Tem 64 bits", "Não tem broadcast", "Usa ARP", "O :: pode aparecer duas vezes"], r: 1, dica: "São 128 bits, sem broadcast e sem ARP, e o :: só aparece uma vez." }
+  ] },
+  { grupo: "redes", titulo: "Rotas, VLAN, VPN e Wi-Fi", caderno: [10], cartoes: [
+    { id: "m081", topico: "t06-rotas", tipo: "pares", p: "Ligue o protocolo de roteamento à sua marca.", o: [["RIP", "conta saltos, máximo 15"], ["OSPF", "estado de enlace, menor custo"], ["BGP", "entre redes de organizações diferentes"]], dica: "RIP conta passos, OSPF calcula custo, BGP liga a internet." },
+    { id: "m082", topico: "t06-rotas", tipo: "escolha", p: "Qual destes NÃO é protocolo de roteamento?", o: ["OSPF", "BGP", "RTSP", "RIP"], r: 2, dica: "RTSP é de áudio e vídeo. Começa com RT, mas não é de rota." },
+    { id: "m083", topico: "t06-rotas", tipo: "escreva", p: "Qual é o número máximo de saltos do RIP?", r: ["15"], dica: "15 é o máximo, 16 já é inalcançável." },
+    { id: "m084", topico: "t06-vlan", tipo: "escolha", p: "Duas VLANs diferentes precisam conversar. O que é necessário?", o: ["Um hub", "Roteamento", "Um cabo cruzado", "O mesmo SSID"], r: 1, dica: "Cada VLAN é uma rede separada. Entre elas, só com roteamento." },
+    { id: "m085", topico: "t06-vlan", tipo: "pares", p: "Ligue o tipo de porta do switch ao uso.", o: [["Acesso", "leva uma VLAN"], ["Tronco", "leva várias VLANs"]], dica: "O tronco da árvore carrega todos os galhos." },
+    { id: "m086", topico: "t06-natvpn", tipo: "escolha", p: "O que o NAT faz na saída da rede?", o: ["Criptografa os dados", "Distribui IP às máquinas", "Bloqueia vírus", "Troca o IP privado pelo público"], r: 3, dica: "NAT troca o endereço. Quem cria túnel criptografado é a VPN." },
+    { id: "m087", topico: "t06-natvpn", tipo: "pares", p: "No IPsec, ligue cada parte ao que ela faz.", o: [["AH", "só autentica"], ["ESP", "criptografa e pode autenticar"]], dica: "ESP esconde. AH só confere." },
+    { id: "m088", topico: "t06-wifiseg", tipo: "ordem", p: "Coloque a segurança do Wi-Fi da pior para a melhor.", o: ["WEP", "WPA", "WPA2", "WPA3"], dica: "O número maior é o mais seguro, e o WEP é o pior." },
+    { id: "m089", topico: "t06-wifi", tipo: "pares", p: "Ligue o nome do Wi-Fi ao padrão.", o: [["Wi-Fi 4", "802.11n"], ["Wi-Fi 5", "802.11ac"], ["Wi-Fi 6", "802.11ax"], ["Wi-Fi 7", "802.11be"]], dica: "n, ac, ax, be." },
+    { id: "m090", topico: "t06-wifi", tipo: "escolha", p: "Quais canais de 2,4 GHz não se sobrepõem?", o: ["1, 6 e 11", "1, 2 e 3", "5, 10 e 15", "2, 4 e 8"], r: 0, dica: "1, 6 e 11, de 5 em 5." }
+  ] },
+  { grupo: "computador", titulo: "Bases e bits", caderno: [11], cartoes: [
+    { id: "m091", topico: "t01-bases", tipo: "ordem", p: "Coloque os pesos do binário na ordem, do menor para o maior.", o: ["1", "2", "4", "8", "16"], dica: "Cada peso é o dobro do anterior." },
+    { id: "m092", topico: "t01-bases", tipo: "escreva", p: "Quanto vale o binário 1010 em decimal?", r: ["10"], dica: "8 + 2 = 10." },
+    { id: "m093", topico: "t01-bases", tipo: "pares", p: "Ligue a letra do hexadecimal ao valor.", o: [["A", "10"], ["C", "12"], ["D", "13"], ["F", "15"]], dica: "A começa no 10 e F termina no 15." },
+    { id: "m094", topico: "t01-bases", tipo: "escreva", p: "Passe o hexadecimal A7 para binário.", r: ["10100111"], dica: "Cada dígito vira 4 bits: A é 1010, 7 é 0111." },
+    { id: "m095", topico: "t01-bases", tipo: "escreva", p: "Qual é o maior número que cabe em 8 bits, sem sinal?", r: ["255"], dica: "2 elevado a 8, menos 1." },
+    { id: "m096", topico: "t01-dados", tipo: "pares", p: "Ligue a unidade ao tamanho.", o: [["Nibble", "4 bits"], ["Byte", "8 bits"], ["KiB", "1024 bytes"]], dica: "1 byte são 2 nibbles." },
+    { id: "m097", topico: "t01-dados", tipo: "escolha", p: "A internet é de 100 Mb/s. O b minúsculo quer dizer:", o: ["byte", "base", "bit", "bloco"], r: 2, dica: "b minúsculo é bit, de velocidade. B maiúsculo é byte, de arquivo." },
+    { id: "m098", topico: "t01-binario", tipo: "escolha", p: "Como se acha o complemento de dois?", o: ["Soma 2 ao número", "Inverte os bits e soma 1", "Inverte os bits e tira 1", "Troca só o primeiro bit"], r: 1, dica: "Inverte tudo e soma 1." },
+    { id: "m099", topico: "t01-binario", tipo: "escolha", p: "Qual é a faixa de 8 bits com sinal?", o: ["0 a 255", "-127 a 128", "-255 a 255", "-128 a 127"], r: 3, dica: "O negativo vai um a mais: -128 a 127." },
+    { id: "m100", topico: "t01-bases", tipo: "escolha", p: "Passe o decimal 13 para binário.", o: ["1011", "1110", "1101", "1001"], r: 2, dica: "8 + 4 + 1 = 13." }
+  ] },
+  { grupo: "computador", titulo: "Processador, memórias e discos", caderno: [12], cartoes: [
+    { id: "m101", topico: "t01-mem", tipo: "ordem", p: "Coloque as memórias da mais rápida para a mais lenta.", o: ["Registrador", "Cache", "RAM", "SSD", "HD"], dica: "Quanto mais perto do processador, mais rápida e menor." },
+    { id: "m102", topico: "t01-cpu", tipo: "ordem", p: "Coloque o ciclo do processador na ordem.", o: ["Buscar", "Decodificar", "Executar"], dica: "Pega a receita, lê a receita, cozinha." },
+    { id: "m103", topico: "t01-mem", tipo: "escolha", p: "Qual destas memórias perde tudo ao desligar?", o: ["ROM", "Flash", "EEPROM", "RAM"], r: 3, dica: "Voláteis: registrador, cache e RAM." },
+    { id: "m104", topico: "t01-mem", tipo: "pares", p: "Ligue a memória à característica.", o: [["SRAM", "usada na cache, sem refresh"], ["DRAM", "usada na RAM, precisa de refresh"]], dica: "D de DRAM: descarrega, então precisa renovar." },
+    { id: "m105", topico: "t01-org", tipo: "pares", p: "Ligue o barramento ao que ele leva.", o: [["Dados", "o conteúdo"], ["Endereços", "a posição na memória"], ["Controle", "as ordens, como ler e gravar"]], dica: "O quê, onde e o que fazer." },
+    { id: "m106", topico: "t01-es", tipo: "escolha", p: "Qual técnica leva dados entre o dispositivo e a memória sem ocupar a CPU?", o: ["Polling", "DMA", "MMU", "Interrupção"], r: 1, dica: "DMA é acesso direto à memória. MMU traduz endereço, não confunda." },
+    { id: "m107", topico: "t01-64", tipo: "escreva", p: "Até quantos GB de memória um sistema de 32 bits endereça?", r: ["4", "4 GB"], dica: "2 elevado a 32 dá 4 GB." },
+    { id: "m108", topico: "t01-disco", tipo: "pares", p: "Não confunda: ligue cada nome ao que ele é.", o: [["M.2", "formato"], ["NVMe", "protocolo"], ["PCIe", "barramento"]], dica: "Formato, língua e estrada." },
+    { id: "m109", topico: "t01-cpu", tipo: "escolha", p: "Quais são as partes do processador?", o: ["RAM, ROM e HD", "Dados, endereços e controle", "Unidade de controle, ULA e registradores", "BIOS, chipset e slots"], r: 2, dica: "A ULA faz a conta, a UC manda, o registrador guarda." },
+    { id: "m110", topico: "t01-placa", tipo: "escolha", p: "O que é verdade sobre o FireWire (IEEE 1394)?", o: ["É serial e conecta com a máquina ligada", "É paralelo", "É só para vídeo analógico", "Exige reconfigurar o sistema"], r: 0, dica: "FireWire: serial e hot-plug." }
+  ] },
+  { grupo: "computador", titulo: "Montagem, BIOS e manutenção", caderno: [13], cartoes: [
+    { id: "m111", topico: "t02-firmware", tipo: "pares", p: "Ligue cada par de BIOS e UEFI.", o: [["BIOS", "MBR, disco até 2 TB"], ["UEFI", "GPT, disco maior, Secure Boot"]], dica: "UEFI é a nova: GPT, mouse e Secure Boot." },
+    { id: "m112", topico: "t02-firmware", tipo: "escreva", p: "Como se chama o teste que a placa-mãe faz ao ligar? Escreva a sigla.", r: ["POST"], dica: "POST vem antes do sistema." },
+    { id: "m113", topico: "t02-diag", tipo: "escolha", p: "O computador mostra a data errada toda vez que liga. O que trocar?", o: ["A fonte", "O HD", "A bateria CR2032", "O cooler"], r: 2, dica: "A bateria da placa mantém o relógio." },
+    { id: "m114", topico: "t02-manut", tipo: "pares", p: "Ligue a manutenção ao momento.", o: [["Preventiva", "antes do defeito, por calendário"], ["Preditiva", "antes do defeito, por medições"], ["Corretiva", "depois do defeito"]], dica: "Previno, prevejo, corrijo." },
+    { id: "m115", topico: "t02-diag", tipo: "escolha", p: "O computador desliga sozinho depois de alguns minutos. Qual é a suspeita principal?", o: ["Bateria CR2032", "Superaquecimento", "Driver de som", "Monitor"], r: 1, dica: "Veja cooler, poeira e pasta térmica." },
+    { id: "m116", topico: "t02-perif", tipo: "pares", p: "Ligue a impressora ao que ela usa.", o: [["Laser", "toner e fusor"], ["Jato", "tinta"], ["Matricial", "fita"]], dica: "A matricial é a que imprime em via carbonada." },
+    { id: "m117", topico: "t02-compat", tipo: "pares", p: "Ligue a memória à tensão.", o: [["DDR3", "1,5 V"], ["DDR4", "1,2 V"], ["DDR5", "1,1 V"]], dica: "Cada geração gasta menos energia." },
+    { id: "m118", topico: "t02-compat", tipo: "escolha", p: "Dois pentes de memória com frequências diferentes. O que acontece?", o: ["Cada um usa a sua", "A máquina não liga nunca", "Vale a maior", "Os dois trabalham na menor"], r: 3, dica: "O grupo anda no passo do mais lento." },
+    { id: "m119", topico: "t02-perif", tipo: "pares", p: "Ligue o USB à velocidade.", o: [["USB 2.0", "480 Mb/s"], ["USB 3.0", "5 Gb/s"], ["USB4", "40 Gb/s ou mais"]], dica: "480, 5, 40." },
+    { id: "m120", topico: "t02-armaz", tipo: "escolha", p: "Qual cuidado vale para o SSD?", o: ["Desfragmentar todo mês", "Usar TRIM e não desfragmentar", "Usar pasta térmica", "Trocar o toner"], r: 1, dica: "Desfragmentar é coisa de HD." }
+  ] },
+  { grupo: "programacao", titulo: "Linguagem C", caderno: [14], cartoes: [
+    { id: "m121", topico: "t08-cbase", tipo: "pares", p: "Ligue o código do printf ao tipo.", o: [["%d", "inteiro"], ["%f", "real"], ["%c", "um caractere"], ["%s", "texto"]], dica: "d de decimal, f de float, c de char, s de string." },
+    { id: "m122", topico: "t08-tipos", tipo: "escreva", p: "Em C, quanto dá 7 / 2, com dois inteiros?", r: ["3"], dica: "Inteiro dividido por inteiro dá inteiro: a parte quebrada some." },
+    { id: "m123", topico: "t08-tipos", tipo: "escreva", p: "Em C, quanto dá 17 % 5?", r: ["2"], dica: "O % é o resto: 17 = 3 x 5 + 2." },
+    { id: "m124", topico: "t08-controle", tipo: "escolha", p: "Qual laço executa o corpo ao menos uma vez?", o: ["for", "while", "do while", "if"], r: 2, dica: "No do while o teste vem depois." },
+    { id: "m125", topico: "t08-ponteiros", tipo: "pares", p: "Ligue o símbolo ao significado.", o: [["&", "o endereço da variável"], ["*", "o conteúdo apontado"]], dica: "& é o endereço da casa, * é entrar na casa." },
+    { id: "m126", topico: "t08-cbase", tipo: "escolha", p: "Com x = 5, o que y = x++ faz?", o: ["y fica 6 e x fica 6", "y fica 5 e x fica 6", "y fica 6 e x fica 5", "y fica 5 e x fica 5"], r: 1, dica: "x++ usa primeiro e soma depois. ++x soma antes." },
+    { id: "m127", topico: "t08-controle", tipo: "pares", p: "Ligue o comando ao efeito no laço.", o: [["break", "sai do laço"], ["continue", "pula para a próxima volta"]], dica: "Break quebra, continue continua." },
+    { id: "m128", topico: "t08-ponteiros", tipo: "escreva", p: "char s[] = \"REDE\"; char *p = s; Qual letra é *(p + 2)?", r: ["D"], dica: "Posição 0 é R, 1 é E, 2 é D." },
+    { id: "m129", topico: "t08-carq", tipo: "pares", p: "Ligue o modo do fopen ao efeito.", o: [["r", "só lê"], ["w", "apaga e grava"], ["a", "acrescenta no fim"]], dica: "read, write, append. Cuidado com o w, ele apaga." },
+    { id: "m130", topico: "t08-vetores", tipo: "escolha", p: "Um vetor em C tem 10 posições. Qual é o último índice?", o: ["10", "11", "1", "9"], r: 3, dica: "Começa em 0 e vai até n - 1." }
+  ] },
+  { grupo: "programacao", titulo: "Pilha, fila, árvore e ordenação", caderno: [15], cartoes: [
+    { id: "m131", topico: "t08-listas", tipo: "pares", p: "Ligue a estrutura à regra.", o: [["Pilha", "o último a entrar sai primeiro"], ["Fila", "o primeiro a entrar sai primeiro"]], dica: "Pilha de pratos e fila do banco." },
+    { id: "m132", topico: "t08-listas", tipo: "escreva", p: "Pilha é LIFO ou FIFO?", r: ["LIFO"], dica: "Last in, first out: o último entra e sai primeiro." },
+    { id: "m133", topico: "t08-listas", tipo: "pares", p: "Ligue a operação à estrutura.", o: [["push e pop", "pilha"], ["enqueue e dequeue", "fila"]], dica: "Queue é fila em inglês." },
+    { id: "m134", topico: "t08-listas", tipo: "escolha", p: "Em uma pilha entram A, B e C, nessa ordem. Qual sai primeiro?", o: ["A", "B", "C", "Todos juntos"], r: 2, dica: "O último a entrar sai primeiro." },
+    { id: "m135", topico: "t08-arvores", tipo: "pares", p: "Ligue o percurso à ordem de visita.", o: [["Pré-ordem", "raiz, esquerda, direita"], ["Em ordem", "esquerda, raiz, direita"], ["Pós-ordem", "esquerda, direita, raiz"]], dica: "O nome diz quando a raiz é visitada." },
+    { id: "m136", topico: "t08-arvores", tipo: "ordem", p: "Árvore: raiz 5, filhos 2 e 8, e o 2 tem filhos 1 e 3. Monte a pós-ordem.", o: ["1", "3", "2", "8", "5"], dica: "Na pós-ordem a raiz fica por último." },
+    { id: "m137", topico: "t08-arvores", tipo: "escolha", p: "Qual percurso mostra a árvore de busca em ordem crescente?", o: ["Pré-ordem", "Em ordem", "Pós-ordem", "Em largura"], r: 1, dica: "Em ordem sai em ordem." },
+    { id: "m138", topico: "t08-vetores", tipo: "escolha", p: "O que a busca binária exige?", o: ["Vetor com números pares", "Lista encadeada", "Vetor ordenado", "Uma pilha"], r: 2, dica: "Ela corta ao meio, e isso só funciona com tudo em ordem." },
+    { id: "m139", topico: "t08-vetores", tipo: "pares", p: "Ligue a ordenação ao jeito.", o: [["Bolha", "troca vizinhos"], ["Seleção", "acha o menor e põe na frente"], ["Merge sort", "divide e intercala"], ["Quick sort", "separa por um pivô"]], dica: "Bolha, seleção e inserção são O(n²)." },
+    { id: "m140", topico: "t08-funcoes", tipo: "escolha", p: "O que toda recursão precisa ter para parar?", o: ["Um for", "Um ponteiro", "Uma variável global", "Um caso base"], r: 3, dica: "Sem caso base, ela se chama para sempre." }
+  ] },
+  { grupo: "programacao", titulo: "Orientação a objetos", caderno: [16], cartoes: [
+    { id: "m141", topico: "t09-classes", tipo: "pares", p: "Ligue o termo à ideia da casa.", o: [["Classe", "a planta"], ["Objeto", "a casa construída"], ["Atributo", "a cor da casa"], ["Método", "abrir a porta"]], dica: "Atributo é característica, método é ação." },
+    { id: "m142", topico: "t09-pilares", tipo: "pares", p: "Ligue cada pilar à ideia.", o: [["Encapsulamento", "proteger os dados"], ["Herança", "reaproveitar da classe mãe"], ["Polimorfismo", "mesmo método, ação diferente"]], dica: "Proteger, herdar, variar." },
+    { id: "m143", topico: "t09-pilares", tipo: "escolha", p: "Quem herda de quem?", o: ["A superclasse herda da subclasse", "A subclasse herda da superclasse", "O objeto herda do método", "As duas herdam uma da outra"], r: 1, dica: "A filha herda da mãe, nunca o contrário." },
+    { id: "m144", topico: "t09-relacoes", tipo: "escolha", p: "O que NÃO se pode fazer com uma classe abstrata?", o: ["Herdar dela", "Ter atributos", "Criar um objeto dela", "Ter métodos com corpo"], r: 2, dica: "Classe abstrata não se instancia." },
+    { id: "m145", topico: "t09-relacoes", tipo: "escolha", p: "Qual combinação é a de um bom projeto?", o: ["Alta coesão e baixo acoplamento", "Baixa coesão e alto acoplamento", "Alta coesão e alto acoplamento", "Baixa coesão e baixo acoplamento"], r: 0, dica: "Cada classe cuida do seu assunto e depende pouco das outras." },
+    { id: "m146", topico: "t09-pilares", tipo: "pares", p: "Ligue o termo ao lugar em que acontece.", o: [["Override", "entre mãe e filha"], ["Overload", "na mesma classe"]], dica: "Overload: mesmo nome, parâmetros diferentes." },
+    { id: "m147", topico: "t09-pilares", tipo: "pares", p: "Ligue a palavra a quem enxerga.", o: [["public", "todos"], ["protected", "a classe e as filhas"], ["private", "só a própria classe"]], dica: "No Java, protected também vale para o mesmo pacote." },
+    { id: "m148", topico: "t09-relacoes", tipo: "pares", p: "Ligue a relação à dependência.", o: [["Agregação", "as partes vivem sozinhas"], ["Composição", "as partes dependem do todo"]], dica: "Time e jogador, casa e cômodo." },
+    { id: "m149", topico: "t09-relacoes", tipo: "pares", p: "Em Java, ligue a palavra ao uso.", o: [["extends", "herda de uma classe"], ["implements", "cumpre uma interface"]], dica: "Herda uma só, mas cumpre várias interfaces." },
+    { id: "m150", topico: "t09-classes", tipo: "escreva", p: "Qual método tem o nome da classe e inicia o objeto?", r: ["construtor", "o construtor", "método construtor"], dica: "O construtor não tem tipo de retorno." }
+  ] },
+  { grupo: "programacao", titulo: "Bash e PowerShell", caderno: [17], cartoes: [
+    { id: "m151", topico: "t09-bash", tipo: "pares", p: "Ligue a variável do Bash ao que ela guarda.", o: [["$0", "nome do script"], ["$1", "primeiro parâmetro"], ["$#", "quantidade de parâmetros"], ["$?", "resultado do último comando"]], dica: "# é cerquilha de número: quantos vieram." },
+    { id: "m152", topico: "t09-bash2", tipo: "pares", p: "Ligue a abertura ao fechamento.", o: [["if", "fi"], ["case", "esac"], ["for", "done"]], dica: "if ao contrário é fi, case ao contrário é esac." },
+    { id: "m153", topico: "t09-bash2", tipo: "pares", p: "Ligue o teste de número ao significado.", o: [["-eq", "igual"], ["-ne", "diferente"], ["-gt", "maior"], ["-lt", "menor"]], dica: "Do inglês: equal, not equal, greater than, less than." },
+    { id: "m154", topico: "t09-bash", tipo: "escolha", p: "Um comando terminou com código 0. O que isso quer dizer?", o: ["Erro", "Não rodou", "Sucesso", "Faltou parâmetro"], r: 2, dica: "No Bash, 0 é sucesso. Qualquer outro número é erro." },
+    { id: "m155", topico: "t09-ps", tipo: "escolha", p: "Qual é o padrão dos nomes no PowerShell?", o: ["Substantivo-Verbo", "Verbo-Substantivo", "Só verbo", "Pasta-Arquivo"], r: 1, dica: "Get-Process: verbo primeiro." },
+    { id: "m156", topico: "t09-ps", tipo: "pares", p: "Ligue o comando do Linux ao do PowerShell.", o: [["ls", "Get-ChildItem"], ["cat", "Get-Content"], ["cp", "Copy-Item"], ["rm", "Remove-Item"]], dica: "Filhos da pasta são os itens dela." },
+    { id: "m157", topico: "t09-ps", tipo: "escolha", p: "O que o pipe do PowerShell passa adiante?", o: ["Só texto", "Só números", "Objetos", "Arquivos zip"], r: 2, dica: "No Bash passa texto, no PowerShell passa objetos." },
+    { id: "m158", topico: "t09-autom", tipo: "ordem", p: "Coloque os 5 campos do cron na ordem.", o: ["Minuto", "Hora", "Dia do mês", "Mês", "Dia da semana"], dica: "Do menor para o maior, e a semana no fim." },
+    { id: "m159", topico: "t09-bash2", tipo: "pares", p: "Ligue o teste ao que ele verifica.", o: [["-f", "é arquivo"], ["-d", "é pasta"], ["-e", "existe"]], dica: "f de file, d de directory, e de exists." },
+    { id: "m160", topico: "t09-ps", tipo: "escreva", p: "Qual é a extensão de um script do PowerShell?", r: ["ps1", ".ps1"], dica: "ps de PowerShell, com o número 1." }
+  ] },
+  { grupo: "sistemas", titulo: "Processos e memória", caderno: [18], cartoes: [
+    { id: "m161", topico: "t03-processos", tipo: "escolha", p: "Qual é a diferença entre processo e thread?", o: ["São a mesma coisa", "O processo tem memória própria, as threads dividem a dele", "A thread tem memória própria", "O processo só existe no Linux"], r: 1, dica: "O processo é a casa, as threads são os moradores." },
+    { id: "m162", topico: "t03-memoria", tipo: "escreva", p: "Qual peça traduz endereço virtual em endereço físico? Escreva a sigla.", r: ["MMU"], dica: "MMU traduz. DMA transfere. Não troque." },
+    { id: "m163", topico: "t03-memoria", tipo: "pares", p: "Ligue o termo ao significado.", o: [["Página", "pedaço da memória virtual"], ["Moldura", "pedaço da memória física"], ["Page fault", "a página não está na RAM"], ["TLB", "cache das traduções"]], dica: "A página entra na moldura, do mesmo tamanho." },
+    { id: "m164", topico: "t03-escalon", tipo: "pares", p: "Ligue o escalonamento à regra.", o: [["FIFO", "ordem de chegada"], ["SJF", "o mais curto primeiro"], ["Round Robin", "fatias iguais de tempo"]], dica: "A fatia do Round Robin se chama quantum." },
+    { id: "m165", topico: "t03-escalon", tipo: "escolha", p: "Dois processos esperam um pelo outro para sempre. Como se chama?", o: ["Swap", "Starvation", "Deadlock", "Spool"], r: 2, dica: "Deadlock é o impasse. Starvation é nunca chegar a vez." },
+    { id: "m166", topico: "t03-escalon", tipo: "escolha", p: "Qual destas NÃO é condição do deadlock?", o: ["Exclusão mútua", "Posse e espera", "Espera circular", "Preempção"], r: 3, dica: "A condição é a falta de preempção: ninguém pode tomar o recurso." },
+    { id: "m167", topico: "t03-conceitos", tipo: "pares", p: "Ligue a parte do sistema ao papel.", o: [["Kernel", "o núcleo"], ["Shell", "a interface com você"]], dica: "Kernel é o caroço, shell é a casca." },
+    { id: "m168", topico: "t03-memoria", tipo: "escolha", p: "LRU tira da memória qual página?", o: ["A mais antiga", "A que está há mais tempo sem uso", "A maior", "Uma ao acaso"], r: 1, dica: "Least recently used: a menos usada recentemente." },
+    { id: "m169", topico: "t03-disp", tipo: "pares", p: "Ligue cada um ao trabalho.", o: [["Buffer", "ajusta velocidades"], ["Cache", "evita buscar de novo"], ["Spool", "enfileira, como na impressora"]], dica: "Ajusta, repete, enfileira." },
+    { id: "m170", topico: "t03-processos", tipo: "pares", p: "Ligue o tipo de processo.", o: [["Zumbi", "terminou e o pai não leu"], ["Órfão", "o pai terminou antes"]], dica: "Órfão perdeu o pai." }
+  ] },
+  { grupo: "sistemas", titulo: "Arquivos, partições e RAID", caderno: [19], cartoes: [
+    { id: "m171", topico: "t03-arquivos", tipo: "escreva", p: "Qual é o maior arquivo, em GB, que o FAT32 aceita?", r: ["4", "4 GB"], dica: "Filme maior que 4 GB não entra no pendrive em FAT32." },
+    { id: "m172", topico: "t03-arquivos", tipo: "pares", p: "Ligue o sistema de arquivos ao uso.", o: [["NTFS", "Windows, com permissões"], ["Ext4", "o mais comum no Linux"], ["ReFS", "Windows Server, contra corrupção"], ["exFAT", "pendrive sem o limite de 4 GB"]], dica: "ReFS é da Microsoft e veio depois do NTFS." },
+    { id: "m173", topico: "t03-arquivos", tipo: "escolha", p: "Qual destes sistemas de arquivos é da Microsoft?", o: ["XFS", "Btrfs", "ReFS", "Ext4"], r: 2, dica: "XFS, Btrfs e Ext são do Linux." },
+    { id: "m174", topico: "t03-arquivos", tipo: "pares", p: "Ligue a pasta do Linux ao conteúdo.", o: [["/etc", "configurações"], ["/var/log", "registros"], ["/home", "pastas dos usuários"], ["/dev", "dispositivos"]], dica: "dev de device, log de registro." },
+    { id: "m175", topico: "t04-discos", tipo: "pares", p: "Ligue o RAID à ideia.", o: [["RAID 0", "divide, sem proteção"], ["RAID 1", "espelho"], ["RAID 5", "aguenta 1 falha"], ["RAID 6", "aguenta 2 falhas"]], dica: "0 tem zero proteção." },
+    { id: "m176", topico: "t04-discos", tipo: "escreva", p: "Quantos discos, no mínimo, o RAID 5 precisa?", r: ["3", "três"], dica: "RAID 5 pede 3, RAID 6 pede 4." },
+    { id: "m177", topico: "t04-discos", tipo: "pares", p: "Ligue a tabela de partição ao limite.", o: [["MBR", "2 TB e 4 primárias"], ["GPT", "sem esses limites"]], dica: "GPT anda com UEFI, MBR com BIOS." },
+    { id: "m178", topico: "t04-discos", tipo: "escolha", p: "RAID 1 substitui o backup?", o: ["Sim, porque copia tudo", "Sim, se tiver 2 discos", "Não, o que for apagado some nos dois", "Só no Linux"], r: 2, dica: "O espelho copia até o erro." },
+    { id: "m179", topico: "t04-discos", tipo: "ordem", p: "Um disco novo no Linux: coloque na ordem.", o: ["Particionar", "Formatar", "Montar"], dica: "Divide, prepara e usa: fdisk, mkfs, mount." },
+    { id: "m180", topico: "t04-discos", tipo: "escolha", p: "São 4 discos de 1 TB em RAID 5. Quanto sobra para usar?", o: ["4 TB", "2 TB", "1 TB", "3 TB"], r: 3, dica: "No RAID 5 perde-se um disco: n - 1." }
+  ] },
+  { grupo: "sistemas", titulo: "Comandos do Linux", caderno: [20], cartoes: [
+    { id: "m181", topico: "t04-terminal", tipo: "pares", p: "Ligue o comando do Linux ao que ele faz.", o: [["pwd", "mostra onde estou"], ["ls", "lista"], ["cd", "muda de pasta"], ["mkdir", "cria pasta"]], dica: "make directory, criar pasta." },
+    { id: "m182", topico: "t04-terminal", tipo: "escreva", p: "Qual comando do Linux move e também renomeia?", r: ["mv"], dica: "mv de move." },
+    { id: "m183", topico: "t04-terminal", tipo: "pares", p: "Ligue o comando à busca.", o: [["grep", "texto dentro do arquivo"], ["find", "o próprio arquivo"]], dica: "grep olha dentro, find olha fora." },
+    { id: "m184", topico: "t04-terminal", tipo: "pares", p: "Ligue o símbolo ao efeito.", o: [[">", "grava por cima"], [">>", "acrescenta no fim"]], dica: "Um apaga e grava, dois somam." },
+    { id: "m185", topico: "t04-permlinux", tipo: "pares", p: "Ligue o número à permissão.", o: [["7", "rwx"], ["6", "rw-"], ["5", "r-x"], ["4", "r--"]], dica: "r 4, w 2, x 1." },
+    { id: "m186", topico: "t04-permlinux", tipo: "ordem", p: "Em rwxr-x---, de quem é cada grupo de três? Coloque na ordem.", o: ["Dono", "Grupo", "Outros"], dica: "Do mais próximo ao mais distante." },
+    { id: "m187", topico: "t04-permlinux", tipo: "pares", p: "Ligue o comando ao que ele muda.", o: [["chmod", "a permissão"], ["chown", "o dono"]], dica: "mod de modo, own de dono em inglês." },
+    { id: "m188", topico: "t04-prog", tipo: "escolha", p: "No Ubuntu, qual comando só atualiza a lista de pacotes?", o: ["apt upgrade", "apt install", "apt update", "dpkg -i"], r: 2, dica: "update atualiza a lista, upgrade instala as versões novas." },
+    { id: "m189", topico: "t04-prog", tipo: "pares", p: "No systemctl, ligue a palavra ao efeito.", o: [["start", "liga agora"], ["enable", "liga junto com o sistema"]], dica: "start é hoje, enable é sempre." },
+    { id: "m190", topico: "t03-processos", tipo: "escolha", p: "Qual comando encerra um processo à força?", o: ["kill 1234", "kill -9 1234", "ps aux", "nice 1234"], r: 1, dica: "kill sozinho pede com educação, sinal 15. O 9 força." }
+  ] },
+  { grupo: "sistemas", titulo: "Domínio, virtualização e nuvem", caderno: [21], cartoes: [
+    { id: "m191", topico: "t04-nuvem", tipo: "pares", p: "Ligue o serviço de nuvem ao que você recebe.", o: [["IaaS", "a máquina"], ["PaaS", "a plataforma para programar"], ["SaaS", "o programa pronto"]], dica: "I de infraestrutura, P de plataforma, S de software." },
+    { id: "m192", topico: "t04-nuvem", tipo: "escolha", p: "O Gmail é um exemplo de:", o: ["IaaS", "PaaS", "SaaS", "FaaS"], r: 2, dica: "Você só usa o programa: SaaS." },
+    { id: "m193", topico: "t04-nuvem", tipo: "escolha", p: "No IaaS, quem cuida do sistema operacional?", o: ["Você", "O provedor", "A ANPD", "Ninguém"], r: 0, dica: "O provedor entrega a máquina, o sistema é por sua conta." },
+    { id: "m194", topico: "t04-virt", tipo: "pares", p: "Ligue o hipervisor ao lugar.", o: [["Tipo 1", "direto no hardware"], ["Tipo 2", "em cima de um sistema"]], dica: "ESXi e Hyper-V são tipo 1, VirtualBox é tipo 2." },
+    { id: "m195", topico: "t04-virt", tipo: "escolha", p: "O que o contêiner divide com o hospedeiro?", o: ["A tela", "O teclado", "O IP público", "O kernel"], r: 3, dica: "Por isso é leve. A máquina virtual tem kernel próprio." },
+    { id: "m196", topico: "t04-dominio", tipo: "ordem", p: "Coloque a GPO na ordem em que é aplicada.", o: ["Local", "Site", "Domínio", "OU"], dica: "A última vence, então a OU ganha." },
+    { id: "m197", topico: "t04-dominio", tipo: "escolha", p: "O que o controlador de domínio guarda?", o: ["As contas de usuários da rede", "As páginas do site", "Os backups", "Os cabos"], r: 0, dica: "Mesmo login em qualquer máquina do domínio." },
+    { id: "m198", topico: "t04-permwin", tipo: "escolha", p: "Pela rede, a pasta tem leitura no compartilhamento e controle total no NTFS. O que vale?", o: ["Controle total", "Leitura", "Nada", "Modificar"], r: 1, dica: "Pela rede, vale a mais restritiva." },
+    { id: "m199", topico: "t04-permwin", tipo: "escolha", p: "Um grupo permite e outro grupo nega. O que vale?", o: ["Permitir", "O grupo mais antigo", "Negar", "Depende do dia"], r: 2, dica: "Negar vence." },
+    { id: "m200", topico: "t04-inst", tipo: "pares", p: "Ligue a função do Windows Server ao uso.", o: [["AD DS", "domínio e contas"], ["IIS", "servidor web"], ["WSUS", "atualizações"], ["Hyper-V", "máquinas virtuais"]], dica: "O U de WSUS é de update." }
+  ] },
+  { grupo: "bancos", titulo: "Chaves, modelagem e normalização", caderno: [22], cartoes: [
+    { id: "m201", topico: "t10-relacional", tipo: "pares", p: "Ligue a chave ao papel.", o: [["Primária", "identifica a linha"], ["Estrangeira", "aponta para outra tabela"]], dica: "PK é o CPF da linha, FK é o convite para a outra tabela." },
+    { id: "m202", topico: "t10-relacional", tipo: "escolha", p: "Qual frase sobre a chave primária está certa?", o: ["Pode ser nula", "Pode repetir", "É única e não nula", "Uma tabela tem várias"], r: 2, dica: "A estrangeira é que pode repetir e ser nula." },
+    { id: "m203", topico: "t10-relacional", tipo: "pares", p: "Ligue o nome formal ao comum.", o: [["Tupla", "linha"], ["Atributo", "coluna"]], dica: "Tupla é a linha inteira." },
+    { id: "m204", topico: "t10-der", tipo: "pares", p: "Ligue a forma do DER ao significado.", o: [["Retângulo", "entidade"], ["Elipse", "atributo"], ["Losango", "relacionamento"]], dica: "O losango fica no meio, ligando." },
+    { id: "m205", topico: "t10-der", tipo: "escolha", p: "Aluno cursa muitas disciplinas e cada disciplina tem muitos alunos. Como vira tabela?", o: ["FK no aluno", "FK na disciplina", "Uma tabela só", "Uma terceira tabela"], r: 3, dica: "N:M sempre cria uma tabela no meio." },
+    { id: "m206", topico: "t10-der", tipo: "ordem", p: "Coloque os modelos na ordem do projeto.", o: ["Conceitual", "Lógico", "Físico"], dica: "Ideia, tabelas, banco de verdade." },
+    { id: "m207", topico: "t10-normal", tipo: "pares", p: "Ligue a forma normal à regra.", o: [["1FN", "um valor por campo"], ["2FN", "sem dependência parcial da chave"], ["3FN", "sem dependência transitiva"]], dica: "Valor único, chave inteira, só da chave." },
+    { id: "m208", topico: "t10-trans", tipo: "pares", p: "Ligue a letra do ACID.", o: [["Atomicidade", "tudo ou nada"], ["Consistência", "as regras continuam valendo"], ["Isolamento", "uma não atrapalha a outra"], ["Durabilidade", "depois do COMMIT não se perde"]], dica: "Pense em uma transferência bancária." },
+    { id: "m209", topico: "t10-sgbd", tipo: "escolha", p: "O que é o SGBD?", o: ["O conjunto de dados", "O programa que guarda e protege os dados", "Uma tabela", "Um relatório"], r: 1, dica: "MySQL e PostgreSQL são SGBDs." },
+    { id: "m210", topico: "t10-der", tipo: "escolha", p: "Na relação 1:N, curso tem alunos. Onde fica a chave estrangeira?", o: ["No curso", "Nos dois", "No aluno", "Em nenhum"], r: 2, dica: "A FK vai para o lado N." }
+  ] },
+  { grupo: "bancos", titulo: "SQL", caderno: [23], cartoes: [
+    { id: "m211", topico: "t10-ddl", tipo: "pares", p: "Ligue o grupo do SQL aos comandos.", o: [["DDL", "CREATE, ALTER, DROP"], ["DML", "INSERT, UPDATE, DELETE"], ["DCL", "GRANT, REVOKE"], ["TCL", "COMMIT, ROLLBACK"]], dica: "Estrutura, dados, permissão, transação." },
+    { id: "m212", topico: "t10-select", tipo: "ordem", p: "Coloque as partes da consulta na ordem de escrita.", o: ["SELECT", "FROM", "WHERE", "GROUP BY", "ORDER BY"], dica: "O HAVING entra logo depois do GROUP BY." },
+    { id: "m213", topico: "t10-ddl", tipo: "escolha", p: "DELETE FROM aluno, sem WHERE, faz o quê?", o: ["Apaga a tabela", "Apaga todas as linhas", "Apaga só a primeira linha", "Não faz nada"], r: 1, dica: "DROP apaga a tabela. DELETE apaga linhas." },
+    { id: "m214", topico: "t10-select", tipo: "escolha", p: "Qual filtro acha nomes que começam com A?", o: ["nome = 'A'", "nome LIKE '%A'", "nome IN 'A'", "nome LIKE 'A%'"], r: 3, dica: "O % é qualquer coisa, e vem depois do A." },
+    { id: "m215", topico: "t10-join", tipo: "pares", p: "Ligue o JOIN ao que ele traz.", o: [["INNER", "só os pares"], ["LEFT", "tudo da esquerda"], ["RIGHT", "tudo da direita"], ["FULL", "tudo dos dois lados"]], dica: "Esquerda é a tabela escrita antes do JOIN." },
+    { id: "m216", topico: "t10-group", tipo: "pares", p: "Ligue o filtro ao momento.", o: [["WHERE", "antes de agrupar, nas linhas"], ["HAVING", "depois de agrupar, nos grupos"]], dica: "COUNT e SUM só se filtram com HAVING." },
+    { id: "m217", topico: "t10-group", tipo: "pares", p: "Ligue a função ao resultado.", o: [["COUNT", "quantidade"], ["SUM", "soma"], ["AVG", "média"], ["MAX", "maior valor"]], dica: "AVG de average, média em inglês." },
+    { id: "m218", topico: "t10-select", tipo: "escolha", p: "Como se procura um campo vazio, nulo?", o: ["curso = NULL", "curso = 0", "curso IS NULL", "curso LIKE NULL"], r: 2, dica: "Nulo não se compara com =, só com IS." },
+    { id: "m219", topico: "t10-admin", tipo: "pares", p: "Ligue o comando à permissão.", o: [["GRANT", "dá"], ["REVOKE", "tira"]], dica: "GRANT TO, REVOKE FROM." },
+    { id: "m220", topico: "t10-trans", tipo: "escreva", p: "Qual comando desfaz uma transação que ainda não foi confirmada?", r: ["ROLLBACK"], dica: "COMMIT confirma, ROLLBACK volta atrás." }
+  ] },
+  { grupo: "seguranca", titulo: "Pilares, ataques e defesas", caderno: [24], cartoes: [
+    { id: "m221", topico: "t11-pilares", tipo: "pares", p: "Ligue o problema ao pilar quebrado.", o: [["Alguém viu o que não podia", "confidencialidade"], ["O dado foi alterado", "integridade"], ["O sistema saiu do ar", "disponibilidade"], ["A origem é falsa", "autenticidade"]], dica: "Viu, mudou, caiu, fingiu." },
+    { id: "m222", topico: "t11-malware", tipo: "pares", p: "Ligue a praga ao jeito dela.", o: [["Vírus", "precisa ser executado"], ["Worm", "se espalha sozinho"], ["Trojan", "se disfarça de programa útil"], ["Ransomware", "criptografa e pede resgate"]], dica: "O worm é o verme que anda sozinho pela rede." },
+    { id: "m223", topico: "t11-malware", tipo: "pares", p: "Ligue a praga ao que ela faz.", o: [["Keylogger", "grava o que você digita"], ["Rootkit", "esconde o invasor"], ["Backdoor", "deixa uma porta para voltar"]], dica: "Key é tecla, back door é porta dos fundos." },
+    { id: "m224", topico: "t11-golpes", tipo: "pares", p: "Ligue o golpe ao meio.", o: [["Phishing", "mensagem falsa em massa"], ["Vishing", "ligação de voz"], ["Smishing", "SMS"], ["Quishing", "QR Code"]], dica: "V de voz, SM de SMS, Q de QR." },
+    { id: "m225", topico: "t11-golpes", tipo: "escolha", p: "A vítima digitou o endereço certo do banco e caiu em um site falso. Qual é o golpe?", o: ["Spear phishing", "Baiting", "Pharming", "Whaling"], r: 2, dica: "O pharming mexe no DNS." },
+    { id: "m226", topico: "t11-defesa", tipo: "pares", p: "Ligue a sigla à ação.", o: [["IDS", "detecta e avisa"], ["IPS", "detecta e bloqueia"]], dica: "D de detectar, P de prevenir." },
+    { id: "m227", topico: "t11-acesso", tipo: "pares", p: "Ligue o fator ao exemplo.", o: [["Algo que sabe", "senha"], ["Algo que tem", "celular"], ["Algo que é", "digital"]], dica: "Sabe, tem, é." },
+    { id: "m228", topico: "t11-acesso", tipo: "escolha", p: "Qual combinação é MFA de verdade?", o: ["Senha e PIN", "Digital e rosto", "Duas senhas", "Senha e código no celular"], r: 3, dica: "Precisa juntar fatores de tipos diferentes." },
+    { id: "m229", topico: "t11-defesa", tipo: "escolha", p: "Onde ficam os servidores expostos à internet, separados da rede interna?", o: ["Na VLAN 1", "Na DMZ", "No SIEM", "Na quarentena"], r: 1, dica: "DMZ é a zona entre a internet e a rede interna." },
+    { id: "m230", topico: "t11-golpes", tipo: "pares", p: "Ligue o ataque ao alvo.", o: [["SQL injection", "o banco de dados"], ["XSS", "o navegador do usuário"], ["DDoS", "a disponibilidade"]], dica: "Banco, navegador e serviço no ar." }
+  ] },
+  { grupo: "seguranca", titulo: "Criptografia, backup e incidentes", caderno: [25], cartoes: [
+    { id: "m231", topico: "t11-cripto", tipo: "pares", p: "Ligue a criptografia às chaves.", o: [["Simétrica", "uma chave, rápida"], ["Assimétrica", "par de chaves, lenta"], ["Hash", "sem chave e sem volta"]], dica: "Simétrica é a mesma chave dos dois lados." },
+    { id: "m232", topico: "t11-cripto", tipo: "pares", p: "Ligue o nome ao tipo.", o: [["AES", "simétrica"], ["RSA", "assimétrica"], ["SHA-256", "hash"]], dica: "AES é rápida, RSA é o par, SHA confere." },
+    { id: "m233", topico: "t11-cripto", tipo: "escolha", p: "Quero que só a Ana leia a mensagem. Qual chave uso para cifrar?", o: ["A minha privada", "A minha pública", "A pública da Ana", "A privada da Ana"], r: 2, dica: "Sigilo usa a pública de quem recebe." },
+    { id: "m234", topico: "t11-cripto", tipo: "escolha", p: "Para assinar um documento, uso qual chave?", o: ["A minha privada", "A minha pública", "A pública de quem recebe", "Nenhuma"], r: 0, dica: "Só eu tenho a minha privada, por isso ela prova que fui eu." },
+    { id: "m235", topico: "t11-backup", tipo: "pares", p: "Ligue o backup ao que ele copia.", o: [["Completo", "tudo"], ["Incremental", "desde o último backup"], ["Diferencial", "desde o último completo"]], dica: "Diferencial olha sempre para o completo." },
+    { id: "m236", topico: "t11-backup", tipo: "escolha", p: "Para restaurar com backup diferencial, preciso de quê?", o: ["Só o diferencial", "Todos os diferenciais", "O completo e o último diferencial", "Todos os incrementais"], r: 2, dica: "No incremental é que se precisa do completo e de todos." },
+    { id: "m237", topico: "t11-backup", tipo: "pares", p: "Na regra 3-2-1, ligue o número.", o: [["3", "cópias"], ["2", "tipos de mídia"], ["1", "cópia fora do local"]], dica: "Três cópias, duas mídias, uma fora." },
+    { id: "m238", topico: "t11-backup", tipo: "pares", p: "Ligue a sigla à pergunta.", o: [["RPO", "quanto dado posso perder?"], ["RTO", "quanto tempo posso ficar parado?"]], dica: "P de perda, T de tempo." },
+    { id: "m239", topico: "t11-incidentes", tipo: "ordem", p: "Coloque a resposta a incidentes na ordem.", o: ["Detectar", "Conter", "Erradicar", "Recuperar", "Aprender"], dica: "Antes de tudo vem preparar." },
+    { id: "m240", topico: "t11-incidentes", tipo: "escolha", p: "Um computador está com ransomware. O que fazer primeiro?", o: ["Formatar", "Isolar da rede", "Pagar o resgate", "Passar o antivírus em outro"], r: 1, dica: "Conter vem antes de limpar." }
+  ] },
+  { grupo: "seguranca", titulo: "LGPD", caderno: [26], cartoes: [
+    { id: "m241", topico: "t11-lgpd2", tipo: "pares", p: "Ligue a pessoa ao papel na LGPD.", o: [["Titular", "o dono dos dados"], ["Controlador", "decide"], ["Operador", "executa"], ["Encarregado", "faz a ponte com a ANPD"]], dica: "O controlador manda, o operador faz." },
+    { id: "m242", topico: "t11-lgpd1", tipo: "escreva", p: "Qual é o número da lei da LGPD? Escreva só os números.", r: ["13709", "13709/2018", "lei 13709", "lei 13709/2018"], dica: "Lei 13.709, de 2018." },
+    { id: "m243", topico: "t11-lgpd1", tipo: "escolha", p: "Qual destes é dado pessoal sensível?", o: ["CPF", "Endereço", "Religião", "Telefone"], r: 2, dica: "Sensível: saúde, religião, política, biometria, raça, sindicato, genética, vida sexual." },
+    { id: "m244", topico: "t11-lgpd1", tipo: "pares", p: "Ligue o princípio à ideia.", o: [["Finalidade", "propósito claro e informado"], ["Necessidade", "o mínimo de dados"], ["Livre acesso", "consulta fácil e gratuita"], ["Prevenção", "agir antes do dano"]], dica: "Para quê, quanto, ver e evitar." },
+    { id: "m245", topico: "t11-lgpd1", tipo: "escolha", p: "O consentimento precisa ser:", o: ["Livre, informado e inequívoco", "Por telefone", "Eterno", "Automático"], r: 0, dica: "E pode ser revogado a qualquer momento." },
+    { id: "m246", topico: "t11-lgpd2", tipo: "escreva", p: "Em quantos dias úteis o controlador comunica um incidente relevante?", r: ["3", "três", "3 dias", "3 dias úteis"], dica: "Avisa a ANPD e os titulares." },
+    { id: "m247", topico: "t11-lgpd2", tipo: "escolha", p: "Qual é o teto da multa por infração?", o: ["R$ 5 milhões", "R$ 10 milhões", "R$ 100 milhões", "R$ 50 milhões"], r: 3, dica: "2% do faturamento, até R$ 50 milhões." },
+    { id: "m248", topico: "t11-lgpd1", tipo: "escolha", p: "A LGPD vale para dados em papel?", o: ["Não, só digital", "Sim, papel e digital", "Só se for de empresa", "Só se tiver CPF"], r: 1, dica: "Vale em qualquer meio." },
+    { id: "m249", topico: "t11-lgpd2", tipo: "escolha", p: "Qual sanção o poder público NÃO recebe?", o: ["Advertência", "Bloqueio dos dados", "Multa", "Publicização"], r: 2, dica: "Órgão público não paga multa, mas recebe outras sanções." },
+    { id: "m250", topico: "t11-lgpd1", tipo: "escolha", p: "Qual base legal NÃO serve para dado sensível?", o: ["Consentimento", "Obrigação legal", "Proteção da vida", "Legítimo interesse"], r: 3, dica: "Legítimo interesse só vale para dado comum." }
+  ] },
+  { grupo: "suporte", titulo: "Chamados, SLA e ferramentas", caderno: [27], cartoes: [
+    { id: "m251", topico: "t12-tipos", tipo: "pares", p: "Ligue a situação ao nome.", o: [["Impressora parou", "incidente"], ["Pedir um e-mail novo", "requisição"], ["Para toda semana", "problema"], ["Trocar o servidor", "mudança"]], dica: "Falhou, pediu, repete, alterou." },
+    { id: "m252", topico: "t12-chamado", tipo: "escolha", p: "Como se calcula a prioridade?", o: ["Ordem de chegada", "Impacto x urgência", "Cargo de quem pede", "Preço do equipamento"], r: 1, dica: "Quantos sofrem e quanto pode esperar." },
+    { id: "m253", topico: "t12-sla", tipo: "pares", p: "Ligue o acordo a quem participa.", o: [["SLA", "com o cliente"], ["OLA", "entre equipes internas"], ["UC", "com o fornecedor"]], dica: "S de serviço, O de operação interna." },
+    { id: "m254", topico: "t12-sla", tipo: "pares", p: "Ligue a sigla ao que ela mede.", o: [["MTBF", "tempo entre falhas"], ["MTTR", "tempo para reparar"]], dica: "MTBF alto é bom, MTTR baixo é bom." },
+    { id: "m255", topico: "t12-chamado", tipo: "pares", p: "Ligue o nível a quem atende.", o: [["1", "central, primeiro contato"], ["2", "técnico especializado"], ["3", "especialista ou desenvolvedor"], ["4", "fornecedor externo"]], dica: "Quanto maior o número, mais especializado." },
+    { id: "m256", topico: "t12-chamado", tipo: "pares", p: "Ligue o escalonamento ao que ele busca.", o: [["Funcional", "conhecimento"], ["Hierárquico", "autoridade"]], dica: "Subir para quem sabe ou para quem manda." },
+    { id: "m257", topico: "t12-ferr", tipo: "pares", p: "Ligue a ferramenta ao uso.", o: [["chkdsk", "disco"], ["mdsched", "memória"], ["sfc", "arquivos do sistema"], ["eventvwr", "eventos"]], dica: "md de memory diagnostic." },
+    { id: "m258", topico: "t12-invent", tipo: "pares", p: "Ligue a licença à ideia.", o: [["GPL", "o derivado continua livre"], ["MIT", "pode virar produto fechado"], ["OEM", "presa à máquina"], ["Freeware", "grátis e fechado"]], dica: "GPL tem copyleft, MIT não." },
+    { id: "m259", topico: "t12-probmud", tipo: "escolha", p: "Qual mudança já é pré-aprovada?", o: ["Normal", "Emergencial", "Padrão", "Nenhuma"], r: 2, dica: "Padrão: baixo risco e segue procedimento." },
+    { id: "m260", topico: "t12-chamado", tipo: "escolha", p: "Quando o chamado pode ser encerrado?", o: ["Quando o técnico sai", "No fim do dia", "Quando sobe de nível", "Quando o usuário confirma"], r: 3, dica: "Sem confirmação, o problema pode continuar." }
   ] }
 ];

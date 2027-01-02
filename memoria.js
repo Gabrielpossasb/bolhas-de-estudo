@@ -1,7 +1,7 @@
-// Treino de memória: cartões novos do dia mais os que estão na hora de voltar. Salvo junto com o resto do progresso.
+// Treino de memória: treinos separados por tema, mais a revisão do dia com os cartões na hora de voltar. Salvo junto com o resto do progresso.
 window.criarMemoria = ({ esc, copiarTexto, ir, porId, ler, salvar }) => {
-  const DIAS = window.MEMORIA || [], TODOS = DIAS.flatMap(x => x.cartoes.map(c => ({ ...c, dia: x.d, titulo: x.titulo }))), achar = id => TODOS.find(c => c.id === id);
-  const CADERNO = window.CADERNO || [];
+  const DIAS = window.MEMORIA || [], TODOS = DIAS.flatMap(x => x.cartoes.map(c => ({ ...c, titulo: x.titulo }))), achar = id => TODOS.find(c => c.id === id);
+  const CADERNO = window.CADERNO || [], TEMAS = window.MEMORIA_TEMAS || [];
   const VOLTA = [1, 2, 4, 7], MAX_REVER = 10; // dias até voltar, conforme os acertos seguidos
   const tela = document.createElement("section"); tela.id = "memoria"; tela.hidden = true; tela.setAttribute("aria-label", "Treino de memória"); document.body.append(tela);
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, hoje = () => iso(new Date()), somar = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
@@ -29,9 +29,7 @@ window.criarMemoria = ({ esc, copiarTexto, ir, porId, ler, salvar }) => {
     const { cartas } = meu(), h = hoje();
     const devidos = TODOS.filter(c => cartas[c.id] && cartas[c.id].p <= h).sort((a, b) => cartas[a.id].n - cartas[b.id].n || cartas[a.id].p.localeCompare(cartas[b.id].p));
     const tema = devidos[0]?.titulo, rever = devidos.filter(c => c.titulo === tema).slice(0, MAX_REVER); // um conteúdo por vez
-    const faltam = devidos.length + DIAS.filter(x => x.d <= h).flatMap(x => x.cartoes).filter(c => !cartas[c.id]).length;
-    const dia = DIAS.find(x => x.d <= h && x.cartoes.some(c => !cartas[c.id]));
-    return { rever, tema, faltam, novos: dia ? dia.cartoes.filter(c => !cartas[c.id]).map(c => achar(c.id)) : [], titulo: dia?.titulo, caderno: dia?.caderno || [] };
+    return { rever, tema, faltam: devidos.length };
   }
   const plano = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^\s*porta\s+/, "").replace(/[^a-z0-9]/g, "");
   const misturar = l => { const a = [...l]; do for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } while (a.length > 1 && a.every((x, i) => x === l[i])); return a; };
@@ -59,20 +57,29 @@ window.criarMemoria = ({ esc, copiarTexto, ir, porId, ler, salvar }) => {
 
   /* ---------- telas ---------- */
   const topo = extra => `<div class="pbar"><button type="button" data-m="voltar">‹ Voltar</button><b>Treino de memória</b>${extra || ""}</div>`;
-  let folha = null; // número da tabela do caderno aberta
-  const folhas = l => `<ul class="lista">${l.map(x => `<li><button type="button" data-folha="${x.n}"><b>${x.n}. ${esc(x.nome)}</b><span class="meta abre">Abrir ›</span><small>${esc(x.frase)}</small></button></li>`).join("")}</ul>`;
+  let folha = null, grupo = null; // número da tabela do caderno e tema abertos
   function pagina() {
-    const i = CADERNO.findIndex(x => x.n === folha), x = CADERNO[i], a = CADERNO[i - 1], b = CADERNO[i + 1];
+    const daqui = CADERNO.filter(x => DIAS.some(y => y.grupo === grupo && y.caderno.includes(x.n))), i = daqui.findIndex(x => x.n === folha), x = daqui[i], a = daqui[i - 1], b = daqui[i + 1];
     tela.innerHTML = topo() + `<div class="pcorpo mfolha"><h1>${x.n}. ${esc(x.nome)}</h1><p class="meta">${esc(x.frase)}</p>${x.html}<div class="navq">${a ? `<button type="button" data-folha="${a.n}">‹ ${esc(a.nome)}</button>` : ""}${b ? `<button type="button" data-folha="${b.n}">${esc(b.nome)} ›</button>` : ""}</div></div>`;
   }
+  const situacao = x => { const c = x.cartoes.filter(c => meu().cartas[c.id]), ok = c.filter(c => meu().cartas[c.id].n > 0).length; return { vistos: c.length, ok, total: x.cartoes.length, feito: c.length === x.cartoes.length }; };
+  const treinosDe = g => DIAS.filter(x => x.grupo === g.id), topicosDe = g => g.temas.map(id => porId[id]).filter(Boolean);
+  const comCartao = new Set(TODOS.map(c => c.topico));
   function inicio() {
-    const { rever, tema, faltam, novos, titulo, caderno } = deHoje(), total = rever.length + novos.length, feitos = primeiras(meu().feitos), h = hoje(), agora = feitos.filter(f => f.d === h);
-    const dias = [...new Set(feitos.map(f => f.d))].reverse(), prox = DIAS.find(x => x.d > h);
+    const { rever, tema, faltam } = deHoje(), feitos = primeiras(meu().feitos), agora = feitos.filter(f => f.d === hoje()), dias = [...new Set(feitos.map(f => f.d))].reverse();
     tela.innerHTML = topo() + `<div class="pcorpo"><h1>Treino de memória</h1>
-      ${total ? `<article><h2>Hoje, ${qts(total)}</h2><p class="meta">${[novos.length ? `${novos.length} de ${esc(titulo)}` : "", rever.length ? `revisão de ${esc(tema)}, ${rever.length}` : ""].filter(Boolean).join(" e ")}</p>${faltam > total ? `<p class="meta">Depois deste, ainda há ${qts(faltam - total)} para hoje.</p>` : ""}${caderno.length ? `<h3>Primeiro, copie no caderno</h3>${folhas(CADERNO.filter(x => caderno.includes(x.n)))}<h3>Depois, feche e responda</h3>` : ""}<p>Responda sem olhar o caderno. O que você errar aparece de novo no fim e volta amanhã.</p><div class="navq"><button type="button" class="pri1" data-m="comecar">${agora.length ? "Continuar" : "Começar"}</button></div></article>`
-        : `<article><h2>${agora.length ? "Treino de hoje feito" : "Nada para hoje"}</h2>${agora.length ? `<p>Você lembrou de ${agora.filter(f => f.ok).length} em ${agora.length}.</p>` : ""}<p>${prox ? `Os próximos cartões, de ${esc(prox.titulo)}, chegam em ${br(prox.d)}.` : "Os cartões novos acabaram. Peça mais no chat."}</p>${agora.length ? '<div class="navq"><button type="button" data-m="livre">Treinar de novo, sem contar</button></div>' : ""}</article>`}
-      ${CADERNO.length ? `<h2>Caderno</h2><p class="meta">Todas as tabelas para copiar e decorar.</p>${folhas(CADERNO)}` : ""}
+      ${rever.length ? `<article><h2>Revisão de hoje, ${qts(rever.length)}</h2><p class="meta">${esc(tema)}${faltam > rever.length ? `. Depois deste, ainda há ${qts(faltam - rever.length)} para rever hoje` : ""}</p><p>Responda sem olhar o caderno. O que você errar aparece de novo no fim e volta amanhã.</p><div class="navq"><button type="button" class="pri1" data-m="comecar">Começar</button></div></article>`
+        : agora.length ? `<article><h2>Revisão em dia</h2><p>Hoje você lembrou de ${agora.filter(f => f.ok).length} em ${agora.length}. Para continuar, escolha um tema.</p><div class="navq"><button type="button" data-m="livre">Treinar os de hoje, sem contar</button></div></article>` : ""}
+      <h2>Temas de TI</h2><ul class="lista mtemas">${TEMAS.map(g => { const l = treinosDe(g), f = l.filter(x => situacao(x).feito).length, n = topicosDe(g).reduce((s, t) => s + t.filhos.length, 0); return `<li><button type="button" data-tema="${g.id}"><b>${esc(g.nome)}</b><span class="meta abre">Abrir ›</span><small>${n} assuntos, ${f} de ${l.length} ${l.length === 1 ? "treino feito" : "treinos feitos"}</small><i class="barra"><i style="width:${l.length ? f / l.length * 100 : 0}%"></i></i></button></li>`; }).join("")}</ul>
       ${dias.length ? `<h2>Seus dias</h2><ul class="mdias">${dias.slice(0, 20).map(d => { const l = feitos.filter(f => f.d === d); return `<li><span>${br(d)}</span><b>${conta(l)}</b>${conteudos(d).map((c, i, a) => `<small>${esc(c.nome)}${a.length > 1 ? `, ${conta(c.l)}` : ""}</small>`).join("")}</li>`; }).join("")}</ul><div class="navq"><button type="button" data-m="copiar">Copiar resultado</button></div>` : ""}</div>`;
+  }
+  function paginaTema() {
+    const g = TEMAS.find(x => x.id === grupo), l = treinosDe(g);
+    tela.innerHTML = topo() + `<div class="pcorpo"><h1>${esc(g.nome)}</h1><p>Copie a tabela no caderno, feche e responda de memória.</p>
+      ${l.map(x => { const s = situacao(x), i = DIAS.indexOf(x), t = CADERNO.filter(c => x.caderno.includes(c.n));
+        return `<article><h2>${esc(x.titulo)}</h2><p class="meta">${!s.vistos ? `${qts(s.total)}, ainda não feito` : s.feito ? `Feito, lembra de ${s.ok} em ${s.total}` : `Parou no meio, ${s.vistos} de ${s.total}`}</p><div class="navq"><button type="button" class="pri1" data-treino="${i}">${!s.vistos ? "Começar" : s.feito ? "Treinar de novo" : "Continuar"}</button>${t.map(c => `<button type="button" class="msec" data-folha="${c.n}">${t.length > 1 ? `Tabela ${c.n}` : "Ver a tabela"}</button>`).join("")}</div></article>`; }).join("")}
+      <h2>Tudo o que estudar</h2><p class="meta">Toque em um assunto para abrir a explicação.</p>
+      ${topicosDe(g).map(t => `<h3>${esc(t.nome.replace(/^\d+\. /, ""))}</h3><ul class="lista massuntos">${t.filhos.map(f => `<li><button type="button" data-topico="${f.id}"><b>${esc(f.nome)}</b><small>${comCartao.has(f.id) ? "com cartões" : "cartões em breve"}</small></button></li>`).join("")}</ul>`).join("")}</div>`;
   }
   function pergunta() {
     const item = s.fila[s.i], c = item.c, v = s.visto; let corpo;
@@ -92,7 +99,7 @@ window.criarMemoria = ({ esc, copiarTexto, ir, porId, ler, salvar }) => {
     const erradas = [...new Set(s.fila.filter(x => x.repetida).map(x => x.c))];
     tela.innerHTML = topo() + `<div class="pcorpo"><h1>Você lembrou de ${s.ok} em ${s.n}</h1>${erradas.length ? `<p>Escreva estes no caderno. ${s.livre ? "" : "Eles voltam amanhã."}</p><ul class="merros">${erradas.map(c => `<li><span>${esc(c.p)}</span><b>${esc(certaDe(c))}</b></li>`).join("")}</ul>` : "<p>Tudo certo de primeira.</p>"}<div class="navq"><button type="button" class="pri1" data-m="fechar">Concluir</button>${s.livre ? "" : '<button type="button" data-m="copiar">Copiar resultado</button>'}</div></div>`;
   }
-  function desenhar() { if (folha) pagina(); else if (!s) inicio(); else if (s.i < s.fila.length) pergunta(); else fim(); }
+  function desenhar() { if (folha) pagina(); else if (!s) grupo ? paginaTema() : inicio(); else if (s.i < s.fila.length) pergunta(); else fim(); }
   function texto() {
     const l = meu().feitos; if (!l.length) return "";
     return "Treino de memória\n" + [...new Set(l.map(f => f.d))].reverse().map(d => {
@@ -108,13 +115,18 @@ window.criarMemoria = ({ esc, copiarTexto, ir, porId, ler, salvar }) => {
     e.stopPropagation(); // o mapa também escuta cliques e usa os mesmos nomes de atributo
     const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
     if (d.folha) { folha = +d.folha; desenhar(); tela.scrollTop = 0; return; }
+    if (d.tema) { grupo = d.tema; desenhar(); tela.scrollTop = 0; return; }
+    if (d.treino) { // cartão ainda não visto ou na hora de voltar vale ponto. Se não há nenhum, é treino livre
+      const l = DIAS[+d.treino].cartoes, c = meu().cartas, valem = l.filter(x => !c[x.id] || c[x.id].p <= hoje());
+      comecar((valem.length ? valem : misturar(l)).map(x => achar(x.id)), !valem.length); tela.scrollTop = 0; return;
+    }
     if (d.op) return conferir(+d.op);
     if (d.ficha) { s.vez[s.vez.indexOf(null)] = s.fichas[+d.ficha]; return desenhar(); }
     if (d.vaga) { s.vez[+d.vaga] = null; return desenhar(); }
     if (d.topico) { s = null; return ir(d.topico); }
     switch (d.m) {
-      case "voltar": if (folha) { folha = null; desenhar(); tela.scrollTop = 0; } else if (s) { s = null; desenhar(); } else ir("inicio"); break;
-      case "comecar": { const h = deHoje(); comecar([...h.rever, ...h.novos]); break; }
+      case "voltar": if (folha) { folha = null; desenhar(); tela.scrollTop = 0; } else if (s) { s = null; desenhar(); } else if (grupo) { grupo = null; desenhar(); tela.scrollTop = 0; } else ir("inicio"); break;
+      case "comecar": comecar(deHoje().rever); break;
       case "livre": comecar(misturar([...new Set(primeiras(meu().feitos).filter(f => f.d === hoje()).map(f => f.i))].map(achar)), true); break;
       case "conferir": { const i = tela.querySelector("#mtexto"); if (!i) conferir(); else if (i.value.trim()) conferir(i.value); else i.focus(); break; }
       case "esqueci": conferir(null); break;
@@ -123,6 +135,6 @@ window.criarMemoria = ({ esc, copiarTexto, ir, porId, ler, salvar }) => {
       case "copiar": copiarTexto(texto(), "Resultado copiado. Cole no chat."); break;
     }
   });
-  function rota(h) { const sim = h === "memoria"; document.body.classList.toggle("emmemoria", sim); tela.hidden = !sim; if (sim) { desenhar(); tela.scrollTop = 0; } else { s = folha = null; tela.innerHTML = ""; } }
+  function rota(h) { const sim = h === "memoria"; document.body.classList.toggle("emmemoria", sim); tela.hidden = !sim; if (sim) { desenhar(); tela.scrollTop = 0; } else { s = folha = grupo = null; tela.innerHTML = ""; } }
   return { rota, limpar, vazio, texto, faltam: () => { const h = deHoje(); return h.faltam; }, redesenhar: () => { if (!tela.hidden && !s) desenhar(); } };
 };
