@@ -392,7 +392,7 @@ function copiarResultados(n) {
 }
 const leitor = window.criarLeitor({ avisar });
 const ligacao = window.criarLigacao({ avisar, chave: CHAVE, ler: () => dados, resumo: () => resultadosTexto(raiz) || "Nenhuma questão respondida.",
-  aplicar: d => { dados = limpar(d); guardarLocal(); desenharMapa(false); if ($("#ligacao")) mostrarEstudos(true); else if (!modoRevisao && !Object.keys(sessao).length) desenharPainel(); provas.redesenhar(); memoria.redesenhar(); },
+  aplicar: d => { dados = limpar(d); guardarLocal(); desenharMapa(false); if (modoRevisao && $("#ligacao")) mostrarEstudos(true); else if (!modoRevisao && !Object.keys(sessao).length && document.activeElement?.id !== "nota") desenharPainel(); provas.redesenhar(); memoria.redesenhar(); },
   mudou: () => { if ($("#ligacao")) $("#ligacao").innerHTML = ligacao.html(); } });
 function surgir(c) { if (!semMov.matches) c.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: CURVA }); }
 function desenharPainel() {
@@ -406,7 +406,7 @@ function desenharPainel() {
     <h2>Trilha de estudo</h2><p>Siga os números, do básico ao que depende dele. ${temas.filter(t => pronto(t).nivel).length} de ${temas.length} temas já têm explicação completa.</p>${botaoSeguir(raiz)}${passos(temas, t => `${t.mat.nomeCurto}, ${pronto(t).nivel ? Math.round(progresso(t) * 100) + "% estudado" : "ainda sem explicação"}`)}
     ${tabela({ titulo: "Peso de cada matéria", colunas: ["Matéria", "Pontos", "Na prova", "Já caiu"], linhas: raiz.filhos.map(m => [m.nomeCurto, m.pontos, m.questoesProva + " q.", m.q + " q."]) })}
     <p class="rodape">A bolha cresce com os pontos do edital e com o número de vezes que o assunto caiu nas 6 provas da FAPEC analisadas (cinco de Técnico de TI, da UFMS 2018, 2020 e 2022 e da UFGD 2025, e a de Assistente em Administração da UFMS 2018). Questões anuladas ou fora do edital atual não entram.</p>
-    <h2>Seu progresso</h2><p>Fica salvo neste navegador. Exporte para guardar uma cópia ou levar para o celular.</p><div class="acoes"><button type="button" id="exportar">Exportar</button><button type="button" id="importar">Importar</button></div>`;
+    <h2>Seu progresso</h2><p>Fica salvo neste navegador. Exporte para guardar uma cópia ou levar para o celular.</p><div class="acoes"><button type="button" id="exportar">Exportar</button><button type="button" id="importar">Importar</button></div><div id="ligacao">${ligacao.html()}</div>`;
   } else if (!n.folha) {
     h = `<h1>${esc(n.nome)}</h1><p class="meta">${pri(n.prioridade)} ${n.num ? `Tema ${n.num}, ` : ""}${contagem(n)}, ${Math.round(progresso(n) * 100)}% estudado</p>
     ${botaoSeguir(n)}${folhas(n).some(f => questoesDe(f).length) ? `<div class="acoes">${botaoCopiar(n)}</div>` : ""}${n.resumo ? `<p>${esc(n.resumo)}</p>` : ""}${n.edital ? secao("O que o edital pede", `<p>${esc(n.edital)}</p>`) : ""}${n.cobertura ? secao("Cobertura do edital", `<p>Cada item que o edital pede neste tema e onde ele é explicado.</p><ul class="lista cob">${n.cobertura.map(([t, ...ids]) => `<li><b>${esc(t)}</b><span>${ids.map(i => `<button type="button" data-ir="${i}">${esc(porId[i].nomeCurto)}</button>`).join("")}</span></li>`).join("")}</ul>`, false, plural(n.cobertura.length).replace("questões", "itens").replace("questão", "item")) : ""}${n.caiu ? secao("Questões por prova", `<table>${listaCaiu(n.caiu)}</table>`) : ""}
@@ -483,6 +483,7 @@ function mostrarEstudos(manter) {
   const linha = f => { const ts = questoesDe(f).filter(t => t.id in dados.respostas), ok = ts.filter(t => dados.respostas[t.id]).length; return `<li><button type="button" data-ir="${f.id}"><b>${esc(f.nome)}</b><em>${ts.length ? `${ok} de ${ts.length}` : ""}</em><small>${[f.tema ? f.mat.nomeCurto : f.pai.nomeCurto, dados.quando[f.id] && data(dados.quando[f.id]), estado(f) === "sei" ? "já domino" : ""].filter(Boolean).join(", ")}</small></button></li>`; };
   c.innerHTML = `<h1>Meus estudos</h1><p class="frase">${p}% do conteúdo estudado</p><div class="barra"><i style="width:${p}%"></i></div><p class="meta">${contaTemas(temas)} de ${temas.length} temas completos. O percentual considera o peso de cada tema na prova.</p>
   <ul class="materias">${raiz.filhos.map(m => { const ts = temas.filter(t => t.mat === m), q = Math.round(progresso(m) * 100); return `<li><b>${esc(m.nomeCurto)}</b><span>${contaTemas(ts)} de ${ts.length} temas, ${q}%</span><i class="barra"><i style="width:${q}%"></i></i></li>`; }).join("")}</ul>
+  <div id="ligacao">${ligacao.html()}</div>
   <h2>Bateria de exercícios</h2>${comQ.length ? `<p>Só do que você já estudou. Toque em um tópico para tirar ou colocar.</p><div class="fichas">${comQ.map(f => `<button type="button" data-ficha="${f.id}" aria-pressed="${!foraDaBateria.has(f.id)}">${esc(f.nomeCurto)}</button>`).join("")}</div>
     <div class="navq"><select id="tamanho" aria-label="Quantidade de questões">${[5, 10, 20, 30].map(q => `<option value="${q}">${q} questões</option>`).join("")}<option value="999">Todas</option></select><button type="button" class="pri1" id="comecarBateria"></button></div>` : `<p>Marque abaixo o que você já estudou para liberar a bateria.</p>`}${semQ ? `<p class="obs">${semQ === 1 ? "1 item marcado ainda não tem" : `${semQ} itens marcados ainda não têm`} exercícios.</p>` : ""}
   <h2>O que já estudei</h2>${feitos.length ? `<ul class="lista placar">${feitos.map(linha).join("")}</ul>` : "<p>Nada marcado ainda.</p>"}
@@ -551,6 +552,8 @@ document.addEventListener("click", e => {
     case "memoriaBt": ir("memoria"); break;
     case "estudosBt": case "irEstudos": fecharBateria(); mostrarEstudos(); break;
     case "ligarArquivo": ligacao.conectar(); break;
+    case "desligarSinc": ligacao.desligar(); break;
+    case "sincAgora": ligacao.agora(); break;
     case "comecarBateria": iniciarBateria(escolhidos(), tamanho); break;
     case "marcarFeito": marcarEstado(atual, "revendo"); salvar(); alvo.remove(); document.querySelectorAll("[data-estado]").forEach(b => b.setAttribute("aria-pressed", b.dataset.estado === "revendo")); desenharMapa(false); avisar("Marcado como já estudado."); break;
     case "sairRev": fecharBateria(); modoRevisao = false; desenharPainel(); if (!atual.folha && atual !== geralDe) document.body.classList.remove("painel"); break;
@@ -572,7 +575,7 @@ $("#arquivo").onchange = async e => {
   try {
     const d = JSON.parse(await f.text());
     if (d.app !== CHAVE) throw new Error("arquivo de outro lugar");
-    if (!confirm("Importar substitui o progresso e as anotações deste navegador. Continuar?")) return;
+    if (!confirm(`Importar substitui o progresso e as anotações ${ligacao.ligada?.() ? "de todos os navegadores ligados" : "deste navegador"}. Continuar?`)) return;
     dados = limpar(d); salvar(); desenharMapa(false); desenharPainel(); avisar("Progresso importado.");
   } catch (x) { avisar("Esse arquivo não é um progresso exportado por este mapa."); }
 };

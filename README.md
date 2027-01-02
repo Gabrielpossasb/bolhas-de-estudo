@@ -14,7 +14,7 @@ O conteúdo do edital vira um mapa de bolhas: matéria, tema e tópico. Cada bol
 
 Cada tópico pronto tem explicação com diagramas, exemplo, pegadinhas e exercícios. Hoje são 13 temas completos, com 119 tópicos e 238 exercícios. Os outros temas mostram só o roteiro do edital.
 
-Não há servidor nem cadastro, de propósito: é uma ferramenta de uso individual, e o progresso fica no navegador de quem estuda.
+Não há servidor nem cadastro, de propósito: é uma ferramenta de uso individual. O progresso fica no navegador de quem estuda e, se a pessoa quiser, em um arquivo na própria conta do GitHub.
 
 ## Decisões técnicas
 
@@ -26,6 +26,8 @@ Não há servidor nem cadastro, de propósito: é uma ferramenta de uso individu
 
 **As questões reais ficaram de fora.** O site cita prova, número e assunto do que já caiu, sem reproduzir enunciados. Os exercícios foram criados para o projeto.
 
+**Sincroniza sem servidor próprio.** Com um código de acesso do GitHub limitado a Gists, o site guarda o progresso em um gist não listado. A cada troca ele compara os dois lados com a última versão em comum, item por item: assim o que foi feito em dois navegadores se junta, e o que foi desmarcado em um some no outro. O código de acesso fica só no `localStorage` do navegador.
+
 ## Stack
 
 | Função | Tecnologia |
@@ -33,7 +35,7 @@ Não há servidor nem cadastro, de propósito: é uma ferramenta de uso individu
 | Interface | HTML, CSS e JavaScript puros, sem framework nem build |
 | Diagramas | SVG e HTML |
 | Leitura em voz alta | Web Speech API, com as vozes do navegador |
-| Progresso | `localStorage`, com exportação e importação em JSON |
+| Progresso | `localStorage`, com exportação e importação em JSON, e API de Gists do GitHub (opcional) |
 | Hospedagem | GitHub Pages |
 
 ## Como rodar
@@ -53,7 +55,7 @@ Abra o `index.html` no navegador.
 ├── index.html
 ├── app.js          mapa, painel, exercícios, bateria e progresso
 ├── leitor.js       leitura em voz alta e cópia do texto
-├── ligacao.js      versão neutra da gravação em arquivo usada só no computador
+├── sincronia.js    progresso igual em todos os navegadores, pelo GitHub
 ├── estilo.css
 ├── conteudo/
 │   ├── estrutura.js   matérias e temas do edital

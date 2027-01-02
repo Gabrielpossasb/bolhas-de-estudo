@@ -463,3 +463,6 @@ body.emmemoria header,body.emmemoria main{display:none}
 #memoria h3{font-size:16px;margin:16px 0 4px}#memoria article .lista{margin-bottom:8px!important}#memoria .lista li:last-child{border:0}#memoria .lista button{background:none}
 .mfolha .rolar{overflow-x:auto;margin:0 0 22px}.mfolha table{font-size:17px}.mfolha td,.mfolha th{padding:10px 12px 10px 0}#memoria .lista .abre{margin:0;grid-row:1;grid-column:2}
 @media (max-width:480px){.mfolha table{font-size:16px}.mfolha td,.mfolha th{padding-right:8px}}
+/* sincronização */
+.sinc{margin:18px 0}.sinc p{margin:8px 0}.sinc ol{margin:8px 0;padding-left:22px}.sinc li{margin:6px 0}.sinc label{display:block;margin-top:12px;font-weight:500}.sinc .navq{margin:10px 0}.sinc .navq button:not(.pri1){background:#2b2540}
+.sinc input{flex:1 1 200px;min-width:0;background:var(--fundo);border:1px solid #45454c;border-radius:8px;padding:6px 12px;min-height:38px}
